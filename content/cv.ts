@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-11-09T01:10';
+export const CV_UPDATED = '2026-12-02T01:00';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-11-09T01:00';
+export const RESUME_UPDATED = '2026-12-02T01:00';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -76,12 +76,12 @@ export const EDUCATION: CvSection = {
       },
       points: {
         en: [
-          'Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; thesis begun Oct 2026.',
+          'Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis on multimodal co-text and an LLM harness for audiovisual title transcreation (supervised by Prof. Chen Lang).',
           'Computer science (MPU): data structures and algorithms, Python and Java, computer organisation, databases, discrete mathematics, networks, software engineering, web development, AI, data science. In progress: NLP, machine translation, computer security.',
         ],
         zh: [
-          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论，目前在修翻译数据挖掘与应用。毕业论文于 2026 年 10 月启动，选题尚未最终确定，初步方向为多模态伴随文本与大模型的片名翻译。',
-          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、电脑网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析；目前在修自然语言处理、机器翻译、电脑安全。',
+          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论，目前在修翻译数据挖掘与应用。本科毕业论文研究官方译名语料、多模态伴随文本与大模型影视片名译创约束框架（指导教师为陈朗教授）。',
+          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、电脑网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析。目前在修自然语言处理、机器翻译与电脑安全。',
         ],
       },
     },
@@ -106,12 +106,33 @@ export const RESEARCH: CvSection = {
         en: [
           'Designed the authoring harness the model runs inside: a fixed call sequence, deterministic program checks on the output, and an automatic retry that names the failed requirement.',
           'Added a self-improving loop: an offline pass induces rules from the teacher’s corrections, a second model family audits each, and only rules the teacher accepts reach later drafts, across 15 item types.',
-          'Piloted with two teachers; two accepted rules changed drafts on 40 paired topics per part. Report and manuscript, Nov 2026.',
+          'Piloted with two teachers; two accepted rules changed drafts on 40 paired topics per part. Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
         ],
         zh: [
-          '设计受控的出题运行框架（harness），按固定次序调用模型，用确定性程序校验输出；校验不通过时自动重试，并在新请求里写明没达到的要求。',
+          '设计受控的出题运行框架（harness），按固定次序调用模型，用确定性程序校验输出。校验不通过时自动重试，并在新请求里写明没达到的要求。',
           '构建自演进闭环：从教师批改记录中离线归纳命题规则，交由另一家厂商的模型交叉审计，经教师确认采纳后才进入后续出题，覆盖 15 种剑桥题型。',
-          '与 2 位一线教师完成试点。在各题型 40 组配对话题测试中，教师采纳的两条词类规则切实改变了生成的初稿（经 Holm 校正后成立）。于 2026 年 11 月完成结题报告与 IEEE 格式论文稿。',
+          '与 2 位一线教师完成试点。在各题型 40 组配对话题测试中，教师采纳的两条词类规则切实改变了生成的初稿（经 Holm 校正后成立）。2026 年 11 月提交结题报告，目前正准备投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）的论文手稿。',
+        ],
+      },
+    },
+    {
+      when: { en: 'Oct 2026 to Apr 2027', zh: '2026.10 至 2027.04' },
+      title: {
+        en: 'Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness',
+        zh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
+      },
+      org: {
+        en: 'B.A. thesis proposal in Translation Studies, GDUFS · sole author · supervised by Prof. Chen Lang',
+        zh: '广外翻译学本科毕业论文（开题阶段） · 独立作者 · 指导教师为陈朗教授',
+      },
+      points: {
+        en: [
+          'Screened 3,240 films and 1,464 series (~55% zero literal overlap with CC-CEDICT) plus DramaBox micro-dramas; ran two-level LLM memorisation probes (0 / 30 micro-dramas recalled).',
+          'Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.',
+        ],
+        zh: [
+          '初筛 3,240 部电影和 1,464 部剧集（约 55% 零字面重合）及 DramaBox 微短剧语料，并完成片名与剧情两级模型记忆探测（30 部微短剧零召回）。',
+          '设计可消融四步大模型约束框架（先例检索、三级语料规则、简介自检与理据说明），拟以跨家族模型评审与中英双语最佳与最差量表盲评检验各模块贡献。',
         ],
       },
     },
@@ -148,12 +169,12 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Developed a three-tier cognitive-linguistic framework separating translation strategy, cognitive operation and cultural schema, ranking four schema operations by cognitive load.',
+          'Developed a three-tier cognitive-linguistic framework and coding manual separating translation strategy, cognitive operation and cultural schema, ranking four schema operations by cognitive load across a 100-pair bidirectional corpus.',
           'Reviewed work on functionalist title translation, regional norms across Greater China and cultural bias in frontier models; argued that overlap metrics such as BLEU penalise the divergence that professional judgement produces.',
         ],
         zh: [
-          '构建三层认知语言学分析框架，将翻译策略、认知操作与文化图式解耦，并按认知负荷高低对四类图式操作进行分级。',
-          '系统梳理功能主义片名翻译、两岸三地译名规范差异及前沿大模型文化偏见等研究。论证 BLEU 等基于字面重合度的指标为何不适用于译创评估：它们惩罚的恰恰是体现专业判断的创造性偏离。',
+          '建立三层认知语言学框架与编码手册，区分翻译策略、认知操作和文化图式，按认知负荷高低给双向 100 对片名语料里的四类图式操作分级。',
+          '系统梳理功能主义片名翻译、两岸三地译名规范差异及前沿大模型文化偏见等研究。论证 BLEU 等基于字面重合度的指标为何不适用于译创评估，因为它们惩罚的恰恰是体现专业判断的创造性偏离。',
         ],
       },
     },
@@ -175,7 +196,7 @@ export const TEACHING: CvSection = {
           'Tracked mastery of KET item types through classwork and periodic assessments; adjusted instructional pacing accordingly.',
         ],
         zh: [
-          '主讲两个剑桥 KET 班及《新概念英语》课程，独立完成教案、课件与每周配套练习的编写。',
+          '主讲两个剑桥 KET 班及《新概念英语》课程，独立编写教案、课件和每周配套练习。',
           '通过随堂练习与阶段测评跟踪学生对 KET 各题型的掌握情况，并据此动态调整教学节奏。',
         ],
       },
@@ -196,7 +217,7 @@ export const TEACHING: CvSection = {
           'Supported middle-school English instruction; maintained a quantitative record of interaction frequency and topic-level mastery; delivered differentiated one-to-one tutoring with error-attribution analysis for parents.',
         ],
         zh: [
-          '协助主讲教师开展中学英语教学，建立课堂互动频次与知识点掌握情况的量化档案，据此开展分层一对一辅导，并定期向家长反馈错题归因分析。',
+          '协助主讲教师带中学英语课，量化记录课堂互动频次和知识点掌握情况，据此分层做一对一辅导，并定期向家长反馈错题归因。',
         ],
       },
     },
@@ -218,10 +239,10 @@ export const EXPERIENCE: CvSection = {
       points: {
         en: [
           'Deployed and tested quantised open-source LLMs on premises via Ollama; benchmarked inference throughput across configurations to inform model selection.',
-          'Helped build a retrieval-augmented generation knowledge base over internal business documents, covering preprocessing and ingestion; supported ERP and WMS maintenance and testing.',
+          'Contributed to building a retrieval-augmented generation knowledge base over internal business documents, covering preprocessing and ingestion; supported ERP and WMS maintenance and testing.',
         ],
         zh: [
-          '基于 Ollama 在企业内网部署并测试量化开源大模型，对比不同配置下的推理吞吐表现，为模型选型提供数据依据。',
+          '基于 Ollama 在企业内网部署并测试量化开源大模型，对比不同配置下的推理吞吐表现，为模型选型提供实测数据。',
           '参与搭建基于检索增强生成（RAG）的企业内部知识库，负责业务文档的预处理与入库，并协助维护与测试 ERP、WMS 系统。',
         ],
       },
@@ -341,8 +362,8 @@ export const SKILLS = {
         en: [
           'Cantonese (native)',
           'Mandarin Chinese (native)',
-          'English (fluent)',
-          'Japanese (intermediate)',
+          'English (fluent, IELTS 7.5)',
+          'Japanese (intermediate, JLPT N4)',
         ],
         zh: [
           '粤语（母语）',

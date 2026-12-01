@@ -202,6 +202,12 @@ describe('evidence claims', () => {
     expect(stateOf('transcreation', 'Human-machine comparison')).toBe('planned');
   });
 
+  it('reports the GDUFS thesis proposal honestly as designed/planned', () => {
+    expect(stateOf('grounded-transcreation', 'Preliminary corpus screening')).toBe('piloted');
+    expect(stateOf('grounded-transcreation', 'Thesis proposal')).toBe('designed');
+    expect(stateOf('grounded-transcreation', 'Stratified corpus coding')).toBe('planned');
+  });
+
   it('never states a number for an unrun study', () => {
     const forbidden = /SUS\s*(score|=|:)?\s*\d|\bn\s*=\s*[1-9]/i;
     for (const project of PROJECTS) {

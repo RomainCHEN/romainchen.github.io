@@ -18,12 +18,12 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
       en: [
         "In 2024 I was taking data structures and translation theory while teaching Cambridge KET to two small classes of primary students. Preparing a week's practice meant finding past papers, adapting items and assembling them into a set at the right level, and it took hours every week. Even then the difficulty was hard to pitch, past papers ran out, and the available topics rarely held a child's interest.",
         'Most teachers know these problems. The question I kept returning to was *which decisions in that process had to be mine*, and which a model could make. It can be measured, and seldom is, so I built a tool that records the answer.',
-        'I met the same question in translation. My programme trains us in a craft that machine translation is supposed to have solved, and the usual reply, that human translators are more "sensitive", offers no way to measure it. Film titles gave me one. Once each title is classified by what the translator did to its cultural schema, a professional judgement and a default rendering can be told apart on the evidence.',
+        'In translation studies, debates over machine translation often invoke human "cultural sensitivity" without defining how to observe it. Film and audiovisual titles gave me an operational lens: once each title is coded by the schema operation it performs, professional transcreation and default machine output can be compared empirically.',
       ],
       zh: [
-        '2024 年，我一边上着数据结构和翻译理论课，一边带两个小学剑桥 KET 小班。每周备课都要花上几个小时：找真题、改题目，再拼成一套难度合适的练习。即便花这么多工夫，深浅依然很难拿捏，真题越用越少，现成的话题也很难吸引小学生的注意力。',
-        '这些痛点几乎每位老师都深有体会。但我一直在想：备课全流程里，**到底哪些判断非我不可**，哪些其实可以放手交给模型？这件事本可以量化，却很少有人真正去测，于是我自己写了一套工具来记录答案。',
-        '学翻译时我也撞上了同样的疑问。外界常觉得机器翻译已经取代了我们苦练的手艺，而业内习惯拿「人工译者更具文化敏感度」来反驳，却说不出怎么衡量这种敏感度。电影片名给了我一个切入点：只要按译者处理文化图式的方式逐一分类标注，哪些体现了专业判断、哪些只是套用常规译法，就能凭证据区分开来。',
+        '2024 年，我一边上着数据结构和翻译理论课，一边带两个小学剑桥 KET 小班。每周备课都要花上几个小时，找真题、改题目，再拼成一套难度合适的练习。即便花这么多工夫，深浅依然很难拿捏，真题越用越少，现成的话题也很难吸引小学生的注意力。',
+        '这些困扰几乎每位老师都遇到过。但我一直在想，备课全流程里**到底哪些判断非我不可**，哪些其实可以放手交给模型？这件事本可以量化，却很少有人真正去测，于是我自己写了一套工具来记录答案。',
+        '学翻译时我也遇到了类似的疑问。业内讨论机器翻译时常说「人工译者更有文化敏感度」，却很少说明怎么测。影视片名正好能把这个概念落下来，只要按译者怎样处理文化图式逐一分类标注，专业译创和模型默认输出就能拿证据分清。',
       ],
     },
   },
@@ -36,9 +36,9 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
         'I have also written for a general readership for six years: technology essays with six-figure readerships, etymology pieces, alumni features and a short film. That work taught me to back an argument with evidence, and to explain technical ideas to readers outside the field.',
       ],
       zh: [
-        '我擅长把模糊的学术概念转化为可记录的具体指标。「教师投入」「文化敏感度」「题目质量」这类词人人挂在嘴边，却很少有人界定清楚。我的核心工作，就是先厘清什么才算有效的证据，再亲手搭建工具把它采集下来。',
-        '我能独立完成研究工具从底层到上线的全栈开发，涵盖身份认证、数据库设计、带自动重试的大模型路由、Word 与 PDF 导出以及部署上线。工具必须先做到好用，才谈得上收集真实数据，因此我一直把工程实现视作研究本身的一部分。今年夏天，我也把这套技术带到一家上市制造企业，在其内网部署了量化大模型。',
-        '我还面向大众读者写了六年文章，写过阅读量破十万的科技文章、英语词源随笔、校友人物特稿，也拍过一部短片。这些经历让我养成了拿证据说话的习惯，也学会了怎么把硬核的专业问题讲给外行听。',
+        '我擅长把模糊的学术概念转化为可记录的具体指标。「教师投入」「文化敏感度」「题目质量」这类词人人挂在嘴边，却很少有人界定清楚。我常做的事，就是先弄清什么才算有效证据，再动手搭工具把它记下来。',
+        '我能独立完成研究工具从底层到上线的全栈开发。从身份认证、数据库设计到带自动重试的大模型路由，再到 Word 与 PDF 导出和部署上线，我都自己打通。工具必须先做到好用，才谈得上收集真实数据，因此我一直把工程实现视作研究本身的一部分。今年夏天，我也把这套技术带到一家上市制造企业，在其内网部署了量化大模型。',
+        '我还面向大众读者写了六年文章，写过阅读量破十万的科技文章、英语词源随笔和校友人物特稿，也拍过一部短片。这些经历让我养成了拿证据说话的习惯，也学会了怎么把硬核的专业问题讲给外行听。',
       ],
     },
   },
@@ -47,11 +47,11 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
     body: {
       en: [
         'The work I do now, and want to keep doing, is human-centred human–AI interaction. I design the interfaces and tools people use to work and learn with AI and agents, and I study the new ways of working and learning that come out of that collaboration. I care about what the model can do. I care just as much about what the person decides and learns along the way.',
-        'This work needs tools that are built well and designs that are tested properly. I have experience with the first. The second is what I want graduate training for: measurement, experimental design, and the analysis of learning data at a scale where the statistics mean something.',
+        'This work needs interactive tools that hold up in practice and studies that test them properly. Building PaperCraft and the translation harnesses taught me how to turn a research question into working software; next I want to go deeper into measurement, experimental design, and the analysis of learning data at scale.',
       ],
       zh: [
-        '我目前在做、未来也希望深耕的方向，是以人为本的人机交互：设计供人与 AI 及 agent 协同工作和学习的界面与工具，并探究这种协作催生了哪些新的生产与学习方式。我关心模型能做到什么，也同样关心人在协作过程中做出了哪些判断、收获了什么成长。',
-        '这类研究既要求工具本身工程扎实，又要求实验设计经得起推敲。前者我已经有不少实战积累。后者正是我希望在研究生阶段系统深造的，包括测量方法、实验设计，以及真正具有统计意义的规模化学习数据分析。',
+        '我目前在做、以后也想继续深耕的方向，是以人为本的人机交互。我设计让人和 AI、agent 一起工作和学习的界面与工具，也观察这种协作带来的新习惯。我关心模型能做到什么，也同样关心人在里面决定了什么、学到了什么。',
+        '这类研究既要工具本身经得起实际使用，也要实验设计经得起检验。做 PaperCraft 和译创约束框架的过程中，我已经习惯把研究问题落成能跑的软件。接下来，我想在测量方法、实验设计和大规模学习数据分析上扎得更深。',
       ],
     },
   },
@@ -59,15 +59,15 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
 
 export const CURRENTLY: L<string[]> = {
   en: [
-    'PaperCraft is complete. After a pilot with two teachers, the final report went in in November 2026, and the work is written up as an IEEE-format manuscript.',
-    'Starting my translation thesis at GDUFS. The topic is not settled yet; the working direction is how multimodal co-text, such as posters and synopses, changes a model\'s handling of film titles.',
-    'Coding the film title corpus against the three-tier scheme.',
-    'Reading on evidence-centred design and item response theory.',
+    'PaperCraft is complete. After a pilot with two teachers, the final report was submitted in November 2026, and I am preparing a manuscript for submission to *IEEE Transactions on Learning Technologies* (IEEE TLT).',
+    'Working on my GDUFS B.A. thesis, *Grounded Transcreation* (supervised by Prof. Chen Lang): proposal approved in November 2026 after preliminary corpus screening and LLM memorisation probes; stratified coding starts next.',
+    'Coding the English–Chinese film title corpus against the three-tier cognitive-schema manual with our three-person research team.',
+    'Reading on evidence-centred design, item response theory, and Best–Worst Scaling in reception research.',
   ],
   zh: [
-    'PaperCraft 已于 2026 年 11 月结题：完成了两位教师参与的试点，已提交结题报告，并整理成一篇 IEEE 格式的论文稿。',
-    '广外的翻译学毕业论文刚刚起步，具体选题尚未最终敲定，初步打算研究海报、剧情简介等多模态伴随文本会如何影响大模型翻译电影片名。',
-    '对照三层分类方案，对电影片名语料库进行编码标注。',
-    '研读以证据为中心的设计（ECD）与项目反应理论（IRT）相关文献。',
+    'PaperCraft 已于 2026 年 11 月结题，完成两位一线教师的试点并提交结题报告。目前正准备投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）的手稿。',
+    '正在推进广外翻译学本科毕业论文《有据可依的影视剧片名译创》（陈朗教授指导）。已完成语料初筛和大模型记忆探测，开题报告于 2026 年 11 月通过，接下来开始分层编码。',
+    '和三人课题组一起，对照三层认知图式手册给中英电影片名语料编码。',
+    '研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众接受研究中的最佳与最差量表（Best–Worst Scaling）文献。',
   ],
 };
