@@ -184,14 +184,33 @@ const AUDIT = () => {
 /* --------------------------------------------------------------------------
    Run
    -------------------------------------------------------------------------- */
+function readProjectSlugs() {
+  const src = fs.readFileSync(path.join(process.cwd(), 'content', 'projects.ts'), 'utf8');
+  const byVar = new Map(
+    [...src.matchAll(/import\s+\{\s*(\w+)\s*\}\s+from\s+['"]\.\/projects\/([^'"]+)['"]/g)].map(
+      ([, name, slug]) => [name, slug],
+    ),
+  );
+  const listMatch = src.match(/PROJECTS\s*:\s*Project\[\]\s*=\s*\[([^\]]+)\]/);
+  if (!listMatch) throw new Error('Could not parse PROJECTS array in content/projects.ts');
+  return listMatch[1]
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((name) => {
+      const slug = byVar.get(name);
+      if (!slug) throw new Error(`Unknown project identifier in content/projects.ts: ${name}`);
+      return slug;
+    });
+}
+
+const PROJECT_SLUGS = readProjectSlugs();
 const PAGES = [];
 for (const locale of ['en', 'zh']) {
   PAGES.push(
     `/${locale}/`,
     `/${locale}/work/`,
-    `/${locale}/work/papercraft/`,
-    `/${locale}/work/transcreation/`,
-    `/${locale}/work/ielts-coach/`,
+    ...PROJECT_SLUGS.map((slug) => `/${locale}/work/${slug}/`),
     `/${locale}/about/`,
     `/${locale}/cv/`,
   );

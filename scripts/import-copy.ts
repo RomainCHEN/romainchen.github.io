@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { projectSlugs } from '../content/projects';
 import { currentPairs, parseCopy } from './copy-shared';
 
 const ROOT = process.cwd();
@@ -30,12 +31,13 @@ const skip = new Set((flag('skip') ?? '').split(',').filter(Boolean));
 const dry = args.includes('--dry');
 
 /** Which source file holds a trail. */
+const PROJECT_SLUGS = projectSlugs();
+
 function sourceOf(trail: string): string {
   const head = trail.split(/[.[]/)[0];
   if (head === 'projects') {
     const index = Number(/^projects\[(\d+)\]/.exec(trail)?.[1]);
-    const slugs = ['papercraft', 'transcreation', 'ielts-coach'];
-    return `content/projects/${slugs[index]}.ts`;
+    return `content/projects/${PROJECT_SLUGS[index]}.ts`;
   }
   if (['TAGLINE', 'ROLE_LINE', 'RESEARCH_INTERESTS', 'UI'].includes(head)) return 'content/site.ts';
   if (['ABOUT_LEDE', 'ABOUT_BODY', 'CURRENTLY'].includes(head)) return 'content/about.ts';

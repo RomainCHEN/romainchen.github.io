@@ -20,7 +20,7 @@
  * several rebuilds, and the second one would keep the first one's URL and be
  * served from cache. The footer prints only the date part.
  */
-export const UPDATED = '2026-11-09T01:00';
+export const UPDATED = '2026-12-02T01:00';
 
 export const HEADER = {
   name: '陈泽铭',
@@ -28,13 +28,13 @@ export const HEADER = {
   // 求职意向放在最显眼处，HR 六秒扫描先看这一行。
   target: 'AI / 互联网 / 翻译 · 2027 届本科毕业生',
   /**
-   * 电话单独放，不进 contacts。
+   * 手机号不写入公开仓库。
    *
-   * 网站上的 public/resume-zh.pdf 谁都能下载，把手机号印在上面等于交给爬虫。
-   * 构建脚本默认不带电话；投递用的那份由 RESUME_PHONE=1 生成，写到
-   * resume-zh-private.pdf，该文件已在 .gitignore 里。
+   * 网站上的 public/resume-zh.pdf 谁都能下载，默认构建绝不输出电话。
+   * 需要生成投递用私密版（resume-zh-private.pdf，已在 .gitignore 中忽略）时，
+   * 运行 `RESUME_PHONE=1 RESUME_PHONE_NUMBER="..." npm run resume`，
+   * 或在本地创建已忽略的 `scripts/resume-zh-phone.local.json`。
    */
-  phone: { label: '电话', value: '137-2633-6533' },
   contacts: [
     { label: '邮箱', value: 'contact@z-chen.dev' },
     { label: '个人主页', value: 'romain.is-a.dev' },
@@ -55,7 +55,7 @@ export const SECTIONS = [
         points: [
           '**翻译方向**：英汉对比翻译、基础笔译、交替传译、同声传译、计算机辅助翻译、应用翻译、语言学导论。',
           '**计算机方向**：数据结构与算法、数据库设计、离散数学、人工智能、数据科学与商业分析、项目管理、Python / Java 程序设计。',
-          '**在读**：自然语言处理、机器翻译、翻译数据挖掘；毕业论文已起步（多模态与大模型片名翻译）。',
+          '**在读**：自然语言处理、机器翻译、翻译数据挖掘；本科毕业论文已开题（影视片名多模态译创与大模型约束框架）。',
         ],
       },
     ],
@@ -115,7 +115,7 @@ export const SECTIONS = [
         points: [
           '**Human-in-the-loop 设计**：教师裁决是不可跳过的一环，初稿、每次改动与终稿全程留痕，教师贡献可量化；系统已上线用于真实课堂。',
           '**自进化 Agent 与定制化 Harness**：模型运行在专为出题场景定制的 Harness 中（固定调用顺序、确定性程序校验、失败自动重试），覆盖 15 种剑桥题型；离线学习回路从教师批改记录归纳候选规则，采纳后自动进入后续生成。',
-          '**审计与试点**：规则经另一家厂商的模型审计，再由教师决定是否采纳；2 位教师参与试点，已提交结题报告与论文稿。',
+          '**审计与试点**：规则经另一厂商模型审计并由教师决定采纳；2 位教师完成试点，已交结题报告，正准备投稿 IEEE TLT。',
         ],
       },
       {
