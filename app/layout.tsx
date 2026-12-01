@@ -5,6 +5,7 @@ import './globals.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-newsreader',
   axes: ['opsz'],
@@ -12,6 +13,7 @@ const newsreader = Newsreader({
 
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-instrument-sans',
 });

@@ -319,9 +319,9 @@
     letter-spacing: 0.02em;
   }
 
-  /* Highlighted keywords: strong gets an accent underline wash,
-     em gets the accent colour. Both are used sparingly in content to
-     draw the eye to key claims and terms. */
+  /* Highlighted keywords: strong gets an accent underline wash;
+     em uses standard editorial italics (journal titles, work titles, and
+     rhetorical emphasis) in body ink across light, dark, and print. */
   section strong,
   main strong {
     font-weight: 600;
@@ -334,8 +334,8 @@
 
   section em,
   main em {
-    font-style: normal;
-    color: var(--accent-ink);
+    font-style: italic;
+    color: inherit;
   }
 
   /* Prose. Latin is set in the display serif: this is a site for reading.
