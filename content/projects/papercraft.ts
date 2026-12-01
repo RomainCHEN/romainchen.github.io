@@ -382,7 +382,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Empirical status', zh: '实证进展与状态' },
+      heading: { en: 'Empirical status', zh: '实证进展' },
       intro: {
         en: [
           'By November 2026 the project had a deployed authoring platform, a two-teacher pilot, offline evaluation harnesses, and a submitted final report. Multi-session classroom trials come next.',
@@ -498,7 +498,7 @@ export const papercraft: Project = {
       ],
       note: {
         en: 'Selected from the 61 references in the PaperCraft B.S. final report and the manuscript in preparation for *IEEE Transactions on Learning Technologies* (Macao Polytechnic University, November 2026).',
-        zh: '节选自 PaperCraft 计算机科学学士毕设结题报告（澳门理工大学，2026 年 11 月，共 61 篇文献）。论文手稿正准备投稿 *IEEE Transactions on Learning Technologies*。',
+        zh: '节选自 PaperCraft 计算机科学学士毕设结题报告（澳门理工大学，2026 年 11 月，共 61 篇文献）。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
       },
     },
   ],

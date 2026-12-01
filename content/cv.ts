@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-02T01:00';
+export const CV_UPDATED = '2026-12-02T01:30';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-02T01:00';
+export const RESUME_UPDATED = '2026-12-02T01:30';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -111,7 +111,7 @@ export const RESEARCH: CvSection = {
         zh: [
           '设计受控的出题运行框架（harness），按固定次序调用模型，用确定性程序校验输出。校验不通过时自动重试，并在新请求里写明没达到的要求。',
           '构建自演进闭环：从教师批改记录中离线归纳命题规则，交由另一家厂商的模型交叉审计，经教师确认采纳后才进入后续出题，覆盖 15 种剑桥题型。',
-          '与 2 位一线教师完成试点。在各题型 40 组配对话题测试中，教师采纳的两条词类规则切实改变了生成的初稿（经 Holm 校正后成立）。2026 年 11 月提交结题报告，目前正准备投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）的论文手稿。',
+          '与 2 位一线教师完成试点。在各题型 40 组配对话题测试中，教师采纳的两条词类规则切实改变了生成的初稿（经 Holm 校正后成立）。2026 年 11 月提交结题报告。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
         ],
       },
     },

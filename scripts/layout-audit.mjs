@@ -238,13 +238,18 @@ for (const viewport of VIEWPORTS) {
     const page = await browser.newPage();
     await page.setViewport({ width: viewport.width, height: 900, deviceScaleFactor: 1 });
     await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0' });
-    // Force lazy images in so their boxes can be measured.
-    await page.evaluate(() => {
+    // Force lazy images in and trigger all reveals instantaneously.
+    await page.evaluate(async () => {
       for (const img of document.querySelectorAll('img')) img.loading = 'eager';
-      window.scrollTo(0, document.body.scrollHeight);
+      const step = Math.max(400, Math.floor(window.innerHeight * 0.7));
+      for (let y = 0; y <= document.body.scrollHeight; y += step) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
     });
-    await new Promise((r) => setTimeout(r, 900));
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 500));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
 
     const problems = await page.evaluate(AUDIT, Object.keys(SOFT_BY_NECESSITY));

@@ -155,14 +155,8 @@ section('简历（网页版与 PDF 共用）', 'content/cv.ts', [
   ...pairs(WRITING_MEDIA, 'WRITING_MEDIA'),
 ]);
 
-const PROJECT_FILES: Record<string, string> = {
-  papercraft: 'content/projects/papercraft.ts',
-  transcreation: 'content/projects/transcreation.ts',
-  'ielts-coach': 'content/projects/ielts-coach.ts',
-};
-
 PROJECTS.forEach((project, i) => {
-  const file = PROJECT_FILES[project.slug] ?? `content/projects/${project.slug}.ts`;
+  const file = `content/projects/${project.slug}.ts`;
   out.push(`## 案例：${project.title}\n\n源文件：\`${file}\`\n`);
   const untranslated = plain(project, `projects[${i}]`).filter(
     (s) => /title$|\.(source|human|machine)$/.test(s.trail) && !/\.src$|href|slug/.test(s.trail),

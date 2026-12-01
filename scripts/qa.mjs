@@ -266,10 +266,18 @@ for (const theme of ['light', 'dark']) {
       page.on('pageerror', (err) => errors.push(`page error: ${err.message}`));
 
       await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0' });
-      // Let the reveal observers settle so screenshots are not mid-fade.
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      await new Promise((r) => setTimeout(r, 350));
-      await page.evaluate(() => window.scrollTo(0, 0));
+      // Step down instantaneously so every Reveal observer triggers even with
+      // `html { scroll-behavior: smooth }`, then snap straight back to top.
+      await page.evaluate(async () => {
+        const step = Math.max(400, Math.floor(window.innerHeight * 0.7));
+        for (let y = 0; y <= document.body.scrollHeight; y += step) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+      });
+      await new Promise((r) => setTimeout(r, 450));
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await new Promise((r) => setTimeout(r, 250));
 
       const problems = await page.evaluate(AUDIT);

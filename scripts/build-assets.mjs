@@ -386,7 +386,7 @@ function groundedCoverSvg() {
   <!-- Bottom caption rule -->
   <line x1="92" y1="780" x2="2308" y2="780" stroke="${RULE_STRONG}" stroke-width="1.5"/>
   <text x="92" y="828" font-family="${serif}" font-style="italic" font-size="26" fill="${INK_SOFT}">Turning cognitive translation theory (gravitational pull &amp; monitor model) into an ablatable LLM harness.</text>
-  <text x="2308" y="828" text-anchor="end" font-family="${mono}" font-size="20" letter-spacing="1.5" fill="${MUTED}">PROPOSAL V1A · NOV 2026</text>
+  <text x="2308" y="828" text-anchor="end" font-family="${mono}" font-size="20" letter-spacing="1.5" fill="${MUTED}">THESIS PROPOSAL · NOV 2026</text>
 </svg>`;
 }
 

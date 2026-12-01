@@ -65,7 +65,7 @@ export const CURRENTLY: L<string[]> = {
     'Reading on evidence-centred design, item response theory, and Best–Worst Scaling in reception research.',
   ],
   zh: [
-    'PaperCraft 已于 2026 年 11 月结题，完成两位一线教师的试点并提交结题报告。目前正准备投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）的手稿。',
+    'PaperCraft 已于 2026 年 11 月结题，完成两位一线教师的试点并提交结题报告。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
     '正在推进广外翻译学本科毕业论文《有据可依的影视剧片名译创》（陈朗教授指导）。已完成语料初筛和大模型记忆探测，开题报告于 2026 年 11 月通过，接下来开始分层编码。',
     '和三人课题组一起，对照三层认知图式手册给中英电影片名语料编码。',
     '研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众接受研究中的最佳与最差量表（Best–Worst Scaling）文献。',

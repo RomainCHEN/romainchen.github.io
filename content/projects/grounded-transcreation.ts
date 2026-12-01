@@ -9,7 +9,7 @@ import type { Project } from '../types';
  * transcreation across films, television series and micro-dramas into an
  * ablatable LLM harness.
  *
- * Evidence discipline: proposal stage (V1A approved Nov 2026). Only the
+ * Evidence discipline: proposal stage (approved Nov 2026). Only the
  * preliminary corpus screening and LLM memorisation probes have run; corpus
  * coding, harness ablations, reader evaluation and the creator prototype are
  * planned and labelled accordingly.
@@ -24,7 +24,7 @@ export const groundedTranscreation: Project = {
   },
   blurb: {
     en: 'My B.A. thesis proposal at GDUFS. It studies Chinese-to-English title transcreation across films, series and micro-dramas, and wraps an unchanged LLM in an ablatable harness with precedent retrieval, corpus rules and a synopsis self-check.',
-    zh: '我在广外的翻译学本科毕业论文开题方案。研究电影、剧集和微短剧的中译英片名规律，并在底层模型不变的前提下，于外层搭起带先例检索和简介自检的可消融约束框架（harness）。',
+    zh: '我在广外的翻译学本科毕业论文开题方案。研究电影、剧集和微短剧的中译英片名规律，底层模型保持不变，在外层搭起带先例检索和简介自检的可消融约束框架（harness）。',
   },
   period: {
     en: 'Oct 2026 to Apr 2027 · Thesis proposal',
@@ -111,12 +111,12 @@ export const groundedTranscreation: Project = {
         en: [
           'This thesis bridges two earlier projects. Our 2025 team study mapped how human translators and frontier models diverge on cultural schemas, while PaperCraft showed how an auditable harness separates model generation from checkable constraints. Moving from description to intervention meant removing test-set memorisation first: in two-level title and plot probes on `deepseek-flash` and `claude-opus-5.5`, 8 of 8 famous films were recalled from memory, compared with 0 of 30 randomly drawn micro-dramas.',
           'Real titles also travel with posters and synopses (Adami & Ramos Pinto, 2020) and weight title functions differently across media (Genette, 1997; Kaindl, 2020). Study 1 screens 3,240 films and 1,464 series (~55% share no content word with a CC-CEDICT gloss) plus DramaBox micro-dramas, then codes a stratified sample for schema operations, sources and title functions with blind Cohen’s κ validation before freezing precedents and rules.',
-          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translation begins from a literal default until a monitor catches a mismatch. Study 2 turns that monitor into a four-step harness tested on unknown works with text-free posters and synopses against DeepL, direct prompts and single-step ablations, pre-scored by cross-family judge `mimo-v2.6-pro` (order reversed). Study 3 runs blind Best–Worst Scaling with L1 English and L1 Chinese readers alongside a web prototype on the same code.',
+          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translation begins from a literal default until a monitor catches a mismatch. Study 2 turns that monitor into a four-step harness tested on unknown works with text-free posters and synopses against DeepL, direct prompts and single-step ablations. Pre-scoring uses cross-family judge `mimo-v2.6-pro` with reversed candidate order before manual checks, while Study 3 runs blind Best–Worst Scaling with L1 English and L1 Chinese readers alongside a web prototype on the same code.',
         ],
         zh: [
           '这项选题承接了前面的两项工作。2025 年的三人课题梳理了人工译者和大模型在片名文化图式上的差异，PaperCraft 则验证了怎样把约束和自检写进模型外层的 harness。要从描述走向干预，先得排除测试集泄题。用 `deepseek-flash` 和 `claude-opus-5.5` 做片名与剧情两级探测时，8 部知名电影全被直接背出，随机抽出的 30 部微短剧则是零召回。',
           '现实中，片名总和海报、简介一起出现（Adami & Ramos Pinto, 2020）。不同媒介对标题功能的侧重也不一样（Genette, 1997; Kaindl, 2020）。研究一筛出 3,240 部电影和 1,464 部剧集（约 55% 零字面重合），加上 DramaBox 微短剧构成三层语料。分层标注图式操作、素材来源和标题功能，经盲编测 Cohen’s κ 并复核后，冻结先例库和规则。',
-          '按引力假说（Halverson, 2017）和监控模型（Tirkkonen-Condit, 2005），译者往往先想到字面译法，发现不对才触发改写。研究二把这套监控写成四步 harness，在零记忆新作上配去字海报和简介，对比 DeepL、直接提示和单模块消融，由第三方模型 `mimo-v2.6-pro` 正反换序预评后再抽检。研究三用最佳与最差量表请双语读者盲评，并用同一套代码做出网页原型。',
+          '按引力假说（Halverson, 2017）和监控模型（Tirkkonen-Condit, 2005），译者往往先想到字面译法，发现不对才触发改写。研究二把这套监控写成四步 harness，在零记忆新作上配去字海报和简介，对比 DeepL、直接提示与单模块消融。生成结果先由第三方模型 `mimo-v2.6-pro` 正反换序预评，再做人工抽检。研究三用最佳与最差量表请双语读者盲评，并用同一套代码做出网页原型。',
         ],
       },
     },
@@ -189,8 +189,8 @@ export const groundedTranscreation: Project = {
           },
           state: 'piloted',
           detail: {
-            en: 'Screened 3,240 films and 1,464 series against CC-CEDICT glosses (~55% zero-overlap rate in both layers) and ran two-level recognition probes on famous films (8 / 8 recalled) against 30 micro-dramas (0 / 30 recalled) across deepseek-flash and claude-opus-5.5.',
-            zh: '已完成 3,240 部电影和 1,464 部剧集的字面重合度初筛，两层零实词重合率均约 55%。另外在 deepseek-flash 与 claude-opus-5.5 上跑完两级探测，8 部知名电影全被召回，30 部微短剧则是零召回。',
+            en: 'Completed Wikidata and IMDb literal-overlap screening across films and series (~55% zero overlap) and ran two-level recognition probes on deepseek-flash and claude-opus-5.5, confirming zero recall on the micro-drama set.',
+            zh: '已完成电影与剧集语料的字面重合度初筛，零实词重合率均约 55%。另外在 deepseek-flash 与 claude-opus-5.5 上跑完两级记忆探测，确认微短剧测试集零召回。',
           },
         },
         {
@@ -200,8 +200,8 @@ export const groundedTranscreation: Project = {
           },
           state: 'designed',
           detail: {
-            en: 'Proposal (V1A, 42 bilingual references) approved by supervisor Prof. Chen Lang in November 2026, fixing the four-step harness ablation matrix and the Best–Worst Scaling reader protocol.',
-            zh: '开题报告（V1A，含 42 篇中英文文献）已于 2026 年 11 月获导师陈朗教授审定，确定四步框架消融矩阵和受众最佳与最差盲评方案。',
+            en: 'Proposal (42 bilingual references) approved by supervisor Prof. Chen Lang in November 2026, fixing the four-step harness ablation matrix and the Best–Worst Scaling reader protocol.',
+            zh: '开题报告（含 42 篇中英文文献）已于 2026 年 11 月获导师陈朗教授审定，确定四步框架消融矩阵和受众最佳与最差盲评方案。',
           },
         },
         {
@@ -211,8 +211,8 @@ export const groundedTranscreation: Project = {
           },
           state: 'planned',
           detail: {
-            en: 'Scheduled for November 2026 to January 2027: blind subsample validation (Cohen’s κ), freezing precedents and three-tier rules, running Study 2 ablations, collecting L1 EN/ZH Best–Worst Scaling judgements, and shipping the demonstration web agent.',
-            zh: '计划 2026 年 11 月至 2027 年 1 月陆续推进：完成盲编信度检验后冻结先例库和三级规则，跑完研究二消融对照、收集双语受众盲评，并搭建调用同一套 harness 代码的创作者演示原型。',
+            en: 'Scheduled for December 2026 to January 2027: blind subsample validation (Cohen’s κ), freezing precedents and three-tier rules, running Study 2 ablations, collecting L1 EN/ZH Best–Worst Scaling judgements, and shipping the demonstration web agent.',
+            zh: '计划 2026 年 12 月至 2027 年 1 月陆续推进：完成盲编信度检验后冻结先例库和三级规则，跑完研究二消融对照、收集双语受众盲评，并搭建调用同一套 harness 代码的创作者演示原型。',
           },
         },
       ],

@@ -553,7 +553,7 @@
 
   .col-margin {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   .col-margin .sticky,
@@ -593,6 +593,14 @@
 
   a {
     text-decoration: none;
+    color: inherit;
+  }
+
+  /* Academic print convention: emphasised journal and work titles print in
+     standard italic body ink rather than the screen's upright accent tint. */
+  section em,
+  main em {
+    font-style: italic;
     color: inherit;
   }
 
@@ -650,6 +658,16 @@
   [class*='pt-16'],
   [class*='pt-24'] {
     padding-block: 0.6pt !important;
+  }
+
+  /* Give divided CV entries breathing room so the rule does not touch the
+     ascenders of the next heading while still fitting comfortably on one A4. */
+  section [class*='border-b'] {
+    padding-bottom: 1.2pt !important;
+  }
+
+  section [class*='border-b'] + [class*='border-b'] {
+    padding-top: 2pt !important;
   }
 
   [class*='mt-1'],
