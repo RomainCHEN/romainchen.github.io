@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-02T01:30';
+export const CV_UPDATED = '2026-12-02T02:20';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-02T01:30';
+export const RESUME_UPDATED = '2026-12-02T02:20';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -76,7 +76,7 @@ export const EDUCATION: CvSection = {
       },
       points: {
         en: [
-          'Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis on multimodal co-text and an LLM harness for audiovisual title transcreation (supervised by Prof. Chen Lang).',
+          'Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis, *Grounded Transcreation of Chinese Audiovisual Titles* (supervised by Prof. Chen Lang).',
           'Computer science (MPU): data structures and algorithms, Python and Java, computer organisation, databases, discrete mathematics, networks, software engineering, web development, AI, data science. In progress: NLP, machine translation, computer security.',
         ],
         zh: [

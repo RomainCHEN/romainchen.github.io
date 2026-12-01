@@ -294,8 +294,8 @@ function groundedCoverSvg() {
 
   <!-- Top eyebrow bar -->
   <rect x="92" y="84" width="56" height="4" fill="${ACCENT}"/>
-  <text x="164" y="92" font-family="${mono}" font-size="21" letter-spacing="3" fill="${MUTED}">GROUNDED TRANSCREATION · CORPUS EVIDENCE, MULTIMODAL CO-TEXT &amp; LLM HARNESS</text>
-  <text x="2308" y="92" text-anchor="end" font-family="${mono}" font-size="21" letter-spacing="2" fill="${MUTED}">GDUFS B.A. THESIS · 2026–2027</text>
+  <text x="164" y="92" font-family="${mono}" font-size="18.5" letter-spacing="1.6" fill="${MUTED}">GROUNDED TRANSCREATION OF CHINESE AUDIOVISUAL TITLES · CORPUS EVIDENCE, MULTIMODAL CO-TEXT &amp; AN LLM HARNESS</text>
+  <text x="2308" y="92" text-anchor="end" font-family="${mono}" font-size="18.5" letter-spacing="1.6" fill="${MUTED}">GDUFS B.A. THESIS · 2026–2027</text>
   <line x1="92" y1="122" x2="2308" y2="122" stroke="${RULE_STRONG}" stroke-width="1.5"/>
 
   <!-- Column 1: Study 1 Corpus & Memorisation Probe -->
@@ -400,7 +400,7 @@ function groundedThumbSvg() {
   <rect x="36" y="36" width="1176" height="864" rx="6" fill="${PAPER_SUNK}" stroke="${RULE}" stroke-width="2"/>
   <rect x="76" y="82" width="52" height="4" fill="${ACCENT}"/>
   <text x="142" y="90" font-family="${mono}" font-size="20" letter-spacing="2.5" fill="${MUTED}">GDUFS B.A. THESIS · LLM HARNESS</text>
-  <text x="76" y="156" font-family="${serif}" font-size="44" fill="${INK}">Grounded title transcreation.</text>
+  <text x="76" y="156" font-family="${serif}" font-size="38" fill="${INK}">Grounded transcreation of Chinese audiovisual titles.</text>
 
   <g transform="translate(76, 198)">
     <rect width="1096" height="190" rx="5" fill="${PAPER_RAISED}" stroke="${RULE_STRONG}" stroke-width="2.5"/>

@@ -20,7 +20,7 @@
  * several rebuilds, and the second one would keep the first one's URL and be
  * served from cache. The footer prints only the date part.
  */
-export const UPDATED = '2026-12-02T01:30';
+export const UPDATED = '2026-12-02T02:20';
 
 export const HEADER = {
   name: '陈泽铭',
@@ -55,7 +55,7 @@ export const SECTIONS = [
         points: [
           '**翻译方向**：英汉对比翻译、基础笔译、交替传译、同声传译、计算机辅助翻译、应用翻译、语言学导论。',
           '**计算机方向**：数据结构与算法、数据库设计、离散数学、人工智能、数据科学与商业分析、项目管理、Python / Java 程序设计。',
-          '**在读**：自然语言处理、机器翻译、翻译数据挖掘；本科毕业论文已开题（影视片名多模态译创与大模型约束框架）。',
+          '**在读**：自然语言处理、机器翻译、翻译数据挖掘；本科毕业论文已开题（《有据可依的影视剧片名译创》）。',
         ],
       },
     ],

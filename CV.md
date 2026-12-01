@@ -11,7 +11,7 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 ### Dual bachelor’s degree: Translation Studies and Computer Science
 *Guangdong University of Foreign Studies · Macao Polytechnic University · Guangzhou and Macao · Sep 2023 to Jun 2027 (expected)*
 
-- Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis on multimodal co-text and an LLM harness for audiovisual title transcreation (supervised by Prof. Chen Lang).
+- Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis, *Grounded Transcreation of Chinese Audiovisual Titles* (supervised by Prof. Chen Lang).
 - Computer science (MPU): data structures and algorithms, Python and Java, computer organisation, databases, discrete mathematics, networks, software engineering, web development, AI, data science. In progress: NLP, machine translation, computer security.
 
 ## Research
