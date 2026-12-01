@@ -23,6 +23,7 @@ function EvidenceMark({ state, label }: { state: Evidence; label: string }) {
         {[1, 2, 3, 4].map((step) => (
           <span
             key={step}
+            data-tick={step <= fill ? 'filled' : 'empty'}
             className={`h-1.5 w-2.5 ${step <= fill ? 'bg-accent' : 'bg-rule-strong'}`}
           />
         ))}

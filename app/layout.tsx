@@ -86,10 +86,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // they arrive one level too late, every stack built from them is invalid,
     // and the page silently falls back to the system font.
     <html
+      lang="en"
       suppressHydrationWarning
       className={`${newsreader.variable} ${instrumentSans.variable} ${plexMono.variable}`}
     >
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <meta name="text-scale" content="scale" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Without JavaScript the IntersectionObserver never runs, so make sure
             every revealed element is simply visible. */}

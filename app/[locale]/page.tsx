@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { WorkIndex } from "@/components/WorkIndex";
+import { inline } from "@/lib/inline";
 import { PROJECTS } from "@/content/projects";
 import { CURRENTLY } from "@/content/about";
 import {
@@ -59,75 +60,65 @@ export default async function Home({
               margin beside it stays empty: the masthead already carries the
               name, and a second copy of it here said nothing new. */}
           <div className="col-wide">
-            <Reveal>
-              {/* The heading scales with its column so the discipline line always
-                  fits on one line; the caps keep it from growing past display
-                  size on a very wide screen. The factor and the cap are per
-                  language because the Latin line is wider. */}
-              <div className="@container">
-                <h1
-                  className={`font-display text-ink tracking-[-0.022em] ${
+            {/* The heading scales with its column while keeping a rem base so
+                browser text zoom (200%) scales cleanly without overflowing. */}
+            <div className="@container">
+              <h1
+                className={`font-display text-ink tracking-[-0.022em] ${
+                  locale === "zh"
+                    ? "text-[clamp(1.9rem,1rem+8.5cqi,4.75rem)]"
+                    : "text-[clamp(1.5rem,0.75rem+5.6cqi,3.5rem)]"
+                }`}
+              >
+                {(() => {
+                  const text = TAGLINE[locale];
+                  const cut =
                     locale === "zh"
-                      ? "text-[min(2.25rem,10.4cqi)] sm:text-[min(3.25rem,10.4cqi)] lg:text-[min(4.75rem,10.4cqi)]"
-                      : "text-[min(2.25rem,7.4cqi)] sm:text-[min(3.25rem,7.4cqi)] lg:text-[min(3.5rem,7.4cqi)]"
-                  }`}
-                >
-                  {/* The discipline line sits on its own line at display size
-                    and never breaks; the sentence after it is set smaller, as
-                    the line that explains it. On a phone that sentence would
-                    shrink below the 12px floor if it were held to one line, so
-                    there it has a floor of its own and wraps; from sm up the
-                    English stays on one line. */}
-                  {(() => {
-                    const text = TAGLINE[locale];
-                    const cut =
-                      locale === "zh"
-                        ? text.indexOf("。") + 1
-                        : text.indexOf(". ") + 1;
-                    return (
-                      <>
-                        <span
-                          data-tagline-head
-                          className="block whitespace-nowrap leading-[1.02]"
-                        >
-                          {text.slice(0, cut)}
-                        </span>
-                        <span
-                          className={`mt-[0.45em] block text-[max(0.46em,1rem)] leading-[1.3] tracking-[-0.01em] text-ink-soft sm:text-[0.46em] sm:leading-[1.22] ${
-                            locale === "zh"
-                              ? "max-w-[34ch] break-keep text-balance"
-                              : "text-balance sm:whitespace-nowrap"
-                          }`}
-                        >
-                          {text.slice(cut).trim()}
-                        </span>
-                      </>
-                    );
-                  })()}
-                </h1>
-              </div>
-            </Reveal>
+                      ? text.indexOf("。") + 1
+                      : text.indexOf(". ") + 1;
+                  return (
+                    <>
+                      <span
+                        data-tagline-head
+                        className="block leading-[1.02] text-balance"
+                      >
+                        {text.slice(0, cut)}
+                      </span>
+                      <span
+                        className={`mt-[0.45em] block text-[max(0.46em,1rem)] leading-[1.3] tracking-[-0.01em] text-ink-soft sm:text-[0.46em] sm:leading-[1.22] ${
+                          locale === "zh"
+                            ? "max-w-[34ch] break-keep text-balance"
+                            : "text-balance"
+                        }`}
+                      >
+                        {text.slice(cut).trim()}
+                      </span>
+                    </>
+                  );
+                })()}
+              </h1>
+            </div>
           </div>
 
           <div className="col-body">
-            <Reveal delay={90}>
-              <p className="mt-10 max-w-xl font-display text-lg text-ink-soft text-pretty">
-                {ROLE_LINE[locale]}
-              </p>
-            </Reveal>
+            <p className="mt-10 max-w-xl font-display text-lg text-ink-soft text-pretty">
+              {ROLE_LINE[locale]}
+            </p>
 
-            <Reveal delay={150}>
-              <div className="mt-10 rule-tick pt-5">
-                <p className="label">{UI.interests[locale]}</p>
-                <ul className="reveal-stagger mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                  {RESEARCH_INTERESTS.map((interest) => (
-                    <li key={interest.en} className="text-sm text-ink-soft">
-                      {interest[locale]}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+            <div className="mt-10 rule-tick pt-5">
+              <p className="label">{UI.interests[locale]}</p>
+              <ul
+                className={`mt-3 flex flex-wrap gap-x-5 gap-y-2 ${
+                  locale === "zh" ? "max-w-xl" : ""
+                }`}
+              >
+                {RESEARCH_INTERESTS.map((interest) => (
+                  <li key={interest.en} className="text-sm text-ink-soft">
+                    {interest[locale]}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -171,7 +162,7 @@ export default async function Home({
                     aria-hidden="true"
                   />
                   <span className="max-w-xl font-display text-lg text-ink-soft text-pretty">
-                    {item}
+                    {inline(item)}
                   </span>
                 </li>
               ))}

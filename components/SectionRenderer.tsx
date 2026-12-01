@@ -48,7 +48,7 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'lede':
       return (
-        <Reveal as="section" className="canvas field pt-4 pb-16">
+        <section className="canvas field pt-4 pb-16">
           <div className="col-body">
             {section.body[locale].map((paragraph, i) => (
               <p
@@ -63,7 +63,7 @@ export function SectionRenderer({
               </p>
             ))}
           </div>
-        </Reveal>
+        </section>
       );
 
     /* ------------------------------------------------------------------ */
@@ -104,6 +104,9 @@ export function SectionRenderer({
         <Reveal as="section" className="canvas field py-12">
           <figure className="col-body">
             <div
+              tabIndex={strip ? 0 : undefined}
+              role={strip ? 'region' : undefined}
+              aria-label={strip ? section.alt[locale] : undefined}
               className={`relative border border-rule bg-paper-sunk ${
                 strip ? 'overflow-x-auto sm:overflow-hidden' : 'overflow-hidden'
               }`}
@@ -152,20 +155,22 @@ export function SectionRenderer({
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
             <dl className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
               {section.items.map((item) => (
-                <div key={item.label.en} className="bg-paper p-5">
-                  <dd className="font-display text-3xl text-ink tnum">
-                    {item.value}
-                    {item.unit ? (
-                      <span className="ml-1 text-sm text-muted">{item.unit[locale]}</span>
-                    ) : null}
-                  </dd>
-                  <dt className="mt-2 text-sm leading-snug text-ink-soft text-pretty">
+                <div key={item.label.en} className="flex flex-col bg-paper p-5">
+                  <dt className="order-2 mt-2 text-sm leading-snug text-ink-soft text-pretty">
                     {item.label[locale]}
                   </dt>
+                  <dd className="order-1 font-display text-3xl text-ink tnum">
+                    <span className="whitespace-nowrap">{item.value}</span>
+                    {item.unit ? (
+                      <span className="ml-1.5 whitespace-nowrap text-sm text-muted">
+                        {item.unit[locale]}
+                      </span>
+                    ) : null}
+                  </dd>
                   {item.note ? (
-                    <p className="mt-1.5 font-mono text-2xs leading-relaxed text-muted">
+                    <dd className="order-3 mt-1.5 font-mono text-2xs leading-relaxed text-muted">
                       {item.note[locale]}
-                    </p>
+                    </dd>
                   ) : null}
                 </div>
               ))}
@@ -289,8 +294,16 @@ export function SectionRenderer({
                 {UI.scrollTable[locale]} →
               </p>
             ) : null}
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={section.heading ? section.heading[locale] : 'Data table'}
+              className="overflow-x-auto"
+            >
               <table className="w-full border-collapse text-left text-sm">
+                {section.heading ? (
+                  <caption className="sr-only">{section.heading[locale]}</caption>
+                ) : null}
                 <thead>
                   <tr>
                     {section.head.map((cell) => (

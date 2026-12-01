@@ -58,7 +58,7 @@ export function CaseContents({ entries, label }: { entries: Entry[]; label: stri
   return (
     <nav
       aria-label={label}
-      className="sticky under-masthead max-h-[calc(100dvh-var(--masthead-h)-6rem)] max-w-[13rem] overflow-y-auto no-scrollbar"
+      className="sticky under-masthead max-h-[calc(100dvh-var(--masthead-h)-3.5rem)] max-w-[13rem] overflow-y-auto pb-2 no-scrollbar"
     >
       <p className="label">{label}</p>
       <ol className="mt-3 space-y-1.5 border-l border-rule">
@@ -69,13 +69,15 @@ export function CaseContents({ entries, label }: { entries: Entry[]; label: stri
               <a
                 href={`#${entry.id}`}
                 aria-current={on ? 'location' : undefined}
-                className={`flex gap-2 border-l py-0.5 pl-3 text-2xs leading-relaxed transition-colors duration-200 ${
+                className={`flex items-baseline gap-2 border-l py-[3px] pl-3 text-2xs leading-relaxed transition-colors duration-200 ${
                   on
                     ? 'border-accent text-ink'
                     : 'border-transparent text-muted hover:text-ink-soft'
                 }`}
               >
-                <span className="font-mono text-2xs tnum">{String(i + 1).padStart(2, '0')}</span>
+                <span className="shrink-0 font-mono text-2xs tnum">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <span className="text-pretty">{entry.label}</span>
               </a>
             </li>

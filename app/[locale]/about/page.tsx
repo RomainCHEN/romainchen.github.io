@@ -64,7 +64,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <>
       <header className="canvas pt-16 pb-12 sm:pt-24">
         <div className="field">
-          <Reveal className="col-margin hidden lg:block" as="div">
+          <div className="col-margin hidden lg:block">
             <div className="relative aspect-4/5 w-full max-w-[15rem] overflow-hidden border border-rule bg-paper-sunk">
               <Image
                 src="/portrait.jpg"
@@ -79,7 +79,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 className="object-cover object-[center_18%]"
               />
             </div>
-          </Reveal>
+          </div>
 
           <div className="col-body">
             <h1 className="label">
@@ -101,7 +101,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             <div className="mt-10 rule-tick pt-5">
               <p className="label">{UI.interests[locale]}</p>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5">
+              <ul
+                className={`mt-3 flex flex-wrap gap-x-5 gap-y-1.5 ${
+                  locale === 'zh' ? 'max-w-xl' : ''
+                }`}
+              >
                 {RESEARCH_INTERESTS.map((interest) => (
                   <li key={interest.en} className="text-sm text-ink-soft">
                     {interest[locale]}

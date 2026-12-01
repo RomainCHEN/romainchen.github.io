@@ -15,15 +15,19 @@ interface SchemaCase {
 
 function LoadMeter({ load, label }: { load: number; label: string }) {
   return (
-    <span className="flex items-center gap-1" title={`${label}: ${load}/4`}>
+    <span className="flex shrink-0 items-center gap-1" title={`${label}: ${load}/4`}>
       <span className="sr-only">{`${label} ${load} of 4`}</span>
-      {[1, 2, 3, 4].map((step) => (
-        <span
-          key={step}
-          aria-hidden="true"
-          className={`h-2.5 w-1 ${step <= load ? 'bg-accent' : 'bg-rule-strong'}`}
-        />
-      ))}
+      {[1, 2, 3, 4].map((step) => {
+        const filled = step <= load;
+        return (
+          <span
+            key={step}
+            aria-hidden="true"
+            data-tick={filled ? 'filled' : 'empty'}
+            className={`h-2.5 w-1 ${filled ? 'bg-accent' : 'bg-rule-strong'}`}
+          />
+        );
+      })}
     </span>
   );
 }
@@ -82,7 +86,7 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
                 selected ? 'text-ink' : 'text-muted hover:text-ink-soft'
               }`}
             >
-              <span className="flex flex-col gap-1">
+              <span className="flex min-w-0 flex-col gap-1">
                 <span className="text-sm">{item.operation[locale]}</span>
                 <span className="font-mono text-2xs text-muted">{item.source}</span>
               </span>
@@ -116,7 +120,7 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
             <p className="mt-2 font-display text-xl text-muted">
               {active.machine}
               {same ? (
-                <span className="ml-2 align-middle font-mono text-2xs uppercase tracking-[0.12em] text-muted">
+                <span className="ml-2 inline-block whitespace-nowrap align-middle font-mono text-2xs uppercase tracking-[0.12em] text-muted">
                   {locale === 'en' ? '= identical' : '= 一致'}
                 </span>
               ) : null}

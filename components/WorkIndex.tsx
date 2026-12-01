@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Reveal } from './Reveal';
 import { path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
@@ -56,13 +55,15 @@ export function WorkIndex({ locale, projects }: { locale: Locale; projects: Proj
             hairline frame inset over it, so an image with its own dark ground
             and one with a white ground both read as mounted the same way. */}
         <div className="relative aspect-4/3 w-full overflow-hidden bg-paper-sunk">
-          {projects.map((project) =>
+          {projects.map((project, idx) =>
             project.hero ? (
               <Image
                 key={project.slug}
                 src={indexImage(project.hero).src}
                 alt=""
                 fill
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority="low"
                 sizes="(min-width: 1024px) 22vw, 0px"
                 data-on={shown === project.slug ? 'true' : 'false'}
                 className={`plate ${indexImage(project.hero).className}`}
@@ -99,8 +100,8 @@ export function WorkIndex({ locale, projects }: { locale: Locale; projects: Proj
         </div>
       </aside>
 
-      <Reveal className="col-body">
-        <ol className="reveal-stagger" onMouseLeave={() => setHovered(null)}>
+      <div className="col-body">
+        <ol onMouseLeave={() => setHovered(null)}>
           {projects.map((project, i) => (
             <li key={project.slug} className={i === 0 ? '' : 'border-t border-rule'}>
               <Link
@@ -137,6 +138,7 @@ export function WorkIndex({ locale, projects }: { locale: Locale; projects: Proj
                         src={indexImage(project.hero).src}
                         alt=""
                         fill
+                        loading={i === 0 ? 'eager' : 'lazy'}
                         sizes="(min-width: 640px) 112px, 80px"
                         className={indexImage(project.hero).className}
                       />
@@ -147,7 +149,7 @@ export function WorkIndex({ locale, projects }: { locale: Locale; projects: Proj
             </li>
           ))}
         </ol>
-      </Reveal>
+      </div>
     </div>
   );
 }

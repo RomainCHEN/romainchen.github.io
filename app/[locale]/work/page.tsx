@@ -13,12 +13,12 @@ export function generateStaticParams() {
 
 const INTRO: L<string[]> = {
   en: [
-    'In the age of AI, almost anyone can make something that works. These three projects ask what a person still adds: what the human gives the machine, and what is lost when that contribution goes. The more of this work I do, the more I find that a person and a machine together beat either alone.',
-    "Each answers from a different side. The teacher's, measured in edit distance. The translator's, measured in cultural schemas. The learner's, in a tool that listens before it writes. Every page says what has been built, what has been measured, and what has not.",
+    'Language models produce fluent drafts in seconds. The harder question is which decisions belong to the person, and how the interface and checks around the model should hold that line. These four projects test that question across classrooms, audiovisual translation, and exam preparation.',
+    'PaperCraft tracks teacher edits and turns recurring fixes into auditable rules. Two translation projects code film and series titles by cultural-schema operations and wrap an unchanged model in an ablatable harness. IELTS Coach interviews the learner first so every generated answer starts from their own memories.',
   ],
   zh: [
-    '在 AI 时代，几乎人人都能做出一个能用的东西。这三个项目追问的是，人在其中还能贡献什么：人给机器补上了什么，这份贡献一旦缺席会丢掉什么。做得越多，我越相信人和机器合作的结果，胜过任何一方单干。',
-    '三个项目从三个角度回答这个问题：教师的角度，用编辑距离衡量；译者的角度，用文化图式衡量；学习者的角度，系统动笔之前会先听学习者讲。每一页都写明了哪些已经建成、哪些已经测过、哪些还没有测。',
+    '大语言模型几秒就能写出通顺的初稿。真正难的是划清人机分工，看清哪些判断必须留给人，外层的界面和检查又该怎么托住这道边界。下面四个项目分别落在课堂出题、影视翻译和雅思备考里，用具体系统和语料研究回答这件事。',
+    'PaperCraft 记录教师改题的每一笔，把反复出现的修改提炼成可审查的规则。两项影视翻译研究先按文化图式给片名分类，再把这套规律写成可消融的约束框架（harness）。IELTS Coach 则把顺序倒过来，动笔前先访谈学习者，让范文直接取材于本人经历。',
   ],
 };
 
