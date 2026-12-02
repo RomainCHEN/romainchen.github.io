@@ -141,12 +141,12 @@ export const spokely: Project = {
       body: {
         en: [
           'Every line of a Spokely score encodes three classical decisions from *English Intonation* (Wells, 2006): tonality (where to break), tonicity (where prominence lands) and tone (how pitch leaves). That structure pairs with Brazil’s (1997) discourse intonation and Gilbert’s (2008) Prosody Pyramid, which lets cues open in layers instead of hitting the reader all at once.',
-          'Recent visual-prosody studies narrow the typography further. Fischer et al. (2026) found that stylized contours paired with sparse stress marks outperformed dense symbolic notation, while Skarnitzl (2026) notes that spoken English phrases average roughly four words, rarely exceed seven and carry one or two peaks. Spokely therefore targets 3–8 words per breath group and caps prominence at a nucleus plus an optional earlier anchor.',
+          'Recent visual-prosody studies narrow the typography further. Fischer et al. (2026) found that stylised contours paired with sparse stress marks outperformed dense symbolic notation, while Skarnitzl (2026) notes that spoken English phrases average roughly four words, rarely exceed seven and carry one or two peaks. Spokely therefore targets 3–8 words per breath group and caps prominence at a nucleus plus an optional earlier anchor.',
           'Typography carries rhythm without inventing phonetic symbols. Line breaks cue clause integration (Buchholz & Hoek, 2026), extra leading marks pauses instead of punctuation-like dots, and contours sit directly under the nucleus rather than at line end. Whitelisted clitics such as *I’m a* fuse visually through a hairline arc without changing underlying tokens or exported spacing (Wynne et al., 2017; Zingler, 2022).',
         ],
         zh: [
           'Spokely 的每一行谱面都对应 *English Intonation*（Wells, 2006）提出的三个核心判断。先定意群边界，再定调核落点，最后定音高走向。这套分工结合了 Brazil（1997）的语篇语调与 Gilbert（2008）的韵律金字塔，让各类视觉提示按层次逐步展开。',
-          '近年的视觉韵律研究进一步收紧了排版取舍。Fischer et al.（2026）比较了多种记谱方式，发现简化语调线配少量重音标记，效果好过密集的抽象符号。Skarnitzl（2026）指出英语口语短语常见长度约四个词，很少超过七个词，通常只带一到两个重音峰。因此 Spokely 将意群控制在 3 至 8 词，每组最多标一个调核和一个更早的次峰。',
+          '近年的视觉韵律研究进一步明确了排版取舍。Fischer et al.（2026）比较了多种记谱方式，发现简化语调线配少量重音标记，效果好过密集的抽象符号。Skarnitzl（2026）指出英语口语短语常见长度约四个词，很少超过七个词，通常只带一到两个重音峰。因此 Spokely 将意群控制在 3 至 8 词，每组最多标一个调核和一个更早的次峰。',
           '页面尽量借排版传递节奏，避免堆砌音标墙。换行本身参与从句整合（Buchholz & Hoek, 2026），行间留白直接表示换气停顿，语调线也画在调核正下方，防止行尾抢走重音。像 *I’m a* 这类白名单附着词只用细弧线提示合读，底层词元和导出空格保持不变（Wynne et al., 2017；Zingler, 2022）。',
         ],
       },
@@ -181,7 +181,7 @@ export const spokely: Project = {
         [
           { en: 'Bold word + contour underneath', zh: '加粗词与下方语调线' },
           { en: 'Nucleus: carry the main pitch movement here', zh: '调核，让主要音高变化落在此词' },
-          { en: 'Audit rejects nuclei placed on closed-class words', zh: '程序审计禁止功能词充当调核' },
+          { en: 'Normaliser and audit guard against function-word nuclei', zh: '规范修复与程序审计共同拦截功能词调核' },
         ],
         [
           { en: 'Hollow dot underneath', zh: '词下空心小圆点' },
@@ -189,7 +189,7 @@ export const spokely: Project = {
           { en: 'Capped at two peaks per group; anchor must precede nucleus', zh: '每组最多两峰，次峰必须位于调核之前' },
         ],
         [
-          { en: 'Small gray word', zh: '缩小的浅灰色词' },
+          { en: 'Small grey word', zh: '缩小的浅灰色词' },
           { en: 'Weak form: read lighter and faster', zh: '弱读词，读得更轻、更快' },
           { en: 'Restricted to weakable function words; content words flagged', zh: '限定在可弱读功能词表内，实义词误标会触发告警' },
         ],
@@ -228,9 +228,9 @@ export const spokely: Project = {
       stages: [
         {
           id: '01',
-          title: { en: 'Tokenize & chunk', zh: '分词与切块' },
+          title: { en: 'Tokenise & chunk', zh: '分词与切块' },
           what: {
-            en: 'Normalizes whitespace only and splits the script into chunks of at most 100 tokens at sentence or clause boundaries without crossing paragraphs (tokenize.ts).',
+            en: 'Normalises whitespace only and splits the script into chunks of at most 100 tokens at sentence or clause boundaries without crossing paragraphs (tokenize.ts).',
             zh: '仅规整空白字符，不改动任何词与标点，再按句子或从句边界切为不超过 100 词的文本块且不跨段（tokenize.ts）。',
           },
           why: {
@@ -252,7 +252,7 @@ export const spokely: Project = {
         },
         {
           id: '03',
-          title: { en: 'Deterministic normalizer', zh: '确定性规范修复' },
+          title: { en: 'Deterministic normaliser', zh: '确定性规范修复' },
           what: {
             en: 'Repairs coverage gaps and punctuation boundaries, enforces 3–8 word breath groups (9 only when every split cuts a phrase), picks a nucleus, caps two peaks and filters links and clitic joins (normalize.ts).',
             zh: '修补覆盖缺口和标点边界，将意群压在 3 至 8 词（无安全切点时才放宽到 9 词），选定调核、限制两峰并过滤连读与合读（normalize.ts）。',
@@ -278,7 +278,7 @@ export const spokely: Project = {
           id: '05',
           title: { en: 'Client reconstruction check', zh: '客户端逐词还原校验' },
           what: {
-            en: 'Streams NDJSON paragraph by paragraph (start, paragraph, done); on completion, the client flattens every token and compares it one by one with a fresh tokenization before displaying the score.',
+            en: 'Streams NDJSON paragraph by paragraph (start, paragraph, done); on completion, the client flattens every token and compares it one by one with a fresh tokenisation before displaying the score.',
             zh: '通过 NDJSON 按段落流式下发结果，收齐后客户端展开全部词元，与原稿重新分词结果逐一比对，完全一致才渲染。',
           },
           why: {
@@ -293,14 +293,14 @@ export const spokely: Project = {
       heading: { en: 'Reference audio that respects the score', zh: '跟着谱面走、先核对再播放的示范音' },
       body: {
         en: [
-          'Continuous playback reads a whole script, paragraph, sentence group or single breath group using Xiaomi MiMo TTS. Early probes across 12 repeat API calls showed that word-level stress and tone prompts did not reproduce reliably because the provider exposes no seed or temperature. Rather than overclaiming audio control, Spokely treats prosody prompts as a nudge and guarantees what code can actually control: pause placement.',
-          'Continuous playback synthesizes one clip per breath group (merging across short pauses), trims edge silence in the browser (audio-trim.ts), and inserts the score’s own pause lengths between clips. Changing speed across 0.85–1.5× scales speech rate and pause gaps by the same factor so the rhythm stays proportional.',
-          'Synthetic voices also misread text: in real probes, MiMo garbled spelled-out initialisms such as *NYU* and swapped uncommon words such as *prosody*. Before any clip plays or enters the cache, the server transcribes it with MiMo ASR and compares it word by word against the sent text (speech-verify.ts, calibrated on 22 real transcripts). Initialisms require an exact match; failed clips retry up to three times inside a 50-second budget, and any line that still fails is withheld, skipped and marked with an exclamation sign.',
+          'Continuous playback reads a whole script, paragraph, sentence group or single breath group using Xiaomi MiMo TTS. Early probes across 12 repeat API calls showed that per-group stress and tone prompts did not reproduce reliably because the provider exposes no seed or temperature. Rather than overclaiming audio control, Spokely treats prosody prompts as a nudge and guarantees what code can actually control: pause placement.',
+          'Continuous playback synthesises one clip per breath group (merging across short pauses), trims edge silence in the browser (audio-trim.ts), and inserts the score’s own pause lengths between clips. Changing speed across 0.85–1.5× scales speech rate and pause gaps by the same factor so the rhythm stays proportional.',
+          'Synthetic voices also misread text: in real probes, MiMo garbled spelled-out initialisms such as *NYU* and swapped uncommon words such as *prosody*. Before any clip plays or enters the cache, the server transcribes it with MiMo ASR and compares it word by word against the sent text (speech-verify.ts, calibrated on 22 real transcripts). Initialisms require an exact match; failed clips get up to three synthesis attempts inside a 50-second budget, and any line that still fails is withheld, skipped and marked with an exclamation sign.',
         ],
         zh: [
           '示范音使用小米 MiMo TTS，可按全文、段落、句群或单个意群播放。此前 12 次重复调用实测表明，由于接口不提供随机种子，靠提示词控制单组重音和语调并不稳定。因此 Spokely 不夸大音频可控性，只把语调提示当作轻度引导，把真正能保证的停顿位置交由客户端落实。',
           '连续播放时，系统按意群切段合成，在浏览器里裁掉首尾多余静音（audio-trim.ts），再按谱面规定的时长插入停顿。语速在 0.85–1.5× 间切换时，声音和停顿间隔按同一倍率缩放，整段节奏比例不会走样。',
-          '合成语音还偶有读错词的情况，例如把 *NYU* 读乱，或把 *prosody* 换成别的词。每段音频播放或缓存前，服务端会先调用 MiMo ASR 转写，再按 22 份实测转写校准的规则逐词比对（speech-verify.ts）。首字母缩写必须完全匹配，失败最多在 50 秒预算内重试三次，仍不通过则跳过并标上叹号。',
+          '合成语音还偶有读错词的情况，例如把 *NYU* 读乱，或把 *prosody* 换成别的词。每段音频播放或缓存前，服务端会先调用 MiMo ASR 转写，再按 22 份实测转写校准的规则逐词比对（speech-verify.ts）。首字母缩写必须完全匹配，校验未通过则在 50 秒预算内重新合成，总计最多尝试三次，仍失败则跳过并标上叹号。',
         ],
       },
       note: {
@@ -332,9 +332,9 @@ export const spokely: Project = {
           'Wang and Sun (2026) found that 39.6% of LLM pronunciation ratings gave internally coherent reasoning for a wrong verdict, which motivated the low-confidence question mark and the one-click alternative reading. Pataca et al. (2023) and Fischer et al. (2026) showed dense visual cues can hurt readability, driving progressive layer toggles rather than dumping all six layers at once.',
         ],
         zh: [
-          '代码之外，仓库还公开了四份文献笔记，整理了 176 篇文献与 40 篇 2023–2026 年的时效审计文献。其中的五项反证直接改写了界面与产品边界，并没有只留在参考文献列表里。',
+          '代码之外，仓库还公开了四份研究笔记，收录 176 篇文献与 40 篇 2023–2026 年时效审计论文。其中的五项反证直接改写了界面与产品边界，并没有只留在参考文献列表里。',
           'Quamer et al.（2025）发现音段准确度对可理解度的影响有时超过韵律，所以工作台明确写明它不纠正单个音素。Maindidze & Randall（2025）在招聘面试元分析中测出标准口音优势（d = 0.46）并不随可理解度消失，因此页面拒绝宣称说得清楚就能消除偏见。',
-          'Wang & Sun（2026）指出，大模型发音反馈里有 39.6% 的判断推理自洽但结论错误，这直接催生了谱面上的小问号提示与一键换读法。Pataca et al.（2023）和 Fischer et al.（2026）证明视觉标记过多反而拉低可读性，因此所有记号默认支持分层开关。',
+          'Wang & Sun（2026）指出，大模型发音反馈里有 39.6% 的判断推理自洽但结论错误，这直接催生了谱面上的小问号提示与一键换读法。Pataca et al.（2023）和 Fischer et al.（2026）表明视觉标记过多反而拉低可读性，因此所有记号默认支持分层开关。',
         ],
       },
     },
@@ -384,8 +384,8 @@ export const spokely: Project = {
           label: { en: 'ASR-verified reference playback calibration', zh: '示范音 ASR 逐词核对校准' },
           state: 'piloted',
           detail: {
-            en: 'Word-level verifier calibrated on 22 real MiMo transcripts; a 10-clip real run withheld 2 mispronounced clips rather than playing wrong words. Word-level TTS stress prompts remain non-deterministic.',
-            zh: '逐词核对器基于 22 份真实 MiMo 转写校准；10 段实测成功拦截并跳过了 2 段读错词的音频。词级重音提示受模型限制仍非确定性生效。',
+            en: 'Word-level verifier calibrated on 22 real MiMo transcripts; a 10-clip real run withheld 2 mispronounced clips rather than playing wrong words. Per-group TTS stress and tone prompts remain non-deterministic.',
+            zh: '逐词核对器基于 22 份真实 MiMo 转写校准；10 段实测成功拦截并跳过了 2 段读错词的音频。单组重音与语调提示受模型限制仍非确定性生效。',
           },
         },
         {

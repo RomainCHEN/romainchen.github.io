@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-02T12:15';
+export const CV_UPDATED = '2026-12-02T13:45';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-02T12:15';
+export const RESUME_UPDATED = '2026-12-02T13:45';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -77,7 +77,7 @@ export const EDUCATION: CvSection = {
       points: {
         en: [
           'Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English; in progress: data mining and B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (Prof. Chen Lang).',
-          'Computer science (MPU): algorithms, Python, Java, databases, discrete math, networks, software engineering, web dev, AI, data science; in progress: NLP, machine translation, computer security.',
+          'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.',
         ],
         zh: [
           '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论，目前在修翻译数据挖掘与应用。本科毕业论文研究官方译名语料、多模态伴随文本与大模型影视片名译创约束框架（指导教师为陈朗教授）。',
@@ -125,19 +125,19 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Built a streaming index-only LLM annotation harness with deterministic normalization and client token-reconstruction checks (6 / 6 eval runs exact; 136 Vitest unit and 29 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
+          'Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 136 Vitest unit and 29 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
           'Added per-group MiMo TTS playback with client-timed pauses, 0.85–1.5× speed scaling and ASR word verification (calibrated on 22 transcripts), grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
         ],
         zh: [
           '构建流式下标标注框架与确定性规范修复层，客户端逐词核验原文完整还原，不改原稿一字即可标注意群、调核、弱读、连读和语调线。实模核验 6 / 6 通过，含 136 个单元测试与 29 个端到端测试。',
-          '实现按意群 MiMo 示范音播放、客户端精确停顿、0.85–1.5× 联动调速与 ASR 逐词核对（基于 22 份转写校准）。公开整理 176 篇文献与 40 篇时效审计，并在界面列出五项反证边界。',
+          '实现按意群 MiMo 示范音播放、客户端精确停顿、0.85–1.5× 联动调速与 ASR 逐词核对（基于 22 份转写校准）。公开整理 176 篇文献与 40 篇 2023–2026 年审计文献，并在界面列出五项反证边界。',
         ],
       },
     },
     {
       when: { en: 'Oct 2026 to Apr 2027', zh: '2026.10 至 2027.04' },
       title: {
-        en: 'Grounded Transcreation of Chinese Audiovisual Titles: Corpus, Co-text and an LLM Harness',
+        en: 'Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness',
         zh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
       },
       org: {
@@ -186,7 +186,7 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.',
+          'Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations by cognitive load across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.',
         ],
         zh: [
           '建立三层认知语言学框架与编码手册，在双向 100 对电影片名语料上按认知负荷给四类文化图式操作分级，并论证 BLEU 等字面重合指标为何惩罚专业译创中的合理偏离。',

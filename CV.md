@@ -12,7 +12,7 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 *Guangdong University of Foreign Studies · Macao Polytechnic University · Guangzhou and Macao · Sep 2023 to Jun 2027 (expected)*
 
 - Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English; in progress: data mining and B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (Prof. Chen Lang).
-- Computer science (MPU): algorithms, Python, Java, databases, discrete math, networks, software engineering, web dev, AI, data science; in progress: NLP, machine translation, computer security.
+- Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.
 
 ## Research
 
@@ -25,10 +25,10 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 ### Spokely: open-source English prosody score studio (spokely.z-chen.dev)
 *Open-source Next.js studio (MIT) · sole developer and literature audit · Nov to Dec 2026*
 
-- Built a streaming index-only LLM annotation harness with deterministic normalization and client token-reconstruction checks (6 / 6 eval runs exact; 136 Vitest unit and 29 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.
+- Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 136 Vitest unit and 29 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.
 - Added per-group MiMo TTS playback with client-timed pauses, 0.85–1.5× speed scaling and ASR word verification (calibrated on 22 transcripts), grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.
 
-### Grounded Transcreation of Chinese Audiovisual Titles: Corpus, Co-text and an LLM Harness
+### Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness
 *B.A. thesis proposal in Translation Studies, GDUFS · sole author · supervised by Prof. Chen Lang · Oct 2026 to Apr 2027*
 
 - Screened 3,240 films and 1,464 series (~55% zero literal overlap with CC-CEDICT) plus DramaBox micro-dramas; ran two-level LLM memorisation probes (0 / 30 micro-dramas recalled).
@@ -42,7 +42,7 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 ### Transcreation in the age of generative AI: human translators versus LLMs in film title translation
 *Co-authored paper in preparation · three-person faculty-advised team · Oct 2025 to present*
 
-- Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.
+- Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations by cognitive load across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.
 
 ## Teaching
 

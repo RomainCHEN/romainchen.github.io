@@ -20,7 +20,7 @@
  * several rebuilds, and the second one would keep the first one's URL and be
  * served from cache. The footer prints only the date part.
  */
-export const UPDATED = '2026-12-02T12:15';
+export const UPDATED = '2026-12-02T13:45';
 
 export const HEADER = {
   name: '陈泽铭',
@@ -79,7 +79,7 @@ export const SECTIONS = [
         when: '2025.04 – 2025.05',
         where: '广州',
         points: [
-          '**多媒体项目管理**：带 3 人小组采访境外采购商，交付 20 余条宣传视频（单条破 10 万播放），协助筹办颁奖典礼与文化活动。',
+          '**多媒体项目管理**：带 3 人小组建立策划至执行标准化产出流程，采访数百位境外采购商并交付 20 余条宣传视频（单条播放破 10 万），协助筹办颁奖典礼与 2 项传统文化活动。',
         ],
       },
       {
@@ -131,7 +131,7 @@ export const SECTIONS = [
         when: '2026.07',
         where: '',
         points: [
-          '**核心设计**：跨考季持久化 Agent Skill，先访谈采集个人素材再对照评分标准生成范文，含 MCP 视觉代理与复盘站点。',
+          '**核心设计**：跨考季持久化 Agent Skill，支持自适应计划调度，先访谈采集素材再生成范文，含 MCP 视觉代理与复盘站点。',
         ],
       },
     ],
