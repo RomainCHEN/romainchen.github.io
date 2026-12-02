@@ -41,7 +41,7 @@ export function Reveal({ children, delay = 0, className = '', as = 'div' }: Reve
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+      { rootMargin: '0px 0px -2% 0px', threshold: 0.01 },
     );
 
     observer.observe(node);

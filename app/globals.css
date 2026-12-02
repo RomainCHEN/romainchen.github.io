@@ -12,6 +12,7 @@
    gradients, no glow.
    --------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
   /* Two rows on phones, one row from sm up. Everything that sticks below the
      masthead offsets from this so the two never disagree. */
   --masthead-h: 5.5rem;
@@ -40,6 +41,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --paper: #12120f;
   --paper-raised: #1a1a16;
   --paper-sunk: #0d0d0b;
@@ -123,6 +125,24 @@
     scroll-behavior: smooth;
     /* Anchor links land below the sticky masthead. */
     scroll-padding-top: calc(var(--masthead-h) + 1.5rem);
+    accent-color: var(--accent);
+    scrollbar-color: var(--rule-strong) var(--paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 140ms;
+      animation-timing-function: var(--ease-out-soft);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -136,8 +156,13 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
   }
 
   ::selection {
@@ -294,9 +319,9 @@
     letter-spacing: 0.02em;
   }
 
-  /* Highlighted keywords: strong gets an accent underline wash,
-     em gets the accent colour. Both are used sparingly in content to
-     draw the eye to key claims and terms. */
+  /* Highlighted keywords: strong gets an accent underline wash;
+     em uses standard editorial italics (journal titles, work titles, and
+     rhetorical emphasis) in body ink across light, dark, and print. */
   section strong,
   main strong {
     font-weight: 600;
@@ -309,8 +334,8 @@
 
   section em,
   main em {
-    font-style: normal;
-    color: var(--accent-ink);
+    font-style: italic;
+    color: inherit;
   }
 
   /* Prose. Latin is set in the display serif: this is a site for reading.
@@ -494,6 +519,7 @@
    --------------------------------------------------------------------------- */
 @media print {
   :root {
+    color-scheme: light;
     --paper: #ffffff;
     --paper-raised: #ffffff;
     --paper-sunk: #ffffff;
@@ -527,7 +553,7 @@
 
   .col-margin {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
   }
 
   .col-margin .sticky,
@@ -570,6 +596,14 @@
     color: inherit;
   }
 
+  /* Academic print convention: emphasised journal and work titles print in
+     standard italic body ink rather than the screen's upright accent tint. */
+  section em,
+  main em {
+    font-style: italic;
+    color: inherit;
+  }
+
   /* Compaction. An undergraduate CV that runs past two pages is not a CV, so
      the screen scale is collapsed to print scale here rather than maintaining a
      separate document. */
@@ -578,24 +612,24 @@
   }
 
   h1 {
-    font-size: 16pt !important;
+    font-size: 15pt !important;
     line-height: 1.05 !important;
   }
 
   h2 {
-    font-size: 8pt !important;
+    font-size: 7.8pt !important;
     font-family: var(--font-sans);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-top: 4pt !important;
-    padding-bottom: 1.5pt;
+    margin-top: 2.5pt !important;
+    padding-bottom: 1pt;
     border-bottom: 0.5pt solid var(--rule);
   }
 
   h3 {
-    font-size: 9.2pt !important;
-    line-height: 1.2 !important;
+    font-size: 8.8pt !important;
+    line-height: 1.16 !important;
   }
 
   p,
@@ -604,14 +638,14 @@
   dd,
   cite,
   figcaption {
-    font-size: 8.4pt !important;
-    line-height: 1.2 !important;
+    font-size: 8pt !important;
+    line-height: 1.16 !important;
   }
 
   .label,
   .font-mono,
   [class*='text-2xs'] {
-    font-size: 7pt !important;
+    font-size: 6.8pt !important;
     letter-spacing: 0.06em;
   }
 
@@ -623,7 +657,17 @@
   [class*='pt-6'],
   [class*='pt-16'],
   [class*='pt-24'] {
-    padding-block: 1pt !important;
+    padding-block: 0.6pt !important;
+  }
+
+  /* Give divided CV entries breathing room so the rule does not touch the
+     ascenders of the next heading while still fitting comfortably on one A4. */
+  section [class*='border-b'] {
+    padding-bottom: 1.2pt !important;
+  }
+
+  section [class*='border-b'] + [class*='border-b'] {
+    padding-top: 2pt !important;
   }
 
   [class*='mt-1'],
@@ -635,15 +679,15 @@
   [class*='mt-7'],
   [class*='mt-8'],
   [class*='mt-10'] {
-    margin-top: 2pt !important;
+    margin-top: 1.2pt !important;
   }
 
   [class*='space-y'] > * + * {
-    margin-top: 1pt !important;
+    margin-top: 0.6pt !important;
   }
 
   ul {
-    margin-top: 1.5pt !important;
+    margin-top: 1pt !important;
   }
 
   /* The measure classes exist to stop a screen reader's eye travelling too far
@@ -791,11 +835,46 @@
     }
   }
 
+  @media (forced-colors: active) {
+    [data-tick='filled'] {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-tick='empty'] {
+      forced-color-adjust: none;
+      background-color: transparent;
+      border: 1px solid CanvasText;
+    }
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
 
   .no-scrollbar {
     scrollbar-width: none;
+  }
+
+  @keyframes reading-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .reading-progress-bar {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Soften bright light-paper screenshots and diagrams in dark mode so they
+     do not glare against the dark paper canvas. */
+  .dark main figure img,
+  .dark main [class*='bg-paper-sunk'] > img {
+    filter: brightness(0.92) contrast(1.02);
   }
 }

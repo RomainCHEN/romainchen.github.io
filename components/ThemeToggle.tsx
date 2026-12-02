@@ -48,10 +48,13 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
   const mode = override ?? stored;
 
   const cycle = useCallback(() => {
-    const next: Mode = mode === 'system' ? 'light' : mode === 'light' ? 'dark' : 'system';
+    const isDark = document.documentElement.classList.contains('dark');
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const targetDark = !isDark;
+    const next: Mode = targetDark === sysDark ? 'system' : targetDark ? 'dark' : 'light';
     setOverride(next);
     apply(next);
-  }, [mode]);
+  }, []);
 
   return (
     <button

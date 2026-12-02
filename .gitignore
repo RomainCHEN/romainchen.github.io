@@ -27,9 +27,14 @@ next-env.d.ts
 # intake form may contain access tokens
 INTAKE.md
 
-# local QA output
+# local QA / AI scratch / copy handoff output
 .qa/
 .review/
+.oil-ui/
+.scratch/
+*.log
+site-copy.md
 
-# 含手机号的投递版简历，不入库、不上线
+# local private configs and phone-bearing résumé — never commit
+scripts/*.local.*
 resume-zh-private.pdf

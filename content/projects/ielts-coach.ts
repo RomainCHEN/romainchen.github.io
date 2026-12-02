@@ -8,7 +8,7 @@ import type { Project } from '../types';
  */
 export const ieltsCoach: Project = {
   slug: 'ielts-coach',
-  index: '03',
+  index: '04',
   title: 'IELTS Coach',
   subtitle: {
     en: 'Agent skill for customised IELTS Speaking and Writing preparation',
@@ -16,10 +16,10 @@ export const ieltsCoach: Project = {
   },
   blurb: {
     en: 'An open-source agent skill for IELTS Speaking and Writing, built on one premise: a model answer you cannot remember is worthless.',
-    zh: '一个面向雅思口语和写作的开源 agent skill。记不住的范文没有用。',
+    zh: '面向雅思口语和写作的开源 agent skill。核心出发点很直接，记不住的范文在考场上派不上用场。',
   },
   period: { en: 'July 2026', zh: '2026 年 7 月' },
-  role: { en: 'Sole author', zh: '独立完成' },
+  role: { en: 'Sole developer', zh: '独立开发' },
   discipline: {
     en: 'Instructional design · Agent architecture · Language assessment',
     zh: '教学设计 · Agent 架构 · 语言测评',
@@ -37,8 +37,8 @@ export const ieltsCoach: Project = {
     h: 880,
     thumb: { src: '/work/ielts-coach/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
-      en: 'The IELTS Coach cover: the tagline "Interviews you first, then writes band-calibrated model answers in your own voice", four feature tags, and a Part 2 cue card from the 2026 September to December bank with a target band 7.0 badge.',
-      zh: 'IELTS Coach 的封面。标语是「先访谈你，再用你自己的声音写出对准目标分数的范文」，下面是四个功能标签。右侧是一张 2026 年 9 至 12 月题库的 Part 2 话题卡，标着目标分数 7.0。',
+      en: 'Architectural diagram of IELTS Coach across three inverted stages: a structured multi-step learner interview capturing personal memories and Task 1 charts in local JSON, rubric calibration to the four public IELTS criteria with an explicit anti-AI tell checklist and MCP vision proxy, and a printable study and sprint summary site.',
+      zh: 'IELTS Coach 的三步反转架构图。第一步通过多步网页表单采集学习者个人经历与 Task 1 图表并保存为本地 JSON；第二步对照四项雅思公开评分标准与反 AI 套话清单进行校准；第三步编译为可打印的考前冲刺总结站点。',
     },
   },
   links: [
@@ -95,7 +95,7 @@ export const ieltsCoach: Project = {
           'That changes the interaction. Each new topic opens with a short structured interview. It is a multi-step web form, not a chat, because a form lets you think at your own pace and go back to revise, which a conversation does not. Generation starts only after that, and it starts from your material.',
         ],
         zh: [
-          '一篇范文要同时满足两个互相拉扯的要求。一是达到外部标准，也就是雅思公开的四项评分维度：任务回应、连贯与衔接、词汇资源、语法多样性与准确性。二是让一个具体的人几个月后在考场上**还能想得起来**。',
+          '好范文得同时过两关。它既要达到雅思公开的四项评分标准（任务回应、连贯与衔接、词汇资源、语法多样性与准确性），还得让考生几个月后在考场上**真正想得起来**。',
           '通用生成只顾得上前一条。真正要改的，是模型可以自己编造哪些内容。论点、例子和立场都应来自学习者本人，模型只负责校准和润色。我在教师那边研究的也是这种分工，只是这里的对象换成了学习者。',
           '交互方式也随之改变。每开始一个新话题，系统都会先做一次结构化的小访谈。访谈用的是多步网页表单，而不是聊天，因为表单能让人按自己的节奏思考、随时回头修改，一问一答的对话做不到。访谈结束后才开始生成，用的也是学习者自己的素材。',
         ],
@@ -121,17 +121,17 @@ export const ieltsCoach: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Three design problems', zh: '三个设计问题' },
+      heading: { en: 'Three design choices', zh: '三个关键设计' },
       body: {
         en: [
-          'Not reading as AI-written is a design target. The skill screens its own output for the tells: dashes used as interruptions, scare quotes, mechanical linkers, openings like "this essay will discuss". Enforcing an anti-pattern list at generation time works better than asking a model to "write naturally", because the list can be checked and the instruction cannot.',
+          'The skill screens its own output for common AI tells: dashes used as interruptions, scare quotes, mechanical linkers, and openings like "this essay will discuss". Enforcing an explicit anti-pattern list at generation time works better than asking a model to "write naturally", because the list can be checked and the instruction cannot.',
           'The study plan has to survive a missed day. Learners miss sessions, and a plan that does not reschedule is abandoned after the first slip. State is saved as JSON across sessions, so missed items are redistributed and weak areas move forward instead of disappearing. The same state survives a change of exam season. When a new bank arrives, topics you already prepared keep counting if they carried over, so the rollover does not reset your progress.',
-          'Whether a model can read images should not decide which model a learner uses. Writing Task 1 requires reading a chart, which normally means a multimodal model. The skill ships a small MCP server that passes images to a separate vision endpoint, so a text-only model can still do chart tasks. It is plumbing, and it decides whether the tool runs on the model a learner already has.',
+          'Whether a model can read images should not dictate which model a learner uses. Writing Task 1 requires reading a chart, which normally limits the workflow to multimodal models. The skill ships a lightweight MCP server that routes images to a dedicated vision endpoint, decoupling chart tasks from model choice so learners can use whichever model they already have.',
         ],
         zh: [
-          '输出读起来不能像 AI 写的，这是一开始就定下的设计目标。这个 skill 会自查几类典型痕迹：当插入语用的破折号、带讽刺意味的引号、机械的连接词，以及 this essay will discuss 这类开头。生成时对照一份反面清单，比要求模型「写得自然一点」更有效，因为清单可以逐条核查，「自然一点」无从检查。',
-          '学习计划要经得起中断。练习难免漏掉几次，不能自动重排的计划，往往第一次漏掉就被弃用了。学习状态以 JSON 形式跨会话保存，漏掉的内容会重新排进计划，薄弱环节提前安排，不会就此搁下。换季也一样：新题库上线后，之前准备过、这一季仍然沿用的话题照样计入进度，不会清零。',
-          '用哪个模型，不应该取决于它能不能读图。写作 Task 1 需要读图，通常只有多模态模型能做。所以这个 skill 自带一个轻量的 MCP 服务，把图片转给单独的视觉接口处理，纯文本模型也能完成图表题。这只是工程上的衔接，却决定了学习者能不能用自己手头已有的模型。',
+          '这个 skill 会自查几类常见 AI 痕迹，比如当插入语用的破折号、带讽刺意味的引号，还有机械连接词和 this essay will discuss 这类套话开头。生成时对照一份反面清单，比要求模型「写得自然一点」更管用，因为清单能逐条核查，「自然一点」无从检查。',
+          '学习计划要经得起中断。练习难免漏掉几次，不能自动重排的计划，往往第一次漏掉就被弃用了。学习状态以 JSON 形式跨会话保存，漏掉的内容会重新排进计划，薄弱环节提前安排，不会就此搁下。换季也一样，新题库上线后，之前准备过、这一季仍然沿用的话题照样计入进度，不会清零。',
+          '用哪个模型，不应该取决于它能不能读图。写作 Task 1 需要读图，通常只能依赖多模态模型。这个 skill 自带一个轻量的 MCP 视觉代理，把图表转给单独的视觉接口处理，让纯文本模型也能完成图表题。这样识图和主力生成各走各的，学习者不必为了图表题换掉手头常用的模型。',
         ],
       },
     },
@@ -209,6 +209,32 @@ export const ieltsCoach: Project = {
       note: {
         en: 'The public demo uses a fictional learner. A real site holds the learner\'s own stories, so it stays private unless they choose otherwise.',
         zh: '公开演示用的是一位虚构的学习者。真实的站点里有学习者本人的故事，所以除非本人选择公开，否则一直保持私有。',
+      },
+    },
+    {
+      kind: 'refs',
+      heading: { en: 'Design and specification references', zh: '设计与标准参考文献' },
+      items: [
+        {
+          text: 'IELTS Partners (British Council, IDP: IELTS Australia, & Cambridge University Press & Assessment). (2023). IELTS Writing and Speaking Band Descriptors (Public Version, May 2023).',
+          href: 'https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail',
+        },
+        {
+          text: 'Slamecka, N. J., & Graf, P. (1978). The generation effect: Delineation of a phenomenon. Journal of Experimental Psychology: Human Learning and Memory, 4(6), 592–604.',
+          href: 'https://doi.org/10.1037/0278-7393.4.6.592',
+        },
+        {
+          text: 'Symons, C. S., & Johnson, B. T. (1997). The self-reference effect in memory: A meta-analysis. Psychological Bulletin, 121(3), 371–394.',
+          href: 'https://doi.org/10.1037/0033-2909.121.3.371',
+        },
+        {
+          text: 'Anthropic. (2024). Model Context Protocol (MCP) Open Specification.',
+          href: 'https://modelcontextprotocol.io',
+        },
+      ],
+      note: {
+        en: 'Public assessment rubrics, cognitive-psychology motivation for drawing material from the learner rather than generic templates, and the protocol specification used by the vision proxy.',
+        zh: '上面列出雅思公开评分标准、支撑「从学习者本人经历取材」的认知心理学文献，以及视觉代理遵循的 MCP 协议规范。',
       },
     },
   ],

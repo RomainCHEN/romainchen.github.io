@@ -1,10 +1,16 @@
 import type { Project } from './types';
 import { papercraft } from './projects/papercraft';
+import { groundedTranscreation } from './projects/grounded-transcreation';
 import { transcreation } from './projects/transcreation';
 import { ieltsCoach } from './projects/ielts-coach';
 
 /** Reading order, not chronological order. */
-export const PROJECTS: Project[] = [papercraft, transcreation, ieltsCoach];
+export const PROJECTS: Project[] = [
+  papercraft,
+  groundedTranscreation,
+  transcreation,
+  ieltsCoach,
+];
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);

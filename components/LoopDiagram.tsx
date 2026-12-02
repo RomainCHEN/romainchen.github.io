@@ -41,10 +41,10 @@ const M = 14;
 const GAP = 16;
 const NODE_H = 58;
 const ONLINE_Y = 52;
-const OFFLINE_Y = 242;
-/** The two cross-band runs sit at different heights so they cannot overlap. */
-const CORRECTIONS_Y = 168;
-const RULES_Y = 188;
+const OFFLINE_Y = 224;
+/** The two cross-band runs sit in the open gap between the two bands. */
+const CORRECTIONS_Y = 182;
+const RULES_Y = 182;
 
 /**
  * Evenly place `count` nodes across the band. With `reverse`, index 0 sits at
@@ -69,17 +69,20 @@ function Band({
   nodes,
   boxes,
   locale,
+  labelPosition = 'top',
 }: {
   label: L;
   nodes: Node[];
   boxes: ReturnType<typeof layout>;
   locale: Locale;
+  labelPosition?: 'top' | 'bottom';
 }) {
+  const labelY = labelPosition === 'bottom' ? boxes[0].y + NODE_H + 24 : boxes[0].y - 24;
   return (
     <>
       <text
         x={M}
-        y={boxes[0].y - 24}
+        y={labelY}
         className="font-mono fill-muted text-[11.5px] tracking-[0.12em] uppercase"
       >
         {label[locale]}
@@ -146,7 +149,12 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
   const accepted = bottom[bottom.length - 1];
 
   return (
-    <div className="overflow-x-auto">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={alt[locale]}
+      className="overflow-x-auto"
+    >
       <svg
         viewBox={`0 0 ${W} 336`}
         width="100%"
@@ -155,6 +163,7 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
         aria-label={alt[locale]}
         className="h-auto font-sans"
       >
+        <title>{alt[locale]}</title>
         <defs>
           <marker id="pc-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
             <path d="M0,0 L8,4 L0,8 z" className="fill-rule-strong" />
@@ -176,17 +185,17 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
         />
         <rect
           x={0}
-          y={196}
+          y={206}
           width={W}
-          height={130}
+          height={118}
           rx={4}
           className="fill-paper-sunk stroke-rule"
           strokeWidth={1}
           vectorEffect="non-scaling-stroke"
         />
 
-        <Band label={bandLabels.online} nodes={online} boxes={top} locale={locale} />
-        <Band label={bandLabels.offline} nodes={offline} boxes={bottom} locale={locale} />
+        <Band label={bandLabels.online} nodes={online} boxes={top} locale={locale} labelPosition="top" />
+        <Band label={bandLabels.offline} nodes={offline} boxes={bottom} locale={locale} labelPosition="bottom" />
 
         {/* Left-to-right flow inside the online band. */}
         {top.slice(0, -1).map((box, i) => (

@@ -47,8 +47,32 @@ const entryHtml = (e) => `
 
 /* 默认产出网站公开版，不含手机号。RESUME_PHONE=1 另出一份投递版。 */
 const WITH_PHONE = process.env.RESUME_PHONE === '1';
+
+function loadPrivatePhone() {
+  const fromEnv = process.env.RESUME_PHONE_NUMBER?.trim();
+  if (fromEnv) return { label: '电话', value: fromEnv };
+
+  const localPath = path.join(process.cwd(), 'scripts', 'resume-zh-phone.local.json');
+  if (fs.existsSync(localPath)) {
+    const raw = JSON.parse(fs.readFileSync(localPath, 'utf8'));
+    const value = String(raw.value ?? raw.phone ?? '').trim();
+    const label = String(raw.label ?? '电话').trim() || '电话';
+    if (value) return { label, value };
+  }
+
+  console.error(
+    [
+      'RESUME_PHONE=1 需要本地提供手机号，且严禁将手机号写入公开仓库。',
+      '请任选以下一种方式后重试：',
+      '  1. 环境变量：RESUME_PHONE=1 RESUME_PHONE_NUMBER="<your-phone>" npm run resume',
+      '  2. 本地忽略配置：创建 scripts/resume-zh-phone.local.json，内容为 {"phone": "<your-phone>"}',
+    ].join('\n'),
+  );
+  process.exit(1);
+}
+
 const contacts = WITH_PHONE
-  ? [HEADER.contacts[0], HEADER.phone, ...HEADER.contacts.slice(1)]
+  ? [HEADER.contacts[0], loadPrivatePhone(), ...HEADER.contacts.slice(1)]
   : HEADER.contacts;
 
 const html = `<!doctype html>

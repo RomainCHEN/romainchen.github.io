@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CaseContents } from '@/components/CaseContents';
 import { ReadingProgress } from '@/components/ReadingProgress';
-import { Reveal } from '@/components/Reveal';
 import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { PROJECTS, getProject, projectNeighbours, projectSlugs } from '@/content/projects';
 import { UI, path } from '@/content/site';
@@ -20,8 +19,8 @@ function ContentsList({ contents }: { contents: { id: string | null; label: stri
   return (
     <ol className="mt-3 space-y-2">
       {contents.map((entry, i) => (
-        <li key={entry.id ?? i} className="flex gap-2.5 text-sm leading-snug">
-          <span className="font-mono text-2xs text-muted tnum">
+        <li key={entry.id ?? i} className="flex items-baseline gap-2.5 text-sm leading-snug">
+          <span className="shrink-0 font-mono text-2xs text-muted tnum">
             {String(i + 1).padStart(2, '0')}
           </span>
           <a href={`#${entry.id}`} className="link-draw text-muted hover:text-ink">
@@ -160,7 +159,7 @@ export default async function CaseStudy({
           Hero image
          ------------------------------------------------------------------ */}
       {project.hero ? (
-        <Reveal className="canvas field pb-6">
+        <div className="canvas field pb-6">
           <div className="col-body">
             <div
               className="relative overflow-hidden border border-rule bg-paper-sunk"
@@ -172,6 +171,7 @@ export default async function CaseStudy({
                 width={project.hero.w ?? 2400}
                 height={project.hero.h ?? 1500}
                 priority
+                fetchPriority="high"
                 sizes={heroBox.sizes}
                 className="h-auto w-full"
               />
@@ -189,7 +189,7 @@ export default async function CaseStudy({
               </p>
             ) : null}
           </div>
-        </Reveal>
+        </div>
       ) : null}
 
       {/* ------------------------------------------------------------------
@@ -265,7 +265,10 @@ export default async function CaseStudy({
           Neighbours
          ------------------------------------------------------------------ */}
       {neighbours && PROJECTS.length > 1 ? (
-        <nav className="canvas mt-16 border-t border-rule pt-10">
+        <nav
+          aria-label={locale === 'zh' ? '相邻作品导航' : 'Adjacent case studies'}
+          className="canvas mt-16 border-t border-rule pt-10"
+        >
           <div className="grid gap-8 sm:grid-cols-2">
             <Link href={path(locale, 'work', neighbours.prev.slug)} className="group block">
               <p className="label">← {UI.prevProject[locale]}</p>

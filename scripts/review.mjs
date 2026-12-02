@@ -55,15 +55,20 @@ const SHOTS = [
   ['home', '/en/', null, 'light', 1280],
   ['home-dark', '/en/', null, 'dark', 1280],
   ['home-phone', '/en/', null, 'light', 390],
+  ['work', '/en/work/', null, 'light', 1280],
+  ['grounded', '/en/work/grounded-transcreation/', null, 'light', 1280],
   ['pipeline', '/en/work/papercraft/', '[role="tablist"]', 'light', 1280],
-  ['evidence', '/en/work/papercraft/', 'h2#where-this-actually-stands', 'light', 1280],
+  ['evidence', '/en/work/papercraft/', 'h2#empirical-status', 'light', 1280],
   ['schemas', '/en/work/transcreation/', '[role="tablist"]', 'light', 1280],
   ['schemas-phone', '/en/work/transcreation/', '[role="tablist"]', 'light', 390],
   ['case-head', '/en/work/papercraft/', null, 'light', 1280],
   ['cv', '/en/cv/', null, 'light', 1280],
   ['about', '/en/about/', null, 'light', 1280],
   ['zh-home', '/zh/', null, 'light', 1280],
+  ['zh-work', '/zh/work/', null, 'light', 1280],
+  ['zh-grounded', '/zh/work/grounded-transcreation/', null, 'light', 1280],
   ['zh-case', '/zh/work/papercraft/', 'h2', 'light', 1280],
+  ['zh-cv', '/zh/cv/', null, 'light', 1280],
 ];
 
 await mkdir(OUT, { recursive: true });

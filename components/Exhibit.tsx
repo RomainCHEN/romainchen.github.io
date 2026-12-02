@@ -25,8 +25,13 @@ export function Exhibit({
             <span className="label">{block.label[locale]}</span>
             <span className="font-mono text-2xs text-muted">{block.source}</span>
           </figcaption>
-          <pre className="overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-xs leading-relaxed text-ink-soft">
-            {block.text}
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label={`${block.label[locale]} (${block.source})`}
+            className="overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-xs leading-relaxed text-ink-soft"
+          >
+            <code>{block.text}</code>
           </pre>
         </figure>
       ))}

@@ -9,7 +9,8 @@ import type { Project } from '../types';
  * final report and presentation linked from the head of the page.
  *
  * Evidence discipline: the project finished in November 2026 with a final
- * report (submitted 8 November) and an IEEE-format manuscript drawn from it.
+ * report (submitted 8 November) and a manuscript in preparation for IEEE
+ * Transactions on Learning Technologies (IEEE TLT).
  * The teacher pilot ran with two teachers in three sessions, so its findings
  * are reported descriptively and without questionnaire scores. The rule-effect
  * results come from 40 paired offline generations per part, scored by model
@@ -27,7 +28,7 @@ export const papercraft: Project = {
   },
   blurb: {
     en: "An authoring tool for Cambridge KET and PET exercises. It keeps every correction a teacher makes, and turns the ones that recur into rules the teacher can accept.",
-    zh: '一个给剑桥 KET / PET 出题的工具。它记下教师的每一处修改，把反复出现的修改总结成规则。规则要教师同意，才会用到以后的出题里。',
+    zh: '这套工具专为剑桥 KET / PET 考试出题。它记下教师的每一处修改，把反复出现的修改总结成规则，经教师同意后用于后续出题。',
   },
   period: { en: 'May to November 2026', zh: '2026 年 5 月至 11 月' },
   role: {
@@ -150,7 +151,7 @@ export const papercraft: Project = {
           'Five of the seven checks on a draft call no language model. Handing a decidable question to a model that can be fluently wrong only adds a way to fail.',
         ],
         zh: [
-          '这个系统里有三方在做决定：模型、确定性程序和教师。模型负责写初稿、提规则。能用固定规则判定对错的事，都交给确定性程序检查，同样的输入总得到同样的结论，也不调用模型。比如一个部分该有三个还是四个选项、某个词在不在这一级的词表里、答案有没有扎堆在同一个字母上。教学上的判断全部留给教师，任何规则没有教师同意，都进不了 prompt，也就是发给模型的那段指令。',
+          '模型写初稿、提规则，能按固定条件判对错的交给程序，教学判断留给教师。程序检查不调用模型，同样输入总给同样结论，管的是一个部分该有三个还是四个选项、词在不在该级别词表里、答案有没有扎堆在同一个字母上。至于题目适不适合班里的学生，由教师说了算，规则不经教师同意不会进入 prompt。',
           '一份初稿要过的七道检查里，有五道不调用语言模型。能用程序判定的问题，交给一个可能说得头头是道、结论却是错的模型，只会平白多出一种出错的方式。',
         ],
       },
@@ -225,16 +226,16 @@ export const papercraft: Project = {
       },
       caption: {
         en: 'Nothing in the lower band can write an exercise, and nothing in the upper band can settle a rule. The teacher appears once on each side. That is where the two halves meet.',
-        zh: '下方那条带上，没有哪一环能写题；上方那条带上，也没有哪一环能决定规则。教师在两侧各出现一次，两半就在那里相接。',
+        zh: '下方那条带上没有哪一环能写题，上方那条带上也没有哪一环能决定规则。教师在两侧各出现一次，两半就在那里相接。',
       },
     },
     {
       kind: 'table',
-      heading: { en: 'What each check decides, and what it cannot see', zh: '每道检查判定什么，看不见什么' },
+      heading: { en: 'Check coverage and human boundaries', zh: '检查覆盖范围与人工边界' },
       head: [
         { en: 'Check', zh: '检查项' },
-        { en: 'What it decides', zh: '判定内容' },
-        { en: 'What it cannot see', zh: '检查盲区' },
+        { en: 'Automated verdict', zh: '自动判定内容' },
+        { en: 'Left to teacher judgement', zh: '留给教师判断' },
       ],
       rows: [
         [
@@ -280,7 +281,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'What the checks could not see', zh: '检查漏掉了什么' },
+      heading: { en: 'Two answer-level failures caught offline', zh: '离线筛查抓出的两类答案漏洞' },
       body: {
         en: [
           'The structural checks cover shape. None asks whether an answer is right, and that is the defect that costs a lesson: an item with two defensible answers reads correctly until a student argues for the option marked wrong and is right.',
@@ -289,7 +290,7 @@ export const papercraft: Project = {
         ],
         zh: [
           '结构检查只看形式，不管答案对不对。最耽误上课的偏偏是答案出错，比如一道题有两个说得通的答案，读起来毫无破绽，直到学生拿着被判错的选项来申辩，而且说得有理。',
-          '我让一个评判模型离线筛查题库，每道题调用两次，一次遮住答案自己做题，一次专门替每个干扰项找成立的理由。77 道题里，它标出了两道。其中一道只看原文就能确认：一则通知写着周五下午四点游泳俱乐部集合，记得带泳衣，标准答案是「要带泳衣」，可「集合在下午」也对。另一道还没有确认。标记不会改动题目，改不改由人决定。',
+          '我让一个评判模型离线筛查题库，每道题调用两次，一次遮住答案自己做题，一次专门替每个干扰项找成立的理由。77 道题里，它标出了两道。其中一道只看原文就能确认。一则通知写着周五下午四点游泳俱乐部集合，记得带泳衣，标准答案是「要带泳衣」，可「集合在下午」也对。另一道还没有确认。标记不会改动题目，改不改由人决定。',
           '另一类问题出在整套题上。9 月 11 日生成的 33 份 A2 Reading and Writing Part 4 初稿里，有 13 份的六个答案全是 A，考生不读文章、一律选 A 也能拿满分。我在 prompt 里加了一句要求答案分散，接下来的 72 个答案里还是有 41 个是 A。现在初稿写完后，由一个确定性程序打乱选项顺序，并相应更新答案字母，选项文字和正确答案都不变。这一步上线后生成的 20 份初稿，没有一份答案分布失衡。',
         ],
       },
@@ -310,14 +311,14 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Do the learned rules work?', zh: '学到的规则有没有用' },
+      heading: { en: 'Testing accepted rules on paired topics', zh: '配对话题上检验已采纳规则' },
       body: {
         en: [
           'Each topic was generated twice, with a teacher\'s accepted rules and without them, everything else identical, over 40 topics per part. A model from another vendor scored whether each draft followed each rule. The two rules about word classes changed what the generator wrote, and a part-of-speech tagger that uses no language model agreed. The rules that need a judgement at every gap, which is what both teachers corrected most, did not hold up when a second judge rescored them.',
           'The split was then tested directly, in one model over all eight rules. On verdicts both judges share, rules on a countable standard raised compliance from 63 to 89 per cent, and rules needing a judgement from 25 to 27 per cent (p < .001 for the difference).',
         ],
         zh: [
-          '两条和词类有关的规则确实起了作用，其余规则都看不出可靠的效果。测试时每个话题生成两次，一次带上教师采纳的规则，一次不带，其他条件完全一样，每个题型做 40 个话题，由另一家厂商的模型逐份判断初稿是否遵循了规则。词类规则的效果，一个不用语言模型的词性标注器也能证实。那些要逐个空格判断的规则，偏偏是两位教师改得最多的地方，换第二个评判模型复核，却没能站住。',
+          '测试时每个话题生成两次，一次开启教师采纳的规则，一次关闭，其余条件完全一致，每个题型跑 40 个话题，由另一家厂商的模型逐份评判初稿是否照办。两条词类规则切实改变了出题结果，不用语言模型的词性标注器也给出了相同结论。至于需要逐空判断的规则，虽然两位教师平时改得最多，换第二个评判模型复核时却没复现出稳定变化。',
           '这个区别后来又用一个统计模型，在全部八条规则上直接检验了一次。只看两个评判模型意见一致的结果，可以计数的规则让遵循率从 63% 升到 89%，需要逐空判断的规则只从 25% 升到 27%，两者的差异显著（p < .001）。',
         ],
       },
@@ -344,18 +345,18 @@ export const papercraft: Project = {
       ],
       caption: {
         en: 'Scored by the first model judge, not by the teachers. p is the exact McNemar test, Holm-adjusted over the eight rules. The two word-class rules also hold on the pairs the second judge agreed with. The third row does not: the second judge agreed on one of its sixteen changed pairs. Denominators below 40 exclude pairs a judge left unscored.',
-        zh: '打分的是第一个评判模型，不是教师。p 为精确 McNemar 检验的结果，按八条规则做了 Holm 校正。只看第二个评判模型也认同的配对，两条词类规则依然成立；第三行则不成立，它的十六组变化中，第二个模型只认同一组。分母小于 40，是因为剔除了评判模型未打分的配对。',
+        zh: '打分的是第一个评判模型，不是教师。p 为精确 McNemar 检验的结果，按八条规则做了 Holm 校正。只看第二个评判模型也认同的配对，两条词类规则依然成立。第三行则不成立，它的十六组变化中，第二个模型只认同一组。分母小于 40，是因为剔除了评判模型未打分的配对。',
       },
     },
     {
       kind: 'prose',
-      heading: { en: 'What a prompt cannot enforce', zh: 'prompt 管不住的标准' },
+      heading: { en: 'Where prompt rules stop and program checks take over', zh: 'prompt 规则与程序检查的边界' },
       body: {
         en: [
           'Whether accepted rules reduce a practising teacher\'s correcting over time needs several sessions per teacher, and the pilot had one per part. So the mechanism was tested offline with simulated teachers, each played by a model the product never uses and each holding one standard that a deterministic program can count.',
           'For a standard the model can meet while writing, such as at least two grammar-word answers among six, the loop closed. With the rule accepted, the simulated teacher corrected none of 32 later drafts, against 30 of 31 when the rule was refused.',
           'For a standard that only holds across a set of options, such as the answer never being the longest option, the rule reached every prompt and changed nothing. A model writes one option at a time and cannot see the set. The same rule as a blocking deterministic program check cut the cue from 31 to 17 of 84 questions, at 2.81 model calls per draft against 1.06 with no rule, 2.65 times as many.',
-          'Put back inside the loop, the check halved what the simulated teacher had to do, from 3.0 edits per draft to 1.5. It did not remove the need: drafts still needing correction fell only from 30 of 32 to 25 of 32, not a significant change. A program check can verify a set-level standard but cannot write the longer distractor for it. The product ships the check as a warning, and blocking can be turned on per part.',
+          'Inside the loop, the check halved simulated teacher edits from 3.0 to 1.5 per draft, while drafts needing at least one edit moved from 30 to 25 of 32 (non-significant). A program check can flag a set-level cue, whereas authoring a stronger longer distractor still requires generation or teacher judgement. The product ships the check as a default warning with optional per-part blocking.',
         ],
         zh: [
           '要知道规则能不能让教师越改越少，得让每位教师在同一题型上用好几轮，而试点里每个题型只有一轮。所以这套机制改用模拟教师离线测试。所谓模拟教师，就是让一个产品从没用过的模型扮演教师，给它一条可以用程序计数的标准，初稿不达标它才动手改。',
@@ -371,23 +372,23 @@ export const papercraft: Project = {
       body: {
         en: [
           'Two practising teachers piloted the system in October 2026, each working alone from a study form: correct four drafts, ask once for rules, generate two more. Most corrections replaced a distractor, and in all three sessions the notes named items with more than one defensible answer. Each teacher accepted all four rules offered. Two came from written notes, not edits: six of one teacher\'s seven notes said five of the six gaps tested verbs.',
-          'The one usable answer about control was negative. Teacher A wrote that they had no say in which observations became rules, how the rules were worded, or which won when two conflicted. Accepting or refusing a finished rule did not feel like control. Teachers can now reword and rank their rules, and each draft lists the summary of recent edits that reached its prompt, with a switch to turn it off. The pilot also exposed three faults the checks had missed, and each now has a check.',
+          'Pilot feedback pointed directly to a gap in teacher agency. Teacher A noted that accepting or refusing a finished rule was not enough when they had no say over which observations became rules, how rules were worded, or which took priority in a conflict. Teachers can now reword and rank their rules and toggle the recent-edit summary on any draft. The pilot also surfaced three edge cases the earlier checks missed, each now covered by a dedicated check.',
         ],
         zh: [
-          '2026 年 10 月，两位一线教师参加了试点，各自按研究表单独立操作：修改四份初稿，让系统归纳一次规则，再生成两份。他们改得最多的是干扰项，三轮的书面记录也都提到，有些题不止一个说得通的答案。系统给两人各提了四条规则，全部被采纳。其中两条来自书面记录，不是来自修改。一位教师的七条记录里有六条说，六个空里五个考的是动词，系统据此总结出「各空应覆盖不同词类」。',
-          '问到掌控感，唯一能用的回答是负面的。教师 A 写道，哪些观察会变成规则、规则怎么措辞、两条规则冲突时听哪一条，自己都插不上话；面对一条写好的规则，只能采纳或拒绝，算不上掌控。现在教师可以改写规则、给规则排先后，每份初稿还会列出用到的近期修改摘要，教师可以把它关掉。试点也暴露了三个检查没发现的问题，比如 prompt 要求模型绝不能写电子邮件，手册规定的却恰恰是邮件。三个问题现在都有了对应的检查。',
+          '2026 年 10 月，两位一线教师参加了试点，各自按研究表单独立操作，先修改四份初稿，让系统归纳一次规则，再生成两份。他们改得最多的是干扰项，三轮书面记录也都提到，有些题不止一个说得通的答案。系统给两人各提了四条规则，全部被采纳。其中两条来自书面记录，不是来自修改。一位教师的七条记录里有六条说，六个空里五个考的是动词，系统据此总结出「各空应覆盖不同词类」。',
+          '试点暴露出教师对规则的控制还不够。教师 A 写道，哪些观察会变成规则，规则怎么措辞，两条规则冲突时听哪一条，自己都插不上话。面对写好的规则只能采纳或拒绝，算不上真正的掌控。现在教师可以改写规则，给规则排先后，每份初稿也会列出近期修改摘要供随时关闭。试点还暴露了三个此前检查漏掉的问题，比如 prompt 禁用电子邮件而手册恰恰要求写邮件，现在都有了对应检查。',
         ],
       },
     },
     {
       kind: 'evidence',
-      heading: { en: 'Where this ended', zh: '结题时的状态' },
+      heading: { en: 'Empirical status', zh: '实证进展' },
       intro: {
         en: [
-          'Each component is labelled with how far its evidence goes.',
+          'By November 2026 the project had a deployed authoring platform, a two-teacher pilot, offline evaluation harnesses, and a submitted final report. Multi-session classroom trials come next.',
         ],
         zh: [
-          '每一项都标明了证据走到了哪一步。',
+          '截至 2026 年 11 月结题，线上出题平台已投入使用，两位一线教师的试点、离线评测和结题报告均已完成，下一步计划做多轮课堂对照实验。',
         ],
       },
       items: [
@@ -411,8 +412,8 @@ export const papercraft: Project = {
           label: { en: 'Answer-correctness checks', zh: '答案正确性检查' },
           state: 'piloted',
           detail: {
-            en: 'Found an item with two defensible answers that every structural check passed, and drafts a candidate could pass without reading. The model judges are calibrated against the author\'s blind labels, not yet against teachers.',
-            zh: '找到了一道通过所有结构检查、却有两个说得通答案的题，也发现了不读文章就能做对的初稿。这些评判模型只和作者的盲标结果对照过，还没有和教师的判断对照过。',
+            en: 'Identified an item with two defensible answers that passed every structural check, plus drafts a candidate could pass without reading. Model judges are calibrated against 104 author-blinded labels; calibration against a teacher panel is the next validation step.',
+            zh: '找到了一道通过所有结构检查却有两个说得通答案的题，也发现了不读文章就能做对的初稿。评判模型已对照作者盲标的 104 道题，下一步需要与教师评审对照。',
           },
         },
         {
@@ -428,15 +429,15 @@ export const papercraft: Project = {
           state: 'piloted',
           detail: {
             en: 'With simulated teachers: a rule ended correction for a standard the model meets while writing, and did nothing for one that holds across a set of options. As a blocking program check, that second standard\'s cue fell from 31 to 17 of 84 questions; inside the loop it halved the teacher\'s edits but left 25 of 32 drafts to fix.',
-            zh: '用模拟教师测试：模型写作时就能满足的标准，规则一经采纳便不必再改。需要看整组选项才能判断的标准，规则毫无作用。后者改成阻断式程序检查后，线索从 84 道题中的 31 道降到 17 道。放回闭环里，教师的修改量减半，但 32 份初稿仍有 25 份要改。',
+            zh: '用模拟教师测试发现，模型写作时就能满足的标准，规则一经采纳便不必再改。需要看整组选项才能判断的标准，规则毫无作用。后者改成阻断式程序检查后，线索从 84 道题中的 31 道降到 17 道。放回闭环里，教师修改量减半，但 32 份初稿仍有 25 份需要改动。',
           },
         },
         {
           label: { en: 'Teacher intervention metric', zh: '教师干预度量' },
           state: 'instrumented',
           detail: {
-            en: 'The event log and frozen drafts record what the measure needs, and the product now carries the randomised comparison that would answer it. Whether a teacher\'s correcting falls needs several sessions per teacher; the pilot had one per part.',
-            zh: '这个问题还没有答案。教师的修改量会不会下降，需要每位教师使用多轮，而试点中每个题型只有一轮。所需的数据，事件日志和冻结初稿都已经记下了，能回答它的随机对照也已经内置在产品里。',
+            en: 'Event logs, frozen drafts, and an in-product randomised withdrawal toggle are built to measure whether teacher edits decline across multi-session classroom use.',
+            zh: '事件日志、冻结初稿和内置的随机对照开关都已经就绪，将在后续多轮课堂使用里检验教师改题量是否下降。',
           },
         },
         {
@@ -451,16 +452,53 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'What I would argue with', zh: '这个设计里我自己也会质疑的地方' },
+      heading: { en: 'Next study and open limits', zh: '下一步实验与已知边界' },
       body: {
         en: [
-          'The vocabulary check only asks whether words are on the level\'s list, so a fully compliant text can still be too hard. A sentence-length check now flags drafts that run longer than Cambridge\'s own texts, but sentence length does not separate the levels in those texts, so it is a reason to read again, not a level boundary. The model judges were measured against 104 items I labelled blind, and one rater who built the system is not a panel of teachers.',
-          'The next study is the comparison the pilot could not make, and the product now runs it: a third of each consenting teacher\'s drafts have their accepted rules withheld at random. Simulated from the pilot\'s rates, eight teachers over four sessions of six drafts would detect a rule that removes the need for correction in a fifth of drafts, with power 0.83.',
+          'The vocabulary audit checks wordlist membership, not syntactic complexity. A sentence-length warning now flags drafts whose sentences run longer than Cambridge reference texts so the teacher can review pacing. Because the model judges were calibrated against 104 items I labelled blind, the next validation step checks them against an independent panel of teachers.',
+          'To test whether accepted rules lower editing workload across repeated sessions, the product ships a built-in randomised withdrawal design: for consenting teachers, one third of drafts withhold accepted rules at random. Power simulation from the pilot edit rates shows that eight teachers across four six-draft sessions provide 0.83 power to detect a 20% drop in drafts requiring edits.',
         ],
         zh: [
-          '词汇审计只看词在不在该级别的词表里，一段完全合规的文本，读起来照样可能偏难。我加了一道句子长度检查，初稿的句子比剑桥官方文本更长，就提示教师。不过在官方文本里，单看句子长度分不出 A2 和 B1，这道检查只能提醒教师再读一遍，当不了级别的界线。评判模型都和我盲标的 104 道题对照过，可标注者只有我一个人，又是系统的作者，代替不了一组教师。',
-          '下一项研究要补上试点没做成的那项对比，产品已经准备好了：同意参加的教师，每三份初稿里会随机抽一份不用已采纳的规则。按试点的数据模拟，找八位教师，每人用四轮、每轮六份初稿。如果一条规则能让五分之一的初稿不必再改，这样的研究有 83% 的把握发现它。',
+          '词汇审计只查词表，不管句法，合规的文本读起来照样可能偏难。为提醒教师复读，我加了一道句长提示，只要初稿句子比剑桥官方范文长就亮起提示。但单凭句长分不出 A2 和 B1，它只作参考，不算等级界线。另外，评判模型目前对照的是我盲标的 104 道题，下一步需要由独立教师评审组来复核。',
+          '为了检验已采纳规则在多轮使用里能不能持续减轻改题负担，产品已经内置随机对照机制。同意参与的教师，每三份初稿会随机抽一份关闭已采纳规则。按试点数据模拟，八位教师每人用四轮、每轮六份初稿，只要规则能让五分之一的初稿免于修改，实验就有 83% 的把握检出这个变化。',
         ],
+      },
+    },
+    {
+      kind: 'refs',
+      heading: { en: 'Selected references', zh: '核心参考文献' },
+      items: [
+        {
+          text: 'Mislevy, R. J., Steinberg, L. S., & Almond, R. G. (2003). Focus article: On the structure of educational assessments. Measurement: Interdisciplinary Research and Perspectives, 1(1), 3–62.',
+          href: 'https://doi.org/10.1207/S15366359MEAS0101_02',
+        },
+        {
+          text: 'Haladyna, T. M., Downing, S. M., & Rodriguez, M. C. (2002). A review of multiple-choice item-writing guidelines for classroom assessment. Applied Measurement in Education, 15(3), 309–333.',
+          href: 'https://doi.org/10.1207/S15324818AME1503_5',
+        },
+        {
+          text: 'Holstein, K., McLaren, B. M., & Aleven, V. (2019). Co-designing a real-time classroom orchestration tool to support teacher–AI complementarity. Journal of Learning Analytics, 6(2), 27–52.',
+          href: 'https://doi.org/10.18608/jla.2019.62.3',
+        },
+        {
+          text: 'Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language agents with verbal reinforcement learning. Advances in Neural Information Processing Systems, 36 (NeurIPS 2023).',
+        },
+        {
+          text: 'Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, N., Prabhumoye, S., Yang, Y., Gupta, S., Majumder, B. P., Hermann, K., Welleck, S., Yazdanbakhsh, A., & Clark, P. (2023). Self-Refine: Iterative refinement with self-feedback. Advances in Neural Information Processing Systems, 36 (NeurIPS 2023).',
+        },
+        {
+          text: 'Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. Advances in Neural Information Processing Systems, 36 (NeurIPS 2023).',
+        },
+        {
+          text: 'Panickssery, A., Bowman, S. R., & Feng, S. (2024). LLM evaluators recognize and favor their own generations. Advances in Neural Information Processing Systems, 37 (NeurIPS 2024).',
+        },
+        {
+          text: 'Cambridge University Press & Assessment (2023). Cambridge English Qualifications: A2 Key and B1 Preliminary Handbooks for Teachers.',
+        },
+      ],
+      note: {
+        en: 'Selected from the 61 references in the PaperCraft B.S. final report and the manuscript in preparation for *IEEE Transactions on Learning Technologies* (Macao Polytechnic University, November 2026).',
+        zh: '节选自 PaperCraft 计算机科学学士毕设结题报告（澳门理工大学，2026 年 11 月，共 61 篇文献）。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
       },
     },
   ],

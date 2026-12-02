@@ -46,21 +46,34 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
-const ROUTES = [
-  '/en/',
-  '/en/work/',
-  '/en/work/papercraft/',
-  '/en/work/transcreation/',
-  '/en/work/ielts-coach/',
-  '/en/about/',
-  '/en/cv/',
-  '/zh/',
-  '/zh/work/papercraft/',
-  '/zh/work/transcreation/',
-  '/zh/work/ielts-coach/',
-  '/zh/about/',
-  '/zh/cv/',
-];
+function readProjectSlugs() {
+  const src = fs.readFileSync(path.join(process.cwd(), 'content', 'projects.ts'), 'utf8');
+  const byVar = new Map(
+    [...src.matchAll(/import\s+\{\s*(\w+)\s*\}\s+from\s+['"]\.\/projects\/([^'"]+)['"]/g)].map(
+      ([, name, slug]) => [name, slug],
+    ),
+  );
+  const listMatch = src.match(/PROJECTS\s*:\s*Project\[\]\s*=\s*\[([^\]]+)\]/);
+  if (!listMatch) throw new Error('Could not parse PROJECTS array in content/projects.ts');
+  return listMatch[1]
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((name) => {
+      const slug = byVar.get(name);
+      if (!slug) throw new Error(`Unknown project identifier in content/projects.ts: ${name}`);
+      return slug;
+    });
+}
+
+const PROJECT_SLUGS = readProjectSlugs();
+const ROUTES = ['en', 'zh'].flatMap((locale) => [
+  `/${locale}/`,
+  `/${locale}/work/`,
+  ...PROJECT_SLUGS.map((slug) => `/${locale}/work/${slug}/`),
+  `/${locale}/about/`,
+  `/${locale}/cv/`,
+]);
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440 },
@@ -225,13 +238,18 @@ for (const viewport of VIEWPORTS) {
     const page = await browser.newPage();
     await page.setViewport({ width: viewport.width, height: 900, deviceScaleFactor: 1 });
     await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0' });
-    // Force lazy images in so their boxes can be measured.
-    await page.evaluate(() => {
+    // Force lazy images in and trigger all reveals instantaneously.
+    await page.evaluate(async () => {
       for (const img of document.querySelectorAll('img')) img.loading = 'eager';
-      window.scrollTo(0, document.body.scrollHeight);
+      const step = Math.max(400, Math.floor(window.innerHeight * 0.7));
+      for (let y = 0; y <= document.body.scrollHeight; y += step) {
+        window.scrollTo({ top: y, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
     });
-    await new Promise((r) => setTimeout(r, 900));
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 500));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
 
     const problems = await page.evaluate(AUDIT, Object.keys(SOFT_BY_NECESSITY));
