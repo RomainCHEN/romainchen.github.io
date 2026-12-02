@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-02T02:20';
+export const CV_UPDATED = '2026-12-02T13:45';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-02T02:20';
+export const RESUME_UPDATED = '2026-12-02T13:45';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -76,8 +76,8 @@ export const EDUCATION: CvSection = {
       },
       points: {
         en: [
-          'Translation (GDUFS): EN–ZH contrastive translation, foundations of translation, Chinese culture in English, translation and international communication, interpreting, CAT. In progress: data mining; B.A. thesis, *Grounded Transcreation of Chinese Audiovisual Titles* (supervised by Prof. Chen Lang).',
-          'Computer science (MPU): data structures and algorithms, Python and Java, computer organisation, databases, discrete mathematics, networks, software engineering, web development, AI, data science. In progress: NLP, machine translation, computer security.',
+          'Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English; in progress: data mining and B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (Prof. Chen Lang).',
+          'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.',
         ],
         zh: [
           '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论，目前在修翻译数据挖掘与应用。本科毕业论文研究官方译名语料、多模态伴随文本与大模型影视片名译创约束框架（指导教师为陈朗教授）。',
@@ -104,14 +104,33 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Designed the authoring harness the model runs inside: a fixed call sequence, deterministic program checks on the output, and an automatic retry that names the failed requirement.',
-          'Added a self-improving loop: an offline pass induces rules from the teacher’s corrections, a second model family audits each, and only rules the teacher accepts reach later drafts, across 15 item types.',
-          'Piloted with two teachers; two accepted rules changed drafts on 40 paired topics per part. Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
+          'Designed an authoring harness (fixed call sequence, deterministic checks, error-aware retry) and an offline rule-induction loop audited by a second model family across 15 item types; only teacher-accepted rules reach later drafts.',
+          'Piloted with two teachers; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
         ],
         zh: [
-          '设计受控的出题运行框架（harness），按固定次序调用模型，用确定性程序校验输出。校验不通过时自动重试，并在新请求里写明没达到的要求。',
-          '构建自演进闭环：从教师批改记录中离线归纳命题规则，交由另一家厂商的模型交叉审计，经教师确认采纳后才进入后续出题，覆盖 15 种剑桥题型。',
-          '与 2 位一线教师完成试点。在各题型 40 组配对话题测试中，教师采纳的两条词类规则切实改变了生成的初稿（经 Holm 校正后成立）。2026 年 11 月提交结题报告。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
+          '设计受控的出题运行框架（harness），按固定次序调用模型并执行确定性校验与失败重试。离线归纳闭环覆盖 15 种剑桥题型，规则经另一厂商模型审计与教师采纳后生效。',
+          '与 2 位一线教师完成试点，教师采纳的两条词类规则在各题型 40 组配对话题测试中切实改变了初稿（Holm 校正成立）。2026 年 11 月提交结题报告，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
+        ],
+      },
+    },
+    {
+      when: { en: 'Nov to Dec 2026', zh: '2026.11 至 2026.12' },
+      title: {
+        en: 'Spokely: open-source English prosody score studio (spokely.z-chen.dev)',
+        zh: 'Spokely：开源英语韵律乐谱工作室（spokely.z-chen.dev）',
+      },
+      org: {
+        en: 'Open-source Next.js studio (MIT) · sole developer and literature audit',
+        zh: '开源 Next.js 应用（MIT 许可） · 独立开发与文献证据审计',
+      },
+      points: {
+        en: [
+          'Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 136 Vitest unit and 29 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
+          'Added per-group MiMo TTS playback with client-timed pauses, 0.85–1.5× speed scaling and ASR word verification (calibrated on 22 transcripts), grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
+        ],
+        zh: [
+          '构建流式下标标注框架与确定性规范修复层，客户端逐词核验原文完整还原，不改原稿一字即可标注意群、调核、弱读、连读和语调线。实模核验 6 / 6 通过，含 136 个单元测试与 29 个端到端测试。',
+          '实现按意群 MiMo 示范音播放、客户端精确停顿、0.85–1.5× 联动调速与 ASR 逐词核对（基于 22 份转写校准）。公开整理 176 篇文献与 40 篇 2023–2026 年审计文献，并在界面列出五项反证边界。',
         ],
       },
     },
@@ -148,12 +167,10 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Released an open-source agent (MIT) that collects the learner’s own material through a structured multi-step form, then generates answers constrained to the four IELTS band criteria. Covers 100 topics in the 2026 Sep–Dec bank.',
-          'Persisted per-topic state in JSON so study plans carry across sessions and exam seasons; built a validated bank parser, a one-click summary-site generator and an MCP vision proxy that lets text-only models handle Writing Task 1.',
+          'Released an MIT-licensed agent skill that interviews learners via a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank), with JSON cross-season state, a validated parser, a sprint-site generator and an MCP vision proxy.',
         ],
         zh: [
-          '先通过结构化多步表单采集学习者个人经历与素材，再严格对照雅思四项评分标准生成定制范文。内置题库覆盖 2026 年 9–12 月换题季的 100 个话题。',
-          '以 JSON 格式按话题持久化学习状态，支持跨会话、跨考试季度延续备考计划。实现带数据校验的题库解析、一键生成备考复盘站点，以及供纯文本模型处理写作 Task 1 图表的 MCP 视觉服务。',
+          '开源发布 MIT 许可的备考 agent skill，先以多步表单采集学习者个人经历再对照四项评分标准生成范文（覆盖 2026 年 9–12 月 100 个话题）。支持 JSON 跨季持久化、校验式题库解析、一键生成复盘站点与 MCP 视觉代理。',
         ],
       },
     },
@@ -169,12 +186,10 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Developed a three-tier cognitive-linguistic framework and coding manual separating translation strategy, cognitive operation and cultural schema, ranking four schema operations by cognitive load across a 100-pair bidirectional corpus.',
-          'Reviewed work on functionalist title translation, regional norms across Greater China and cultural bias in frontier models; argued that overlap metrics such as BLEU penalise the divergence that professional judgement produces.',
+          'Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations by cognitive load across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.',
         ],
         zh: [
-          '建立三层认知语言学框架与编码手册，区分翻译策略、认知操作和文化图式，按认知负荷高低给双向 100 对片名语料里的四类图式操作分级。',
-          '系统梳理功能主义片名翻译、两岸三地译名规范差异及前沿大模型文化偏见等研究。论证 BLEU 等基于字面重合度的指标为何不适用于译创评估，因为它们惩罚的恰恰是体现专业判断的创造性偏离。',
+          '建立三层认知语言学框架与编码手册，在双向 100 对电影片名语料上按认知负荷给四类文化图式操作分级，并论证 BLEU 等字面重合指标为何惩罚专业译创中的合理偏离。',
         ],
       },
     },
@@ -192,12 +207,10 @@ export const TEACHING: CvSection = {
       place: { en: 'Guangzhou', zh: '广州' },
       points: {
         en: [
-          'Taught two Cambridge KET classes and New Concept English; authored all lesson plans, courseware and weekly practice sets.',
-          'Tracked mastery of KET item types through classwork and periodic assessments; adjusted instructional pacing accordingly.',
+          'Taught two Cambridge KET classes and New Concept English; authored lesson plans, courseware and weekly practice sets, tracking mastery via periodic assessments.',
         ],
         zh: [
-          '主讲两个剑桥 KET 班及《新概念英语》课程，独立编写教案、课件和每周配套练习。',
-          '通过随堂练习与阶段测评跟踪学生对 KET 各题型的掌握情况，并据此动态调整教学节奏。',
+          '主讲两个剑桥 KET 班及《新概念英语》课程，独立编写教案、课件和每周配套练习，并通过阶段测评跟踪考点掌握情况以调整教学节奏。',
         ],
       },
     },
@@ -214,7 +227,7 @@ export const TEACHING: CvSection = {
       place: { en: 'Foshan', zh: '佛山' },
       points: {
         en: [
-          'Supported middle-school English instruction; maintained a quantitative record of interaction frequency and topic-level mastery; delivered differentiated one-to-one tutoring with error-attribution analysis for parents.',
+          'Supported middle-school English classes; tracked interaction frequency and topic mastery quantitatively to run differentiated tutoring and error-attribution reports for parents.',
         ],
         zh: [
           '协助主讲教师带中学英语课，量化记录课堂互动频次和知识点掌握情况，据此分层做一对一辅导，并定期向家长反馈错题归因。',
@@ -238,8 +251,8 @@ export const EXPERIENCE: CvSection = {
       place: { en: 'Foshan', zh: '佛山' },
       points: {
         en: [
-          'Deployed and tested quantised open-source LLMs on premises via Ollama; benchmarked inference throughput across configurations to inform model selection.',
-          'Contributed to building a retrieval-augmented generation knowledge base over internal business documents, covering preprocessing and ingestion; supported ERP and WMS maintenance and testing.',
+          'Deployed quantised open-source LLMs on premises via Ollama and benchmarked inference throughput across configurations for model selection.',
+          'Contributed to a RAG knowledge base over internal business documents (preprocessing and ingestion); supported ERP and WMS maintenance and testing.',
         ],
         zh: [
           '基于 Ollama 在企业内网部署并测试量化开源大模型，对比不同配置下的推理吞吐表现，为模型选型提供实测数据。',

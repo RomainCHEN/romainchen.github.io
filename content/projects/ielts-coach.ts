@@ -8,7 +8,7 @@ import type { Project } from '../types';
  */
 export const ieltsCoach: Project = {
   slug: 'ielts-coach',
-  index: '04',
+  index: '05',
   title: 'IELTS Coach',
   subtitle: {
     en: 'Agent skill for customised IELTS Speaking and Writing preparation',

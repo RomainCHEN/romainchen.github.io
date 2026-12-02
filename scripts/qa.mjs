@@ -238,7 +238,7 @@ for (const theme of ['light', 'dark']) {
     const shotList =
       theme === 'light' && viewport.name === 'desktop'
         ? PAGES
-        : PAGES.filter((p) => /\/(en|zh)\/$|papercraft|transcreation|about|cv/.test(p));
+        : PAGES.filter((p) => /\/(en|zh)\/$|papercraft|spokely|transcreation|about|cv/.test(p));
 
     for (const route of shotList) {
       const page = await browser.newPage();

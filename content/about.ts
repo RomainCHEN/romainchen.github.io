@@ -59,12 +59,14 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
 
 export const CURRENTLY: L<string[]> = {
   en: [
+    'Released Spokely (spokely.z-chen.dev, MIT), an open-source Next.js prosody score studio that marks breath groups, focus, weak forms, links and tone without altering a word of the script, with ASR-verified reference audio and an explicit counter-evidence audit.',
     'PaperCraft is complete. After a pilot with two teachers, the final report was submitted in November 2026, and I am preparing a manuscript for submission to *IEEE Transactions on Learning Technologies* (IEEE TLT).',
     'Working on my GDUFS B.A. thesis, *Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness* (supervised by Prof. Chen Lang): proposal approved in November 2026 after preliminary corpus screening and LLM memorisation probes; stratified coding starts next.',
     'Coding the English–Chinese film title corpus against the three-tier cognitive-schema manual with our three-person research team.',
     'Reading on evidence-centred design, item response theory, and Best–Worst Scaling in reception research.',
   ],
   zh: [
+    '开源上线英语韵律乐谱工作室 Spokely（spokely.z-chen.dev，MIT 许可）。在不改动原稿一字的前提下，为英文讲稿标注意群、调核、弱读、连读和语调线，配有经语音识别核对的示范音，并公开整理证据边界与反证文献。',
     'PaperCraft 已于 2026 年 11 月结题，完成两位一线教师的试点并提交结题报告。目前正整理论文手稿，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
     '正在推进广外翻译学本科毕业论文《有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究》（陈朗教授指导）。已完成语料初筛和大模型记忆探测，开题报告于 2026 年 11 月通过，接下来开始分层编码。',
     '和三人课题组一起，对照三层认知图式手册给中英电影片名语料编码。',
