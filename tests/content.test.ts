@@ -208,6 +208,14 @@ describe('evidence claims', () => {
     expect(stateOf('grounded-transcreation', 'Stratified corpus coding')).toBe('planned');
   });
 
+  it('reports Spokely honestly: shipped studio, piloted checks, unrun expert and listener studies', () => {
+    expect(stateOf('spokely', 'Hosted studio')).toBe('shipped');
+    expect(stateOf('spokely', 'Six-run annotation')).toBe('piloted');
+    expect(stateOf('spokely', 'ASR-verified reference playback')).toBe('piloted');
+    expect(stateOf('spokely', 'Expert annotation benchmark')).toBe('designed');
+    expect(stateOf('spokely', 'Within-subject read-aloud listener study')).toBe('planned');
+  });
+
   it('never states a number for an unrun study', () => {
     const forbidden = /SUS\s*(score|=|:)?\s*\d|\bn\s*=\s*[1-9]/i;
     for (const project of PROJECTS) {

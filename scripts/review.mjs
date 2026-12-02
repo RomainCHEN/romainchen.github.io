@@ -57,6 +57,7 @@ const SHOTS = [
   ['home-phone', '/en/', null, 'light', 390],
   ['work', '/en/work/', null, 'light', 1280],
   ['grounded', '/en/work/grounded-transcreation/', null, 'light', 1280],
+  ['spokely', '/en/work/spokely/', null, 'light', 1280],
   ['pipeline', '/en/work/papercraft/', '[role="tablist"]', 'light', 1280],
   ['evidence', '/en/work/papercraft/', 'h2#empirical-status', 'light', 1280],
   ['schemas', '/en/work/transcreation/', '[role="tablist"]', 'light', 1280],
@@ -67,6 +68,7 @@ const SHOTS = [
   ['zh-home', '/zh/', null, 'light', 1280],
   ['zh-work', '/zh/work/', null, 'light', 1280],
   ['zh-grounded', '/zh/work/grounded-transcreation/', null, 'light', 1280],
+  ['zh-spokely', '/zh/work/spokely/', null, 'light', 1280],
   ['zh-case', '/zh/work/papercraft/', 'h2', 'light', 1280],
   ['zh-cv', '/zh/cv/', null, 'light', 1280],
 ];

@@ -1,6 +1,7 @@
 import type { Project } from './types';
 import { papercraft } from './projects/papercraft';
 import { groundedTranscreation } from './projects/grounded-transcreation';
+import { spokely } from './projects/spokely';
 import { transcreation } from './projects/transcreation';
 import { ieltsCoach } from './projects/ielts-coach';
 
@@ -8,6 +9,7 @@ import { ieltsCoach } from './projects/ielts-coach';
 export const PROJECTS: Project[] = [
   papercraft,
   groundedTranscreation,
+  spokely,
   transcreation,
   ieltsCoach,
 ];
