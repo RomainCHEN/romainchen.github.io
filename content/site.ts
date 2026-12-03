@@ -61,9 +61,6 @@ export const UI = {
   menu: { en: 'Menu', zh: '菜单' },
   selectedWork: { en: 'Selected work', zh: '精选作品' },
   allWork: { en: 'All work', zh: '全部作品' },
-  readCase: { en: 'Read the case study', zh: '阅读项目详述' },
-  contact: { en: 'Contact', zh: '联系' },
-  elsewhere: { en: 'Elsewhere', zh: '其他平台' },
   interests: { en: 'Research interests', zh: '研究兴趣' },
   currently: { en: 'Currently', zh: '当前进展' },
   index: { en: 'Index', zh: '目录' },
@@ -73,7 +70,6 @@ export const UI = {
   facts: { en: 'At a glance', zh: '概览' },
   nextProject: { en: 'Next', zh: '下一篇' },
   prevProject: { en: 'Previous', zh: '上一篇' },
-  backToWork: { en: 'All work', zh: '返回作品列表' },
   downloadCv: { en: 'Download CV (PDF)', zh: '下载简历（PDF）' },
   downloadCvZh: { en: 'Chinese résumé (PDF)', zh: '中文简历（PDF）' },
   lastUpdated: { en: 'Last updated', zh: '最近更新' },
@@ -108,7 +104,6 @@ export const UI = {
   fullSize: { en: 'Full sheet', zh: '查看完整原图' },
   what: { en: 'What it does', zh: '功能说明' },
   why: { en: 'Why it matters for the research', zh: '研究考量' },
-  scrollTable: { en: 'Scroll sideways', zh: '左右滑动查看' },
   /*
    * Placeholders for the redesign, listed in its pull request for the copy
    * pass to rewrite. Each is short because each sits on a control.
