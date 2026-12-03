@@ -1,6 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NotFoundMark } from '@/components/NotFoundMark';
 import { UI, path } from '@/content/site';
+
+export const metadata: Metadata = {
+  title: `${UI.notFoundTitle.en} · ${UI.notFoundTitle.zh}`,
+  description: `${UI.notFoundBody.en} ${UI.notFoundBody.zh}`,
+  robots: { index: false, follow: true },
+};
 
 /**
  * A static export produces a single 404 document, so this page cannot know the

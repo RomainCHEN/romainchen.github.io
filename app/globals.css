@@ -77,6 +77,10 @@
   --font-display: var(--font-newsreader), 'Iowan Old Style', 'Palatino Linotype', Palatino,
     'Songti SC', 'Source Han Serif SC', serif;
   --font-han: var(--font-noto-serif-sc), 'Songti SC', 'Source Han Serif SC', serif;
+  /* Latin from the display face, Han from the Han face, in one stack: the
+     display face has no Han glyphs, so each character finds its own face. */
+  --font-display-han: var(--font-newsreader), var(--font-noto-serif-sc), 'Songti SC',
+    'Source Han Serif SC', serif;
   --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
@@ -100,6 +104,10 @@
   --text-2xl--line-height: 1.16;
   --text-3xl: 2.5rem;
   --text-3xl--line-height: 1.1;
+  /* Page titles, from sm up. The statement on the home page has its own
+     clamp; this is the size every other page opens with. */
+  --text-title: 3.5rem;
+  --text-title--line-height: 1.08;
 
   /* One family of curves for the whole site. `flow` is the default: a nib on
      paper, flooding out fast and settling slowly, with no overshoot, and it
@@ -165,12 +173,13 @@
     text-wrap: balance;
   }
 
-  /* Chinese headings set in the Han face at its one loaded weight. A light
-     Song at display size breaks up on screen, so the contrast with the light
-     Latin display comes from size, not from matching weights. */
+  /* Chinese headings: Latin in the display serif, Han in the Han face. The
+     stack does the split, because a project title on a Chinese page is often
+     English and must set exactly as it does on the English page. Weight is
+     the display's light; the Han face only has 600, which the browser picks
+     for the Han glyphs, so the contrast comes from size. */
   :lang(zh) :is(h1, h2, h3, h4) {
-    font-family: var(--font-han);
-    font-weight: 600;
+    font-family: var(--font-display-han);
     letter-spacing: 0;
   }
 
@@ -805,10 +814,11 @@
     color: var(--poster-ink);
   }
 
+  /* Project names are English on both pages; the split stack keeps them in
+     the display face and catches any Han in the Han face. */
   :lang(zh) .poster-name {
-    font-family: var(--font-han);
-    font-weight: 600;
-    letter-spacing: 0;
+    font-family: var(--font-display-han);
+    letter-spacing: -0.018em;
   }
 
   /* Reveal: the plate is uncovered from the bottom up and its art settles from
@@ -1305,28 +1315,35 @@
     margin-inline-start: -0.24em;
   }
 
-  /* Entrance: each line rises out from under a mask. Only clip-path and
-     transform move, the text never starts transparent, and it runs only where
-     the boot script added `.js`. Without it the lines are simply up. */
+  /* Entrance: each line rises out from under a mask, 60ms apart, done inside
+     600ms. A CSS animation rather than a script, so it starts on the first
+     paint and never waits for hydration; and it starts with most of each line
+     already showing, so the page's largest text is on screen in the first
+     frame. Only clip-path and transform move. Without `.js` it never runs. */
   @media (prefers-reduced-motion: no-preference) {
-    .js .statement[data-entered='false'] .statement-line-inner {
-      transform: translateY(0.3em);
+    .js .statement-line {
+      animation: statement-mask 460ms var(--ease-flow) both;
+      animation-delay: calc(var(--line, 0) * 60ms);
     }
 
-    .js .statement[data-entered='false'] .statement-line {
-      clip-path: inset(0 0 100% 0);
+    .js .statement-line-inner {
+      animation: statement-rise 460ms var(--ease-flow) both;
+      animation-delay: calc(var(--line, 0) * 60ms);
     }
+  }
 
-    .js .statement .statement-line {
+  @keyframes statement-mask {
+    from {
+      clip-path: inset(0 0 36% 0);
+    }
+    to {
       clip-path: inset(-30% -10% -30% -10%);
-      transition: clip-path 420ms var(--ease-flow);
-      transition-delay: calc(var(--line, 0) * 60ms);
     }
+  }
 
-    .js .statement .statement-line-inner {
-      transform: none;
-      transition: transform 480ms var(--ease-flow);
-      transition-delay: calc(var(--line, 0) * 60ms);
+  @keyframes statement-rise {
+    from {
+      transform: translateY(0.24em);
     }
   }
 }
@@ -1654,23 +1671,6 @@
   }
 }
 
-@layer components {
-  .tab-rule-v {
-    transform-origin: top;
-    transform: scaleY(0);
-    transition: transform 260ms var(--ease-flow);
-  }
-
-  .tab-rule-v[data-on='true'] {
-    transform: scaleY(1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tab-rule-v {
-      transition: none;
-    }
-  }
-}
 
 /* ---------------------------------------------------------------------------
    Folded sections
@@ -1740,18 +1740,11 @@
 /* ---------------------------------------------------------------------------
    Case-study hero controls
 
-   Chips laid over the foot of the poster, in the poster's own palette so they
-   read as part of the object. Each sits on a solid chip of the poster's ground
-   so it stays legible over any part of the artwork, and is at least 40px tall
-   for a thumb.
+   Chips in a strip under the artwork, in the poster's own palette so they read
+   as part of the object, and at least 40px tall for a thumb.
    --------------------------------------------------------------------------- */
 @layer components {
-  .hero-controls {
-    pointer-events: none;
-  }
-
   .hero-chip {
-    pointer-events: auto;
     display: inline-flex;
     align-items: center;
     min-height: 2.5rem;
@@ -1782,20 +1775,6 @@
   .hero-chip:focus-visible {
     outline: 2px solid var(--poster-accent);
     outline-offset: 2px;
-  }
-
-  /* On a phone the plate is too short to hold chips over the art; the strip
-     moves under it instead, still inside the poster's own ground. */
-  @media (max-width: 639px) {
-    .poster:has(.hero-controls) {
-      aspect-ratio: auto;
-      padding-bottom: 0;
-    }
-
-    .hero-controls {
-      position: static;
-      padding: 0.75rem 1rem 1rem;
-    }
   }
 }
 
@@ -1884,5 +1863,27 @@
       opacity: 0;
       transform: translateY(6px);
     }
+  }
+}
+
+@layer components {
+  /* A metric's earlier value: hatched in the secondary ink, 3:1 against the
+     track, so the old length reads as a length and not as a gap. */
+  .metric-before {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--ink-soft) 0 2px,
+      transparent 2px 5px
+    );
+    box-shadow: inset -2px 0 0 var(--ink-soft);
+  }
+}
+
+@layer components {
+  /* Without scripting the 404's strike is never measured and drawn, and the
+     joke is the strike. Fall back to the browser's own line-through in the
+     pen's colour. */
+  html:not(.js) [data-word='wrong'] {
+    text-decoration: line-through 0.06em var(--mark-red);
   }
 }

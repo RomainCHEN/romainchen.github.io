@@ -47,6 +47,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         locale={locale}
         note={<p className="prose-body measure text-base">{ROLE_LINE[locale]}</p>}
       >
+        {/* The work starts here, with the first poster, so its heading does
+            too: the wall's posters sit under it in the outline. It names the
+            region for assistive technology and is not drawn: the posters say
+            what they are. */}
+        <h2 id="work-heading" className="sr-only">
+          {UI.selectedWork[locale]}
+        </h2>
         <Poster project={lead} locale={locale} wipe={false} />
       </HeroScene>
 
@@ -54,10 +61,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           The rest of the wall, two to a row.
          ------------------------------------------------------------------ */}
       <section className="canvas pt-20 sm:pt-28" aria-labelledby="work-heading">
-        <h2 id="work-heading" className="sr-only">
-          {UI.selectedWork[locale]}
-        </h2>
-        <div className="grid gap-x-8 gap-y-20 sm:grid-cols-2 sm:gap-y-24">
+        {/* Two to a row only from lg: on a tablet a pair of 16:9 plates is
+            too small for the artwork to read and too narrow for its line. */}
+        <div data-edge="canvas" className="grid gap-x-8 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
           {rest.map((project, i) => (
             <Reveal key={project.slug} delay={i % 2 === 0 ? 0 : 80}>
               <Poster project={project} locale={locale} />
@@ -84,14 +90,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Reveal as="div" className="mt-8 border-t border-rule pt-8">
               <ul className="reveal-stagger space-y-6">
                 {CURRENTLY[locale].map((item, i) => (
-                  <li key={i} className="flex gap-4">
+                  // The text keeps the column's edge; its rule hangs in the
+                  // gutter to the left, the way a list in a book is set.
+                  <li key={i} className="prose-body measure relative text-base text-pretty">
                     <span
-                      className="mt-[0.85em] h-[1.5px] w-5 shrink-0 bg-mark-red"
+                      className="absolute top-[0.85em] -left-7 hidden h-px w-4 bg-rule-strong lg:block"
                       aria-hidden="true"
                     />
-                    <span className="prose-body measure text-base text-pretty">
-                      {inline(item)}
-                    </span>
+                    {inline(item)}
                   </li>
                 ))}
               </ul>

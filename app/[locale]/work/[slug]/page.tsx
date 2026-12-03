@@ -128,7 +128,7 @@ export default async function CaseStudy({
       <header className="canvas pt-12 sm:pt-16">
         <div className="field">
           <div className="col-wide">
-            <h1 className="font-display text-3xl leading-[1.08] text-ink text-balance sm:text-[3.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ink text-balance sm:text-title">
               {project.title}
             </h1>
             <p className="measure-display mt-4 font-display text-xl font-light leading-snug text-ink-soft text-pretty sm:text-2xl">
@@ -144,7 +144,7 @@ export default async function CaseStudy({
         <div className="field mt-10">
           <div className="col-body">
             {lede && lede.kind === 'lede' ? (
-              <p className="measure font-display text-xl font-light leading-relaxed text-ink text-pretty sm:text-[1.625rem] sm:leading-[1.45]">
+              <p className="measure font-display text-lg font-light leading-relaxed text-ink text-pretty sm:text-xl sm:leading-[1.42]">
                 {inline(lede.body[locale][0])}
               </p>
             ) : null}

@@ -44,7 +44,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
       <header className="canvas pt-16 pb-10 sm:pt-24">
         <div className="field">
           <div className="col-body">
-            <h1 className="font-display text-3xl leading-tight text-ink sm:text-[3.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">
               {SITE.name}
             </h1>
             <p className="mt-2 font-display text-xl text-muted">{SITE.nameZh}</p>
