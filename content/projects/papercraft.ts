@@ -57,6 +57,11 @@ export const papercraft: Project = {
       zh: 'PaperCraft 分三部分。出题部分在教师操作时进行。教师选好考试、题型、话题和语法点，prompt 组装时加入已采纳的规则和近期修改摘要，模型写出一份候选题。程序检查结构、手册规定的数量、词汇、答案分布，以及答案和原文是否一致，另有一个模型在看不到答案的情况下做完形。不通过就把问题说明发回去重写，最多三次。最后由教师修改、通过，或写明理由退回。课堂部分包括题库、组卷导出和班级成绩。蒸馏部分离线定时运行。程序在批改日志里数同一种修改，出现在三份以上初稿里，就由一个模型写成规则，另一个模型投票三次。被否决的规则连同理由一起保留。教师可以采纳、改写或拒绝，只有采纳的规则会进入 prompt。',
     },
   },
+  film: {
+    src: '/work/papercraft/promo-web.mp4',
+    poster: '/work/papercraft/promo-poster.webp',
+    title: { en: 'PaperCraft, a 42-second film', zh: 'PaperCraft 宣传片，42 秒' },
+  },
   links: [
     { label: { en: 'Live system', zh: '在线系统' }, href: 'https://fyp.z-chen.dev/', primary: true },
     {

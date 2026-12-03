@@ -13,21 +13,20 @@ interface SchemaCase {
   reading: L;
 }
 
-function LoadMeter({ load, label }: { load: number; label: string }) {
+/** Cognitive load as a step height, the same ladder the poster draws. */
+function LoadSteps({ load, label }: { load: number; label: string }) {
   return (
-    <span className="flex shrink-0 items-center gap-1" title={`${label}: ${load}/4`}>
-      <span className="sr-only">{`${label} ${load} of 4`}</span>
-      {[1, 2, 3, 4].map((step) => {
-        const filled = step <= load;
-        return (
-          <span
-            key={step}
-            aria-hidden="true"
-            data-tick={filled ? 'filled' : 'empty'}
-            className={`h-2.5 w-1 ${filled ? 'bg-accent' : 'bg-rule-strong'}`}
-          />
-        );
-      })}
+    <span className="flex shrink-0 items-end gap-[3px]" title={`${label}: ${load}/4`}>
+      <span className="sr-only">{`${label} ${load} / 4`}</span>
+      {[1, 2, 3, 4].map((step) => (
+        <span
+          key={step}
+          aria-hidden="true"
+          data-tick={step <= load ? 'filled' : 'empty'}
+          className={`w-1.5 ${step <= load ? 'bg-ink-soft' : 'bg-rule-strong'}`}
+          style={{ height: `${4 + step * 3}px` }}
+        />
+      ))}
     </span>
   );
 }
@@ -37,9 +36,20 @@ function LoadMeter({ load, label }: { load: number; label: string }) {
  *
  * The point of the interaction is comparison: the same slot shows what a human
  * did and what a default rendering produces, so the reader sees the divergence
- * rather than reading a description of it.
+ * rather than reading a description of it. The operations run across the top
+ * in load order, like the pipeline's stages, so the comparison below them keeps
+ * the body column's edge at every width.
  */
-export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Locale }) {
+export function SchemaCases({
+  cases,
+  label,
+  locale,
+}: {
+  cases: SchemaCase[];
+  /** Names the tablist for assistive technology: the section's heading. */
+  label: string;
+  locale: Locale;
+}) {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = cases[index];
@@ -50,6 +60,8 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
     let next: number | null = null;
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
     if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = last;
     if (next === null) return;
     event.preventDefault();
     setIndex(next);
@@ -57,15 +69,12 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
   }
 
   return (
-    // Same 12-column field as the prose, so the operation list sits exactly in
-    // the margin and the comparison sits exactly in the body column.
-    <div className="field mt-8">
+    <div className="mt-8">
       <div
         role="tablist"
-        aria-orientation="vertical"
-        aria-label="Cultural schema operations"
+        aria-label={label}
         onKeyDown={onKeyDown}
-        className="col-span-full flex flex-col border-t border-rule lg:col-span-3 lg:col-start-1"
+        className="no-scrollbar flex overflow-x-auto border-y border-rule"
       >
         {cases.map((item, i) => {
           const selected = i === index;
@@ -82,21 +91,20 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
               aria-controls={`schema-panel-${i}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
-              className={`flex items-center justify-between gap-3 border-b border-rule px-1 py-3.5 text-left transition-colors ${
-                selected ? 'text-ink' : 'text-muted hover:text-ink-soft'
+              className={`tint relative flex min-w-32 flex-1 flex-col items-start gap-2 border-r border-rule px-3 py-3.5 text-left last:border-r-0 ${
+                selected ? 'bg-raise text-ink' : 'text-ink-soft hover:text-ink'
               }`}
             >
-              <span className="flex min-w-0 flex-col gap-1">
-                <span className="text-sm">{item.operation[locale]}</span>
-                <span className="font-mono text-2xs text-muted">{item.source}</span>
-              </span>
-              <LoadMeter load={item.load} label={UI.cognitiveLoad[locale]} />
+              <span
+                aria-hidden="true"
+                className="tab-rule absolute inset-x-0 top-0 h-[2px] bg-mark-red"
+                data-on={selected ? 'true' : 'false'}
+              />
+              <LoadSteps load={item.load} label={UI.cognitiveLoad[locale]} />
+              <span className="text-aux leading-snug">{item.operation[locale]}</span>
             </button>
           );
         })}
-        <p className="mt-3 font-mono text-2xs leading-relaxed text-muted">
-          {UI.cognitiveLoad[locale]} · 1–4
-        </p>
       </div>
 
       <div
@@ -104,33 +112,30 @@ export function SchemaCases({ cases, locale }: { cases: SchemaCase[]; locale: Lo
         id={`schema-panel-${index}`}
         aria-labelledby={`schema-tab-${index}`}
         tabIndex={0}
-        className="col-span-full mt-10 lg:col-span-8 lg:col-start-4 lg:mt-0"
+        className="pt-8"
       >
-        <div className="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-3">
-          <div className="bg-paper p-4">
-            <p className="label">{UI.sourceTitle[locale]}</p>
-            <p className="mt-2 font-display text-xl text-ink">{active.source}</p>
+        <dl className="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-3">
+          <div className="bg-raise p-4">
+            <dt className="text-aux text-muted">{UI.sourceTitle[locale]}</dt>
+            <dd className="mt-2 font-display text-xl text-ink">{active.source}</dd>
           </div>
-          <div className="bg-paper p-4">
-            <p className="label text-accent">{UI.humanTitle[locale]}</p>
-            <p className="mt-2 font-display text-xl text-ink">{active.human}</p>
+          <div className="bg-raise p-4">
+            <dt className="text-aux text-muted">{UI.humanTitle[locale]}</dt>
+            <dd className="mt-2 font-display text-xl text-ink">{active.human}</dd>
           </div>
-          <div className="bg-paper p-4">
-            <p className="label">{UI.machineTitle[locale]}</p>
-            <p className="mt-2 font-display text-xl text-muted">
-              {active.machine}
+          <div className="bg-raise p-4">
+            <dt className="text-aux text-muted">{UI.machineTitle[locale]}</dt>
+            <dd className="mt-2 font-display text-xl text-ink-soft">
               {same ? (
-                <span className="ml-2 inline-block whitespace-nowrap align-middle font-mono text-2xs uppercase tracking-[0.12em] text-muted">
-                  {locale === 'en' ? '= identical' : '= 一致'}
-                </span>
-              ) : null}
-            </p>
+                active.machine
+              ) : (
+                <s className="decoration-mark-red decoration-2">{active.machine}</s>
+              )}
+            </dd>
           </div>
-        </div>
+        </dl>
 
-        <p className="mt-6 max-w-2xl measure-display font-display text-lg leading-relaxed text-ink-soft text-pretty">
-          {active.reading[locale]}
-        </p>
+        <p className="prose-body measure mt-6 text-pretty">{active.reading[locale]}</p>
       </div>
     </div>
   );

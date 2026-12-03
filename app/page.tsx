@@ -24,12 +24,12 @@ export default function LocaleGate() {
         <meta httpEquiv="refresh" content="0; url=/en/" />
       </noscript>
       <main className="canvas flex min-h-dvh flex-col justify-center gap-6 py-24">
-        <p className="label">Zeming (Romain) Chen</p>
-        <nav className="flex gap-8 font-display text-2xl">
-          <Link href="/en/" className="link-draw">
+        <p className="text-aux text-ink-soft">Zeming (Romain) Chen</p>
+        <nav className="flex gap-8 font-display text-2xl font-light">
+          <Link href="/en/" className="link-draw text-ink">
             English
           </Link>
-          <Link href="/zh/" className="link-draw">
+          <Link href="/zh/" lang="zh-Hans" className="link-draw font-han text-ink">
             中文
           </Link>
         </nav>

@@ -25,32 +25,38 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * The CV.
+ *
+ * This page is also the source of the PDF: scripts/build-cv.mjs prints it, and
+ * the print rules in globals.css collapse it to two A4 pages. So two sets of
+ * hooks live side by side here. Screen classes follow the site; `data-print`
+ * and `data-print-label` are read only by the print rules, which restore the
+ * printed CV's small capitals and hide what paper does not need. Change the
+ * structure here and the PDF changes with it.
+ */
 export default async function CvPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
 
   return (
     <>
+      {/* pt-16 is also a print hook: the compaction rules key off it. */}
       <header className="canvas pt-16 pb-10 sm:pt-24">
         <div className="field">
-          <div className="col-margin" data-print="hide">
-            <p className="label">{UI.nav.cv[locale]}</p>
-            {/* On paper this moves into the running footer, where it costs no
-                line of the single page it has to fit on. */}
-            <p className="mt-3 font-mono text-2xs leading-relaxed text-muted">
-              {UI.lastUpdated[locale]} {CV_UPDATED_ON}
-            </p>
-          </div>
           <div className="col-body">
-            <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">
+            <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">
               {SITE.name}
             </h1>
             <p className="mt-2 font-display text-xl text-muted">{SITE.nameZh}</p>
-            <p className="mt-5 measure text-base leading-relaxed text-ink-soft text-pretty">
+            <p className="measure mt-5 text-base leading-relaxed text-ink-soft text-pretty">
               {ROLE_LINE[locale]}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-2xs text-muted">
-              <a href={`mailto:${SITE.email}`} className="link-draw hover:text-ink">
+            <div
+              data-print-muted
+              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-data text-ink-soft"
+            >
+              <a href={`mailto:${SITE.email}`} className="link-draw tint hover:text-ink">
                 {SITE.email}
               </a>
               {/* Printed as the visible URL: a PDF that says only "LinkedIn" is
@@ -64,27 +70,27 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                   /* On paper, keep the two links an admissions reader may
                      actually open. sspai and Instagram are on /about. */
                   data-print={s.label === 'sspai' || s.label === 'Instagram' ? 'hide' : undefined}
-                  className="link-draw hover:text-ink"
+                  className="link-draw tint hover:text-ink"
                 >
                   {s.href.replace('https://', '').replace('www.', '')}
                 </a>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4" data-print="hide">
-              <a
-                href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`}
-                className="press inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2 text-sm text-paper transition-[color,background-color,border-color,transform] hover:border-accent hover:bg-accent"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
+              <a href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`} className="btn-ink press">
                 {UI.downloadCv[locale]}
                 <span aria-hidden="true">↓</span>
               </a>
               <a
                 href={`/resume-zh.pdf?v=${RESUME_UPDATED}`}
-                className="link-draw text-sm text-ink-soft hover:text-ink"
+                className="link-draw tint text-aux text-ink-soft hover:text-ink"
               >
                 {UI.downloadCvZh[locale]}
               </a>
+              <span className="text-aux text-muted">
+                {UI.lastUpdated[locale]} <span className="font-mono text-data tnum">{CV_UPDATED_ON}</span>
+              </span>
             </div>
           </div>
         </div>
@@ -93,35 +99,42 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
       {CV_SECTIONS.map((section, i) => (
         <Reveal as="section" key={section.id} className="canvas field py-8" delay={i * 30}>
           <div className="col-margin mb-3 lg:mb-0">
-            <h2 className="label under-masthead lg:sticky">{section.heading[locale]}</h2>
+            <h2
+              data-print-label
+              className="font-display text-xl leading-tight text-ink under-masthead lg:sticky lg:pt-5"
+            >
+              {section.heading[locale]}
+            </h2>
           </div>
           <div className="col-body border-t border-rule">
             {section.entries.map((entry) => (
               <div key={entry.title.en} className="border-b border-rule py-6">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <h3 className="max-w-2xl measure-display font-display text-lg leading-snug text-ink text-pretty">
+                  <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
                     {entry.title[locale]}
                   </h3>
-                  <p className="whitespace-nowrap font-mono text-2xs uppercase tracking-[0.1em] text-muted">
+                  <p
+                    data-print-label
+                    className="whitespace-nowrap font-mono text-data text-muted tnum"
+                  >
                     {entry.when[locale]}
                   </p>
                 </div>
 
                 {entry.org ? (
-                  <p className="mt-1.5 measure text-sm text-muted text-pretty">
+                  <p data-print-muted className="measure mt-1.5 text-aux text-ink-soft text-pretty">
                     {entry.org[locale]}
                     {entry.place ? ` · ${entry.place[locale]}` : ''}
                   </p>
                 ) : null}
 
+                {/* Set in the interface face, as the printed CV always has
+                    been: a CV is scanned in lists, not read as prose. */}
                 {entry.points[locale].length > 0 ? (
-                  <ul className="mt-3 max-w-2xl measure-display space-y-1.5">
+                  <ul className="measure mt-3 space-y-1.5">
                     {entry.points[locale].map((point, j) => (
-                      <li key={j} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-px w-3 shrink-0 bg-rule-strong"
-                        />
+                      <li key={j} className="flex gap-3 text-base leading-relaxed text-ink-soft">
+                        <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-rule-strong" />
                         <span className="text-pretty">{inline(point)}</span>
                       </li>
                     ))}
@@ -135,14 +148,21 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
 
       <Reveal as="section" className="canvas field py-8">
         <div className="col-margin mb-3 lg:mb-0">
-          <h2 className="label under-masthead lg:sticky">{SKILLS.heading[locale]}</h2>
+          <h2
+            data-print-label
+            className="font-display text-xl leading-tight text-ink under-masthead lg:sticky lg:pt-5"
+          >
+            {SKILLS.heading[locale]}
+          </h2>
         </div>
         <div className="col-body border-t border-rule pt-6">
           <dl data-skills className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {SKILLS.groups.map((group) => (
               <div key={group.label.en}>
-                <dt className="label">{group.label[locale]}</dt>
-                <dd className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                <dt data-print-label className="text-aux text-muted">
+                  {group.label[locale]}
+                </dt>
+                <dd className="mt-2 text-base leading-relaxed text-ink-soft">
                   {group.items[locale].join(' · ')}
                 </dd>
               </div>

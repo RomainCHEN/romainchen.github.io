@@ -4,8 +4,9 @@ import path from 'node:path';
 import { PROJECTS, getProject, projectSlugs } from '@/content/projects';
 import { CV_SECTIONS, RESUME_UPDATED, SKILLS, WRITING_MEDIA } from '@/content/cv';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '@/content/about';
-import { RESEARCH_INTERESTS, SOCIAL, TAGLINE, UI } from '@/content/site';
+import { RESEARCH_INTERESTS, SOCIAL, STATEMENT, TAGLINE, UI, statementText } from '@/content/site';
 import { LOCALES } from '@/content/types';
+import { HAS_POSTER, POSTER_ALT, POSTER_PALETTES } from '@/lib/poster';
 
 const PUBLIC = path.join(process.cwd(), 'public');
 
@@ -54,8 +55,10 @@ describe('bilingual parity', () => {
     ['about.body', ABOUT_BODY],
     ['about.currently', CURRENTLY],
     ['site.tagline', TAGLINE],
+    ['site.statement', STATEMENT],
     ['site.interests', RESEARCH_INTERESTS],
     ['site.ui', UI],
+    ['posters.alt', POSTER_ALT],
   ];
 
   for (const [name, value] of sources) {
@@ -221,6 +224,91 @@ describe('evidence claims', () => {
     for (const project of PROJECTS) {
       const text = JSON.stringify(project);
       expect(text, `${project.slug} appears to report study numbers`).not.toMatch(forbidden);
+    }
+  });
+});
+
+/**
+ * The opening statement is TAGLINE broken into runs so marks can be drawn on
+ * individual words. It must stay the same sentence: edit TAGLINE and this
+ * fails until the runs are brought back in line.
+ */
+describe('opening statement', () => {
+  it('joins back into TAGLINE exactly, in both languages', () => {
+    for (const locale of LOCALES) {
+      expect(statementText(locale)).toBe(TAGLINE[locale]);
+    }
+  });
+
+  it('glosses at most three words, each carrying the other language', () => {
+    for (const locale of LOCALES) {
+      const glossed = STATEMENT[locale].filter((run) => run.gloss);
+      expect(glossed.length).toBeLessThanOrEqual(3);
+      const han = /[一-鿿]/;
+      for (const run of glossed) {
+        expect(han.test(run.gloss!), `${locale}: ${run.text} → ${run.gloss}`).toBe(locale === 'en');
+      }
+    }
+  });
+});
+
+/**
+ * Posters are drawn in code, so they carry their own description and palette.
+ * Every poster needs both, and every palette has to be legible on its own
+ * ground: the poster's text at 4.5:1, its marks at 3:1.
+ */
+describe('posters', () => {
+  const lin = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = (hex: string) => {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  };
+  const ratio = (a: string, b: string) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+
+  it('exist for every project, with a description and a palette', () => {
+    for (const slug of projectSlugs()) {
+      expect(HAS_POSTER.has(slug), slug).toBe(true);
+      expect(POSTER_ALT[slug]?.en.length, slug).toBeGreaterThan(80);
+      expect(POSTER_PALETTES[slug], slug).toBeDefined();
+    }
+  });
+
+  it('keep their own text and marks legible on their own ground', () => {
+    const low: string[] = [];
+    for (const [slug, p] of Object.entries(POSTER_PALETTES)) {
+      for (const [role, floor] of [
+        ['ink', 4.5],
+        ['inkSoft', 4.5],
+        ['accent', 3],
+        ['accentAlt', 3],
+      ] as const) {
+        const colour = p[role];
+        if (!colour) continue;
+        const r = ratio(colour, p.ground);
+        if (r < floor) low.push(`${slug}.${role} ${r.toFixed(2)}:1 < ${floor}`);
+      }
+    }
+    expect(low).toEqual([]);
+  });
+});
+
+describe('films', () => {
+  it('point at files that exist, are web-sized, and carry their captions', () => {
+    for (const project of PROJECTS) {
+      if (!project.film) continue;
+      const { src, poster, tracks } = project.film;
+      for (const file of [src, poster, ...(tracks ?? []).map((t) => t.src)]) {
+        expect(fs.existsSync(path.join(PUBLIC, file)), `${project.slug}: ${file}`).toBe(true);
+      }
+      // The originals are 11 and 13 MB; the site ships the re-encoded cut.
+      const mb = fs.statSync(path.join(PUBLIC, src)).size / 1024 / 1024;
+      expect(mb, `${project.slug}: ${src} is ${mb.toFixed(1)} MB`).toBeLessThan(4.5);
     }
   });
 });

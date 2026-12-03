@@ -12,14 +12,23 @@ interface Stage {
 }
 
 /**
- * The generation pipeline, presented as a tablist.
+ * A pipeline, presented as a tablist.
  *
  * A static diagram would need every stage's rationale on screen at once, which
  * is unreadable; a hover tooltip would be unusable on touch and invisible to
  * keyboards. A tablist with arrow-key navigation is the boring correct answer,
- * and it lets the stage rail double as a progress-style graphic.
+ * and the active stage is marked by a red pen rule drawn across its top.
  */
-export function Pipeline({ stages, locale }: { stages: Stage[]; locale: Locale }) {
+export function Pipeline({
+  stages,
+  label,
+  locale,
+}: {
+  stages: Stage[];
+  /** Names the tablist for assistive technology: the section's heading. */
+  label: string;
+  locale: Locale;
+}) {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = stages[index];
@@ -41,7 +50,7 @@ export function Pipeline({ stages, locale }: { stages: Stage[]; locale: Locale }
     <div className="mt-8">
       <div
         role="tablist"
-        aria-label="Generation pipeline stages"
+        aria-label={label}
         onKeyDown={onKeyDown}
         className="no-scrollbar flex overflow-x-auto border-y border-rule"
       >
@@ -60,30 +69,17 @@ export function Pipeline({ stages, locale }: { stages: Stage[]; locale: Locale }
               aria-controls={`stage-panel-${stage.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
-              className={`group relative flex min-w-24 flex-1 flex-col items-start gap-1.5 border-r border-rule px-3 py-3.5 text-left last:border-r-0 transition-colors ${
-                selected ? 'bg-paper-sunk' : 'hover:bg-paper-sunk/60'
+              className={`tint relative flex min-w-28 flex-1 flex-col items-start gap-1 border-r border-rule px-3 py-3.5 text-left last:border-r-0 ${
+                selected ? 'bg-raise text-ink' : 'text-ink-soft hover:text-ink'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-px transition-colors ${
-                  selected ? 'bg-accent' : 'bg-transparent'
-                }`}
+                className="tab-rule absolute inset-x-0 top-0 h-[2px] bg-mark-red"
+                data-on={selected ? 'true' : 'false'}
               />
-              <span
-                className={`font-mono text-2xs tracking-[0.1em] transition-colors ${
-                  selected ? 'text-accent' : 'text-muted'
-                }`}
-              >
-                {stage.id}
-              </span>
-              <span
-                className={`text-xs leading-snug transition-colors ${
-                  selected ? 'text-ink' : 'text-ink-soft'
-                }`}
-              >
-                {stage.title[locale]}
-              </span>
+              <span className="font-mono text-data text-muted tnum">{stage.id}</span>
+              <span className="text-aux leading-snug">{stage.title[locale]}</span>
             </button>
           );
         })}
@@ -94,19 +90,15 @@ export function Pipeline({ stages, locale }: { stages: Stage[]; locale: Locale }
         id={`stage-panel-${active.id}`}
         aria-labelledby={`stage-tab-${active.id}`}
         tabIndex={0}
-        className="grid gap-x-10 gap-y-6 pt-8 xl:grid-cols-2"
+        className="space-y-6 pt-8"
       >
         <div>
-          <p className="label">{UI.what[locale]}</p>
-          <p className="mt-2.5 measure font-display text-lg leading-relaxed text-ink text-pretty">
-            {active.what[locale]}
-          </p>
+          <h3 className="text-aux text-muted">{UI.what[locale]}</h3>
+          <p className="prose-body measure mt-2 text-ink text-pretty">{active.what[locale]}</p>
         </div>
         <div>
-          <p className="label">{UI.why[locale]}</p>
-          <p className="mt-2.5 measure font-display text-lg leading-relaxed text-ink-soft text-pretty">
-            {active.why[locale]}
-          </p>
+          <h3 className="text-aux text-muted">{UI.why[locale]}</h3>
+          <p className="prose-body measure mt-2 text-pretty">{active.why[locale]}</p>
         </div>
       </div>
     </div>

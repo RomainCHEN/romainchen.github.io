@@ -4,34 +4,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Semantic colour layer.
+   The annotated edition.
 
-   Palette intent: printed matter, not software. A warm paper white, a warm
-   near-black ink, one earth-red signal colour for links and marks, one slate
-   blue reserved exclusively for data and diagrams. Nothing saturated, no
-   gradients, no glow.
+   The shell is ink and paper in black, white and grey. Three colours exist and
+   are spent only on annotation marks: the red pen a teacher corrects with, the
+   green of a linking arc, the ochre of a breath bar. Nothing else on the site
+   is allowed to be coloured, which is what makes a mark read as a mark.
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
   /* Two rows on phones, one row from sm up. Everything that sticks below the
      masthead offsets from this so the two never disagree. */
   --masthead-h: 5.5rem;
-  --paper: #fbfaf7;
-  --paper-raised: #ffffff;
-  --paper-sunk: #f4f1ea;
-  --ink: #1b1a17;
-  --ink-soft: #423f39;
-  /* 5.47:1 on paper, 5.06:1 on the sunk background, clears AA for the 11px
-     mono labels, which is the smallest type on the site. */
-  --muted: #6b665c;
-  --rule: #e3dfd6;
-  --rule-strong: #cfc9bc;
-  --accent: #a6412b;
-  --accent-ink: #8d3624;
-  --accent-wash: #f6ebe6;
-  --slate: #34576b;
-  --slate-wash: #e8eef1;
-  --selection: #f0dfd8;
+
+  --ground: #f4efe6;
+  --raise: #fbf8f2;
+  --ink: #17150f;
+  --ink-soft: #4a453c;
+  /* 5.11:1 on ground, 5.52:1 on raise. */
+  --muted: #6b6458;
+  --rule: #ddd5c7;
+  --rule-strong: #c6bba6;
+
+  /* Marks. Darkened from the source swatches until the gloss type on them
+     clears 4.5:1 against both papers: red 5.06/5.47, green 5.13/5.55,
+     ochre 4.88/5.27. */
+  --mark-red: #b63a25;
+  --mark-green: #2b705b;
+  --mark-ochre: #8c5f10;
+
+  /* Print and the focus ring read the red pen as the one signal colour. */
+  --accent: var(--mark-red);
+  --selection: #e8d9cd;
 }
 
 @media (min-width: 640px) {
@@ -42,72 +46,76 @@
 
 .dark {
   color-scheme: dark;
-  --paper: #12120f;
-  --paper-raised: #1a1a16;
-  --paper-sunk: #0d0d0b;
-  --ink: #efece4;
-  --ink-soft: #c9c4b8;
-  --muted: #8c877b;
-  --rule: #2a2925;
-  --rule-strong: #3d3b34;
-  --accent: #e08663;
-  --accent-ink: #eda183;
-  --accent-wash: #2a1d18;
-  --slate: #8fb3c7;
-  --slate-wash: #1a242a;
-  --selection: #3a2a23;
+  --ground: #11100d;
+  --raise: #1a1814;
+  --ink: #efe8db;
+  --ink-soft: #b9b1a3;
+  --muted: #8a8377;
+  --rule: #2c2923;
+  --rule-strong: #403c33;
+
+  --mark-red: #e2553c;
+  --mark-green: #5fae96;
+  --mark-ochre: #d6a14a;
+
+  --selection: #35261f;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-raised: var(--paper-raised);
-  --color-paper-sunk: var(--paper-sunk);
+  --color-ground: var(--ground);
+  --color-raise: var(--raise);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
+  --color-mark-red: var(--mark-red);
+  --color-mark-green: var(--mark-green);
+  --color-mark-ochre: var(--mark-ochre);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-wash: var(--accent-wash);
-  --color-slate: var(--slate);
-  --color-slate-wash: var(--slate-wash);
 
   --font-display: var(--font-newsreader), 'Iowan Old Style', 'Palatino Linotype', Palatino,
-    'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', serif;
+    'Songti SC', 'Source Han Serif SC', serif;
+  --font-han: var(--font-noto-serif-sc), 'Songti SC', 'Source Han Serif SC', serif;
+  /* Latin from the display face, Han from the Han face, in one stack: the
+     display face has no Han glyphs, so each character finds its own face. */
+  --font-display-han: var(--font-newsreader), var(--font-noto-serif-sc), 'Songti SC',
+    'Source Han Serif SC', serif;
   --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* A modular-ish scale, hand-tuned rather than ratio-generated. */
-  /* 12px is the floor. The labels used to sit at 11px, which on a phone is
-     below what anyone reads comfortably, mono or not. */
-  --text-2xs: 0.75rem;
-  --text-2xs--line-height: 1.5;
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.6;
-  --text-base: 1rem;
-  --text-base--line-height: 1.72;
-  --text-lg: 1.1875rem;
-  --text-lg--line-height: 1.68;
-  --text-xl: 1.375rem;
-  --text-xl--line-height: 1.5;
-  --text-2xl: 1.6875rem;
-  --text-2xl--line-height: 1.35;
-  --text-3xl: 2.125rem;
-  --text-3xl--line-height: 1.22;
-  --text-4xl: 2.75rem;
-  --text-4xl--line-height: 1.12;
-  --text-5xl: 3.5rem;
-  --text-5xl--line-height: 1.06;
-  --text-6xl: 4.5rem;
-  --text-6xl--line-height: 1.0;
+  /* Six sizes, and the display clamp. Contrast comes from the jump between
+     them rather than from weight, so the scale is short on purpose and the
+     layout audit holds it to nine distinct rendered sizes a page. */
+  --text-aux: 0.9375rem;
+  --text-aux--line-height: 1.5;
+  --text-data: 0.875rem;
+  --text-data--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.7;
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.62;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.6875rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2.125rem;
+  --text-2xl--line-height: 1.16;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 1.1;
+  /* Page titles, from sm up. The statement on the home page has its own
+     clamp; this is the size every other page opens with. */
+  --text-title: 3.5rem;
+  --text-title--line-height: 1.08;
 
-  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  /* A slight overshoot-free spring for things the pointer moves. */
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  /* One family of curves for the whole site. `flow` is the default: a nib on
+     paper, flooding out fast and settling slowly, with no overshoot, and it
+     moves every large surface. `spring` is its sibling for small objects
+     only, a stamp or a lifted plate that arrives with a few percent of
+     overshoot and stops. */
+  --ease-flow: cubic-bezier(0.17, 0.84, 0.28, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.12);
 }
 
 /* ---------------------------------------------------------------------------
@@ -123,26 +131,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* Anchor links land below the sticky masthead. */
     scroll-padding-top: calc(var(--masthead-h) + 1.5rem);
-    accent-color: var(--accent);
-    scrollbar-color: var(--rule-strong) var(--paper);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      interpolate-size: allow-keywords;
-    }
-
-    @view-transition {
-      navigation: auto;
-    }
-
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-      animation-duration: 140ms;
-      animation-timing-function: var(--ease-out-soft);
-    }
+    accent-color: var(--mark-red);
+    scrollbar-color: var(--rule-strong) var(--ground);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -152,7 +143,7 @@
   }
 
   body {
-    background-color: var(--paper);
+    background-color: var(--ground);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -170,24 +161,34 @@
     color: var(--ink);
   }
 
+  /* Display type is light and wide-set; the serif carries the whole site. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.014em;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 40;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  /* Keep focus rings visible and on-brand, never removed. */
+  /* Chinese headings: Latin in the display serif, Han in the Han face. The
+     stack does the split, because a project title on a Chinese page is often
+     English and must set exactly as it does on the English page. Weight is
+     the display's light; the Han face only has 600, which the browser picks
+     for the Han glyphs, so the contrast comes from size. */
+  :lang(zh) :is(h1, h2, h3, h4) {
+    font-family: var(--font-display-han);
+    letter-spacing: 0;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--mark-red);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
-  /* Tabular figures everywhere numbers are compared. */
   .tnum,
   table {
     font-variant-numeric: tabular-nums;
@@ -201,12 +202,12 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Components
+   Layout
    --------------------------------------------------------------------------- */
 @layer components {
   /* The page canvas. An asymmetric 12-column field: body text sits in
-     columns 4–11, leaving a real margin for notes, years and figures, the
-     way a printed monograph is set. */
+     columns 4–11, leaving a real margin for the contents list, the way a
+     printed monograph is set. */
   .canvas {
     width: 100%;
     max-width: 84rem;
@@ -238,16 +239,13 @@
     }
   }
 
-  /* Body column: full width on small screens, columns 4–11 on large. */
   .col-body {
     grid-column: 1 / -1;
   }
 
   /* Margin column: columns 1–3 on large screens. Below that there is no
-     margin, so its content (section names, notes, a page's label) runs in the
-     flow above the body instead of disappearing. Anything that only makes
-     sense beside the text, such as the index's hover plate, opts out with
-     `hidden lg:block`. */
+     margin, so its content runs in the flow above the body instead of
+     disappearing. */
   .col-margin {
     grid-column: 1 / -1;
     margin-bottom: 1rem;
@@ -257,9 +255,9 @@
     display: none;
   }
 
-  /* A wide plate: keeps the body column's left edge and runs out to the right
-     edge of the canvas, for a diagram that needs more width than prose without
-     breaking the page's single left margin. */
+  /* Keeps the body column's left edge and runs out to the right edge of the
+     canvas, for a plate that needs more width than prose without breaking the
+     page's single left margin. */
   .col-wide {
     grid-column: 1 / -1;
   }
@@ -280,75 +278,20 @@
     }
   }
 
-  /* An eyebrow label: small, mono, letterspaced, quietly authoritative. */
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* Chinese has no case, and letter-spacing pulls Han characters apart until
-     a label reads as four separate words. Set it in the interface face. */
-  :lang(zh) .label {
-    font-family: var(--font-sans);
-    letter-spacing: 0.04em;
-  }
-
-  /* Hairline rule with a tick at the left, the "measurement" motif that
-     recurs across the site. */
-  .rule-tick {
-    position: relative;
-    border-top: 1px solid var(--rule);
-  }
-
-  .rule-tick::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 2.5rem;
-    height: 2px;
-    background-color: var(--accent);
-  }
-
-  /* Mono labels and dates are letterspaced for Latin capitals. Spacing pulls
-     Han characters and digit groups apart, so Chinese pages set them close. */
-  :lang(zh) .font-mono[class*='tracking-'] {
-    letter-spacing: 0.02em;
-  }
-
-  /* Highlighted keywords: strong gets an accent underline wash;
-     em uses standard editorial italics (journal titles, work titles, and
-     rhetorical emphasis) in body ink across light, dark, and print. */
-  section strong,
-  main strong {
-    font-weight: 600;
-    background: linear-gradient(to top, var(--accent-wash) 38%, transparent 38%);
-    padding-inline: 1px;
-    border-radius: 1px;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  section em,
-  main em {
-    font-style: italic;
-    color: inherit;
-  }
-
-  /* Prose. Latin is set in the display serif: this is a site for reading.
-     Chinese running text is set in the interface sans (PingFang and its
-     peers): a screen Songti depends on which serif the reader's system
-     happens to have, and at paragraph length it reads worse than a good
-     Hei. Headings keep the serif, as Chinese print usually does. */
+  /* ------------------------------------------------------------------------
+     Prose
+     ------------------------------------------------------------------------ */
+  /* Latin is set in the display serif: this is a site for reading. Chinese
+     running text is set in the interface sans, because a screen Songti
+     depends on which serif the reader's system happens to have and at
+     paragraph length reads worse than a good Hei. Headings keep the serif,
+     as Chinese print usually does. */
   .prose-body {
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    line-height: 1.72;
+    font-variation-settings: 'opsz' 19;
+    font-size: var(--text-body);
+    line-height: 1.68;
     color: var(--ink-soft);
-    max-width: 40rem;
   }
 
   :lang(zh) .prose-body {
@@ -358,43 +301,48 @@
   }
 
   .prose-body > * + * {
-    margin-top: 1.15em;
+    margin-top: 1.1em;
   }
 
   .prose-body h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     color: var(--ink);
-    margin-top: 2.4em;
-    margin-bottom: 0.6em;
+    margin-top: 2.2em;
+    margin-bottom: 0.55em;
   }
 
   .prose-body h3 {
-    font-size: var(--text-xl);
+    font-size: var(--text-lg);
     color: var(--ink);
-    margin-top: 1.9em;
-    margin-bottom: 0.4em;
+    margin-top: 1.8em;
+    margin-bottom: 0.35em;
   }
 
   .prose-body strong {
+    font-weight: 600;
     color: var(--ink);
+  }
+
+  .prose-body em {
+    font-style: italic;
   }
 
   .prose-body a {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--mark-red);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    transition: color 160ms var(--ease-out-soft);
+    transition: color 160ms var(--ease-flow);
   }
 
   .prose-body a:hover {
-    color: var(--accent-ink);
+    color: var(--mark-red);
   }
 
   .prose-body ul,
   .prose-body ol {
-    padding-left: 1.35em;
+    padding-left: 1.3em;
   }
 
   .prose-body ul {
@@ -405,12 +353,13 @@
     position: relative;
   }
 
+  /* A pen tick rather than a bullet. */
   .prose-body ul > li::before {
     content: '';
     position: absolute;
     left: -1.1em;
     top: 0.72em;
-    width: 0.4em;
+    width: 0.42em;
     height: 1px;
     background-color: var(--rule-strong);
   }
@@ -420,11 +369,11 @@
   }
 
   .prose-body li + li {
-    margin-top: 0.4em;
+    margin-top: 0.38em;
   }
 
   .prose-body blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--mark-red);
     padding-left: 1.1em;
     font-style: italic;
     color: var(--ink);
@@ -433,18 +382,263 @@
   .prose-body code {
     font-family: var(--font-mono);
     font-size: 0.86em;
-    background-color: var(--paper-sunk);
+    background-color: color-mix(in oklab, var(--rule) 55%, transparent);
     padding: 0.12em 0.34em;
     border-radius: 2px;
   }
 
-  .prose-body hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin-block: 2.4em;
+  /* Keywords carry a red-pen wash rather than a highlighter block. */
+  main strong {
+    font-weight: 600;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--mark-red) 20%, transparent) 34%,
+      transparent 34%
+    );
+    padding-inline: 1px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  /* Underline-on-hover link, drawn from the left. Used in lists and nav. */
+  main em {
+    font-style: italic;
+    color: inherit;
+  }
+
+  /* ------------------------------------------------------------------------
+     Annotation marks
+
+     A mark is a line. It never carries a caption, a label or a legend: the
+     whole point of the system is that the graphic says it. Marks are drawn
+     against the real bounding box of the word they belong to, measured in the
+     browser after the fonts load, so nothing here sets a position by hand.
+     ------------------------------------------------------------------------ */
+  .mark-layer {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .mark-layer path,
+  .mark-layer line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* A mark whose word is showing its other reading steps aside: the line was
+     drawn against the word, and the word is no longer what is on the line. */
+  .mark {
+    transition: opacity 180ms var(--ease-flow);
+  }
+
+  .mark[data-away='true'] {
+    opacity: 0;
+  }
+
+  /* Until its length has been read back from the browser a stroke cannot be
+     drawn, so it waits invisible rather than flashing in complete. */
+  .js .mark-pending {
+    opacity: 0;
+  }
+
+  /* Timed marks: drawn by stroke-dashoffset once armed. The dash array is set
+     per stroke in the component because it has to equal the stroke's length. */
+  .mark-draw {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .mark-draw {
+      stroke-dashoffset: var(--draw-length, 0);
+      transition: stroke-dashoffset var(--draw-ms, 520ms) var(--ease-flow);
+      transition-delay: var(--draw-delay, 0ms);
+    }
+
+    .js .mark-draw[data-drawn='true'] {
+      stroke-dashoffset: 0;
+    }
+
+    /* Scrubbed marks: drawn by the scene's scroll progress, so a reader
+       scrolling back up undraws them. `--scene-p` is written by the scene on
+       its own element; anywhere it is missing it falls back to 1 and the mark
+       is complete. The stroke's share of the progress is clamped to 0–1 here,
+       so the component only declares where in the scene it belongs. */
+    .js .mark-scrub {
+      --local: clamp(0, calc((var(--scene-p, 1) - var(--from, 0)) / var(--span, 1)), 1);
+      stroke-dashoffset: calc(var(--draw-length, 0) * (1 - var(--local)));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Interlinear gloss
+
+     Real <ruby>, so the browser positions the gloss over its own word and the
+     two stay together through any wrap.
+     ------------------------------------------------------------------------ */
+  .gloss {
+    ruby-position: over;
+    ruby-align: center;
+  }
+
+  .gloss > rt {
+    font-family: var(--font-han);
+    font-weight: 600;
+    /* Floor of 12px at the smallest display size, and it never crowds the
+       line above because each display line reserves room for it. */
+    font-size: max(0.75rem, 0.2em);
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    color: var(--mark-red);
+  }
+
+  /* English gloss over Chinese: Latin needs no letterspacing and sets in the
+     interface face, where a small size still resolves. */
+  :lang(zh) .gloss > rt {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     The translation swap
+
+     Two slots, four pieces of type. The base slot is the word's place in the
+     line; the gloss slot sits above it, where ruby puts an annotation. At rest
+     the word is in the base slot and its gloss above; swapped, the gloss holds
+     the base slot at display size and the word takes the gloss slot, in red.
+
+     The resting pair is a real <ruby> and owns the layout. The swapped pair is
+     absolutely placed over the same two slots. Every piece only fades and
+     slides by a fraction of an em, with the one flow curve: the departing
+     reading drops away downward, the arriving one comes down into place, so
+     the eye reads one exchange rather than two cross-fades. Nothing changes
+     size, so the line never reflows.
+     ------------------------------------------------------------------------ */
+  .gloss-swap {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    border-radius: 2px;
+    /* How much the risen gloss is scaled to stay within the word's width. */
+    --fit: 1;
+  }
+
+  .gloss-base,
+  .gloss-over {
+    display: inline-block;
+    transition:
+      transform 380ms var(--ease-flow),
+      opacity 240ms var(--ease-flow);
+  }
+
+  /* The swapped pair, over the resting one. */
+  .gloss-base-turn,
+  .gloss-over-turn {
+    position: absolute;
+    left: 50%;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* The base slot: bottom-aligned with the resting word's line box, so the
+     baselines of the two readings coincide. */
+  .gloss-base-turn {
+    bottom: 0;
+    transform-origin: center bottom;
+    transform: translate(-50%, -0.3em) scale(var(--fit));
+    font-family: var(--font-han);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+
+  :lang(zh) .gloss-base-turn {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  /* The gloss slot: the same size, face and height ruby gives the resting
+     gloss, so the arriving word lands exactly where the gloss stood. The
+     swap's own box starts at the top of the ruby annotation, so the slot is
+     its top edge. */
+  .gloss-over-turn {
+    top: 0;
+    transform: translate(-50%, -0.2em);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: normal;
+    font-size: max(0.75rem, 0.2em);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    color: var(--mark-red);
+  }
+
+  :lang(zh) .gloss-over-turn {
+    font-family: var(--font-han);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  /* Swapped: the resting reading drops away, the other comes down into place. */
+  .gloss-swap[data-swapped='true'] .gloss-base-rest,
+  .gloss-swap[data-swapped='true'] .gloss-over-rest {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+
+  .gloss-swap[data-swapped='true'] .gloss-base-turn {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(var(--fit));
+  }
+
+  .gloss-swap[data-swapped='true'] .gloss-over-turn {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .gloss-swap:focus-visible {
+    outline-offset: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gloss-base,
+    .gloss-over {
+      transition: none;
+    }
+
+    .gloss-swap[data-swapped='true'] .gloss-base-rest,
+    .gloss-swap[data-swapped='true'] .gloss-over-rest {
+      transform: none;
+    }
+
+    .gloss-base-turn,
+    .gloss-swap[data-swapped='true'] .gloss-base-turn {
+      transform: translate(-50%, 0) scale(var(--fit));
+    }
+
+    .gloss-over-turn,
+    .gloss-swap[data-swapped='true'] .gloss-over-turn {
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @media print {
+    .gloss-base-turn,
+    .gloss-over-turn {
+      display: none;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Links and buttons
+     ------------------------------------------------------------------------ */
+  /* A red pen line drawn under a link from the left. */
   .link-draw {
     position: relative;
     display: inline-block;
@@ -454,13 +648,13 @@
     content: '';
     position: absolute;
     left: 0;
-    bottom: -0.12em;
+    bottom: -0.14em;
     width: 100%;
-    height: 1px;
-    background-color: currentColor;
+    height: 1.5px;
+    background-color: var(--mark-red);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 280ms var(--ease-out-soft);
+    transition: transform 300ms var(--ease-flow);
   }
 
   .link-draw:hover::after,
@@ -468,293 +662,245 @@
     transform: scaleX(1);
   }
 
+  .press {
+    transition: transform 160ms var(--ease-spring);
+  }
+
+  .press:active {
+    transform: scale(0.97);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .link-draw::after {
       transition: none;
     }
-  }
 
-  /* Press feedback for anything clickable that is not running text: a 1px
-     settle, the way a printed button would give under a finger. */
-  .press {
-    transition: transform 160ms var(--ease-out-quint);
-  }
-
-  .press:active {
-    transform: translateY(1px);
-  }
-
-  /* The index preview in the home margin. Each image is a plate: the incoming
-     one settles from a slightly larger scale while it fades in, so a change of
-     hover reads as one picture replacing another rather than a cross-fade. */
-  .plate {
-    opacity: 0;
-    transform: scale(1.04);
-    transition:
-      opacity 420ms var(--ease-out-soft),
-      transform 900ms var(--ease-out-quint);
-  }
-
-  .plate[data-on='true'] {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
     .press,
-    .press:active,
-    .plate {
-      transition: opacity 200ms linear;
+    .press:active {
+      transition: none;
       transform: none;
     }
+  }
+
+  /* The one solid button shape on the site: ink, not a mark colour. */
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    background-color: var(--ink);
+    color: var(--ground);
+    padding: 0.55rem 1.1rem;
+    font-size: var(--text-aux);
+    /* Colour on a small control is the one place a paint-only property is
+       allowed to transition; a hard switch reads as a glitch. The border is
+       transparent so only the background has to change. */
+    transition:
+      background-color 160ms var(--ease-flow),
+      color 160ms var(--ease-flow),
+      transform 160ms var(--ease-spring);
+  }
+
+  .btn-ink:hover {
+    background-color: var(--mark-red);
+    color: var(--raise);
+  }
+
+  /* The same allowance for links and text controls: colour and background,
+     160ms, nothing else. Used instead of Tailwind's transition-colors, which
+     also animates border, fill, stroke and decoration colours. */
+  .tint {
+    transition:
+      color 160ms var(--ease-flow),
+      background-color 160ms var(--ease-flow);
+  }
+
+  /* A quiet outlined control, for actions that sit beside text rather than
+     lead a page: copy the address, run the checks, play the film. */
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: var(--text-aux);
+    color: var(--ink);
+    background-color: transparent;
+    cursor: pointer;
+    transition:
+      color 160ms var(--ease-flow),
+      background-color 160ms var(--ease-flow),
+      transform 160ms var(--ease-spring);
+  }
+
+  .btn-line:hover {
+    background-color: color-mix(in oklab, var(--ink) 7%, transparent);
+  }
+
+  .btn-line[aria-pressed='true'] {
+    background-color: var(--ink);
+    color: var(--ground);
+  }
+
+  /* Two labels in one box: the grid stacks them in the same cell, so the
+     button is as wide as the longer one and never resizes when it swaps. */
+  .copy-email {
+    display: inline-grid;
+  }
+
+  .copy-email-label,
+  .copy-email-done {
+    grid-area: 1 / 1;
+    transition: opacity 160ms var(--ease-flow);
+  }
+
+  .copy-email-done {
+    opacity: 0;
+    color: var(--mark-red);
+  }
+
+  .copy-email[data-copied='true'] .copy-email-label {
+    opacity: 0;
+  }
+
+  .copy-email[data-copied='true'] .copy-email-done {
+    opacity: 1;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Print
+   Project posters
 
-   The /cv page doubles as the source of the PDF: one set of content, one
-   typographic system, no second document to keep in sync. Chrome prints this
-   with scripts/build-cv.mjs.
+   Each poster is a plate hung on the wall with its own palette, declared as
+   --poster-* on the frame and used only inside it. The shell's ink-and-paper
+   tokens are untouched, so a poster can be as coloured as its project is
+   without leaking into the page.
    --------------------------------------------------------------------------- */
-@media print {
-  :root {
-    color-scheme: light;
-    --paper: #ffffff;
-    --paper-raised: #ffffff;
-    --paper-sunk: #ffffff;
-    --ink: #000000;
-    --ink-soft: #1a1a1a;
-    --muted: #4a4a4a;
-    --rule: #c8c8c8;
-    --rule-strong: #9a9a9a;
-    --accent: #8d3624;
-  }
-
-  header[class*='sticky'],
-  footer,
-  [data-print='hide'] {
-    display: none !important;
-  }
-
-  body {
-    font-size: 9.5pt;
-  }
-
-  .canvas {
-    max-width: none;
-    padding-inline: 0;
-  }
-
-  /* Collapse the 12-column field: a printed page has no margin column. */
-  .field {
+@layer components {
+  .poster {
+    position: relative;
     display: block;
+    overflow: hidden;
+    background-color: var(--poster-ground);
+    color: var(--poster-ink);
+    isolation: isolate;
   }
 
-  .col-margin {
+  /* A hairline frame inset over the art, so a poster with a pale ground and
+     one with a dark ground read as mounted the same way. */
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--poster-ink) 18%, transparent);
+  }
+
+  .poster-art {
     display: block;
-    margin-bottom: 0.25rem;
+    width: 100%;
+    height: auto;
   }
 
-  .col-margin .sticky,
-  .under-masthead {
-    position: static !important;
+  /* The poster's own type: name and one line, nothing else. */
+  .poster-name {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 32;
+    letter-spacing: -0.018em;
+    color: var(--poster-ink);
   }
 
-  /* Each section heading already carries a rule beneath it. The body's own top
-     border then lands 7pt below it and reads as a smudged double line. */
-  .col-body {
-    border-top: 0 !important;
+  /* Project names are English on both pages; the split stack keeps them in
+     the display face and catches any Han in the Han face. */
+  :lang(zh) .poster-name {
+    font-family: var(--font-display-han);
+    letter-spacing: -0.018em;
   }
 
-  /* Sections must be allowed to break. Forbidding it pushes a whole section
-     to the next page and leaves a hand-sized hole at the foot of this one,
-     which is how a one-page CV silently became two. Individual entries are
-     protected instead, so a heading never strands from its bullets. */
-  section {
-    padding-block: 0.08rem !important;
+  /* Reveal: the plate is uncovered from the bottom up and its art settles from
+     1.06, so it reads as a sheet being laid down rather than fading in. The
+     wipe is a clip-path, which composites, and the plate starts covered only
+     where the boot script has marked the page as scripted. */
+  .poster-wipe {
+    clip-path: inset(0 0 0 0);
   }
 
-  section [class*='border-b'] {
-    break-inside: auto;
+  @media (prefers-reduced-motion: no-preference) {
+    .js .poster-wipe {
+      transition: clip-path 760ms var(--ease-flow);
+    }
+
+    .js .poster-wipe[data-shown='false'] {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .js .poster-wipe .poster-figure {
+      transform: none;
+      transition: transform 900ms var(--ease-flow);
+    }
+
+    .js .poster-wipe[data-shown='false'] .poster-figure {
+      transform: scale(1.06);
+    }
   }
 
-  /* Keep a heading with the entry it introduces. */
-  h1,
-  h3 {
-    break-after: avoid;
+  /* Pointing at a poster replays its artwork's action; the plate itself only
+     lifts 3px on a small overshoot. It never scales, so the grid around it does
+     not move and the art is never resampled soft. */
+  .poster-lift {
+    transition: transform 320ms var(--ease-spring);
   }
 
-  .reveal,
-  .reveal-stagger > * {
-    opacity: 1 !important;
-    transform: none !important;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .poster-link:hover .poster-lift,
+    .poster-link:focus-visible .poster-lift {
+      transform: translateY(-3px);
+    }
   }
 
-  a {
-    text-decoration: none;
-    color: inherit;
+  .poster-link:focus-visible {
+    outline: none;
   }
 
-  /* Academic print convention: emphasised journal and work titles print in
-     standard italic body ink rather than the screen's upright accent tint. */
-  section em,
-  main em {
-    font-style: italic;
-    color: inherit;
-  }
-
-  /* Compaction. An undergraduate CV that runs past two pages is not a CV, so
-     the screen scale is collapsed to print scale here rather than maintaining a
-     separate document. */
-  header {
-    padding-block: 0 !important;
-  }
-
-  h1 {
-    font-size: 15pt !important;
-    line-height: 1.05 !important;
-  }
-
-  h2 {
-    font-size: 7.8pt !important;
-    font-family: var(--font-sans);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 2.5pt !important;
-    padding-bottom: 1pt;
-    border-bottom: 0.5pt solid var(--rule);
-  }
-
-  h3 {
-    font-size: 8.8pt !important;
-    line-height: 1.16 !important;
-  }
-
-  p,
-  li,
-  dt,
-  dd,
-  cite,
-  figcaption {
-    font-size: 8pt !important;
-    line-height: 1.16 !important;
-  }
-
-  .label,
-  .font-mono,
-  [class*='text-2xs'] {
-    font-size: 6.8pt !important;
-    letter-spacing: 0.06em;
-  }
-
-  /* Collapse the generous screen rhythm. */
-  [class*='py-6'],
-  [class*='py-8'],
-  [class*='py-10'],
-  [class*='py-14'],
-  [class*='pt-6'],
-  [class*='pt-16'],
-  [class*='pt-24'] {
-    padding-block: 0.6pt !important;
-  }
-
-  /* Give divided CV entries breathing room so the rule does not touch the
-     ascenders of the next heading while still fitting comfortably on one A4. */
-  section [class*='border-b'] {
-    padding-bottom: 1.2pt !important;
-  }
-
-  section [class*='border-b'] + [class*='border-b'] {
-    padding-top: 2pt !important;
-  }
-
-  [class*='mt-1'],
-  [class*='mt-2'],
-  [class*='mt-3'],
-  [class*='mt-4'],
-  [class*='mt-5'],
-  [class*='mt-6'],
-  [class*='mt-7'],
-  [class*='mt-8'],
-  [class*='mt-10'] {
-    margin-top: 1.2pt !important;
-  }
-
-  [class*='space-y'] > * + * {
-    margin-top: 0.6pt !important;
-  }
-
-  ul {
-    margin-top: 1pt !important;
-  }
-
-  /* The measure classes exist to stop a screen reader's eye travelling too far
-     on a wide viewport. On A4 at 8.4pt the column is already narrow, so keeping
-     a 46ch cap here just wraps every bullet twice and spends the page on white
-     space. Released for print only. */
-  .max-w-2xl,
-  .max-w-xl,
-  .measure,
-  .measure-tight,
-  .measure-display {
-    max-width: none !important;
-  }
-
-  /* Section label sits inline above its entries rather than in a margin. */
-  .col-margin h2 {
-    margin-top: 3.5pt !important;
-  }
-
-  /* Skills: on screen a two-column grid, on paper one row per group. The grid
-     spent two rows and a column of white space on twelve words. */
-  [data-skills] {
-    display: block !important;
-  }
-
-  [data-skills] > div {
-    display: flex;
-    align-items: baseline;
-    gap: 8pt;
-    margin-top: 0.5pt !important;
-  }
-
-  [data-skills] dt {
-    flex: 0 0 82pt;
-  }
-
-  [data-skills] dd {
-    margin-top: 0 !important;
+  .poster-link:focus-visible .poster {
+    outline: 2px solid var(--mark-red);
+    outline-offset: 4px;
   }
 }
 
 @layer utilities {
-  /* Line length, measured in characters rather than pixels.
-     A fixed pixel width holds a different number of characters at every font
-     size, which is how the small print ended up running to 98 characters a line
-     inside a container sized for 19px prose. `ch` scales with the type, and it
-     works for CJK too, where a Han character is about two ch wide. */
+  /* Line length in characters, not pixels: a fixed pixel width holds a
+     different number of characters at every font size. Calibrated against the
+     rendered result, since one ch is the width of a zero and this face sets
+     narrower than its average character. */
   .measure {
-    /* Calibrated against the rendered result, not the theory: one ch is the
-       width of a zero, which in this face is narrower than the average
-       character, so 68ch was holding 87 characters. 58ch lands near 74. */
     max-width: 58ch;
   }
 
   .measure-tight {
-    max-width: 48ch;
-  }
-
-  /* Display sizes carry fewer characters per pixel, so they can run wider
-     without the line becoming hard to track. */
-  .measure-display {
     max-width: 46ch;
   }
 
-  /* Anything sticky in the margin column hangs from the masthead. The offset
-     is harmless on an element that is not sticky, so a heading that sticks
-     only from lg up can carry it unconditionally. */
+  .measure-display {
+    max-width: 34ch;
+  }
+
+  :lang(zh) .measure {
+    max-width: 36ch;
+  }
+
+  :lang(zh) .measure-tight {
+    max-width: 30ch;
+  }
+
+  :lang(zh) .measure-display {
+    max-width: 22ch;
+  }
+
   .under-masthead {
     top: calc(var(--masthead-h) + 3rem);
   }
@@ -771,30 +917,22 @@
     text-wrap: pretty;
   }
 
-  /* Chinese wraps more often per heading and has no ascenders to spare, so
-     the snug and tight leadings built for Latin titles crowd it. */
   :lang(zh) .leading-snug {
     line-height: 1.5;
   }
 
   :lang(zh) .leading-tight {
-    line-height: 1.38;
+    line-height: 1.4;
   }
 
-  /* Small Chinese text is harder to read than small Latin text at the same
-     size: 14px Han is close to the floor. Chinese pages set it at 15px. */
-  :lang(zh) .text-sm {
-    font-size: 0.9375rem;
-  }
-
-  /* Entrance animation, driven by IntersectionObserver in <Reveal>.
-     Deliberately small: 10px and 0.6s. Anything larger reads as a template. */
+  /* Section entrance: an 8px settle, once. Deliberately small; the marks and
+     the posters carry the motion on this site. */
   .reveal {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
     transition:
-      opacity 620ms var(--ease-out-soft),
-      transform 620ms var(--ease-out-soft);
+      opacity 560ms var(--ease-flow),
+      transform 560ms var(--ease-flow);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -803,14 +941,12 @@
     transform: none;
   }
 
-  /* A list that enters item by item. The parent is revealed as usual; each
-     direct child then follows 70ms after the one before. */
   .reveal-stagger > * {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
     transition:
-      opacity 560ms var(--ease-out-soft),
-      transform 560ms var(--ease-out-soft);
+      opacity 520ms var(--ease-flow),
+      transform 520ms var(--ease-flow);
   }
 
   .reveal[data-shown='true'] .reveal-stagger > *,
@@ -855,26 +991,899 @@
     scrollbar-width: none;
   }
 
-  @keyframes reading-progress {
+  /* Soften bright light-paper screenshots in dark mode so they do not glare
+     against the dark ground. Posters draw their own palette and opt out. */
+  .dark main figure img:not(.poster-art),
+  .dark main video {
+    filter: brightness(0.92) contrast(1.02);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Print
+
+   The /cv page is the source of the PDF: one set of content, one typographic
+   system, no second document to keep in sync. Chrome prints this with
+   scripts/build-cv.mjs, and the output has to stay two A4 pages.
+   --------------------------------------------------------------------------- */
+@media print {
+  :root {
+    color-scheme: light;
+    --ground: #ffffff;
+    --raise: #ffffff;
+    --ink: #000000;
+    --ink-soft: #1a1a1a;
+    --muted: #4a4a4a;
+    --rule: #c8c8c8;
+    --rule-strong: #9a9a9a;
+    --mark-red: #8d3624;
+    --accent: #8d3624;
+  }
+
+  header[class*='sticky'],
+  footer,
+  video,
+  svg.mark-layer,
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  /* Paper is a still frame. A colour transition caught mid-flight would
+     print the midpoint between the screen colour and the print colour. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  body {
+    font-size: 9.5pt;
+  }
+
+  .canvas {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  /* Collapse the 12-column field: a printed page has no margin column. */
+  .field {
+    display: block;
+  }
+
+  .col-margin {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .col-margin .sticky,
+  .under-masthead {
+    position: static !important;
+  }
+
+  /* Each section heading already carries a rule beneath it. The body's own top
+     border then lands 7pt below it and reads as a smudged double line. */
+  .col-body {
+    border-top: 0 !important;
+  }
+
+  /* Sections must be allowed to break. Forbidding it pushes a whole section
+     to the next page and leaves a hand-sized hole at the foot of this one.
+     Individual entries are protected instead, so a heading never strands
+     from its bullets. */
+  section {
+    padding-block: 0.08rem !important;
+  }
+
+  section [class*='border-b'] {
+    break-inside: auto;
+  }
+
+  h1,
+  h3 {
+    break-after: avoid;
+  }
+
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  main em {
+    font-style: italic;
+    color: inherit;
+  }
+
+  main strong {
+    background: none;
+  }
+
+  /* Compaction. An undergraduate CV that runs past two pages is not a CV, so
+     the screen scale is collapsed to print scale here rather than maintaining
+     a separate document. */
+  header {
+    padding-block: 0 !important;
+  }
+
+  h1 {
+    font-size: 15pt !important;
+    line-height: 1.05 !important;
+  }
+
+  h2 {
+    font-size: 7.8pt !important;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5 !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 2.5pt !important;
+    padding-bottom: 1pt;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  h3 {
+    font-size: 8.8pt !important;
+    line-height: 1.16 !important;
+  }
+
+  p,
+  li,
+  dt,
+  dd,
+  cite,
+  figcaption {
+    font-size: 8pt !important;
+    line-height: 1.16 !important;
+  }
+
+  /* Dates, contact lines and the small capitals of the section and skills
+     labels. Screen type sets these as ordinary text; on paper they keep the
+     printed CV's mono and capitals, so the PDF does not change. */
+  .font-mono,
+  [data-print-label] {
+    font-size: 6.8pt !important;
+    letter-spacing: 0.06em;
+  }
+
+  [data-print-label] {
+    text-transform: uppercase;
+  }
+
+  /* Section headings keep the sans their h2 rule gives them; every other
+     printed label is set in mono, as the printed CV's dates and skills are. */
+  [data-print-label]:not(h2) {
+    font-family: var(--font-mono);
+  }
+
+  /* Display type is light and tightly set on screen. On paper at 9pt, 300 is
+     too thin to read and the tight tracking clots, so titles print at the
+     weight and spacing the printed CV has always used. */
+  h1,
+  h3 {
+    font-weight: 400 !important;
+    letter-spacing: -0.014em !important;
+    /* Optical size follows the printed size again, as it always has on
+       paper, rather than the display cut the screen pins. */
+    font-variation-settings: normal !important;
+  }
+
+  /* Secondary lines, the organisation under an entry and the contact row,
+     print in the muted ink. */
+  [data-print-muted],
+  [data-print-muted] a {
+    color: var(--muted) !important;
+  }
+
+  /* Collapse the generous screen rhythm. */
+  [class*='py-6'],
+  [class*='py-8'],
+  [class*='py-10'],
+  [class*='py-14'],
+  [class*='pt-6'],
+  [class*='pt-16'],
+  [class*='pt-24'] {
+    padding-block: 0.6pt !important;
+  }
+
+  section [class*='border-b'] {
+    padding-bottom: 1.2pt !important;
+  }
+
+  section [class*='border-b'] + [class*='border-b'] {
+    padding-top: 2pt !important;
+  }
+
+  [class*='mt-1'],
+  [class*='mt-2'],
+  [class*='mt-3'],
+  [class*='mt-4'],
+  [class*='mt-5'],
+  [class*='mt-6'],
+  [class*='mt-7'],
+  [class*='mt-8'],
+  [class*='mt-10'] {
+    margin-top: 1.2pt !important;
+  }
+
+  [class*='space-y'] > * + * {
+    margin-top: 0.6pt !important;
+  }
+
+  ul {
+    margin-top: 1pt !important;
+  }
+
+  /* The measure classes stop a reader's eye travelling too far on a wide
+     viewport. On A4 at 8pt the column is already narrow, so keeping a cap here
+     wraps every bullet twice and spends the page on white space. */
+  .measure,
+  .measure-tight,
+  .measure-display,
+  [class*='max-w-'] {
+    max-width: none !important;
+  }
+
+  .col-margin h2 {
+    margin-top: 3.5pt !important;
+  }
+
+  /* Skills: on screen a two-column grid, on paper one row per group. */
+  [data-skills] {
+    display: block !important;
+  }
+
+  [data-skills] > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+    margin-top: 0.5pt !important;
+  }
+
+  [data-skills] dt {
+    flex: 0 0 82pt;
+  }
+
+  [data-skills] dd {
+    margin-top: 0 !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The opening statement
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Display size scales with the viewport but keeps a rem base, so browser
+     text zoom at 200% scales cleanly instead of overflowing. The lower bound
+     is what fits three lines of the English sentence at 390px. */
+  .statement-type {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-variation-settings: 'opsz' 72;
+    font-size: clamp(1.85rem, 5.3vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .statement-type-zh {
+    font-family: var(--font-han);
+    font-weight: 600;
+    font-size: clamp(2rem, 5.6vw, 5.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+  }
+
+  .statement-type em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* One block per display line, so a line can be clipped on its own and the
+     gloss above a word has room rather than crowding the line above. */
+  .statement-line {
+    display: block;
+    /* Room for the interlinear gloss over the first word of a line. */
+    padding-top: 0.26em;
+  }
+
+  .statement-line-inner {
+    display: block;
+  }
+
+  /* The gap a breath bar is drawn in. Sized in em so it holds the mark at
+     every display size, and it replaces the space it was opened out of. */
+  .statement-breath {
+    display: inline-block;
+    width: 0.4em;
+    /* Cap height: the bars are drawn against this box, from near its top to
+       the baseline it sits on. */
+    height: 0.66em;
+    vertical-align: baseline;
+  }
+
+  /* A full-width comma already carries half an em of space after it, so the
+     breath gap in Chinese only needs to be wide enough for the bars. */
+  .statement-type-zh .statement-breath {
+    width: 0.22em;
+    margin-inline-start: -0.24em;
+  }
+
+  /* Entrance: each line rises out from under a mask, 60ms apart, done inside
+     600ms. A CSS animation rather than a script, so it starts on the first
+     paint and never waits for hydration; and it starts with most of each line
+     already showing, so the page's largest text is on screen in the first
+     frame. Only clip-path and transform move. Without `.js` it never runs. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .statement-line {
+      animation: statement-mask 460ms var(--ease-flow) both;
+      animation-delay: calc(var(--line, 0) * 60ms);
+    }
+
+    .js .statement-line-inner {
+      animation: statement-rise 460ms var(--ease-flow) both;
+      animation-delay: calc(var(--line, 0) * 60ms);
+    }
+  }
+
+  @keyframes statement-mask {
     from {
-      transform: scaleX(0);
+      clip-path: inset(0 0 36% 0);
     }
     to {
-      transform: scaleX(1);
+      clip-path: inset(-30% -10% -30% -10%);
     }
   }
 
-  @supports (animation-timeline: scroll()) {
-    .reading-progress-bar {
-      animation: reading-progress linear both;
-      animation-timeline: scroll(root block);
+  @keyframes statement-rise {
+    from {
+      transform: translateY(0.24em);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Poster artwork
+
+   Every moving part of a poster has two states: its "before" and the finished
+   composition. Elements are grouped under a `data-on` flag, and one custom
+   property, `--b`, says whether a group is held in its before state (1) or
+   finished (0). Each part then writes its properties as a function of `--b`,
+   using only opacity, transform and stroke-dashoffset.
+
+   Where `--b` is never set, it is 0 and the poster is finished. That is the
+   state with scripting off, in print, and under reduced motion on the home
+   page, where a poster is a still composition and never plays. The interactive
+   case-study heroes (`data-stepped='true'`) hold groups back at every motion
+   setting, because there a reader asked to see a step, and only the
+   transitions are dropped for reduced motion.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .poster-figure [data-on='false'] {
+    --b: 1;
+  }
+
+  /* A replay has to start from the beginning, so a played poster snaps back
+     to its before state and then runs forward with its own delays, and so
+     does a hero whose control plays a sequence. A stepped hero otherwise
+     transitions both ways, because a layer turned off should leave the way it
+     came. */
+  .js .poster-figure[data-stepped='false'] [data-on='false'],
+  .js .poster-figure[data-stepped='false'] [data-on='false'] *,
+  .js .poster-figure[data-choreo='true'] [data-on='false'],
+  .js .poster-figure[data-choreo='true'] [data-on='false'] * {
+    transition: none !important;
+  }
+}
+
+.js .poster-figure[data-stepped='true'] [data-on='false'] {
+  --b: 1;
+}
+
+/* PaperCraft --------------------------------------------------------------- */
+.pc-stamp {
+  opacity: calc(1 - var(--b, 0));
+  transform: translateX(calc(var(--b, 0) * 14px));
+}
+
+.pc-circle,
+.pc-strike {
+  stroke-dasharray: 2400 2600;
+  stroke-dashoffset: calc(var(--b, 0) * 2410);
+}
+
+.pc-key-old {
+  opacity: calc(0.42 + 0.58 * var(--b, 0));
+}
+
+.pc-key-new {
+  opacity: calc(1 - var(--b, 0));
+  transform: translateY(calc(var(--b, 0) * -18px));
+}
+
+/* Spokely ------------------------------------------------------------------ */
+.sp-rule {
+  transform-box: view-box;
+  transform-origin: 170px 602px;
+  transform: scaleX(calc(1 - var(--b, 0)));
+}
+
+.sp-word {
+  fill: var(--poster-ink);
+  font-weight: 400;
+}
+
+/* A weak form is smaller and lighter, scaled about its own left edge so its
+   neighbours stay where they are. The fill switches rather than animates. */
+.sp-word[data-role='weak'] {
+  transform-box: view-box;
+  transform: scale(calc(0.86 + 0.14 * var(--b, 0)));
+  fill: var(--poster-ink-soft);
+}
+
+/* Held before, behind the same gate as `--b`, so with no script the sentence
+   is always shown fully annotated. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .poster-figure .sp-word[data-role='weak'][data-on='false'] {
+    fill: var(--poster-ink);
+  }
+
+  .js .poster-figure .sp-word[data-role='nucleus'][data-on='false'] {
+    font-weight: 400;
+  }
+}
+
+.js .poster-figure[data-stepped='true'] .sp-word[data-role='weak'][data-on='false'] {
+  fill: var(--poster-ink);
+}
+
+.js .poster-figure[data-stepped='true'] .sp-word[data-role='nucleus'][data-on='false'] {
+  font-weight: 400;
+}
+
+/* The nucleus takes weight 660. Weight is not animated: a heavier glyph is a
+   different glyph, and interpolating it reflows the line. */
+.sp-word[data-role='nucleus'] {
+  font-weight: 660;
+}
+
+.sp-contour,
+.sp-link {
+  stroke-dasharray: 900 1000;
+  stroke-dashoffset: calc(var(--b, 0) * 910);
+}
+
+/* Grounded Transcreation ---------------------------------------------------- */
+.gt-dot {
+  opacity: calc(1 - 0.86 * var(--b, 0));
+}
+
+.gt-strike {
+  stroke-dasharray: 900 1000;
+  stroke-dashoffset: calc(var(--b, 0) * 910);
+}
+
+.gt-settle {
+  opacity: calc(1 - var(--b, 0));
+  transform: translateY(calc(var(--b, 0) * 16px));
+}
+
+/* Transcreation ------------------------------------------------------------- */
+.tc-step {
+  opacity: calc((1 - var(--b, 0)) * var(--dim, 1));
+  transform: translateY(calc(var(--b, 0) * 28px + var(--lift, 0px)));
+}
+
+.tc-step[data-chosen='true'] {
+  --lift: -14px;
+}
+
+.tc-step[data-quiet='true'] {
+  --dim: 0.5;
+}
+
+.tc-strike {
+  stroke-dasharray: 700 800;
+}
+
+/* IELTS Coach --------------------------------------------------------------- */
+.ic-cell {
+  opacity: calc(1 - var(--b, 0));
+}
+
+/* The moves, where motion is welcome ---------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-stamp {
+    transition:
+      opacity 200ms var(--ease-spring),
+      transform 340ms var(--ease-spring);
+    transition-delay: calc(var(--i) * 130ms);
+  }
+
+  .pc-circle {
+    transition: stroke-dashoffset 640ms var(--ease-flow) 760ms;
+  }
+
+  .pc-strike {
+    transition: stroke-dashoffset 520ms var(--ease-flow) 1180ms;
+  }
+
+  .pc-key-old {
+    transition: opacity 300ms var(--ease-flow) 1380ms;
+  }
+
+  .pc-key-new {
+    transition:
+      opacity 260ms var(--ease-spring) 1420ms,
+      transform 400ms var(--ease-spring) 1420ms;
+  }
+
+  .sp-rule {
+    transition: transform 460ms var(--ease-flow);
+  }
+
+  .sp-word[data-role='weak'] {
+    transition: transform 420ms var(--ease-flow) 380ms;
+  }
+
+  .sp-contour {
+    transition: stroke-dashoffset 460ms var(--ease-flow) 820ms;
+  }
+
+  .sp-link {
+    transition: stroke-dashoffset 420ms var(--ease-flow) 1080ms;
+  }
+
+  .gt-dot {
+    transition: opacity 280ms var(--ease-flow);
+    transition-delay: calc(var(--i) * 24ms);
+  }
+
+  .gt-strike {
+    transition: stroke-dashoffset 560ms var(--ease-flow) 620ms;
+  }
+
+  .gt-settle {
+    transition:
+      opacity 300ms var(--ease-spring) 1060ms,
+      transform 440ms var(--ease-spring) 1060ms;
+  }
+
+  .tc-step {
+    transition:
+      opacity 260ms var(--ease-flow),
+      transform 500ms var(--ease-flow);
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  .tc-literal {
+    animation: tc-fade 220ms var(--ease-flow) both;
+  }
+
+  .tc-strike {
+    animation: tc-draw 420ms var(--ease-flow) 180ms both;
+  }
+
+  .ic-cell {
+    transition: opacity 220ms var(--ease-flow);
+    transition-delay: calc(var(--i) * 8ms);
+  }
+
+  /* A hero answers the reader at once: the choreography's delays are for a
+     poster playing to itself. The grid keeps a short sweep, which is what
+     "filling the map" looks like, and a hero whose one control runs a
+     sequence keeps the sequence. */
+  .poster-figure[data-stepped='true']:not([data-choreo='true']) * {
+    transition-delay: 0ms !important;
+  }
+
+  .poster-figure[data-stepped='true'] .ic-cell {
+    transition-delay: calc(var(--i) * 4ms) !important;
+  }
+
+  /* Switching titles remounts the title group, so its strike and its settle
+     run as keyframes from the moment it mounts. */
+  .poster-figure[data-stepped='true'] .gt-strike {
+    animation: gt-draw 520ms var(--ease-flow) 160ms both;
+  }
+
+  .poster-figure[data-stepped='true'] .gt-settle {
+    animation: gt-settle 420ms var(--ease-spring) 420ms both;
+  }
+}
+
+@keyframes gt-draw {
+  from {
+    stroke-dashoffset: 910;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gt-settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes tc-draw {
+  from {
+    stroke-dashoffset: 710;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tc-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Masthead
+
+   Steps aside while the reader reads down and returns as soon as they scroll
+   up, reach the top or tab into it. Only transform moves; the bar keeps its
+   place in the flow, so nothing under it shifts when it goes.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .masthead {
+    transition: transform 280ms var(--ease-flow);
+  }
+
+  .masthead[data-tucked='true'] {
+    transform: translateY(calc(-100% - 1px));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .masthead {
+      transition: none;
+    }
+  }
+}
+
+/* A tab's red rule draws across from the left when it is chosen. */
+@layer components {
+  .tab-rule {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 260ms var(--ease-flow);
+  }
+
+  .tab-rule[data-on='true'] {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tab-rule {
+      transition: none;
+    }
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Folded sections
+
+   Native <details>. The height transition is the one exception to the
+   transform-and-opacity rule, agreed for this case: `interpolate-size` lets
+   `height: auto` animate where Chromium supports it, and anywhere else the
+   section simply opens. Print always shows the contents.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .fold-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fold-summary:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .fold-chevron {
+    transition: transform 260ms var(--ease-flow);
+  }
+
+  .fold[open] .fold-chevron {
+    transform: rotate(180deg);
+  }
+
+  .fold-summary:hover h2 {
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fold {
+      interpolate-size: allow-keywords;
+    }
+
+    .fold::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 380ms var(--ease-flow),
+        content-visibility 380ms allow-discrete;
+    }
+
+    .fold[open]::details-content {
+      height: auto;
     }
   }
 
-  /* Soften bright light-paper screenshots and diagrams in dark mode so they
-     do not glare against the dark paper canvas. */
-  .dark main figure img,
-  .dark main [class*='bg-paper-sunk'] > img {
-    filter: brightness(0.92) contrast(1.02);
+  @media (prefers-reduced-motion: reduce) {
+    .fold-chevron {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .fold::details-content {
+      content-visibility: visible;
+      height: auto;
+    }
+
+    .fold-chevron {
+      display: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Case-study hero controls
+
+   Chips in a strip under the artwork, in the poster's own palette so they read
+   as part of the object, and at least 40px tall for a thumb.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--poster-ink) 32%, transparent);
+    background-color: var(--poster-ground);
+    color: var(--poster-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-aux);
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      color 160ms var(--ease-flow),
+      background-color 160ms var(--ease-flow),
+      transform 160ms var(--ease-spring);
+  }
+
+  .hero-chip:hover {
+    background-color: color-mix(in oklab, var(--poster-ink) 10%, var(--poster-ground));
+  }
+
+  .hero-chip[aria-pressed='true'] {
+    background-color: var(--poster-ink);
+    color: var(--poster-ground);
+  }
+
+  .hero-chip:focus-visible {
+    outline: 2px solid var(--poster-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The contents rule slides to the current section: one element, transform
+     only. Its height switches with the entry, which is the size of a word. */
+  .contents-rule {
+    transition:
+      transform 320ms var(--ease-flow),
+      opacity 200ms var(--ease-flow);
+  }
+
+  /* The narrow-screen contents bar rises in once the reader is in the body. */
+  .contents-bar {
+    transition:
+      transform 280ms var(--ease-flow),
+      opacity 200ms var(--ease-flow);
+  }
+
+  .contents-bar[data-on='false'] {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .film-play {
+    transition: transform 200ms var(--ease-spring);
+  }
+
+  .group:hover .film-play {
+    transform: scale(1.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contents-rule,
+    .contents-bar,
+    .film-play {
+      transition: none;
+    }
+
+    .group:hover .film-play {
+      transform: none;
+    }
+  }
+
+  @media print {
+    .contents-bar {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* The portrait's two pen corners. Each path declares pathLength 100, so the
+     dash is the whole stroke whatever size the portrait is drawn at, followed
+     by a longer gap so a fully offset stroke leaves nothing behind. */
+  .portrait-corner {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100 140;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .portrait-corner {
+      stroke-dashoffset: 106;
+      transition: stroke-dashoffset 520ms var(--ease-flow);
+    }
+
+    .js .portrait-corner[data-drawn='true'] {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer components {
+  /* The 404 correction is written in after the strike, as a hand would. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .nf-fix {
+      animation: nf-write 380ms var(--ease-flow) 720ms both;
+    }
+  }
+
+  @keyframes nf-write {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer components {
+  /* A metric's earlier value: hatched in the secondary ink, 3:1 against the
+     track, so the old length reads as a length and not as a gap. */
+  .metric-before {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--ink-soft) 0 2px,
+      transparent 2px 5px
+    );
+    box-shadow: inset -2px 0 0 var(--ink-soft);
+  }
+}
+
+@layer components {
+  /* Without scripting the 404's strike is never measured and drawn, and the
+     joke is the strike. Fall back to the browser's own line-through in the
+     pen's colour. */
+  html:not(.js) [data-word='wrong'] {
+    text-decoration: line-through 0.06em var(--mark-red);
   }
 }
