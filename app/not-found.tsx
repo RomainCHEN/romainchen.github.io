@@ -1,22 +1,48 @@
 import Link from 'next/link';
+import { NotFoundMark } from '@/components/NotFoundMark';
 import { UI, path } from '@/content/site';
 
 /**
  * A static export produces a single 404 document, so this page cannot know the
  * visitor's locale. It shows both languages rather than guessing.
+ *
+ * The one joke the site allows itself: the title is set as a learner's draft
+ * and corrected on the page in red pen, struck through and rewritten above, the
+ * way every other mark on this site is drawn. The English is the page's one
+ * heading; the Chinese is its counterpart, in its own language, as a paragraph.
  */
 export default function NotFound() {
+  const d = UI.notFoundDraft;
   return (
-    <div className="canvas flex min-h-dvh flex-col justify-center py-24">
-      <p className="label">404</p>
-      <h1 className="mt-4 font-display text-4xl text-ink sm:text-5xl">
-        {UI.notFoundTitle.en}
-        <span className="mt-1 block text-muted">{UI.notFoundTitle.zh}</span>
-      </h1>
-      <p className="mt-6 max-w-xl font-display text-lg text-ink-soft">{UI.notFoundBody.en}</p>
-      <p className="mt-2 max-w-xl font-display text-lg text-muted">{UI.notFoundBody.zh}</p>
+    <main id="main" className="canvas flex min-h-dvh flex-col justify-center py-24">
+      <NotFoundMark
+        title={UI.notFoundTitle.en}
+        lead={d.lead.en}
+        draft={d.draft.en}
+        fix={d.fix.en}
+        lang="en"
+        className="text-5xl sm:text-7xl"
+      />
+      <div className="mt-8">
+        <NotFoundMark
+          as="p"
+          title={UI.notFoundTitle.zh}
+          lead={d.lead.zh}
+          draft={d.draft.zh}
+          fix={d.fix.zh}
+          lang="zh-Hans"
+          className="text-3xl text-ink-soft sm:text-4xl"
+        />
+      </div>
 
-      <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-2xs uppercase tracking-[0.14em]">
+      <div className="mt-10 max-w-xl space-y-2">
+        <p className="prose-body text-base">{UI.notFoundBody.en}</p>
+        <p className="text-base leading-relaxed text-ink-soft" lang="zh-Hans">
+          {UI.notFoundBody.zh}
+        </p>
+      </div>
+
+      <nav aria-label="Site" className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-aux">
         <Link href={path('en')} className="link-draw text-ink">
           Home
         </Link>
@@ -26,10 +52,10 @@ export default function NotFound() {
         <Link href={path('en', 'about')} className="link-draw text-ink">
           About
         </Link>
-        <Link href={path('zh')} className="link-draw text-muted">
+        <Link href={path('zh')} className="link-draw text-ink-soft" lang="zh-Hans">
           中文
         </Link>
-      </div>
-    </div>
+      </nav>
+    </main>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Newsreader, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Newsreader, Instrument_Sans, IBM_Plex_Mono, Noto_Serif_SC } from 'next/font/google';
 import { SITE, TAGLINE } from '@/content/site';
 import './globals.css';
 
@@ -23,6 +23,24 @@ const plexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
   display: 'swap',
   variable: '--font-plex-mono',
+});
+
+/**
+ * The Han display face, for Chinese headings and the interlinear gloss.
+ *
+ * One weight. Google serves the family in about a hundred unicode-range
+ * slices, so a page downloads only the slices its own characters fall in, but
+ * every weight doubles that, and a second weight cost the English home page
+ * half a megabyte for three dozen characters.
+ *
+ * Not preloaded: the only slice next/font can preload is the Latin one, and
+ * this face never sets Latin, so a preload would fetch a file no glyph uses.
+ */
+const notoSerifSC = Noto_Serif_SC({
+  weight: '600',
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-serif-sc',
 });
 
 export const metadata: Metadata = {
@@ -65,41 +83,55 @@ export const metadata: Metadata = {
  * Explicit user choice wins over the OS preference; absent a choice we follow
  * the OS and keep following it if it changes mid-session.
  *
+ * It also marks the document as scripted. Everything that starts hidden and is
+ * then animated in keys off `.js`, so with scripting off the page renders in
+ * its final state rather than blank: a poster is uncovered, a mark is drawn,
+ * the statement is up. The class is set here rather than in an effect because
+ * an effect runs after first paint, which is exactly the frame that matters.
+ *
  * It also sets the document language. The root layout sits above the [locale]
  * segment and never learns which locale it is rendering, so the server markup
  * carries `lang` only on the locale wrapper; the path settles it for <html>.
  */
-const themeScript = `(function(){try{
+const bootScript = `(function(){try{
+var e=document.documentElement;
+e.classList.add('js');
 var s=localStorage.getItem('theme');
 var d=window.matchMedia('(prefers-color-scheme: dark)');
 var on=s==='dark'||(!s&&d.matches);
-document.documentElement.classList.toggle('dark',on);
-document.documentElement.style.colorScheme=on?'dark':'light';
-document.documentElement.lang=location.pathname.indexOf('/zh/')===0?'zh-Hans':'en';
-if(!s&&d.addEventListener)d.addEventListener('change',function(e){
-document.documentElement.classList.toggle('dark',e.matches);
-document.documentElement.style.colorScheme=e.matches?'dark':'light';});
-}catch(e){}})();`;
+e.classList.toggle('dark',on);
+e.style.colorScheme=on?'dark':'light';
+e.lang=location.pathname.indexOf('/zh/')===0?'zh-Hans':'en';
+if(!s&&d.addEventListener)d.addEventListener('change',function(ev){
+e.classList.toggle('dark',ev.matches);
+e.style.colorScheme=ev.matches?'dark':'light';});
+}catch(err){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The font variables live on <html> because globals.css resolves
-    // --font-display, --font-sans and --font-mono at :root. Declared on <body>
-    // they arrive one level too late, every stack built from them is invalid,
-    // and the page silently falls back to the system font.
+    // --font-display, --font-han, --font-sans and --font-mono at :root.
+    // Declared on <body> they arrive one level too late, every stack built
+    // from them is invalid, and the page falls back to the system font.
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${instrumentSans.variable} ${plexMono.variable}`}
+      className={`${newsreader.variable} ${instrumentSans.variable} ${plexMono.variable} ${notoSerifSC.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light dark" />
         <meta name="text-scale" content="scale" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Without JavaScript the IntersectionObserver never runs, so make sure
-            every revealed element is simply visible. */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {/* Belt and braces for the no-JavaScript case: the boot script never
+            ran, so `.js` is absent and the CSS already shows the final state.
+            This also covers anything driven by an observer rather than a
+            class, which would otherwise stay at its start value. */}
         <noscript>
-          <style>{'.reveal,.reveal-stagger>*{opacity:1 !important;transform:none !important}'}</style>
+          <style>
+            {'.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}' +
+              '.mark-draw{stroke-dashoffset:0!important}' +
+              '[data-poster-anim]{opacity:1!important;transform:none!important}'}
+          </style>
         </noscript>
         {SITE.analytics.plausibleDomain ? (
           <script

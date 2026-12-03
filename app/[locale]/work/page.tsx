@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import { Poster } from '@/components/Poster';
 import { Reveal } from '@/components/Reveal';
 import { PROJECTS } from '@/content/projects';
 import { SITE, UI, path } from '@/content/site';
 import { asLocale, localeParams } from '@/lib/locale';
-import type { L } from '@/content/types';
+import type { Evidence, L, Locale, Project } from '@/content/types';
 
 export function generateStaticParams() {
   return localeParams();
@@ -35,112 +35,117 @@ export async function generateMetadata({
   };
 }
 
+/** Evidence states, from most established to least. */
+const ORDER: Evidence[] = ['shipped', 'piloted', 'collecting', 'instrumented', 'designed', 'planned'];
+
+/**
+ * The furthest a project's evidence goes, read off its own evidence ledger.
+ * A project without a ledger has made no claim to label, and the index says
+ * nothing rather than inventing one.
+ */
+function furthest(project: Project): Evidence | null {
+  const ledger = project.sections.find((s) => s.kind === 'evidence');
+  if (!ledger || ledger.kind !== 'evidence') return null;
+  const states = new Set(ledger.items.map((item) => item.state));
+  return ORDER.find((state) => states.has(state)) ?? null;
+}
+
+/** The first year in the project's period, as written. */
+function year(project: Project): string {
+  return project.period.en.match(/\d{4}/)?.[0] ?? '';
+}
+
+/**
+ * The index: year, project and how far its evidence goes, set as a table so
+ * a reader can scan the whole body of work in one glance and see what has been
+ * shipped, what has been piloted and what is still a design.
+ */
+function Index({ locale }: { locale: Locale }) {
+  return (
+    <div tabIndex={0} role="region" aria-label={UI.index[locale]} className="overflow-x-auto">
+      <table className="w-full min-w-[34rem] border-collapse text-left">
+        <caption className="sr-only">{UI.index[locale]}</caption>
+        <thead>
+          <tr className="text-aux text-muted">
+            <th scope="col" className="w-20 border-b border-rule-strong py-2.5 pr-6 font-normal">
+              {UI.period[locale]}
+            </th>
+            <th scope="col" className="border-b border-rule-strong py-2.5 pr-6 font-normal">
+              {UI.nav.work[locale]}
+            </th>
+            <th scope="col" className="border-b border-rule-strong py-2.5 font-normal">
+              {UI.evidence[locale]}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {PROJECTS.map((project) => {
+            const state = furthest(project);
+            return (
+              <tr key={project.slug} className="align-baseline">
+                <td className="border-b border-rule py-4 pr-6 font-mono text-data text-muted tnum">
+                  {year(project)}
+                </td>
+                <td className="border-b border-rule py-4 pr-6">
+                  <Link
+                    href={path(locale, 'work', project.slug)}
+                    className="link-draw font-display text-lg text-ink"
+                  >
+                    {project.title}
+                  </Link>
+                </td>
+                <td className="border-b border-rule py-4 text-aux text-ink-soft">
+                  {state ? UI.evidenceStates[state][locale] : ''}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
+  const [lead, ...rest] = PROJECTS;
 
   return (
     <>
-      <header className="canvas pt-16 pb-14 sm:pt-24">
+      <header className="canvas pt-14 pb-14 sm:pt-20">
         <div className="field">
           <div className="col-body">
-            <h1 className="label mb-4">
+            <h1 className="font-display text-3xl leading-tight text-ink sm:text-[3.5rem]">
               {UI.nav.work[locale]}
               <span className="sr-only">: {SITE.name}</span>
             </h1>
-            {INTRO[locale].map((paragraph, i) => (
-              <p
-                key={i}
-                className={`max-w-2xl measure-display font-display text-pretty ${
-                  i === 0
-                    ? 'text-2xl leading-snug text-ink sm:text-3xl'
-                    : 'mt-6 text-lg leading-relaxed text-ink-soft'
-                }`}
-              >
-                {paragraph}
-              </p>
-            ))}
+            <div className="prose-body measure mt-8">
+              {INTRO[locale].map((paragraph, i) => (
+                <p key={i} className={i === 0 ? 'text-lg text-ink sm:text-xl' : undefined}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </header>
 
-      <div className="canvas">
-        {PROJECTS.map((project, i) => (
-          <Reveal
-            as="article"
-            key={project.slug}
-            delay={i * 60}
-            className="field border-t border-rule py-14 first:border-t-0 lg:py-20"
-          >
-            <div className="col-margin flex items-baseline gap-4 lg:block">
-              <p className="font-display text-3xl leading-none text-muted tnum">
-                {project.index}
-              </p>
-              <p className="font-mono text-2xs leading-relaxed text-muted lg:mt-4">
-                {project.period[locale]}
-              </p>
-              <p className="mt-2 hidden max-w-[16rem] text-sm leading-relaxed text-muted text-pretty lg:block">
-                {project.role[locale]}
-              </p>
-            </div>
+      <section className="canvas" aria-label={UI.allWork[locale]}>
+        <Poster project={lead} locale={locale} as="h2" />
+        <div className="mt-20 grid gap-x-8 gap-y-20 sm:grid-cols-2 sm:gap-y-24">
+          {rest.map((project, i) => (
+            <Reveal key={project.slug} delay={i % 2 === 0 ? 0 : 80}>
+              <Poster project={project} locale={locale} as="h2" />
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-            <div className="col-body">
-              <p className="label">{project.discipline[locale]}</p>
-
-              <h2 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">
-                <Link href={path(locale, 'work', project.slug)} className="link-draw">
-                  {project.title}
-                </Link>
-              </h2>
-
-              <p className="mt-4 max-w-2xl measure-display font-display text-xl leading-snug text-ink-soft text-pretty">
-                {project.subtitle[locale]}
-              </p>
-
-              <p className="mt-5 measure text-base leading-relaxed text-ink-soft text-pretty">
-                {project.blurb[locale]}
-              </p>
-
-              {project.hero ? (
-                <Link
-                  href={path(locale, 'work', project.slug)}
-                  className="group mt-8 block overflow-hidden border border-rule bg-paper-sunk"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  <Image
-                    src={project.hero.src}
-                    alt=""
-                    width={project.hero.w ?? 2400}
-                    height={project.hero.h ?? 1500}
-                    sizes="(min-width: 1024px) 44rem, 100vw"
-                    className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-                  />
-                </Link>
-              ) : null}
-
-              <dl className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2">
-                {project.facts.map((fact) => (
-                  <div key={fact.label.en} className="bg-paper px-4 py-3.5">
-                    <dt className="label">{fact.label[locale]}</dt>
-                    <dd className="mt-1.5 text-sm leading-snug text-ink text-pretty">
-                      {fact.value[locale]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-8">
-                <Link
-                  href={path(locale, 'work', project.slug)}
-                  className="link-draw font-mono text-2xs uppercase tracking-[0.14em] text-ink"
-                >
-                  {UI.readCase[locale]} →
-                </Link>
-              </p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal as="section" className="canvas field pt-28">
+        <div className="col-body">
+          <Index locale={locale} />
+        </div>
+      </Reveal>
     </>
   );
 }

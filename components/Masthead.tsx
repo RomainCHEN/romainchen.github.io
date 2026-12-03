@@ -2,17 +2,60 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { SITE, UI, otherLocale, path } from '@/content/site';
 import type { Locale } from '@/content/types';
 import { ThemeToggle } from './ThemeToggle';
 
-interface MastheadProps {
-  locale: Locale;
+/**
+ * Whether the masthead is out of the way.
+ *
+ * Reading down a long page, the bar steps aside so only the text is left;
+ * the moment the reader scrolls back up, returns to the top, or tabs into it,
+ * it is back. A small dead band stops it flickering on the jitter of a
+ * trackpad, and it never hides within its own height of the top, where it
+ * would only uncover blank paper.
+ */
+function useTucked(): boolean {
+  const [tucked, setTucked] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - last;
+      if (y < 96) setTucked(false);
+      else if (delta > 6) setTucked(true);
+      else if (delta < -6) setTucked(false);
+      if (Math.abs(delta) > 6 || y < 96) last = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return tucked;
 }
 
-export function Masthead({ locale }: MastheadProps) {
+/**
+ * One line across the top: the name, three destinations, the language, the
+ * theme. Nothing else, and no eyebrow labels: the page titles say where you
+ * are and the nav marks which one is current with a red pen rule.
+ */
+export function Masthead({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? path(locale);
   const other = otherLocale(locale);
+  const tucked = useTucked();
+  const [focused, setFocused] = useState(false);
 
   const items = [
     { href: path(locale, 'work'), label: UI.nav.work[locale], seg: 'work' },
@@ -31,29 +74,31 @@ export function Masthead({ locale }: MastheadProps) {
   const active = (seg: string) => pathname.split('/').filter(Boolean)[1] === seg;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
+    <header
+      className="masthead sticky top-0 z-40 border-b border-rule bg-ground"
+      data-tucked={tucked && !focused ? 'true' : 'false'}
+      // Keyboard focus inside the bar always brings it back, whatever the
+      // scroll direction was.
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
       {/* Below sm the wordmark and the controls each get their own row: a name
           should not be truncated to make room for a nav. */}
-      <div className="canvas flex h-[var(--masthead-h)] flex-col justify-center gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-0">
+      <div className="canvas flex h-[var(--masthead-h)] flex-col justify-center gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex items-center justify-between gap-4">
           <Link href={path(locale)} className="flex items-baseline gap-2.5 whitespace-nowrap">
-            <span className="font-display text-lg tracking-tight text-ink">
-              Zeming <span className="text-muted">(Romain)</span> Chen
+            <span className="font-display text-lg font-light tracking-tight text-ink">
+              Zeming Chen
             </span>
-            <span className="hidden font-display text-sm text-muted lg:inline" aria-hidden="true">
+            <span className="font-han text-aux text-muted" aria-hidden="true">
               {SITE.nameZh}
             </span>
           </Link>
 
-          <div className="flex items-center gap-1 sm:hidden">
-            <Link
-              href={counterpart}
-              hrefLang={other}
-              aria-label={UI.switchLangLabel[locale]}
-              className="px-2 py-1.5 font-mono text-2xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink"
-            >
-              {UI.switchLang[locale]}
-            </Link>
+          <div className="flex items-center gap-1.5 sm:hidden">
+            <LocaleSwitch href={counterpart} locale={locale} other={other} />
             <ThemeToggle locale={locale} />
           </div>
         </div>
@@ -68,13 +113,13 @@ export function Masthead({ locale }: MastheadProps) {
                 key={item.seg}
                 href={item.href}
                 aria-current={active(item.seg) ? 'page' : undefined}
-                className="relative whitespace-nowrap px-2.5 py-1.5 text-sm text-ink-soft transition-colors hover:text-ink aria-[current=page]:text-ink"
+                className="tint relative whitespace-nowrap px-2.5 py-1.5 text-aux text-ink-soft hover:text-ink aria-[current=page]:text-ink"
               >
                 {item.label}
                 {active(item.seg) ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2.5 -bottom-px h-px bg-accent"
+                    className="absolute inset-x-2.5 -bottom-px h-[1.5px] bg-mark-red"
                   />
                 ) : null}
               </Link>
@@ -83,19 +128,38 @@ export function Masthead({ locale }: MastheadProps) {
 
           <span aria-hidden="true" className="mx-1 hidden h-4 w-px bg-rule sm:block" />
 
-          <div className="hidden items-center gap-1 sm:flex">
-            <Link
-              href={counterpart}
-              hrefLang={other}
-              aria-label={UI.switchLangLabel[locale]}
-              className="px-2 py-1.5 font-mono text-2xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink"
-            >
-              {UI.switchLang[locale]}
-            </Link>
+          <div className="hidden items-center gap-1.5 sm:flex">
+            <LocaleSwitch href={counterpart} locale={locale} other={other} />
             <ThemeToggle locale={locale} />
           </div>
         </div>
       </div>
     </header>
+  );
+}
+
+/**
+ * The language switch, which is also one of the two places the site allows
+ * itself a joke: the label is written in the language you are going to, so the
+ * control is already a small act of translation.
+ */
+function LocaleSwitch({
+  href,
+  locale,
+  other,
+}: {
+  href: string;
+  locale: Locale;
+  other: Locale;
+}) {
+  return (
+    <Link
+      href={href}
+      hrefLang={other}
+      aria-label={UI.switchLangLabel[locale]}
+      className="tint group relative px-2 py-1.5 text-aux text-muted hover:text-ink"
+    >
+      <span className="link-draw">{UI.switchLang[locale]}</span>
+    </Link>
   );
 }

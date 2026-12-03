@@ -20,16 +20,16 @@ export function Exhibit({
   return (
     <div className="space-y-5">
       {blocks.map((block) => (
-        <figure key={`${block.source}:${block.label.en}`} className="border border-rule">
+        <figure key={`${block.source}:${block.label.en}`} className="border border-rule bg-raise">
           <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule px-4 py-2.5">
-            <span className="label">{block.label[locale]}</span>
-            <span className="font-mono text-2xs text-muted">{block.source}</span>
+            <span className="text-aux text-ink">{block.label[locale]}</span>
+            <span className="font-mono text-data text-muted">{block.source}</span>
           </figcaption>
           <pre
             tabIndex={0}
             role="region"
             aria-label={`${block.label[locale]} (${block.source})`}
-            className="overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-xs leading-relaxed text-ink-soft"
+            className="overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-data leading-relaxed text-ink-soft"
           >
             <code>{block.text}</code>
           </pre>

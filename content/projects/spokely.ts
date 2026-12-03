@@ -48,6 +48,15 @@ export const spokely: Project = {
       zh: '暖纸色调的 Spokely 工作台界面。左侧为 37 词英文讲稿输入框及四套带证据等级标签的预设，右侧为六组韵律乐谱、图层开关、朗读倍速控制、提词排练和导出按钮，底部附记谱图例。',
     },
   },
+  film: {
+    src: '/work/spokely/promo-web.mp4',
+    poster: '/work/spokely/promo-poster.webp',
+    title: { en: 'Spokely, a 43-second film', zh: 'Spokely 宣传片，43 秒' },
+    tracks: [
+      { src: '/work/spokely/promo-en.vtt', lang: 'en', label: 'English' },
+      { src: '/work/spokely/promo-zh.vtt', lang: 'zh', label: '中文' },
+    ],
+  },
   links: [
     {
       label: { en: 'Live studio', zh: '在线工作台' },

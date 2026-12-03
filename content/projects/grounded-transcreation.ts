@@ -122,6 +122,9 @@ export const groundedTranscreation: Project = {
     },
     {
       kind: 'table',
+      // A proposal: this design is the argument of the page, and nothing else
+      // on it summarises the modules, so it stays open.
+      collapsed: false,
       heading: {
         en: 'Harness modules and ablations',
         zh: 'Harness 模块与消融设计',

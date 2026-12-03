@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { UI } from '@/content/site';
+import type { Locale } from '@/content/types';
 
 interface Entry {
   id: string | null;
@@ -8,15 +10,14 @@ interface Entry {
 }
 
 /**
- * The case study's contents list, for the margin.
+ * Which section the reader is in.
  *
- * It sits in a column that runs the full length of the article body, so
- * `sticky` keeps it beside the text all the way down, not only beside the
- * section it was declared in. The entry for the section being read is marked,
- * which is the one thing a reader halfway down a long page needs from it.
+ * A heading counts as current once it has passed the upper third of the
+ * viewport; the last such heading wins. Read on scroll through one rAF, since
+ * the contents list needs the answer at the rate the reader moves.
  */
-export function CaseContents({ entries, label }: { entries: Entry[]; label: string }) {
-  const [current, setCurrent] = useState<string | null>(null);
+function useCurrent(entries: Entry[]): number {
+  const [current, setCurrent] = useState(-1);
 
   useEffect(() => {
     const targets = entries
@@ -24,18 +25,14 @@ export function CaseContents({ entries, label }: { entries: Entry[]; label: stri
       .filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) return;
 
-    // A heading counts as current once it has passed the upper third of the
-    // viewport; the last such heading wins. This reads naturally while
-    // scrolling down and does not flicker between two short sections.
     let frame = 0;
     const update = () => {
       frame = 0;
       const line = window.innerHeight * 0.33;
-      let active: string | null = null;
-      for (const el of targets) {
-        if (el.getBoundingClientRect().top <= line) active = el.id;
-        else break;
-      }
+      let active = -1;
+      targets.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= line) active = i;
+      });
       setCurrent(active);
     };
     const onScroll = () => {
@@ -52,38 +49,120 @@ export function CaseContents({ entries, label }: { entries: Entry[]; label: stri
     };
   }, [entries]);
 
-  // Set a size and a tone below the body text and kept to a narrow column, so
-  // the list reads as furniture beside the article rather than a second column
-  // of prose competing with it. Only the current entry is raised to ink.
+  return current;
+}
+
+/**
+ * The case study's contents, in the margin on a wide screen.
+ *
+ * A short red pen rule beside the list slides to the section being read. It is
+ * one element moved by transform, its offset and height taken from the entry's
+ * own layout box, so the list never reflows as it follows the reader.
+ */
+export function CaseContents({ entries, label }: { entries: Entry[]; label: string }) {
+  const current = useCurrent(entries);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+  const [rule, setRule] = useState<{ y: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const node = items.current[current];
+    setRule(node ? { y: node.offsetTop, h: node.offsetHeight } : null);
+  }, [current]);
+
   return (
     <nav
       aria-label={label}
-      className="sticky under-masthead max-h-[calc(100dvh-var(--masthead-h)-3.5rem)] max-w-[13rem] overflow-y-auto pb-2 no-scrollbar"
+      className="sticky under-masthead max-h-[calc(100dvh-var(--masthead-h)-4rem)] max-w-[14rem] overflow-y-auto pb-2 no-scrollbar"
     >
-      <p className="label">{label}</p>
-      <ol className="mt-3 space-y-1.5 border-l border-rule">
-        {entries.map((entry, i) => {
-          const on = entry.id !== null && entry.id === current;
-          return (
-            <li key={entry.id ?? i} className="-ml-px">
-              <a
-                href={`#${entry.id}`}
-                aria-current={on ? 'location' : undefined}
-                className={`flex items-baseline gap-2 border-l py-[3px] pl-3 text-2xs leading-relaxed transition-colors duration-200 ${
-                  on
-                    ? 'border-accent text-ink'
-                    : 'border-transparent text-muted hover:text-ink-soft'
-                }`}
-              >
-                <span className="shrink-0 font-mono text-2xs tnum">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-pretty">{entry.label}</span>
-              </a>
-            </li>
-          );
-        })}
+      <ol className="relative border-l border-rule">
+        <span
+          aria-hidden="true"
+          className="contents-rule absolute -left-px top-0 w-[2px] bg-mark-red"
+          style={{
+            height: rule ? `${rule.h}px` : 0,
+            transform: `translateY(${rule?.y ?? 0}px)`,
+            opacity: rule ? 1 : 0,
+          }}
+        />
+        {entries.map((entry, i) => (
+          <li
+            key={entry.id ?? i}
+            ref={(node) => {
+              items.current[i] = node;
+            }}
+          >
+            <a
+              href={`#${entry.id}`}
+              aria-current={i === current ? 'location' : undefined}
+              className={`tint block py-1.5 pl-4 text-aux leading-snug ${
+                i === current ? 'text-ink' : 'text-muted hover:text-ink-soft'
+              }`}
+            >
+              {entry.label}
+            </a>
+          </li>
+        ))}
       </ol>
     </nav>
+  );
+}
+
+/**
+ * The same contents on a narrow screen: one thin bar at the foot of the window
+ * naming the current section, which opens into the full list.
+ *
+ * It appears only once the reader is inside the body, so it never covers the
+ * case study's own header, and it is a native <details>, so it opens without
+ * script and closes when a link in it is followed.
+ */
+export function CaseContentsBar({
+  entries,
+  label,
+  locale,
+}: {
+  entries: Entry[];
+  label: string;
+  locale: Locale;
+}) {
+  const current = useCurrent(entries);
+  const details = useRef<HTMLDetailsElement>(null);
+  const name = current >= 0 ? entries[current].label : null;
+
+  return (
+    <div className="contents-bar fixed inset-x-0 bottom-0 z-30 lg:hidden" data-on={name ? 'true' : 'false'}>
+      <details ref={details} className="border-t border-rule bg-ground">
+        <summary className="canvas flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 truncate text-aux text-ink">
+            <span className="sr-only">{UI.currentSection[locale]}: </span>
+            {name ?? label}
+          </span>
+          <span aria-hidden="true" className="shrink-0 text-ink-soft">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 10l5-5 5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </summary>
+        <nav aria-label={label} className="canvas max-h-[60dvh] overflow-y-auto pb-5">
+          <ol className="border-l border-rule">
+            {entries.map((entry, i) => (
+              <li key={entry.id ?? i}>
+                <a
+                  href={`#${entry.id}`}
+                  aria-current={i === current ? 'location' : undefined}
+                  onClick={() => {
+                    if (details.current) details.current.open = false;
+                  }}
+                  className={`block border-l-2 py-2 pl-4 text-aux leading-snug ${
+                    i === current ? '-ml-px border-mark-red text-ink' : 'border-transparent text-ink-soft'
+                  }`}
+                >
+                  {entry.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    </div>
   );
 }
