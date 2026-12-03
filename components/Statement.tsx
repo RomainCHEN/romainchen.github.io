@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { GlossWord } from './GlossWord';
 import { MarkLayer, type MarkSpec } from './MarkLayer';
 import { STATEMENT } from '@/content/site';
@@ -43,26 +43,17 @@ export function statementMarks(locale: Locale): MarkSpec[] {
 /**
  * The opening statement, set as large as it reads comfortably.
  *
- * The first frame shows the sentence in full at final size and final colour:
- * this is the page's largest contentful paint and it is text, so it is never
- * animated from opacity 0 and never waits for a script. The entrance is a clip
- * reveal per line, which composites and leaves the text itself untouched, and
- * it only runs where `.js` is present.
+ * The first frame shows the sentence at final size and final colour: this is
+ * the page's largest contentful paint and it is text, so it never starts at
+ * opacity 0 and never waits for a script. The entrance is a CSS animation per
+ * line, a clip and a rise, which starts with the first paint and composites.
  */
 export function Statement({ locale }: { locale: Locale }) {
   const runs = STATEMENT[locale];
   // Stable per locale, because the mark layer re-measures whenever its list
   // changes identity.
   const marks = useMemo(() => statementMarks(locale), [locale]);
-  const [entered, setEntered] = useState(false);
   const [swapped, setSwapped] = useState<string[]>([]);
-
-  useEffect(() => {
-    // One frame, so the browser has painted the covered state before it is
-    // uncovered. Without it the transition is skipped and the lines snap in.
-    const id = requestAnimationFrame(() => setEntered(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   const onSwap = useCallback((word: string | undefined, on: boolean) => {
     if (!word) return;
@@ -78,7 +69,7 @@ export function Statement({ locale }: { locale: Locale }) {
   if (lines[lines.length - 1].length === 0) lines.pop();
 
   return (
-    <div className="statement relative" data-entered={entered ? 'true' : 'false'}>
+    <div className="statement relative">
       <h1 className={`statement-type text-ink ${locale === 'zh' ? 'statement-type-zh' : ''}`}>
         {lines.map((line, i) => (
           <span key={i} className="statement-line" style={{ '--line': i } as React.CSSProperties}>

@@ -90,7 +90,7 @@ export function Pipeline({
         id={`stage-panel-${active.id}`}
         aria-labelledby={`stage-tab-${active.id}`}
         tabIndex={0}
-        className="grid gap-x-10 gap-y-6 pt-8 xl:grid-cols-2"
+        className="space-y-6 pt-8"
       >
         <div>
           <h3 className="text-aux text-muted">{UI.what[locale]}</h3>

@@ -16,7 +16,7 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="mt-32 border-t border-rule pt-16 pb-14 sm:pt-20">
       <div className="canvas">
-        <p className="font-display text-2xl font-light text-ink sm:text-3xl lg:text-[3.25rem] lg:leading-[1.08]">
+        <p className="font-display text-2xl font-light text-ink sm:text-3xl lg:text-title">
           {UI.contactInvite[locale]}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">

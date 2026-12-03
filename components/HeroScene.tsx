@@ -162,12 +162,12 @@ export function HeroScene({
         {/* The first screen: the statement and the one line that qualifies
             it, sized so the poster's top edge shows below it. */}
         <div className="canvas flex min-h-[calc(84svh-var(--masthead-h))] flex-col justify-center pt-8 pb-10">
-          <div ref={statement} className="will-change-transform">
+          <div ref={statement} data-edge="canvas" className="will-change-transform">
             <Statement locale={locale} />
             <div className="mt-8 sm:mt-10">{note}</div>
           </div>
         </div>
-        <div ref={handoff} className="canvas will-change-transform">
+        <div ref={handoff} data-edge="canvas" className="canvas will-change-transform">
           {children}
         </div>
       </div>

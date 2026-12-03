@@ -115,7 +115,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       <header className="canvas pt-14 pb-14 sm:pt-20">
         <div className="field">
           <div className="col-body">
-            <h1 className="font-display text-3xl leading-tight text-ink sm:text-[3.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">
               {UI.nav.work[locale]}
               <span className="sr-only">: {SITE.name}</span>
             </h1>
@@ -131,13 +131,15 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       </header>
 
       <section className="canvas" aria-label={UI.allWork[locale]}>
-        <Poster project={lead} locale={locale} as="h2" />
-        <div className="mt-20 grid gap-x-8 gap-y-20 sm:grid-cols-2 sm:gap-y-24">
-          {rest.map((project, i) => (
-            <Reveal key={project.slug} delay={i % 2 === 0 ? 0 : 80}>
-              <Poster project={project} locale={locale} as="h2" />
-            </Reveal>
-          ))}
+        <div data-edge="canvas">
+          <Poster project={lead} locale={locale} as="h2" />
+          <div className="mt-20 grid gap-x-8 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
+            {rest.map((project, i) => (
+              <Reveal key={project.slug} delay={i % 2 === 0 ? 0 : 80}>
+                <Poster project={project} locale={locale} as="h2" />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

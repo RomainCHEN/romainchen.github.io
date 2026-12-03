@@ -32,7 +32,7 @@ export function CaseHero({ project, locale }: { project: Project; locale: Locale
   return (
     <div ref={ref}>
       <div
-        className="poster poster-wipe aspect-16/9"
+        className="poster poster-wipe"
         style={{ ...posterStyle(project.slug), viewTransitionName: `poster-${project.slug}` }}
         data-shown={shown ? 'true' : 'false'}
       >
@@ -62,16 +62,18 @@ function Operated({ project, locale }: { project: Project; locale: Locale }) {
 }
 
 /**
- * The control strip, laid over the foot of the poster. It reserves its own
- * height inside the plate, so nothing in the artwork is ever under it, and it
- * takes the poster's palette so it reads as part of the object.
+ * The control strip, under the artwork and inside the plate, in the poster's
+ * palette so it reads as part of the object. It has its own row rather than
+ * sitting over the art, so nothing the artwork draws is ever under a button,
+ * at any width.
  */
 function Controls({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div
       role="group"
       aria-label={label}
-      className="hero-controls absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-2 px-4 pb-4 sm:px-6 sm:pb-5"
+      className="flex flex-wrap items-center gap-2 border-t px-4 py-3.5 sm:px-6"
+      style={{ borderColor: 'var(--poster-rule)' }}
     >
       {children}
     </div>

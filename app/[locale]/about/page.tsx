@@ -42,7 +42,9 @@ function Chronology({ section, locale }: { section: CvSection; locale: Locale })
           </h2>
         </div>
       </div>
-      <ol className="mt-6">
+      {/* Each entry is a row of the page grid, its dates in the margin
+          column: the list spans the canvas, its text keeps the body edge. */}
+      <ol data-edge="canvas" className="mt-6">
         {section.entries.map((entry) => (
           <li key={entry.title.en} className="field border-t border-rule py-6">
             <p className="col-margin font-mono text-data leading-relaxed text-muted tnum lg:pt-1">
@@ -84,7 +86,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             />
           </div>
           <div className="col-body">
-            <h1 className="font-display text-3xl leading-tight text-ink sm:text-[3.5rem]">
+            <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">
               {UI.nav.about[locale]}
               <span className="sr-only">: {SITE.name}</span>
             </h1>

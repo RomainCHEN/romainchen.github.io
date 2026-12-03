@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { CountedChange } from './CountedChange';
 import { EvidenceLedger } from './EvidenceLedger';
 import { Exhibit } from './Exhibit';
 import { Fold } from './Fold';
@@ -391,22 +392,29 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
         {item.label[locale]}
       </dt>
       <dd className="order-1 font-display text-3xl font-light text-ink tnum">
-        <span className="whitespace-nowrap">{item.value}</span>
+        {s?.from !== undefined ? (
+          <CountedChange from={s.from} to={s.to} />
+        ) : (
+          <span className="whitespace-nowrap">{item.value}</span>
+        )}
         {item.unit ? (
           <span className="ml-2 whitespace-nowrap text-aux text-muted">{item.unit[locale]}</span>
         ) : null}
       </dd>
       {s ? (
         <dd className="order-2 mt-3" aria-hidden="true">
+          {/* The track is the denominator. The earlier value, where there is
+              one, is a hatched length under the new one, so a fall reads as
+              ink giving way to the length it used to be. */}
           <span className="relative block h-2 w-full bg-rule">
             {s.from !== undefined ? (
               <span
-                className="absolute inset-y-0 left-0 border-r-2 border-ink-soft"
+                className="metric-before absolute inset-y-0 left-0"
                 style={{ width: `${(s.from / s.of) * 100}%` }}
               />
             ) : null}
             <span
-              className="metric-fill absolute inset-y-0 left-0 bg-ink"
+              className="absolute inset-y-0 left-0 bg-ink"
               style={{ width: `${(s.to / s.of) * 100}%` }}
             />
           </span>

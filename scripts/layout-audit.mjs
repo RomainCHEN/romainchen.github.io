@@ -95,6 +95,13 @@ const AUDIT = (SOFT) => {
 
   if (refLeft !== null) {
     // Every block that carries content should start on the same vertical line.
+    //
+    // There is exactly one other edge a block may sit on: a plate laid out
+    // across the full canvas, marked `data-edge="canvas"` (the poster wall,
+    // whose 16:9 plates and their captions run the canvas width, and a
+    // chronology whose dates hang in the margin column). Inside such a plate
+    // each item must sit on the canvas edge or on a column of the plate's own
+    // grid, which is checked separately below; it is exempt from the body edge.
     const blocks = document.querySelectorAll(
       'figure, [role="tablist"], table, dl, ol, ul, blockquote, h2, .prose-body',
     );
@@ -103,7 +110,7 @@ const AUDIT = (SOFT) => {
       const rect = el.getBoundingClientRect();
       if (rect.width < 40 || rect.height < 8) continue;
       // Skip anything living in the margin column or the page chrome.
-      if (el.closest('header, footer, nav, aside, .col-margin')) continue;
+      if (el.closest('header, footer, nav, aside, .col-margin, [data-edge="canvas"]')) continue;
       // List markers legitimately hang; measure the list box, not its bullets.
       const offset = round(rect.left) - refLeft;
       if (Math.abs(offset) > 3) {
@@ -113,6 +120,27 @@ const AUDIT = (SOFT) => {
     }
     for (const [key, count] of offsets) {
       problems.push(`left edge drifts: ${key}px (${count}x)`);
+    }
+
+    // Canvas-edge plates: each direct item must start on the canvas edge or on
+    // one of the plate's own grid tracks, never at an arbitrary offset.
+    for (const plate of document.querySelectorAll('[data-edge="canvas"]')) {
+      const canvas = plate.closest('.canvas');
+      if (!canvas) {
+        problems.push('canvas-edge plate outside a .canvas');
+        continue;
+      }
+      const edge = round(canvas.getBoundingClientRect().left + parseFloat(getComputedStyle(canvas).paddingLeft));
+      const tracks = new Set([edge]);
+      for (const child of plate.querySelectorAll(':scope > *, :scope > * > *')) {
+        const r = child.getBoundingClientRect();
+        if (r.width > 40) tracks.add(round(r.left));
+      }
+      // A plate's own grid has at most three distinct column starts (full,
+      // two-up, and the body column for its text); more means drift.
+      if (tracks.size > 3) {
+        problems.push(`canvas-edge plate has ${tracks.size} left edges: ${[...tracks].sort((a, b) => a - b).join(', ')}`);
+      }
     }
   }
 

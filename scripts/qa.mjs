@@ -215,6 +215,45 @@ for (const locale of ['en', 'zh']) {
     `/${locale}/cv/`,
   );
 }
+// The static export's single 404 document, served the way GitHub Pages serves it.
+PAGES.push('/404.html');
+
+/**
+ * Pages whose content must survive without motion and without scripting: every
+ * entrance on the site starts hidden and is revealed, so a page that is fine
+ * with both on can still be blank with either off.
+ */
+const STILL_PAGES = PAGES.filter((p) => /\/(en|zh)\/$|\/work\/$|papercraft|spokely|404/.test(p));
+
+/**
+ * Nothing that carries content may be left invisible once the page has settled.
+ * Run after the page has been scrolled through, so every observer has fired.
+ */
+const HIDDEN = () => {
+  const problems = [];
+  const seen = new Set();
+  for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main svg[role="img"], main .poster')) {
+    if (el.closest('.sr-only, [aria-hidden="true"], details:not([open])')) continue;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) continue;
+    let node = el;
+    let hidden = null;
+    while (node && node !== document.body) {
+      const s = getComputedStyle(node);
+      if (parseFloat(s.opacity) < 0.05) hidden = 'opacity 0';
+      else if (s.visibility === 'hidden') hidden = 'visibility hidden';
+      else if (/inset\(\s*100%/.test(s.clipPath)) hidden = 'clipped away';
+      if (hidden) break;
+      node = node.parentElement;
+    }
+    if (!hidden) continue;
+    const label = `${el.tagName.toLowerCase()} ${hidden}: "${(el.textContent || el.getAttribute('alt') || '').trim().slice(0, 36)}"`;
+    if (seen.has(label)) continue;
+    seen.add(label);
+    problems.push(`content left hidden, ${label}`);
+  }
+  return problems.slice(0, 6);
+};
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 1000, dpr: 2 },
@@ -238,7 +277,7 @@ for (const theme of ['light', 'dark']) {
     const shotList =
       theme === 'light' && viewport.name === 'desktop'
         ? PAGES
-        : PAGES.filter((p) => /\/(en|zh)\/$|papercraft|spokely|transcreation|about|cv/.test(p));
+        : PAGES.filter((p) => /\/(en|zh)\/$|\/work\/$|papercraft|spokely|transcreation|about|cv|404/.test(p));
 
     for (const route of shotList) {
       const page = await browser.newPage();
@@ -280,7 +319,7 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await new Promise((r) => setTimeout(r, 250));
 
-      const problems = await page.evaluate(AUDIT);
+      const problems = [...(await page.evaluate(AUDIT)), ...(await page.evaluate(HIDDEN))];
       const all = [...errors, ...problems];
 
       const label = `${theme}-${viewport.name}-${route.replace(/\//g, '_')}`;
@@ -297,6 +336,57 @@ for (const theme of ['light', 'dark']) {
         console.log(`✓ ${theme}/${viewport.name} ${route}`);
       }
 
+      await page.close();
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Still passes: reduced motion, and no scripting at all. Content must be fully
+   visible, nothing may overflow, and under reduced motion nothing may pin.
+   -------------------------------------------------------------------------- */
+for (const mode of ['reduced-motion', 'no-js']) {
+  for (const viewport of VIEWPORTS) {
+    for (const route of STILL_PAGES) {
+      const page = await browser.newPage();
+      await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
+      await page.emulateMediaFeatures([
+        { name: 'prefers-color-scheme', value: 'light' },
+        { name: 'prefers-reduced-motion', value: mode === 'reduced-motion' ? 'reduce' : 'no-preference' },
+      ]);
+      if (mode === 'no-js') await page.setJavaScriptEnabled(false);
+
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(`page error: ${err.message}`));
+      await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0' });
+      // Scroll through with the wheel rather than from page script: with
+      // scripting disabled an async evaluate never resolves, and a real scroll
+      // is what fires observers when scripting is on.
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < height; y += 700) {
+        await page.mouse.wheel({ deltaY: 700 });
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      await new Promise((r) => setTimeout(r, 400));
+
+      const problems = [...(await page.evaluate(HIDDEN))];
+      if (mode === 'reduced-motion') {
+        const pinned = await page.evaluate(() => document.querySelectorAll('.pin-spacer').length);
+        if (pinned) problems.push(`${pinned} pinned section(s) under reduced motion`);
+      }
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      );
+      if (overflow) problems.push('horizontal overflow');
+
+      const all = [...errors, ...problems];
+      if (all.length) {
+        failures += all.length;
+        console.log(`\n✗ ${mode}/${viewport.name} ${route}`);
+        for (const problem of all) console.log(`    ${problem}`);
+      } else {
+        console.log(`✓ ${mode}/${viewport.name} ${route}`);
+      }
       await page.close();
     }
   }

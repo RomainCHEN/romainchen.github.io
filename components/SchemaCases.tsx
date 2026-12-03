@@ -36,7 +36,9 @@ function LoadSteps({ load, label }: { load: number; label: string }) {
  *
  * The point of the interaction is comparison: the same slot shows what a human
  * did and what a default rendering produces, so the reader sees the divergence
- * rather than reading a description of it.
+ * rather than reading a description of it. The operations run across the top
+ * in load order, like the pipeline's stages, so the comparison below them keeps
+ * the body column's edge at every width.
  */
 export function SchemaCases({
   cases,
@@ -58,6 +60,8 @@ export function SchemaCases({
     let next: number | null = null;
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
     if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = last;
     if (next === null) return;
     event.preventDefault();
     setIndex(next);
@@ -65,13 +69,12 @@ export function SchemaCases({
   }
 
   return (
-    <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+    <div className="mt-8">
       <div
         role="tablist"
-        aria-orientation="vertical"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="flex flex-col border-t border-rule"
+        className="no-scrollbar flex overflow-x-auto border-y border-rule"
       >
         {cases.map((item, i) => {
           const selected = i === index;
@@ -88,17 +91,17 @@ export function SchemaCases({
               aria-controls={`schema-panel-${i}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setIndex(i)}
-              className={`tint relative flex items-center justify-between gap-3 border-b border-rule py-3.5 pr-1 pl-3 text-left ${
-                selected ? 'text-ink' : 'text-ink-soft hover:text-ink'
+              className={`tint relative flex min-w-32 flex-1 flex-col items-start gap-2 border-r border-rule px-3 py-3.5 text-left last:border-r-0 ${
+                selected ? 'bg-raise text-ink' : 'text-ink-soft hover:text-ink'
               }`}
             >
               <span
                 aria-hidden="true"
-                className="tab-rule-v absolute inset-y-2 left-0 w-[2px] bg-mark-red"
+                className="tab-rule absolute inset-x-0 top-0 h-[2px] bg-mark-red"
                 data-on={selected ? 'true' : 'false'}
               />
-              <span className="text-aux">{item.operation[locale]}</span>
               <LoadSteps load={item.load} label={UI.cognitiveLoad[locale]} />
+              <span className="text-aux leading-snug">{item.operation[locale]}</span>
             </button>
           );
         })}
@@ -109,6 +112,7 @@ export function SchemaCases({
         id={`schema-panel-${index}`}
         aria-labelledby={`schema-tab-${index}`}
         tabIndex={0}
+        className="pt-8"
       >
         <dl className="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-3">
           <div className="bg-raise p-4">
