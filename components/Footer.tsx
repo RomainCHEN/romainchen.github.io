@@ -1,68 +1,61 @@
 import Link from 'next/link';
+import { CopyEmail } from './CopyEmail';
 import { SITE, SOCIAL, UI, path } from '@/content/site';
 import type { Locale } from '@/content/types';
 
+/**
+ * The foot of every page, and the end of the reading.
+ *
+ * One line, set large, asks the reader to write; the address follows with a
+ * button that copies it, because the address is the one thing on the site a
+ * reader might actually want to take away. Then the links out, quietly.
+ */
 export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-32 border-t border-rule py-14">
-      <div className="canvas field gap-y-10">
-        <div className="col-span-full lg:col-span-5">
-          <p className="label">{UI.contact[locale]}</p>
+    <footer className="mt-32 border-t border-rule pt-16 pb-14 sm:pt-20">
+      <div className="canvas">
+        <p className="font-display text-2xl font-light text-ink sm:text-3xl lg:text-[3.25rem] lg:leading-[1.08]">
+          {UI.contactInvite[locale]}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
             href={`mailto:${SITE.email}`}
-            className="link-draw mt-3 inline-block font-display text-xl text-ink"
+            className="link-draw font-display text-xl font-light text-ink-soft sm:text-2xl"
           >
             {SITE.email}
           </a>
+          <CopyEmail email={SITE.email} locale={locale} />
         </div>
 
-        <div className="col-span-full sm:col-span-6 lg:col-span-4">
-          <p className="label">{UI.elsewhere[locale]}</p>
-          <ul className="mt-3 space-y-1.5">
-            {SOCIAL.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  rel="me noopener noreferrer"
-                  target="_blank"
-                  className="group flex items-baseline gap-2 text-sm text-ink-soft transition-colors hover:text-ink"
-                >
-                  <span className="link-draw">{s.label}</span>
-                  <span className="font-mono text-2xs text-muted">{s.handle}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-14 flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-rule pt-6">
+          {SOCIAL.map((s) => (
+            <a
+              key={s.href}
+              href={s.href}
+              rel="me noopener noreferrer"
+              target="_blank"
+              className="tint text-aux text-ink-soft hover:text-ink"
+            >
+              <span className="link-draw">{s.label}</span>
+            </a>
+          ))}
+          <span aria-hidden="true" className="hidden h-4 w-px bg-rule sm:block" />
+          <Link href={path(locale, 'work')} className="tint text-aux text-ink-soft hover:text-ink">
+            <span className="link-draw">{UI.nav.work[locale]}</span>
+          </Link>
+          <Link href={path(locale, 'about')} className="tint text-aux text-ink-soft hover:text-ink">
+            <span className="link-draw">{UI.nav.about[locale]}</span>
+          </Link>
+          <Link href={path(locale, 'cv')} className="tint text-aux text-ink-soft hover:text-ink">
+            <span className="link-draw">{UI.nav.cv[locale]}</span>
+          </Link>
         </div>
 
-        <div className="col-span-full sm:col-span-6 lg:col-span-3">
-          <p className="label">{UI.index[locale]}</p>
-          <ul className="mt-3 space-y-1.5 text-sm text-ink-soft">
-            <li>
-              <Link href={path(locale, 'work')} className="link-draw hover:text-ink">
-                {UI.nav.work[locale]}
-              </Link>
-            </li>
-            <li>
-              <Link href={path(locale, 'about')} className="link-draw hover:text-ink">
-                {UI.nav.about[locale]}
-              </Link>
-            </li>
-            <li>
-              <Link href={path(locale, 'cv')} className="link-draw hover:text-ink">
-                {UI.nav.cv[locale]}
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="col-span-full mt-4 flex flex-col justify-between gap-2 border-t border-rule pt-6 font-mono text-2xs text-muted sm:flex-row">
-          <p>
-            © {year} {SITE.name} · {SITE.nameZh}
-          </p>
-        </div>
+        <p className="mt-8 text-aux text-muted">
+          © {year} {SITE.name} · {SITE.nameZh}
+        </p>
       </div>
     </footer>
   );

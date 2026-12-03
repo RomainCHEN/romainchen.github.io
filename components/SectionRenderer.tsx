@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { EvidenceLedger } from './EvidenceLedger';
 import { Exhibit } from './Exhibit';
+import { Fold } from './Fold';
 import { LoopDiagram } from './LoopDiagram';
 import { Pipeline } from './Pipeline';
 import { Reveal } from './Reveal';
@@ -24,12 +25,70 @@ export function sectionId(section: Section, i: number): string | null {
 
 function Heading({ text, id }: { text: string; id: string | null }) {
   return (
-    <h2
-      id={id ?? undefined}
-      className="mb-6 font-display text-2xl leading-tight text-ink sm:text-3xl"
-    >
+    <h2 id={id ?? undefined} className="mb-6 font-display text-xl leading-tight text-ink sm:text-2xl">
       {text}
     </h2>
+  );
+}
+
+function Prose({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <div className="prose-body measure">
+      {paragraphs.map((paragraph, i) => (
+        <p key={i}>{inline(paragraph)}</p>
+      ))}
+    </div>
+  );
+}
+
+/** A caption or a table note: one line of explanation where the figure needs it. */
+function Note({ children }: { children: React.ReactNode }) {
+  return <p className="measure mt-3 text-aux leading-relaxed text-muted text-pretty">{children}</p>;
+}
+
+/**
+ * The body of a data table, scrolling sideways in its own region on a phone.
+ * Headings are ordinary text in the interface face: a table's column names are
+ * content, not decoration, and do not need the small-caps treatment.
+ */
+function Table({ section, locale }: { section: Extract<Section, { kind: 'table' }>; locale: Locale }) {
+  const label = section.heading ? section.heading[locale] : UI.facts[locale];
+  return (
+    <>
+      <div tabIndex={0} role="region" aria-label={label} className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">{label}</caption>
+          <thead>
+            <tr>
+              {section.head.map((cell) => (
+                <th
+                  key={cell.en}
+                  scope="col"
+                  className="border-b border-rule-strong py-2.5 pr-6 align-bottom text-aux font-medium text-ink-soft"
+                >
+                  {cell[locale]}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {section.rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) => (
+                  <td
+                    key={j}
+                    className="border-b border-rule py-3 pr-6 align-top text-base leading-relaxed text-ink-soft"
+                  >
+                    {inline(cell[locale])}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {section.caption ? <Note>{inline(section.caption[locale])}</Note> : null}
+    </>
   );
 }
 
@@ -47,43 +106,27 @@ export function SectionRenderer({
   switch (section.kind) {
     /* ------------------------------------------------------------------ */
     case 'lede':
-      return (
-        <section className="canvas field pt-4 pb-16">
+      // The lede is set large in the case-study header itself; here it has
+      // nothing left to say, so a lede section renders only its follow-on
+      // paragraphs, at reading size.
+      return section.body[locale].length > 1 ? (
+        <section className="canvas field pb-6">
           <div className="col-body">
-            {section.body[locale].map((paragraph, i) => (
-              <p
-                key={i}
-                className={`max-w-2xl measure-display font-display text-pretty ${
-                  i === 0
-                    ? 'text-xl leading-relaxed text-ink sm:text-2xl'
-                    : 'mt-5 text-lg leading-relaxed text-ink-soft'
-                }`}
-              >
-                {inline(paragraph)}
-              </p>
-            ))}
+            <Prose paragraphs={section.body[locale].slice(1)} />
           </div>
         </section>
-      );
+      ) : null;
 
     /* ------------------------------------------------------------------ */
     case 'prose':
       return (
-        <Reveal as="section" className="canvas field py-12">
-          {/* The margin belongs to the contents list, which follows the reader
-              down the whole case study. A note therefore closes its section,
-              ruled, at every width, so a scope note (such as the IELTS demo
-              using a fictional learner) is never hidden behind the list. */}
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            <div className="prose-body">
-              {section.body[locale].map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
+            <Prose paragraphs={section.body[locale]} />
             {section.note ? (
-              <aside className="mt-8 max-w-md border-l-2 border-accent pl-4">
-                <p className="text-sm leading-relaxed text-muted text-pretty">
+              <aside className="measure mt-6 border-l-2 border-rule-strong pl-4">
+                <p className="text-aux leading-relaxed text-ink-soft text-pretty">
                   {inline(section.note[locale])}
                 </p>
               </aside>
@@ -95,19 +138,19 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'figure': {
       const box = figureBox(section.w, section.h);
-      // A strip much wider than it is tall (a single row of interface) shrinks
-      // to an unreadable sliver on a phone. Below sm it keeps a readable width
-      // and scrolls sideways inside its frame instead.
+      // A strip much wider than it is tall shrinks to an unreadable sliver on
+      // a phone. Below sm it keeps a readable width and scrolls sideways
+      // inside its frame instead.
       const strip = section.w && section.h ? section.w / section.h > 3 : false;
 
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <figure className="col-body">
             <div
               tabIndex={strip ? 0 : undefined}
               role={strip ? 'region' : undefined}
               aria-label={strip ? section.alt[locale] : undefined}
-              className={`relative border border-rule bg-paper-sunk ${
+              className={`relative border border-rule bg-raise ${
                 strip ? 'overflow-x-auto sm:overflow-hidden' : 'overflow-hidden'
               }`}
               style={{ maxWidth: `${box.width}px` }}
@@ -121,12 +164,7 @@ export function SectionRenderer({
                 className={`h-auto w-full ${strip ? 'min-w-[44rem] sm:min-w-0' : ''}`}
               />
             </div>
-            {strip ? (
-              <p className="mt-2 font-mono text-2xs text-muted sm:hidden" aria-hidden="true">
-                {UI.scrollTable[locale]} →
-              </p>
-            ) : null}
-            <figcaption className="mt-3 measure text-sm leading-relaxed text-muted text-pretty">
+            <figcaption className="measure mt-3 text-aux leading-relaxed text-muted text-pretty">
               {inline(section.caption[locale])}
               {section.full ? (
                 <>
@@ -135,7 +173,7 @@ export function SectionRenderer({
                     href={section.full}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-draw whitespace-nowrap font-mono text-2xs uppercase tracking-[0.12em] text-ink"
+                    className="link-draw whitespace-nowrap text-ink"
                   >
                     {UI.fullSize[locale]} ↗
                   </a>
@@ -149,30 +187,16 @@ export function SectionRenderer({
 
     /* ------------------------------------------------------------------ */
     case 'metrics':
+      // Each figure is drawn as a quantity, a bar filled to its share, with the
+      // number beside it as text. Pairs written "a → b" draw both, the before
+      // as a hairline and the after as ink, so a change reads as a length.
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            <dl className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
               {section.items.map((item) => (
-                <div key={item.label.en} className="flex flex-col bg-paper p-5">
-                  <dt className="order-2 mt-2 text-sm leading-snug text-ink-soft text-pretty">
-                    {item.label[locale]}
-                  </dt>
-                  <dd className="order-1 font-display text-3xl text-ink tnum">
-                    <span className="whitespace-nowrap">{item.value}</span>
-                    {item.unit ? (
-                      <span className="ml-1.5 whitespace-nowrap text-sm text-muted">
-                        {item.unit[locale]}
-                      </span>
-                    ) : null}
-                  </dd>
-                  {item.note ? (
-                    <dd className="order-3 mt-1.5 font-mono text-2xs leading-relaxed text-muted">
-                      {item.note[locale]}
-                    </dd>
-                  ) : null}
-                </div>
+                <Metric key={item.label.en} item={item} locale={locale} />
               ))}
             </dl>
           </div>
@@ -182,15 +206,11 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'pipeline':
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             <Heading text={section.heading[locale]} id={id} />
-            <div className="prose-body">
-              {section.intro[locale].map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
-            <Pipeline stages={section.stages} locale={locale} />
+            <Prose paragraphs={section.intro[locale]} />
+            <Pipeline stages={section.stages} label={section.heading[locale]} locale={locale} />
           </div>
         </Reveal>
       );
@@ -198,15 +218,11 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'schemas':
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             <Heading text={section.heading[locale]} id={id} />
-            <div className="prose-body">
-              {section.intro[locale].map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
-            <SchemaCases cases={section.cases} locale={locale} />
+            <Prose paragraphs={section.intro[locale]} />
+            <SchemaCases cases={section.cases} label={section.heading[locale]} locale={locale} />
           </div>
         </Reveal>
       );
@@ -214,14 +230,10 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'loops':
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             <Heading text={section.heading[locale]} id={id} />
-            <div className="prose-body">
-              {section.intro[locale].map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
+            <Prose paragraphs={section.intro[locale]} />
           </div>
           <div className="col-wide mt-8">
             <LoopDiagram
@@ -234,110 +246,71 @@ export function SectionRenderer({
             />
           </div>
           <div className="col-body">
-            <p className="mt-3 measure text-sm leading-relaxed text-muted text-pretty">
-              {inline(section.caption[locale])}
-            </p>
+            <Note>{inline(section.caption[locale])}</Note>
           </div>
         </Reveal>
       );
 
     /* ------------------------------------------------------------------ */
     case 'evidence':
+      // Never folded: a study that has not been run is stated on the page,
+      // where a reader skimming for evidence sees it.
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             <Heading text={section.heading[locale]} id={id} />
-            <div className="prose-body">
-              {section.intro[locale].map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
+            <Prose paragraphs={section.intro[locale]} />
             <EvidenceLedger items={section.items} locale={locale} />
           </div>
         </Reveal>
       );
 
     /* ------------------------------------------------------------------ */
-    case 'exhibit':
-      return (
-        <Reveal as="section" className="canvas field py-12">
-          <div className="col-body">
-            {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            {section.intro ? (
-              <div className="prose-body">
-                {section.intro[locale].map((paragraph, i) => (
-                  <p key={i}>{inline(paragraph)}</p>
-                ))}
-              </div>
-            ) : null}
-            <div className="mt-8">
-              <Exhibit blocks={section.blocks} locale={locale} />
-            </div>
-            {section.caption ? (
-              <p className="mt-4 measure text-sm leading-relaxed text-muted text-pretty">
-                {inline(section.caption[locale])}
-              </p>
-            ) : null}
+    case 'exhibit': {
+      const body = (
+        <>
+          {section.intro ? <Prose paragraphs={section.intro[locale]} /> : null}
+          <div className="mt-6">
+            <Exhibit blocks={section.blocks} locale={locale} />
           </div>
-        </Reveal>
+          {section.caption ? <Note>{inline(section.caption[locale])}</Note> : null}
+        </>
       );
-
-    case 'table':
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <section className="canvas field py-6">
+          <div className="col-body">
+            {section.heading ? (
+              <Fold id={id} heading={section.heading[locale]}>
+                {body}
+              </Fold>
+            ) : (
+              body
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    /* ------------------------------------------------------------------ */
+    case 'table':
+      // Folded unless the content says the table is the argument itself.
+      // A table with no heading has nothing to fold behind, so it stays open.
+      if (section.heading && section.collapsed !== false) {
+        return (
+          <section className="canvas field py-6">
+            <div className="col-body">
+              <Fold id={id} heading={section.heading[locale]}>
+                <Table section={section} locale={locale} />
+              </Fold>
+            </div>
+          </section>
+        );
+      }
+      return (
+        <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            {/* A wide table scrolls on a phone. The hint says so, because a
-                table cut at the screen edge otherwise looks complete. */}
-            {section.head.length > 3 ? (
-              <p className="mb-2 font-mono text-2xs text-muted sm:hidden" aria-hidden="true">
-                {UI.scrollTable[locale]} →
-              </p>
-            ) : null}
-            <div
-              tabIndex={0}
-              role="region"
-              aria-label={section.heading ? section.heading[locale] : 'Data table'}
-              className="overflow-x-auto"
-            >
-              <table className="w-full border-collapse text-left text-sm">
-                {section.heading ? (
-                  <caption className="sr-only">{section.heading[locale]}</caption>
-                ) : null}
-                <thead>
-                  <tr>
-                    {section.head.map((cell) => (
-                      <th
-                        key={cell.en}
-                        scope="col"
-                        className="border-b border-rule-strong py-2.5 pr-6 font-mono text-2xs font-medium uppercase tracking-[0.12em] text-muted"
-                      >
-                        {cell[locale]}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.rows.map((row, i) => (
-                    <tr key={i}>
-                      {row.map((cell, j) => (
-                        <td
-                          key={j}
-                          className="border-b border-rule py-3 pr-6 align-top leading-relaxed text-ink-soft"
-                        >
-                          {inline(cell[locale])}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {section.caption ? (
-              <p className="mt-3 measure text-sm leading-relaxed text-muted text-pretty">
-                {inline(section.caption[locale])}
-              </p>
-            ) : null}
+            <Table section={section} locale={locale} />
           </div>
         </Reveal>
       );
@@ -345,15 +318,13 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'quote':
       return (
-        <Reveal as="section" className="canvas field py-12">
-          <blockquote className="col-body border-l-2 border-accent pl-6">
-            <p className="max-w-2xl measure-display font-display text-xl leading-relaxed text-ink text-pretty">
+        <Reveal as="section" className="canvas field py-10">
+          <blockquote className="col-body border-l-2 border-mark-red pl-6">
+            <p className="measure-display font-display text-xl leading-relaxed text-ink text-pretty">
               {inline(section.body[locale])}
             </p>
             {section.cite ? (
-              <cite className="mt-3 block font-mono text-2xs not-italic text-muted">
-                {section.cite[locale]}
-              </cite>
+              <cite className="mt-3 block text-aux not-italic text-muted">{section.cite[locale]}</cite>
             ) : null}
           </blockquote>
         </Reveal>
@@ -362,39 +333,88 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'refs':
       return (
-        <Reveal as="section" className="canvas field py-12">
+        <section className="canvas field py-6">
           <div className="col-body">
-            <Heading text={section.heading[locale]} id={id} />
-            <ol className="space-y-3 border-t border-rule pt-5">
-              {section.items.map((item, i) => (
-                <li key={i} className="flex measure gap-4 text-sm leading-relaxed text-ink-soft">
-                  <span className="font-mono text-2xs text-muted tnum">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-draw hover:text-ink"
-                      >
-                        {item.text}
-                      </a>
-                    ) : (
-                      item.text
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            {section.note ? (
-              <p className="mt-5 measure text-sm leading-relaxed text-muted text-pretty">
-                {inline(section.note[locale])}
-              </p>
-            ) : null}
+            <Fold id={id} heading={section.heading[locale]}>
+              <ol className="space-y-3">
+                {section.items.map((item, i) => (
+                  <li key={i} className="measure flex gap-4 text-aux leading-relaxed text-ink-soft">
+                    <span className="w-6 shrink-0 font-mono text-data text-muted tnum">{i + 1}</span>
+                    <span>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="tint underline decoration-rule-strong underline-offset-2 hover:text-ink"
+                        >
+                          {item.text}
+                        </a>
+                      ) : (
+                        item.text
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {section.note ? <Note>{inline(section.note[locale])}</Note> : null}
+            </Fold>
           </div>
-        </Reveal>
+        </section>
       );
   }
+}
+
+type MetricItem = Extract<Section, { kind: 'metrics' }>['items'][number];
+
+/**
+ * Parse "a / b", "a → b", "a → b" with a unit "of n", into drawable parts. A
+ * value that is not a share of something, a latency or a count, is returned
+ * as null and set as text only: inventing a denominator to draw it would put a
+ * number on the page the content does not state.
+ */
+function share(item: MetricItem): { from?: number; to: number; of: number } | null {
+  const value = item.value.replace(/,/g, '');
+  const unitOf = item.unit?.en.match(/^of\s+(\d+)/)?.[1];
+  const arrow = value.match(/^(\d+)\s*→\s*(\d+)$/);
+  if (arrow && unitOf) return { from: Number(arrow[1]), to: Number(arrow[2]), of: Number(unitOf) };
+  const slash = value.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (slash && Number(slash[1]) <= Number(slash[2])) return { to: Number(slash[1]), of: Number(slash[2]) };
+  return null;
+}
+
+function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
+  const s = share(item);
+  return (
+    <div className="flex flex-col border-t border-rule pt-4">
+      <dt className="order-3 mt-3 text-base leading-snug text-ink-soft text-pretty">
+        {item.label[locale]}
+      </dt>
+      <dd className="order-1 font-display text-3xl font-light text-ink tnum">
+        <span className="whitespace-nowrap">{item.value}</span>
+        {item.unit ? (
+          <span className="ml-2 whitespace-nowrap text-aux text-muted">{item.unit[locale]}</span>
+        ) : null}
+      </dd>
+      {s ? (
+        <dd className="order-2 mt-3" aria-hidden="true">
+          <span className="relative block h-2 w-full bg-rule">
+            {s.from !== undefined ? (
+              <span
+                className="absolute inset-y-0 left-0 border-r-2 border-ink-soft"
+                style={{ width: `${(s.from / s.of) * 100}%` }}
+              />
+            ) : null}
+            <span
+              className="metric-fill absolute inset-y-0 left-0 bg-ink"
+              style={{ width: `${(s.to / s.of) * 100}%` }}
+            />
+          </span>
+        </dd>
+      ) : null}
+      {item.note ? (
+        <dd className="order-4 mt-1.5 text-aux leading-relaxed text-muted">{item.note[locale]}</dd>
+      ) : null}
+    </div>
+  );
 }

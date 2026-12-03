@@ -24,10 +24,16 @@ interface Props {
  * correction leaves the teacher's decision, and an accepted rule comes back into
  * prompt assembly.
  *
- * Drawn in the site's own terms rather than the thesis palette: hairlines, flat
- * fills, `--slate-wash` for a check and `--accent-wash` for the two places a
- * teacher decides, and no other colour. Every fill is a CSS variable, so the
- * dark theme needs no second version.
+ * Drawn in the site's own marks. The teacher's decisions and the corrections
+ * that leave them are the red pen, because in PaperCraft that is literally what
+ * they are. A program check is a dashed outline, the convention PaperCraft's
+ * own concept figure uses, so it is told apart by shape rather than by a second
+ * colour. Everything else is ink on paper. Every colour is a CSS variable, so
+ * the dark theme needs no second version.
+ *
+ * The text in the figure is the figure's content, set at reading size: the
+ * viewBox is drawn 1:1, and below that width the figure scrolls sideways in
+ * its own region rather than shrinking its type below 14px.
  *
  * Content contract, since the connectors have to start and end somewhere
  * specific: the online band carries one node toned `check` and one toned
@@ -36,15 +42,17 @@ interface Props {
  * drawn right to left.
  */
 
-const W = 860;
+const W = 880;
 const M = 14;
 const GAP = 16;
-const NODE_H = 58;
-const ONLINE_Y = 52;
-const OFFLINE_Y = 224;
+const NODE_H = 62;
+const ONLINE_Y = 56;
+const OFFLINE_Y = 236;
 /** The two cross-band runs sit in the open gap between the two bands. */
-const CORRECTIONS_Y = 182;
-const RULES_Y = 182;
+const CROSS_Y = 192;
+
+const RED = 'var(--mark-red)';
+const RED_TINT = 'color-mix(in oklab, var(--mark-red) 9%, var(--raise))';
 
 /**
  * Evenly place `count` nodes across the band. With `reverse`, index 0 sits at
@@ -60,10 +68,6 @@ function layout(count: number, y: number, reverse = false) {
   });
 }
 
-function textAnchorY(y: number, hasDetail: boolean) {
-  return hasDetail ? y + 24 : y + 34;
-}
-
 function Band({
   label,
   nodes,
@@ -77,31 +81,16 @@ function Band({
   locale: Locale;
   labelPosition?: 'top' | 'bottom';
 }) {
-  const labelY = labelPosition === 'bottom' ? boxes[0].y + NODE_H + 24 : boxes[0].y - 24;
+  const labelY = labelPosition === 'bottom' ? boxes[0].y + NODE_H + 26 : boxes[0].y - 22;
   return (
     <>
-      <text
-        x={M}
-        y={labelY}
-        className="font-mono fill-muted text-[11.5px] tracking-[0.12em] uppercase"
-      >
+      <text x={M} y={labelY} className="fill-ink-soft text-[14px]">
         {label[locale]}
       </text>
       {nodes.map((node, i) => {
         const box = boxes[i];
-        const fill =
-          node.tone === 'teacher'
-            ? 'fill-accent-wash'
-            : node.tone === 'check'
-              ? 'fill-slate-wash'
-              : 'fill-paper-raised';
-        const stroke =
-          node.tone === 'teacher'
-            ? 'stroke-accent'
-            : node.tone === 'check'
-              ? 'stroke-slate'
-              : 'stroke-rule-strong';
-
+        const teacher = node.tone === 'teacher';
+        const check = node.tone === 'check';
         return (
           <g key={node.title.en}>
             <rect
@@ -111,19 +100,23 @@ function Band({
               height={NODE_H}
               rx={3}
               vectorEffect="non-scaling-stroke"
-              strokeWidth={1}
-              className={`${fill} ${stroke}`}
+              strokeWidth={teacher ? 2 : 1}
+              strokeDasharray={check ? '5 4' : undefined}
+              style={{
+                fill: teacher ? RED_TINT : 'var(--raise)',
+                stroke: teacher ? RED : check ? 'var(--ink-soft)' : 'var(--rule-strong)',
+              }}
             />
             <text
               x={box.cx}
-              y={textAnchorY(box.y, Boolean(node.detail))}
+              y={node.detail ? box.y + 26 : box.y + 37}
               textAnchor="middle"
               className="fill-ink text-[15px]"
             >
               {node.title[locale]}
             </text>
             {node.detail ? (
-              <text x={box.cx} y={box.y + 42} textAnchor="middle" className="fill-muted text-[12.5px]">
+              <text x={box.cx} y={box.y + 46} textAnchor="middle" className="fill-muted text-[14px]">
                 {node.detail[locale]}
               </text>
             ) : null}
@@ -149,16 +142,11 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
   const accepted = bottom[bottom.length - 1];
 
   return (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label={alt[locale]}
-      className="overflow-x-auto"
-    >
+    <div tabIndex={0} role="region" aria-label={alt[locale]} className="overflow-x-auto">
       <svg
-        viewBox={`0 0 ${W} 336`}
+        viewBox={`0 0 ${W} 352`}
         width="100%"
-        style={{ minWidth: 620 }}
+        style={{ minWidth: W }}
         role="img"
         aria-label={alt[locale]}
         className="h-auto font-sans"
@@ -166,36 +154,21 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
         <title>{alt[locale]}</title>
         <defs>
           <marker id="pc-flow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M0,0 L8,4 L0,8 z" className="fill-rule-strong" />
+            <path d="M0,0 L8,4 L0,8 z" style={{ fill: 'var(--ink-soft)' }} />
           </marker>
           <marker id="pc-loop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M0,0 L8,4 L0,8 z" className="fill-accent" />
+            <path d="M0,0 L8,4 L0,8 z" style={{ fill: RED }} />
           </marker>
         </defs>
 
-        <rect
-          x={0}
-          y={6}
-          width={W}
-          height={150}
-          rx={4}
-          className="fill-paper-sunk stroke-rule"
-          strokeWidth={1}
-          vectorEffect="non-scaling-stroke"
-        />
-        <rect
-          x={0}
-          y={206}
-          width={W}
-          height={118}
-          rx={4}
-          className="fill-paper-sunk stroke-rule"
-          strokeWidth={1}
-          vectorEffect="non-scaling-stroke"
-        />
-
         <Band label={bandLabels.online} nodes={online} boxes={top} locale={locale} labelPosition="top" />
-        <Band label={bandLabels.offline} nodes={offline} boxes={bottom} locale={locale} labelPosition="bottom" />
+        <Band
+          label={bandLabels.offline}
+          nodes={offline}
+          boxes={bottom}
+          locale={locale}
+          labelPosition="bottom"
+        />
 
         {/* Left-to-right flow inside the online band. */}
         {top.slice(0, -1).map((box, i) => (
@@ -208,7 +181,7 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
             markerEnd="url(#pc-flow)"
             strokeWidth={1}
             vectorEffect="non-scaling-stroke"
-            className="stroke-rule-strong"
+            style={{ stroke: 'var(--ink-soft)' }}
           />
         ))}
 
@@ -224,55 +197,62 @@ export function LoopDiagram({ alt, online, offline, bandLabels, edgeLabels, loca
             markerEnd="url(#pc-flow)"
             strokeWidth={1}
             vectorEffect="non-scaling-stroke"
-            className="stroke-rule-strong"
+            style={{ stroke: 'var(--ink-soft)' }}
           />
         ))}
 
         {/* Bounded repair: the checks send a draft back to generation. */}
         <path
-          d={`M ${checks.cx} ${ONLINE_Y + NODE_H} V 132 H ${generate.cx} V ${ONLINE_Y + NODE_H + 2}`}
+          d={`M ${checks.cx} ${ONLINE_Y + NODE_H} V 142 H ${generate.cx} V ${ONLINE_Y + NODE_H + 2}`}
           fill="none"
           markerEnd="url(#pc-flow)"
           strokeWidth={1}
+          strokeDasharray="5 4"
           vectorEffect="non-scaling-stroke"
-          className="stroke-rule-strong"
+          style={{ stroke: 'var(--ink-soft)' }}
         />
-        <text x={(checks.cx + generate.cx) / 2} y={126} textAnchor="middle" className="fill-muted text-[12.5px]">
+        <text
+          x={(checks.cx + generate.cx) / 2}
+          y={136}
+          textAnchor="middle"
+          className="fill-muted text-[14px]"
+        >
           {edgeLabels.repair[locale]}
         </text>
 
-        {/* The two connectors that close the circuit. Each one leaves or joins a
-            card on the same side, so the run between them reads as one line. */}
+        {/* The two connectors that close the circuit, in the red pen. */}
         <path
-          d={`M ${teacher.cx} ${ONLINE_Y + NODE_H} V ${CORRECTIONS_Y} H ${log.cx} V ${OFFLINE_Y - 2}`}
+          d={`M ${teacher.cx} ${ONLINE_Y + NODE_H} V ${CROSS_Y} H ${log.cx} V ${OFFLINE_Y - 2}`}
           fill="none"
           markerEnd="url(#pc-loop)"
-          strokeWidth={1}
+          strokeWidth={2}
           vectorEffect="non-scaling-stroke"
-          className="stroke-accent"
+          style={{ stroke: RED }}
         />
         <text
           x={teacher.cx - 8}
-          y={CORRECTIONS_Y - 6}
+          y={CROSS_Y - 8}
           textAnchor="end"
-          className="fill-accent text-[12.5px]"
+          className="text-[14px]"
+          style={{ fill: RED }}
         >
           {edgeLabels.corrections[locale]}
         </text>
 
         <path
-          d={`M ${accepted.cx} ${OFFLINE_Y} V ${RULES_Y} H ${assembly.cx} V ${ONLINE_Y + NODE_H + 2}`}
+          d={`M ${accepted.cx} ${OFFLINE_Y} V ${CROSS_Y} H ${assembly.cx} V ${ONLINE_Y + NODE_H + 2}`}
           fill="none"
           markerEnd="url(#pc-loop)"
-          strokeWidth={1}
+          strokeWidth={2}
           vectorEffect="non-scaling-stroke"
-          className="stroke-accent"
+          style={{ stroke: RED }}
         />
         <text
           x={(accepted.cx + assembly.cx) / 2}
-          y={RULES_Y - 6}
+          y={CROSS_Y - 8}
           textAnchor="middle"
-          className="fill-accent text-[12.5px]"
+          className="text-[14px]"
+          style={{ fill: RED }}
         >
           {edgeLabels.rules[locale]}
         </text>

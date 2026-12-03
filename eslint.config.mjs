@@ -5,7 +5,17 @@ const eslintConfig = [
   ...coreWebVitals,
   ...nextTypescript,
   {
-    ignores: ['out/**', '.next/**', 'node_modules/**', 'next-env.d.ts'],
+    ignores: [
+      'out/**',
+      '.next/**',
+      'node_modules/**',
+      'next-env.d.ts',
+      // Local process output, gitignored: QA screenshots and scratch scripts.
+      '.qa/**',
+      '.review/**',
+      '.scratch/**',
+      '.oil-ui/**',
+    ],
   },
 ];
 

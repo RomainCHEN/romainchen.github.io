@@ -105,6 +105,12 @@ export type Section =
       head: L[];
       rows: L[][];
       caption?: L;
+      /**
+       * Folded behind its heading by default, because most tables are detail a
+       * reader opens on demand. Set false where the table is the argument
+       * itself and the page has nothing else that summarises it.
+       */
+      collapsed?: boolean;
     }
   | {
       kind: 'exhibit';
@@ -172,6 +178,17 @@ export interface Project {
     thumb?: { src: string; w?: number; h?: number };
   };
   links: ProjectLink[];
+  /**
+   * A promotional film, played on request in the case study. Paths are under
+   * public/; captions are WebVTT, one track per language the film has.
+   */
+  film?: {
+    src: string;
+    poster: string;
+    /** What the film is, for the play button and assistive technology. */
+    title: L;
+    tracks?: { src: string; lang: Locale; label: string }[];
+  };
   /** Headline facts, shown as a spec block at the top of the case study. */
   facts: { label: L; value: L }[];
   sections: Section[];
