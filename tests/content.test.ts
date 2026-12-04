@@ -4,7 +4,8 @@ import path from 'node:path';
 import { PROJECTS, getProject, projectSlugs } from '@/content/projects';
 import { CV_SECTIONS, RESUME_UPDATED, SKILLS, WRITING_MEDIA } from '@/content/cv';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '@/content/about';
-import { RESEARCH_INTERESTS, SOCIAL, STATEMENT, TAGLINE, UI, statementText } from '@/content/site';
+import { IDENTITY_LINE, RESEARCH_INTERESTS, SOCIAL, STATEMENT, STATEMENT_MARKS, UI } from '@/content/site';
+import { parseStatement } from '@/lib/statement';
 import { LOCALES } from '@/content/types';
 import { HAS_POSTER, POSTER_ALT, POSTER_PALETTES } from '@/lib/poster';
 
@@ -54,8 +55,8 @@ describe('bilingual parity', () => {
     ['about.lede', ABOUT_LEDE],
     ['about.body', ABOUT_BODY],
     ['about.currently', CURRENTLY],
-    ['site.tagline', TAGLINE],
     ['site.statement', STATEMENT],
+    ['site.identity', IDENTITY_LINE],
     ['site.interests', RESEARCH_INTERESTS],
     ['site.ui', UI],
     ['posters.alt', POSTER_ALT],
@@ -229,25 +230,44 @@ describe('evidence claims', () => {
 });
 
 /**
- * The opening statement is TAGLINE broken into runs so marks can be drawn on
- * individual words. It must stay the same sentence: edit TAGLINE and this
- * fails until the runs are brought back in line.
+ * The opening statement is written as display lines with its own markup, and
+ * its marks name the words they sit on. Both are parsed here exactly as the
+ * page parses them, so a rewrite that leaves a mark pointing at a word that is
+ * gone, or breaks the markup, fails before it reaches the page.
  */
 describe('opening statement', () => {
-  it('joins back into TAGLINE exactly, in both languages', () => {
+  it('parses in both languages, with every mark on a word it contains', () => {
     for (const locale of LOCALES) {
-      expect(statementText(locale)).toBe(TAGLINE[locale]);
+      const parsed = parseStatement(locale);
+      expect(parsed.lines.length, locale).toBeGreaterThan(0);
+      expect(parsed.text.length, locale).toBeGreaterThan(10);
+      expect(parsed.text, locale).not.toMatch(/[[\]|*‖]/);
+      expect(parsed.marks.length, locale).toBeGreaterThan(0);
     }
   });
 
   it('glosses at most three words, each carrying the other language', () => {
     for (const locale of LOCALES) {
-      const glossed = STATEMENT[locale].filter((run) => run.gloss);
+      const glossed = parseStatement(locale)
+        .lines.flat(2)
+        .filter((token) => token.kind === 'gloss');
+      expect(glossed.length).toBeGreaterThan(0);
       expect(glossed.length).toBeLessThanOrEqual(3);
       const han = /[一-鿿]/;
-      for (const run of glossed) {
-        expect(han.test(run.gloss!), `${locale}: ${run.text} → ${run.gloss}`).toBe(locale === 'en');
+      for (const token of glossed) {
+        if (token.kind !== 'gloss') continue;
+        expect(han.test(token.gloss), `${locale}: ${token.text} → ${token.gloss}`).toBe(locale === 'en');
       }
+    }
+  });
+
+  it('refuses a mark on a word the statement does not contain', () => {
+    const saved = STATEMENT_MARKS.en;
+    STATEMENT_MARKS.en = [{ kind: 'correction', on: 'nowhere-in-the-copy' }];
+    try {
+      expect(() => parseStatement('en')).toThrow(/not in the en statement/);
+    } finally {
+      STATEMENT_MARKS.en = saved;
     }
   });
 });

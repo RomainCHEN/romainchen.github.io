@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Newsreader, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
-import { SITE, TAGLINE } from '@/content/site';
+import { SITE } from '@/content/site';
+import { statementText } from '@/lib/statement';
 import '@/app/globals.css';
 
 const newsreader = Newsreader({
@@ -32,13 +33,13 @@ export const BASE_METADATA: Metadata = {
     default: `${SITE.name} · learning tools as research objects`,
     template: `%s · ${SITE.name}`,
   },
-  description: TAGLINE.en,
+  description: statementText('en'),
   authors: [{ name: SITE.name, url: SITE.url }],
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     title: SITE.name,
-    description: TAGLINE.en,
+    description: statementText('en'),
     images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {

@@ -1,4 +1,4 @@
-import type { L, Locale } from './types';
+import type { L, Locale, StatementMark } from './types';
 
 export const SITE = {
   url: 'https://romain.is-a.dev',
@@ -16,11 +16,6 @@ export const SITE = {
     plausibleHost: 'https://plausible.io',
   },
 } as const;
-
-export const TAGLINE: L = {
-  en: 'Translation × Computer Science. From language, into the machine, and back to people.',
-  zh: '翻译 × 计算机科学。从语言出发，深入机器，最终回归于人。',
-};
 
 export const ROLE_LINE: L = {
   en: 'Undergraduate, dual degree in Translation and Computer Science, Guangdong University of Foreign Studies & Macao Polytechnic University',
@@ -150,87 +145,48 @@ export function path(locale: Locale, ...segments: string[]): string {
 }
 
 /**
- * The opening statement, as a list of runs.
+ * The opening statement, one string per display line.
  *
- * The home page sets TAGLINE at display size with annotation marks drawn
- * against individual words, which needs to know where the words are. Rather
- * than parsing the sentence at render time, it is written out here once as
- * typed runs.
+ * `[word|gloss]` is a word that carries its reading in the other language,
+ * shown above it and exchanged with it on hover or tap. `*text*` is italic.
+ * `‖` opens a breath gap, where a breath bar is drawn. A non-breaking space
+ * ( ) keeps two words on one line. lib/statement.ts parses this; the
+ * components never hold a word of it.
  *
- * This is the same sentence as TAGLINE, not a second version of it:
- * `tests/content.test.ts` joins the runs and asserts the result is TAGLINE
- * character for character, so the two cannot drift apart. Edit the copy in
- * TAGLINE and mirror it here, or the test fails.
- *
- * `gloss` carries the reading in the other language, shown above the word and
- * exchanged with it on hover, focus or tap. `mark` names the run for the
- * annotation layer. `breath` is the ‖ of a score: a gap wide enough to hold the
- * mark, with no text of its own.
+ * Placeholder copy for the copy pass (Website Runner, candidate two).
  */
-export interface StatementRun {
-  text: string;
-  /** The reading in the other language, for the interlinear gloss. */
-  gloss?: string;
-  /** Name used by the mark layer to find this run's box. */
-  mark?: string;
-  /** A breath gap rather than a word: holds the mark, contributes no text. */
-  breath?: boolean;
-  /** Ends the display line after this run. */
-  br?: boolean;
-  /** Never breaks the line between this run and the next. */
-  keep?: boolean;
-  /** Set in italic, the way a title is. */
-  em?: boolean;
-}
-
-export const STATEMENT: L<StatementRun[]> = {
+export const STATEMENT: L<string[]> = {
   en: [
-    { text: 'Translation', gloss: '翻译', mark: 'translation' },
-    { text: ' ' },
-    { text: '× ', keep: true },
-    { text: 'Computer Science.', gloss: '计算机科学', mark: 'cs', br: true },
-    { text: 'From ' },
-    { text: 'language,', mark: 'language' },
-    { text: ' ', breath: true, mark: 'breath' },
-    { text: 'into', mark: 'into' },
-    { text: ' the ' },
-    { text: 'machine,', mark: 'machine', br: true },
-    { text: 'and back to ' },
-    { text: 'people', gloss: '人', mark: 'people', em: true },
-    { text: '.' },
+    'I design [interfaces|界面]',
+    'for working and [learning|学习] with AI,',
+    'keeping [judgement|判断] with the person.',
   ],
-  zh: [
-    { text: '翻译', gloss: 'Translation', mark: 'translation' },
-    { text: ' × ' },
-    { text: '计算机科学。', gloss: 'Computer Science', mark: 'cs', br: true },
-    { text: '从' },
-    { text: '语言', mark: 'language' },
-    { text: '出发，' },
-    { text: '', breath: true, mark: 'breath' },
-    { text: '深入', mark: 'into' },
-    { text: '机器', mark: 'machine' },
-    { text: '，', br: true },
-    { text: '最终回归于' },
-    { text: '人', gloss: 'people', mark: 'people' },
-    { text: '。' },
-  ],
+  zh: ['我设计[界面|interfaces]，', '让人与 AI 一起工作、[学习|learning]，', '把[判断|judgement]留给人。'],
 };
 
 /**
- * The statement's runs joined back into the plain sentence.
+ * The marks on the statement, each on the word that earns it, named by that
+ * word. A breath gap draws its own bar and needs no entry here.
  *
- * Two runs carry layout rather than text. A line break in the display setting
- * stands for a space in the sentence, so English puts one back and Chinese,
- * which sets without spaces, puts nothing. A breath gap stands in for the space
- * it was opened out of, so it contributes that space and not its own text.
+ * `correction` is the red pen under the word the sentence lands on; `link` is
+ * a linking arc between two words that run together; `contour` is a tone
+ * contour under a word, over the share of it in `span`. A mark naming a word
+ * the statement does not contain fails `npm test`.
  */
-export function statementText(locale: Locale): string {
-  const space = locale === 'en' ? ' ' : '';
-  return STATEMENT[locale]
-    .map((run) => {
-      const text = run.breath ? space : run.text;
-      return run.br ? `${text}${space}` : text;
-    })
-    .join('')
-    .trim();
-}
+export const STATEMENT_MARKS: L<StatementMark[]> = {
+  en: [
+    { kind: 'correction', on: 'person' },
+    { kind: 'link', from: 'working', to: 'and' },
+    { kind: 'contour', on: 'AI', tone: 'fall-rise' },
+  ],
+  zh: [
+    { kind: 'correction', on: '人', nth: 2 },
+    { kind: 'contour', on: '工作', tone: 'fall' },
+  ],
+};
+
+/** The line under the statement: who is saying it. Placeholder copy for the copy pass. */
+export const IDENTITY_LINE: L = {
+  en: 'Dual-degree student at Guangdong University of Foreign Studies (Translation) & Macao Polytechnic University (CS), studying human-centred HCI and AI agents.',
+  zh: '广东外语外贸大学翻译学与澳门理工大学计算机科学双学位本科生，研究以人为本的人机交互，关注人机协作中的学习与判断。',
+};

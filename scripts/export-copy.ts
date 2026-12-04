@@ -15,7 +15,7 @@ import ts from 'typescript';
 import { PROJECTS } from '../content/projects';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '../content/about';
 import { CV_SECTIONS, SKILLS, WRITING_MEDIA } from '../content/cv';
-import { RESEARCH_INTERESTS, ROLE_LINE, TAGLINE, UI } from '../content/site';
+import { IDENTITY_LINE, RESEARCH_INTERESTS, ROLE_LINE, STATEMENT, UI } from '../content/site';
 import { block as entry, pairs, quote, type Pair } from './copy-shared';
 
 const ROOT = process.cwd();
@@ -135,8 +135,9 @@ out.push(
   ].join('\n'),
 );
 
-section('站点通用：标语、身份、研究兴趣', 'content/site.ts', [
-  ...pairs(TAGLINE, 'TAGLINE'),
+section('站点通用：首屏宣言、身份、研究兴趣', 'content/site.ts', [
+  ...pairs(STATEMENT, 'STATEMENT'),
+  ...pairs(IDENTITY_LINE, 'IDENTITY_LINE'),
   ...pairs(ROLE_LINE, 'ROLE_LINE'),
   ...pairs(RESEARCH_INTERESTS, 'RESEARCH_INTERESTS'),
 ]);

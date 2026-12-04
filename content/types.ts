@@ -195,3 +195,22 @@ export interface Project {
   /** Listed on the index page in reading order. */
   featured: boolean;
 }
+
+/** The tone shapes of a contour mark, as Spokely's score names them. */
+export type StatementTone = 'fall' | 'rise' | 'fall-rise' | 'rise-fall' | 'level';
+
+/**
+ * An annotation mark on the opening statement, named by the word it sits on.
+ * `nth` picks a later occurrence of a word that appears more than once.
+ */
+export type StatementMark =
+  | { kind: 'correction'; on: string; nth?: number }
+  | { kind: 'link'; from: string; to: string; nth?: number }
+  | {
+      kind: 'contour';
+      on: string;
+      tone: StatementTone;
+      /** The share of the word's width the contour spans, so a tone can sit under the stressed syllable. */
+      span?: [number, number];
+      nth?: number;
+    };

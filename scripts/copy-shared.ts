@@ -6,14 +6,15 @@
 import { PROJECTS } from '../content/projects';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '../content/about';
 import { CV_SECTIONS, SKILLS, WRITING_MEDIA } from '../content/cv';
-import { RESEARCH_INTERESTS, ROLE_LINE, TAGLINE, UI } from '../content/site';
+import { IDENTITY_LINE, RESEARCH_INTERESTS, ROLE_LINE, STATEMENT, UI } from '../content/site';
 
 export type Value = string | string[];
 export type Pair = { trail: string; en: Value; zh: Value };
 
 /** Root names as they appear at the head of every trail, with their data. */
 export const ROOTS: Record<string, unknown> = {
-  TAGLINE,
+  STATEMENT,
+  IDENTITY_LINE,
   ROLE_LINE,
   RESEARCH_INTERESTS,
   UI,

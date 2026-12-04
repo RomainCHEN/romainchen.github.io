@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PROJECTS } from '@/content/projects';
 import { CV_SECTIONS, SKILLS, WRITING_MEDIA } from '@/content/cv';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '@/content/about';
-import { RESEARCH_INTERESTS, ROLE_LINE, TAGLINE, UI } from '@/content/site';
+import { IDENTITY_LINE, RESEARCH_INTERESTS, ROLE_LINE, STATEMENT, UI } from '@/content/site';
 import { LOCALES, type Locale } from '@/content/types';
 import { POSTER_ALT } from '@/lib/poster';
 
@@ -44,7 +44,8 @@ const SOURCES: [string, unknown][] = [
   ['about.lede', ABOUT_LEDE],
   ['about.body', ABOUT_BODY],
   ['about.currently', CURRENTLY],
-  ['site.tagline', TAGLINE],
+  ['site.statement', STATEMENT],
+  ['site.identity', IDENTITY_LINE],
   ['site.role', ROLE_LINE],
   ['site.interests', RESEARCH_INTERESTS],
   ['site.ui', UI],

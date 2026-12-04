@@ -1275,14 +1275,21 @@
    The opening statement
    --------------------------------------------------------------------------- */
 @layer components {
-  /* Display size scales with the viewport but keeps a rem base, so browser
-     text zoom at 200% scales cleanly instead of overflowing. The lower bound
-     is what fits three lines of the English sentence at 390px. */
+  /* The display size is the largest at which the statement's longest line
+     fits its column: the column's width over the line's estimated width in
+     em, which the component writes as --line-em from the copy itself. So a
+     rewritten statement is sized for its own lines. It keeps a rem floor and
+     ceiling, so browser text zoom at 200% scales cleanly, and on a phone a
+     line that still does not fit wraps with even leading. */
+  .statement {
+    container-type: inline-size;
+  }
+
   .statement-type {
     font-family: var(--font-display);
     font-weight: 300;
     font-variation-settings: 'opsz' 72;
-    font-size: clamp(1.85rem, 5.3vw, 5.25rem);
+    font-size: clamp(1.85rem, calc(100cqi / var(--line-em, 16)), 5.25rem);
     line-height: 1.04;
     letter-spacing: -0.025em;
   }
@@ -1290,7 +1297,7 @@
   .statement-type-zh {
     font-family: var(--font-han);
     font-weight: 600;
-    font-size: clamp(2rem, 5.6vw, 5.5rem);
+    font-size: clamp(1.5rem, calc(100cqi / var(--line-em, 14)), 5.25rem);
     line-height: 1.16;
     letter-spacing: -0.01em;
   }

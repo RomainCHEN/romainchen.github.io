@@ -39,7 +39,7 @@ function sourceOf(trail: string): string {
     const index = Number(/^projects\[(\d+)\]/.exec(trail)?.[1]);
     return `content/projects/${PROJECT_SLUGS[index]}.ts`;
   }
-  if (['TAGLINE', 'ROLE_LINE', 'RESEARCH_INTERESTS', 'UI'].includes(head)) return 'content/site.ts';
+  if (['STATEMENT', 'IDENTITY_LINE', 'ROLE_LINE', 'RESEARCH_INTERESTS', 'UI'].includes(head)) return 'content/site.ts';
   if (['ABOUT_LEDE', 'ABOUT_BODY', 'CURRENTLY'].includes(head)) return 'content/about.ts';
   return 'content/cv.ts';
 }

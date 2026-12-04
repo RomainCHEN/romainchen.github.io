@@ -7,8 +7,9 @@ import { Reveal } from '@/components/Reveal';
 import { inline } from '@/lib/inline';
 import { PROJECTS } from '@/content/projects';
 import { ABOUT_LEDE, CURRENTLY } from '@/content/about';
-import { ROLE_LINE, SITE, TAGLINE, UI, path } from '@/content/site';
+import { IDENTITY_LINE, SITE, UI, path } from '@/content/site';
 import { asLocale, localeParams } from '@/lib/locale';
+import { statementText } from '@/lib/statement';
 
 export function generateStaticParams() {
   return localeParams();
@@ -27,7 +28,7 @@ export async function generateMetadata({
         locale === 'en' ? 'learning tools as research objects' : '把学习工具做成研究对象'
       }`,
     },
-    description: TAGLINE[locale],
+    description: statementText(locale),
     alternates: { canonical: path(locale) },
   };
 }
@@ -45,7 +46,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
          ------------------------------------------------------------------ */}
       <HeroScene
         locale={locale}
-        note={<p className="prose-body measure text-base">{ROLE_LINE[locale]}</p>}
+        note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
       >
         {/* The work starts here, with the first poster, so its heading does
             too: the wall's posters sit under it in the outline. It names the
