@@ -25,7 +25,7 @@
   --sp-rise: #2e5b4e;
   --sp-fall-rise: #8f5a12;
   --sp-rise-fall: #2f5f80;
-  --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-ease: var(--ease-out);
   position: relative;
   font-family: var(--font-sp-ui), 'Geist', system-ui, sans-serif;
   color: var(--sp-ink);
@@ -270,7 +270,7 @@
   padding-left: 1.05em;
   text-indent: -1.05em;
   margin-bottom: 0.32em;
-  transition: margin-bottom 520ms var(--ease-out);
+  transition: margin-bottom 600ms var(--ease-out);
 }
 
 .sp-line:last-child {
@@ -302,10 +302,10 @@
   font-weight: 440;
   border-radius: 2px;
   transition:
-    font-size 460ms var(--sp-ease),
-    font-weight 320ms ease,
-    color 320ms ease,
-    text-decoration-color 320ms ease;
+    font-size 600ms var(--sp-ease),
+    font-weight 600ms var(--sp-ease),
+    color 600ms var(--sp-ease),
+    text-decoration-color 600ms var(--sp-ease);
 }
 
 /* Weak forms: smaller and lighter, never fainter (R3). */
@@ -349,8 +349,8 @@
   opacity: 0;
   scale: 0.4;
   transition:
-    opacity 260ms ease,
-    scale 360ms var(--ease-pop);
+    opacity 600ms var(--ease-out),
+    scale 600ms var(--ease-pop);
 }
 
 .sp-score[data-focus] .sp-t[data-anchor] {
@@ -419,7 +419,7 @@
 .sp-contour path {
   stroke-width: 2.1;
   vector-effect: non-scaling-stroke;
-  transition: stroke-dashoffset 760ms var(--sp-ease);
+  transition: stroke-dashoffset 800ms var(--sp-ease);
 }
 
 .sp-contour[data-tone='fall'] { color: var(--sp-fall); }
@@ -451,7 +451,7 @@
 
 .sp-link path {
   stroke-width: 1.5;
-  transition: stroke-dashoffset 480ms var(--sp-ease);
+  transition: stroke-dashoffset 600ms var(--sp-ease);
 }
 
 .sp-score[data-links] .sp-link path {
@@ -475,7 +475,7 @@
 
 .sp-join path {
   stroke-width: 1.4;
-  transition: stroke-dashoffset 420ms var(--sp-ease) 120ms;
+  transition: stroke-dashoffset 600ms var(--sp-ease) 120ms;
 }
 
 .sp-score[data-chunks] .sp-join {

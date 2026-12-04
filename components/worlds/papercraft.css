@@ -115,8 +115,8 @@
   border-radius: 8px;
   background: #fff;
   transition:
-    border-color 300ms,
-    background-color 300ms;
+    border-color 600ms var(--ease-out),
+    background-color 600ms var(--ease-out);
 }
 
 .pc-option-key {
@@ -146,7 +146,7 @@
 
 .pc-old {
   position: relative;
-  transition: color 300ms;
+  transition: color 600ms var(--ease-out);
 }
 
 .pc-old::after {
@@ -159,7 +159,7 @@
   background: var(--o);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 450ms var(--ease-out);
+  transition: transform 600ms var(--ease-out);
 }
 
 .pc-new {
@@ -168,8 +168,8 @@
   opacity: 0;
   transform: translateX(-6px);
   transition:
-    opacity 350ms,
-    transform 450ms var(--ease-out);
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
 }
 
 [data-edited='true'] .pc-old,
@@ -204,8 +204,8 @@
   opacity: 0;
   transform: translateY(-4px);
   transition:
-    opacity 350ms,
-    transform 450ms var(--ease-out);
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
 }
 
 .pc-log span {
@@ -266,8 +266,8 @@
   border-radius: 50%;
   border: 1.5px solid var(--div);
   transition:
-    background-color 200ms,
-    border-color 200ms;
+    background-color 600ms var(--ease-out),
+    border-color 600ms var(--ease-out);
 }
 
 .pc-tick::after {
@@ -280,7 +280,7 @@
   border: solid #fff;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
-  transition: transform 280ms var(--ease-pop);
+  transition: transform 600ms var(--ease-pop);
 }
 
 [data-ok='true'] > .pc-tick {
@@ -302,10 +302,10 @@
   opacity: 0;
   transform: translateY(18px);
   transition:
-    opacity 450ms,
-    transform 600ms var(--ease-out),
-    border-color 300ms,
-    background-color 300ms;
+    opacity 700ms var(--ease-out),
+    transform 800ms var(--ease-out),
+    border-color 600ms var(--ease-out),
+    background-color 600ms var(--ease-out);
 }
 
 [data-proposed='true'] .pc-rule {
@@ -317,7 +317,7 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--o-ink);
-  transition: color 300ms;
+  transition: color 600ms var(--ease-out);
 }
 
 .pc-rule-t {

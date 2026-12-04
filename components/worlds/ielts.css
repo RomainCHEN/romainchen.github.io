@@ -120,8 +120,8 @@
   background: transparent;
   border-radius: 4px;
   transition:
-    background-color 400ms,
-    box-shadow 400ms;
+    background-color 600ms var(--ease-out),
+    box-shadow 600ms var(--ease-out);
 }
 
 [data-landed='true'] .ie-in {
@@ -154,8 +154,8 @@
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 400ms,
-    transform 550ms var(--ease-pop);
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-pop);
 }
 
 [data-banked='true'] .ie-expr {
