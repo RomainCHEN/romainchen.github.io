@@ -6,6 +6,7 @@ import { SpokelyStage } from './worlds/spokely/SpokelyStage';
 import { TranscreationStage } from './worlds/transcreation/TranscreationStage';
 import { UI } from '@/content/site';
 import { inline } from '@/lib/inline';
+import { natureAndRole } from '@/lib/project-meta';
 import type { Locale, Project } from '@/content/types';
 import './worlds/case-head.css';
 
@@ -21,7 +22,7 @@ export function CaseStage({ project, locale }: { project: Project; locale: Local
     <>
       <div className="canvas field">
         <p className="col-wide case-meta measure">
-          {inline(project.role[locale])} · {inline(project.period[locale])}
+          {inline(natureAndRole(project, locale))} · {inline(project.period[locale])}
         </p>
       </div>
       <div className="case-stage">
