@@ -1,0 +1,418 @@
+/* ---------------------------------------------------------------------------
+   The corpus study's stage
+
+   Old film-poster colours (app/worlds.css, [data-world='transcreation']):
+   deep red #6e1d1b, cream #efe3cf, gold #c9a25a. Han titles in the site's Han
+   face, Latin titles in Newsreader.
+   --------------------------------------------------------------------------- */
+.tc-stage {
+  --tc-red: #6e1d1b;
+  --tc-deep: #4a1311;
+  --tc-cream: #efe3cf;
+  --tc-paper: #f8efe0;
+  --tc-gold: #c9a25a;
+  --tc-gold-ink: #8a5a12;
+  /* Soft ink on cream: 5.8:1. */
+  --tc-ink-soft: #7a4a3c;
+  --tc-rule: #d5c3a6;
+  --tc-han: var(--font-han);
+  --tc-latin: var(--font-newsreader), Georgia, serif;
+  position: relative;
+  color: var(--tc-deep);
+  font-family: var(--w-ui);
+}
+
+.tc-layer {
+  padding-bottom: 6rem;
+}
+
+/* The sheet, in a cream mount. */
+.tc-frame {
+  width: 88%;
+  margin: 0 0 0 auto;
+  padding: 12px 12px 14px;
+  border-radius: 6px;
+  background: var(--tc-cream);
+  box-shadow:
+    0 40px 80px -34px rgb(20 4 4 / 0.65),
+    0 12px 28px rgb(20 4 4 / 0.25);
+}
+
+.tc-tab {
+  padding: 2px 4px 10px;
+  font-size: 14px;
+  color: var(--tc-ink-soft);
+}
+
+.tc-sheet {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--tc-rule);
+  background: #fff;
+}
+
+/* The image is laid out at the table's width; the view's transform pushes in. */
+.tc-sheet img {
+  display: block;
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+  transform: var(--view);
+  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* The ruled row, in gold. */
+.tc-band {
+  position: absolute;
+  border: 2.5px solid var(--tc-gold);
+  background: color-mix(in srgb, var(--tc-gold) 12%, transparent);
+  box-shadow: 0 0 0 9999px rgb(74 19 17 / 0.22);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.tc-band[data-on='true'] {
+  opacity: 1;
+}
+
+/* The card with the row's three renderings, in front. */
+.tc-card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56%;
+  padding: 20px 24px 22px;
+  border-radius: 6px;
+  background: var(--tc-red);
+  color: var(--tc-paper);
+  box-shadow:
+    0 34px 60px -26px rgb(20 4 4 / 0.7),
+    0 8px 20px rgb(20 4 4 / 0.3);
+}
+
+.tc-card-pane {
+  animation: tc-enter 480ms var(--ease-out) both;
+}
+
+@keyframes tc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tc-gold) 55%, transparent);
+}
+
+.tc-row-n,
+.tc-row-year {
+  font-size: 14px;
+  color: #e2c286;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-row-source {
+  font-family: var(--tc-han);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.tc-row-year {
+  margin-left: auto;
+}
+
+.tc-renderings {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tc-rendering {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.tc-rendering[data-on='false'] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tc-rendering dt {
+  font-size: 14px;
+  color: #e2c286;
+}
+
+.tc-rendering dd {
+  font-family: var(--tc-latin);
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.tc-rendering[data-who='official'] dd {
+  font-size: 22px;
+  font-style: italic;
+}
+
+.tc-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tc-picks button,
+.tc-step {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-pop);
+}
+
+.tc-picks button {
+  padding: 8px 13px;
+  border: 1px solid color-mix(in srgb, var(--tc-gold) 60%, transparent);
+  border-radius: 999px;
+  font-family: var(--tc-han);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tc-paper);
+}
+
+.tc-picks button[aria-pressed='true'] {
+  background: var(--tc-gold);
+  border-color: var(--tc-gold);
+  color: var(--tc-deep);
+}
+
+.tc-picks button:active,
+.tc-step:active {
+  transform: scale(0.97);
+}
+
+.tc-stage :focus-visible {
+  outline: 2px solid var(--tc-gold);
+  outline-offset: 2px;
+}
+
+/* Case head: sheet and card side by side, the ladder under them. */
+.tc-stage[data-operable='true'] .tc-layer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 0;
+}
+
+.tc-stage[data-operable='true'] .tc-frame {
+  width: auto;
+  margin: 0;
+}
+
+.tc-stage[data-operable='true'] .tc-card {
+  position: relative;
+  width: auto;
+}
+
+@media (max-width: 1023px) {
+  .tc-layer,
+  .tc-stage[data-operable='true'] .tc-layer {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .tc-frame {
+    width: 100%;
+  }
+
+  .tc-card {
+    position: relative;
+    width: 94%;
+    margin: 12px 0 0 auto;
+    padding: 18px 18px 20px;
+  }
+
+  .tc-stage[data-operable='true'] .tc-card {
+    width: 100%;
+    margin: 16px 0 0;
+  }
+
+  .tc-rendering {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .tc-row-source {
+    font-size: 21px;
+  }
+}
+
+/* Before the first run: the whole table, nothing ruled, the card's renderings
+   waiting. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .tc-sheet img {
+    transform: var(--whole);
+  }
+
+  .js .stage[data-run='0'] .tc-band,
+  .js .stage[data-run='0'] .tc-rendering {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The ladder of cognitive load (case head)
+
+   A step's height is --h (Ladder.tsx: a floor that holds the operation, the
+   source title, two lines of the human title and the struck rendering, plus
+   a rise per load level), so no title touches the step's top edge or the
+   baseline. Unchosen steps are set in the soft ink, 5.8:1 on cream; nothing
+   is faded.
+   --------------------------------------------------------------------------- */
+.tc-ladder {
+  margin-top: 20px;
+  padding: 18px 20px 20px;
+  border-radius: 6px;
+  background: var(--tc-cream);
+  box-shadow: 0 1px 2px rgb(20 4 4 / 0.06), 0 10px 28px rgb(20 4 4 / 0.08);
+}
+
+.tc-ladder-head {
+  font-size: 14px;
+  color: var(--tc-ink-soft);
+}
+
+.tc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: var(--top, 16rem);
+  margin-top: 14px;
+  border-bottom: 2px solid var(--tc-ink-soft);
+}
+
+.tc-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  height: var(--h);
+  padding: 12px 14px 12px;
+  text-align: left;
+  border-top: 3px solid var(--tc-ink-soft);
+  background: color-mix(in srgb, var(--tc-red) 6%, var(--tc-cream));
+  color: var(--tc-ink-soft);
+}
+
+.tc-step[aria-pressed='true'] {
+  border-top-color: var(--tc-red);
+  background: var(--tc-paper);
+  color: var(--tc-deep);
+}
+
+.tc-step-op {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tc-step-load {
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-step-source,
+.tc-step-human {
+  line-height: 1.25;
+}
+
+.tc-step-source {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.tc-step-human {
+  font-size: 19px;
+  text-wrap: balance;
+}
+
+.tc-step [lang='zh-Hans'] {
+  font-family: var(--tc-han);
+  font-weight: 600;
+}
+
+.tc-step [lang='en'] {
+  font-family: var(--tc-latin);
+}
+
+.tc-step-human[lang='en'] {
+  font-style: italic;
+}
+
+.tc-step-machine {
+  margin-top: auto;
+  font-size: 15px;
+  line-height: 1.25;
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.tc-step-machine[data-on='false'] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.tc-step-machine s {
+  text-decoration-color: var(--tc-red);
+  text-decoration-thickness: 2px;
+}
+
+.tc-step-same {
+  font-size: 14px;
+  color: var(--tc-gold-ink);
+}
+
+/* Narrow: the ladder lies on its side, each step a bar as long as its load. */
+@media (max-width: 1023px) {
+  .tc-steps {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    min-height: 0;
+    border-bottom: 0;
+    border-left: 2px solid var(--tc-ink-soft);
+  }
+
+  .tc-step {
+    height: auto;
+    width: calc(55% + var(--load) * 11.25%);
+    min-height: 0;
+    border-top: 0;
+    border-right: 3px solid var(--tc-ink-soft);
+  }
+
+  .tc-step[aria-pressed='true'] {
+    border-right-color: var(--tc-red);
+  }
+
+  .tc-step-machine {
+    margin-top: 2px;
+  }
+
+  .tc-step-machine[data-on='false'] {
+    display: none;
+  }
+}

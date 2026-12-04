@@ -1,7 +1,8 @@
-import { CoverStage } from './CoverStage';
 import { IeltsStage } from './worlds/IeltsStage';
 import { PaperCraftStage } from './worlds/PaperCraftStage';
+import { GroundedStage } from './worlds/grounded-transcreation/GroundedStage';
 import { SpokelyStage } from './worlds/spokely/SpokelyStage';
+import { TranscreationStage } from './worlds/transcreation/TranscreationStage';
 import { UI } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
@@ -14,7 +15,11 @@ export function ChapterStage({ project, locale }: { project: Project; locale: Lo
       return <IeltsStage label={UI.ieStage[locale]} locale={locale} />;
     case 'spokely':
       return <SpokelyStage locale={locale} />;
+    case 'grounded-transcreation':
+      return <GroundedStage locale={locale} />;
+    case 'transcreation':
+      return <TranscreationStage project={project} locale={locale} />;
     default:
-      return <CoverStage project={project} locale={locale} />;
+      throw new Error(`No stage for project "${project.slug}"; see components/worlds/README.md`);
   }
 }

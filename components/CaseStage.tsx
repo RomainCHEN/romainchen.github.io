@@ -1,13 +1,11 @@
-import { CoverStage } from './CoverStage';
 import { IeltsSiteTabs } from './worlds/IeltsSiteTabs';
 import { IeltsStage } from './worlds/IeltsStage';
 import { PaperCraftStage } from './worlds/PaperCraftStage';
+import { GroundedStage } from './worlds/grounded-transcreation/GroundedStage';
 import { SpokelyStage } from './worlds/spokely/SpokelyStage';
+import { TranscreationStage } from './worlds/transcreation/TranscreationStage';
 import { UI } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
-
-/** Projects whose world has a stage of its own; the rest show their cover. */
-export const OWN_STAGE: ReadonlySet<string> = new Set(['papercraft', 'ielts-coach', 'spokely']);
 
 /**
  * The stage at the head of a project's case study: the same stage as its
@@ -40,7 +38,11 @@ function Operable({ project, locale }: { project: Project; locale: Locale }) {
       );
     case 'spokely':
       return <SpokelyStage locale={locale} operable />;
+    case 'grounded-transcreation':
+      return <GroundedStage locale={locale} operable />;
+    case 'transcreation':
+      return <TranscreationStage project={project} locale={locale} operable />;
     default:
-      return <CoverStage project={project} locale={locale} />;
+      throw new Error(`No stage for project "${project.slug}"; see components/worlds/README.md`);
   }
 }

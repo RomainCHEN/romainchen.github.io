@@ -39,6 +39,7 @@ export const transcreation: Project = {
     src: '/work/transcreation/corpus-dataset.webp',
     w: 1800,
     h: 1018,
+    after: 'The measurement problem',
     full: '/work/transcreation/corpus-dataset-full.webp',
     alt: {
       en: 'The first page of the Chinese-to-English corpus sheet: nine films, each with its source title, year, genre, official English release title, the renderings from DeepSeek R1 and Gemini 2.5 Pro, a selection rationale, and poster art for both markets.',

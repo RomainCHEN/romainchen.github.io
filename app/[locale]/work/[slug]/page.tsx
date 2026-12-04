@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CaseNav } from '@/components/CaseNav';
-import { CaseStage, OWN_STAGE } from '@/components/CaseStage';
+import { CaseStage } from '@/components/CaseStage';
 import { EvidenceSummary } from '@/components/EvidenceLedger';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
@@ -133,10 +133,9 @@ export default async function CaseStudy({
   );
   const ledger = sections.find(({ section }) => section.kind === 'evidence');
 
-  // The hero figure follows the section it illustrates. With a stage of its
-  // own at the head, a project shows the figure once, in the body; with the
-  // cover stage, the head already shows it.
-  const hero = project.hero && OWN_STAGE.has(slug) ? project.hero : null;
+  // The hero figure follows the section it illustrates: the head of the page
+  // is the project's stage, so the figure belongs with its section.
+  const hero = project.hero ?? null;
   const heroAt = hero
     ? sections.findIndex(({ section }) => 'heading' in section && section.heading?.en === hero.after)
     : -1;
@@ -158,7 +157,9 @@ export default async function CaseStudy({
           <div className="canvas pt-12 sm:pt-16">
             <div className="field">
               <div className="col-wide">
-                <h1 className="case-title">{project.title}</h1>
+                <h1 className="case-title" data-long={project.title.length > 24 ? 'true' : 'false'}>
+                  {project.title}
+                </h1>
                 <p className="case-subtitle measure-display">{inline(project.subtitle[locale])}</p>
               </div>
             </div>

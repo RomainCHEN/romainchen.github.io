@@ -507,6 +507,12 @@
     overflow-wrap: break-word;
   }
 
+  /* A long name sets smaller rather than running to three lines. */
+  .case-title[data-long='true'] {
+    font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+    line-height: 1.06;
+  }
+
   .case-subtitle {
     margin-top: 1rem;
     font-family: var(--w-ui);

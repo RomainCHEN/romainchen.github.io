@@ -49,6 +49,7 @@ export const groundedTranscreation: Project = {
     src: '/work/grounded-transcreation/cover.webp',
     w: 2400,
     h: 920,
+    after: 'Research design and lineage',
     thumb: { src: '/work/grounded-transcreation/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'Architecture of the Grounded Transcreation thesis across three linked studies: a three-layer released title corpus (3,240 films, 1,464 series, and micro-dramas with 0 of 30 recalled in memorisation probes), a four-step ablatable LLM harness with an explicit synopsis self-check, and a Best–Worst Scaling reader evaluation.',
