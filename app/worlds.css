@@ -275,24 +275,30 @@
     hyphens: auto;
   }
 
+  /* The line is the chapter's main statement: a step larger, in full ink.
+     The fact under it is the second voice: a step smaller, in the soft ink,
+     a different face, and its figure carries the weight. */
   .chapter-line {
     margin-top: 1.4rem;
     font-family: var(--font-display);
-    font-variation-settings: 'opsz' 19;
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--w-ink-soft);
+    font-variation-settings: 'opsz' 24;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--w-ink);
     text-wrap: pretty;
   }
 
   :lang(zh) .chapter-line {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.85;
+    font-size: 1.25rem;
+    line-height: 1.8;
   }
 
   .chapter-fact {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--w-rule);
+    font-family: var(--w-ui);
     font-size: var(--text-base);
     line-height: 1.5;
     color: var(--w-ink-soft);
@@ -300,6 +306,7 @@
 
   .chapter-fact b {
     font-weight: 600;
+    font-size: 1.25em;
     color: var(--w-ink);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

@@ -3,20 +3,51 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
+import { CopyEmail } from '@/components/CopyEmail';
 import { EnterObserver } from '@/components/EnterObserver';
 import { HeroScene } from '@/components/HeroScene';
 import { PageStack } from '@/components/PageStack';
 import { Reveal } from '@/components/Reveal';
-import { WorkIndex } from '@/components/WorkIndex';
 import { inline } from '@/lib/inline';
 import { PROJECTS } from '@/content/projects';
 import { ABOUT_LEDE, CURRENTLY } from '@/content/about';
 import { IDENTITY_LINE, SITE, UI, path } from '@/content/site';
+import type { Locale } from '@/content/types';
 import { asLocale, localeParams } from '@/lib/locale';
 import { statementText } from '@/lib/statement';
 
 export function generateStaticParams() {
   return localeParams();
+}
+
+/**
+ * The first sentence of an item, for the home page's short list. A sentence
+ * ends at a full stop (and ! or ?) outside brackets and outside an *emphasis*
+ * span. In English the stop must follow a lowercase letter, a digit or a
+ * closing mark and come before a space and a capital, so "B.A. thesis",
+ * "spokely.z-chen.dev" and "Prof. Chen" do not cut it. Text with one
+ * sentence comes back whole.
+ */
+function firstSentence(text: string, locale: Locale): string {
+  let depth = 0;
+  let emphasis = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '(' || c === '（' || c === '《') depth++;
+    else if (c === ')' || c === '）' || c === '》') depth--;
+    else if (c === '*') emphasis = !emphasis;
+    else if (depth === 0 && !emphasis) {
+      if (locale === 'zh' && '。！？'.includes(c)) return text.slice(0, i + 1);
+      if (
+        locale === 'en' &&
+        '.!?'.includes(c) &&
+        /[a-z0-9)*’”]/.test(text[i - 1] ?? '') &&
+        /^ [A-Z]/.test(text.slice(i + 1, i + 3))
+      )
+        return text.slice(0, i + 1);
+    }
+  }
+  return text;
 }
 
 export async function generateMetadata({
@@ -66,78 +97,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </PageStack>
 
       {/* ------------------------------------------------------------------
-          The index: every project, by year, once more and plainly.
+          The close. The chapters are the index, so there is none here (the
+          work page keeps one). Who is writing, what is going on now, and
+          the invitation, as one passage: the portrait with a sentence and
+          two ways on; three current items at reading size, each its first
+          sentence only (the rest is on the about page); then the line that
+          asks the reader to write, with the address beside it. The footer
+          drops its own invitation on this page (see [data-coda] in
+          globals.css).
          ------------------------------------------------------------------ */}
-      <section className="canvas field pt-24 sm:pt-28" aria-labelledby="index-heading">
-        <div className="col-body">
-          <h2 id="index-heading" className="font-display text-xl text-ink sm:text-2xl">
-            {UI.index[locale]}
-          </h2>
-          <div className="mt-8">
-            <WorkIndex locale={locale} headingId="index-heading" />
-          </div>
-          <p className="mt-10">
-            <Link href={path(locale, 'work')} className="link-draw text-base text-ink">
-              {UI.allWork[locale]} →
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          Currently. A list at reading size, with its dates inside the
-          sentences where the copy already puts them.
-         ------------------------------------------------------------------ */}
-      <section className="canvas pt-28" aria-labelledby="currently-heading">
-        <div className="field">
-          <div className="col-body">
-            <h2 id="currently-heading" className="font-display text-xl text-ink sm:text-2xl">
-              {UI.currently[locale]}
-            </h2>
-            <Reveal as="div" className="mt-8 border-t border-rule pt-8">
-              <ul className="reveal-stagger space-y-6">
-                {CURRENTLY[locale].map((item, i) => (
-                  // The text keeps the column's edge; its rule hangs in the
-                  // gutter to the left, the way a list in a book is set.
-                  <li key={i} className="prose-body measure relative text-base text-pretty">
-                    <span
-                      className="absolute top-[0.85em] -left-7 hidden h-px w-4 bg-rule-strong lg:block"
-                      aria-hidden="true"
-                    />
-                    {inline(item)}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------
-          About, in one breath, with the way on.
-         ------------------------------------------------------------------ */}
-      <Reveal as="section" className="canvas pt-28">
-        <div className="field items-start gap-y-8">
-          <div className="col-margin">
-            <div className="relative aspect-4/5 w-36 overflow-hidden border border-rule bg-raise sm:w-44 lg:w-full lg:max-w-[13rem]">
+      <section data-coda className="canvas coda" aria-labelledby="currently-heading">
+        <div className="coda-grid">
+          <Reveal as="div" className="coda-about">
+            <div className="relative aspect-4/5 w-40 overflow-hidden border border-rule bg-raise sm:w-48">
               <Image
                 src="/portrait.jpg"
                 alt={locale === 'en' ? 'Portrait of Zeming (Romain) Chen' : '陈泽铭的照片'}
                 fill
-                sizes="(min-width: 1024px) 13rem, 11rem"
+                sizes="12rem"
                 className="object-cover object-[center_18%]"
               />
             </div>
-          </div>
-          <div className="col-body">
-            <div className="prose-body measure">
-              {ABOUT_LEDE[locale].map((paragraph, i) => (
-                <p key={i} className={i === 0 ? 'text-ink' : undefined}>
-                  {inline(paragraph)}
-                </p>
-              ))}
-            </div>
-            <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <p className="coda-lede">{inline(ABOUT_LEDE[locale][0])}</p>
+            <p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               <Link href={path(locale, 'about')} className="link-draw text-base text-ink">
                 {UI.nav.about[locale]} →
               </Link>
@@ -145,9 +127,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {UI.nav.cv[locale]} →
               </Link>
             </p>
+          </Reveal>
+
+          <div className="coda-now">
+            <h2 id="currently-heading" className="coda-label">
+              {UI.currently[locale]}
+            </h2>
+            <Reveal as="div">
+              <ul className="reveal-stagger coda-list">
+                {CURRENTLY[locale].slice(0, 3).map((item, i) => (
+                  <li key={i}>{inline(firstSentence(item, locale))}</li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
-      </Reveal>
+
+        <div className="coda-write">
+          <p className="coda-invite">{UI.contactInvite[locale]}</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href={`mailto:${SITE.email}`} className="link-draw coda-email">
+              {SITE.email}
+            </a>
+            <CopyEmail email={SITE.email} locale={locale} />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

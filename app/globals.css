@@ -1488,3 +1488,110 @@
     text-decoration: line-through 0.06em var(--mark-red);
   }
 }
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     The home page's close (app/[locale]/page.tsx): who is writing, what is
+     going on now, and the invitation, as one passage. Two columns on a wide
+     screen, the portrait and its sentence on the left and the three current
+     items on the right, then the invitation across the full width.
+
+     The items are the passage's main voice, at reading size in full ink;
+     the lede beside the portrait and the label above the items are the
+     second voice, a step down in the soft ink.
+     ------------------------------------------------------------------------ */
+  .coda {
+    padding-block: clamp(6rem, 12vh, 9rem) 0;
+  }
+
+  .coda-grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .coda-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 4vw, 4.5rem);
+      align-items: start;
+    }
+  }
+
+  .coda-lede {
+    margin-top: 1.5rem;
+    max-width: 30rem;
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .coda-label {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .coda-list {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .coda-list > li {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 24;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  :lang(zh) .coda-list > li {
+    font-family: var(--font-sans);
+    font-size: 1.1875rem;
+    line-height: 1.8;
+  }
+
+  .coda-write {
+    margin-top: clamp(5rem, 10vh, 7rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    row-gap: 1.25rem;
+  }
+
+  .coda-invite {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, var(--text-title));
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .coda-email {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    color: var(--ink-soft);
+  }
+}
+
+/* The close carries the invitation on the home page, so the footer there
+   starts at its links. Unlayered, so it wins over the footer's utilities. */
+main:has([data-coda]) + .site-footer {
+  margin-top: 6rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+main:has([data-coda]) + .site-footer .footer-invite {
+  display: none;
+}
+
+main:has([data-coda]) + .site-footer .footer-links {
+  margin-top: 0;
+}
