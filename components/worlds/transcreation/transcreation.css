@@ -3,7 +3,7 @@
 
    Old film-poster colours (app/worlds.css, [data-world='transcreation']):
    deep red #6e1d1b, cream #efe3cf, gold #c9a25a. Han titles in the site's Han
-   face, Latin titles in Newsreader.
+   face, Latin titles in Newsreader. No text under 14px.
    --------------------------------------------------------------------------- */
 .tc-stage {
   --tc-red: #6e1d1b;
@@ -11,8 +11,11 @@
   --tc-cream: #efe3cf;
   --tc-paper: #f8efe0;
   --tc-gold: #c9a25a;
+<<<<<<< HEAD
   /* Gold ink on the unpressed step's tinted cream: 5:1. */
   --tc-gold-ink: #7a520c;
+=======
+>>>>>>> RomainCHEN/body-transcreation
   /* Soft ink on cream: 5.8:1. */
   --tc-ink-soft: #7a4a3c;
   --tc-rule: #d5c3a6;
@@ -23,15 +26,17 @@
   font-family: var(--w-ui);
 }
 
-/* Room under the sheet for the card's foot: the card starts below the ruled row. */
+/* Room under the sheet for the card's foot. */
 .tc-layer {
-  padding-bottom: 9rem;
+  position: relative;
+  padding-bottom: 2.5rem;
 }
 
 /* The sheet, in a cream mount. */
 .tc-frame {
-  width: 84%;
-  margin: 0;
+  width: 88%;
+  min-height: 0;
+  margin: 0 0 0 auto;
   padding: 12px 12px 14px;
   border-radius: 6px;
   background: var(--tc-cream);
@@ -41,56 +46,66 @@
 }
 
 .tc-tab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
   padding: 2px 4px 10px;
   font-size: 14px;
   color: var(--tc-ink-soft);
 }
 
+.tc-sheet[data-glide='true'] img {
+  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
 .tc-sheet {
   position: relative;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--tc-rule);
   background: #fff;
 }
 
-/* The crop at full width; on a new row it settles in. */
+/* The image is laid out at the table's width; the view's transform pushes in. */
 .tc-sheet img {
   display: block;
-  width: 100%;
+  max-width: none;
   height: auto;
-  animation: tc-settle 800ms var(--ease-out) both;
+  transform-origin: 0 0;
+  transform: var(--view);
 }
 
-@keyframes tc-settle {
-  from {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-}
-
-/* The ruled row, in gold, across the crop. */
+/* The ruled row, in gold, with the rest of the sheet dimmed a little. */
 .tc-band {
   position: absolute;
-  left: 0;
-  right: 0;
   border: 2.5px solid var(--tc-gold);
-  background: color-mix(in srgb, var(--tc-gold) 10%, transparent);
+  background: color-mix(in srgb, var(--tc-gold) 12%, transparent);
+  box-shadow: 0 0 0 9999px rgb(74 19 17 / 0.22);
   opacity: 0;
-  transition: opacity 600ms var(--ease-out);
+  transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .tc-band[data-on='true'] {
   opacity: 1;
 }
 
-/* The card with the row's three renderings, in front, over the sheet's
-   lower right, so the ruled row's titles stay in view. */
+/* The scan line, across the ruled row. */
+.tc-line {
+  position: absolute;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--tc-gold);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--tc-gold) 70%, transparent);
+}
+
+/* The card with the row's three renderings, in front. */
 .tc-card {
   position: absolute;
-  right: 0;
+  left: 0;
   bottom: 0;
-  width: 50%;
-  padding: 20px 24px 22px;
+  width: 48%;
+  padding: 18px 20px 20px;
   border-radius: 6px;
   background: var(--tc-red);
   color: var(--tc-paper);
@@ -100,7 +115,7 @@
 }
 
 .tc-card-pane {
-  animation: tc-enter 700ms var(--ease-out) both;
+  animation: tc-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes tc-enter {
@@ -145,12 +160,12 @@
 
 .tc-rendering {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: baseline;
   gap: 12px;
   transition:
-    opacity 600ms var(--ease-out),
-    transform 700ms var(--ease-out);
+    opacity 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .tc-rendering[data-on='false'] {
@@ -174,60 +189,44 @@
   font-style: italic;
 }
 
-.tc-picks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
+/* Case head: the stage pins under the masthead while its track scrolls by,
+   long enough for the push-in and nine rows. With motion reduced, or
+   without script, the track is the stage's own height and the stage shows
+   row 7. */
+.tc-pinned {
+  position: sticky;
+  top: calc(var(--masthead-h) + 1.5rem);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--masthead-h) - 1.5rem);
 }
 
-.tc-picks button,
-.tc-step {
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 160ms var(--ease-pop);
+@media (prefers-reduced-motion: no-preference) {
+  .js .tc-track {
+    height: 280vh;
+  }
 }
 
-.tc-picks button {
-  padding: 8px 13px;
-  border: 1px solid color-mix(in srgb, var(--tc-gold) 60%, transparent);
-  border-radius: 999px;
-  font-family: var(--tc-han);
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--tc-paper);
+/* The case head: the sheet flush left, the card on the right, over the
+   columns the scan has narrowed away. */
+.tc-stage[data-operable='true'] .tc-frame {
+  width: 88%;
+  margin: 0;
 }
 
-.tc-picks button[aria-pressed='true'] {
-  background: var(--tc-gold);
-  border-color: var(--tc-gold);
-  color: var(--tc-deep);
+.tc-stage[data-operable='true'] .tc-card {
+  left: auto;
+  right: 0;
 }
 
-.tc-picks button:active,
-.tc-step:active {
-  transform: scale(0.97);
-}
-
-.tc-stage :focus-visible {
-  outline: 2px solid var(--tc-gold);
-  outline-offset: 2px;
-}
-
-/* Case head: the same composition, with room under the sheet for the
-   row picks at the card's foot, and the ladder under both. */
-.tc-stage[data-operable='true'] .tc-layer {
-  padding-bottom: 13rem;
+.tc-hint {
+  color: #8a5a12;
 }
 
 @media (max-width: 1023px) {
-  .tc-layer,
-  .tc-stage[data-operable='true'] .tc-layer {
+  .tc-layer {
     display: flex;
     flex-direction: column;
-    gap: 0;
     padding-bottom: 0;
   }
 
@@ -242,9 +241,9 @@
     padding: 18px 18px 20px;
   }
 
-  .tc-stage[data-operable='true'] .tc-card {
+  .tc-pinned .tc-card {
     width: 100%;
-    margin: 16px 0 0;
+    margin-top: 16px;
   }
 
   .tc-rendering {
@@ -257,153 +256,15 @@
   }
 }
 
-/* Before the first run: nothing ruled, the card's renderings waiting. */
+/* Before the chapter's first run: the whole table, nothing ruled, the card's
+   renderings waiting. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .stage[data-run='0'] .tc-band,
-  .js .stage[data-run='0'] .tc-rendering {
+  .js .stage[data-run='0'] .tc-sheet[data-glide='true'] img {
+    transform: var(--whole);
+  }
+
+  .js .stage[data-run='0'] .tc-sheet[data-glide='true'] .tc-band,
+  .js .stage[data-run='0'] .tc-layer:has([data-glide='true']) .tc-rendering {
     opacity: 0;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   The ladder of cognitive load (case head)
-
-   A step's height is --h (Ladder.tsx: a floor that holds the operation, the
-   source title, two lines of the human title and the struck rendering, plus
-   a rise per load level), so no title touches the step's top edge or the
-   baseline. Unchosen steps are set in the soft ink, 5.8:1 on cream; nothing
-   is faded.
-   --------------------------------------------------------------------------- */
-.tc-ladder {
-  margin-top: 20px;
-  padding: 18px 20px 20px;
-  border-radius: 6px;
-  background: var(--tc-cream);
-  box-shadow: 0 1px 2px rgb(20 4 4 / 0.06), 0 10px 28px rgb(20 4 4 / 0.08);
-}
-
-.tc-ladder-head {
-  font-size: 14px;
-  color: var(--tc-ink-soft);
-}
-
-.tc-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: 10px;
-  min-height: var(--top, 16rem);
-  margin-top: 14px;
-  border-bottom: 2px solid var(--tc-ink-soft);
-}
-
-.tc-step {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  height: var(--h);
-  padding: 12px 14px 12px;
-  text-align: left;
-  border-top: 3px solid var(--tc-ink-soft);
-  background: color-mix(in srgb, var(--tc-red) 6%, var(--tc-cream));
-  color: var(--tc-ink-soft);
-}
-
-.tc-step[aria-pressed='true'] {
-  border-top-color: var(--tc-red);
-  background: var(--tc-paper);
-  color: var(--tc-deep);
-}
-
-.tc-step-op {
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.tc-step-load {
-  font-variant-numeric: tabular-nums;
-}
-
-.tc-step-source,
-.tc-step-human {
-  line-height: 1.25;
-}
-
-.tc-step-source {
-  margin-top: 4px;
-  font-size: 16px;
-}
-
-.tc-step-human {
-  font-size: 19px;
-  text-wrap: balance;
-}
-
-.tc-step [lang='zh-Hans'] {
-  font-family: var(--tc-han);
-  font-weight: 600;
-}
-
-.tc-step [lang='en'] {
-  font-family: var(--tc-latin);
-}
-
-.tc-step-human[lang='en'] {
-  font-style: italic;
-}
-
-.tc-step-machine {
-  margin-top: auto;
-  font-size: 15px;
-  line-height: 1.25;
-  transition:
-    opacity 600ms var(--ease-out),
-    transform 700ms var(--ease-out);
-}
-
-.tc-step-machine[data-on='false'] {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.tc-step-machine s {
-  text-decoration-color: var(--tc-red);
-  text-decoration-thickness: 2px;
-}
-
-.tc-step-same {
-  font-size: 14px;
-  color: var(--tc-gold-ink);
-}
-
-/* Narrow: the ladder lies on its side, each step a bar as long as its load. */
-@media (max-width: 1023px) {
-  .tc-steps {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-    min-height: 0;
-    border-bottom: 0;
-    border-left: 2px solid var(--tc-ink-soft);
-  }
-
-  .tc-step {
-    height: auto;
-    width: calc(55% + var(--load) * 11.25%);
-    min-height: 0;
-    border-top: 0;
-    border-right: 3px solid var(--tc-ink-soft);
-  }
-
-  .tc-step[aria-pressed='true'] {
-    border-right-color: var(--tc-red);
-  }
-
-  .tc-step-machine {
-    margin-top: 2px;
-  }
-
-  .tc-step-machine[data-on='false'] {
-    display: none;
   }
 }

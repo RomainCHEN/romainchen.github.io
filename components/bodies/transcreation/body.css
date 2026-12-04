@@ -1,0 +1,1050 @@
+/* ---------------------------------------------------------------------------
+   The transcreation case body
+
+   Old film-poster inks: deep red ground, cream paper, gold rule (the world's
+   --w-* tokens, app/worlds.css). One type scale, the site's --t-* variables
+   with fallbacks; the Han title face is Noto Serif SC 900 beside Newsreader
+   italic. Every band opens at the same left edge, col 4 of the page grid.
+   --------------------------------------------------------------------------- */
+.tcb {
+  --c-ink: var(--w-ink, #f8efe0);
+  --c-soft: var(--w-ink-soft, #efe3cf);
+  --c-gold: var(--w-accent-ink, #e2c286);
+  --c-red: var(--w-ground, #6e1d1b);
+  --c-deep: #4a1311;
+  --c-paper: #f8efe0;
+  --c-cream: #efe3cf;
+  --c-rule: color-mix(in srgb, var(--w-ink, #f8efe0) 22%, transparent);
+  --c-han: var(--font-tcb-han), var(--font-han, 'Songti SC', serif);
+  --c-latin: var(--font-newsreader), Georgia, serif;
+  --c-ui: var(--w-ui, var(--font-sans));
+  --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --c-rule-paper: #d5c3a6;
+  color: var(--c-ink);
+  font-family: var(--c-latin);
+  font-variation-settings: 'opsz' 19;
+}
+
+:lang(zh) .tcb {
+  font-family: var(--c-ui);
+}
+
+.tcb-band {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.tcb-open {
+  padding-block: 0 clamp(3rem, 6vw, 5rem);
+}
+
+.tcb h2 {
+  max-width: 24em;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: var(--t-h2, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+:lang(zh) .tcb h2 {
+  font-family: var(--c-han);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.tcb-h-small {
+  max-width: 20em;
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 500;
+}
+
+/* Prose: the site's reading size, one measure. */
+.tcb-copy p {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.68;
+  color: var(--c-soft);
+  text-wrap: pretty;
+}
+
+:lang(zh) .tcb-copy p {
+  max-width: 34em;
+  line-height: 1.85;
+}
+
+.tcb-copy > p + p {
+  margin-top: 1em;
+}
+
+.tcb-lede {
+  max-width: 24em;
+  font-family: var(--font-display);
+  font-size: var(--t-lede, 1.5rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--c-ink);
+  text-wrap: pretty;
+}
+
+:lang(zh) .tcb-lede {
+  max-width: 20em;
+  font-family: var(--c-han);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.tcb-note {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tcb-lead {
+  margin-bottom: 1.5rem;
+}
+
+/* ------------------------------------------------------------- the split */
+.tcb-split {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .tcb-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+/* ---------------------------------------------------- the overlap diagram */
+.tcb-diagram {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 6px;
+  background: var(--c-cream);
+  box-shadow:
+    0 1px 2px rgb(20 4 4 / 0.08),
+    0 18px 40px -22px rgb(20 4 4 / 0.55);
+  color: var(--c-deep);
+}
+
+.tcb-diagram-k {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: #7a4a3c;
+}
+
+.tcb-diagram-rows {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.tcb-diagram-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--c-rule-paper);
+}
+
+.tcb-diagram-row[data-tone='cand'] {
+  border-bottom: 2px solid var(--c-gold, #c9a25a);
+  background: color-mix(in srgb, var(--c-gold, #c9a25a) 10%, transparent);
+}
+
+.tcb-diagram-row .tcb-diagram-k {
+  grid-column: 1 / -1;
+}
+
+.tcb-diagram-out {
+  font-family: var(--c-han);
+  font-weight: 900;
+  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.tcb-diagram-row[data-tone='ref'] .tcb-diagram-out {
+  color: #7a4a3c;
+}
+
+.tcb-diagram-out span {
+  position: relative;
+}
+
+.tcb-diagram-out span[data-shared='true'] {
+  color: #6e1d1b;
+}
+
+.tcb-diagram-out span[data-shared='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  height: 0.08em;
+  background: #8a5a12;
+}
+
+.tcb-diagram-sub {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  text-align: right;
+  color: #7a4a3c;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-diagram-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--c-rule-paper);
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: #7a4a3c;
+}
+
+.tcb-diagram-cap span:nth-child(3) {
+  font-family: var(--c-han);
+  font-weight: 900;
+  color: #4a1311;
+}
+
+/* ------------------------------------------------------- the three tiers */
+.tcb-tiers {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .tcb-tiers {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+}
+
+.tcb-tier-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcb-tier details {
+  border: 1px solid var(--c-rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c-paper) 6%, transparent);
+}
+
+.tcb-tier details[open] {
+  background: var(--c-cream);
+  color: var(--c-deep);
+  box-shadow:
+    0 1px 2px rgb(20 4 4 / 0.08),
+    0 18px 40px -24px rgb(20 4 4 / 0.5);
+}
+
+.tcb-tier-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--c-ui);
+}
+
+.tcb-tier-bar::-webkit-details-marker {
+  display: none;
+}
+
+.tcb-tier-bar:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
+.tcb-tier-n {
+  min-width: 4.5rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--c-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-tier-name {
+  font-family: var(--font-display);
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 500;
+}
+
+:lang(zh) .tcb-tier-name {
+  font-family: var(--c-han);
+  font-weight: 700;
+}
+
+.tcb-tier details[open] .tcb-tier-n {
+  color: #8a5a12;
+}
+
+.tcb-tier-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.15rem 1.25rem;
+  border-top: 1px solid var(--c-rule-paper);
+}
+
+/* The next tier opens inside the one above it, set in a shade of the same
+   paper so the two levels stay distinct when both are open. */
+.tcb-tier-child {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--c-rule-paper);
+}
+
+.tcb-tier-child details {
+  background: color-mix(in srgb, var(--c-gold) 8%, var(--c-cream));
+}
+
+.tcb-tier-child details[open] {
+  background: color-mix(in srgb, var(--c-gold) 14%, var(--c-cream));
+}
+
+.tcb-tier-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: #7a4a3c;
+}
+
+.tcb-tier-example b {
+  font-family: var(--c-han);
+  font-weight: 900;
+  font-size: var(--t-h3, 1.375rem);
+  color: #4a1311;
+}
+
+/* ----------------------------------------------------- the load ladder */
+.tcb-ladder {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tcb-ladder-k {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-gold);
+}
+
+.tcb-ladder-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.tcb-ladder-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.tcb-ladder-head {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.9rem 0.95rem 1rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 6px 6px 0 0;
+  background: color-mix(in srgb, var(--c-paper) 7%, transparent);
+  text-align: left;
+  transition:
+    background-color 320ms var(--c-ease),
+    border-color 320ms var(--c-ease),
+    color 320ms var(--c-ease);
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-head {
+  border-color: var(--c-gold);
+  background: var(--c-cream);
+  color: var(--c-deep);
+}
+
+.tcb-ladder-head:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
+.tcb-ladder-op {
+  font-family: var(--font-display);
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 500;
+}
+
+:lang(zh) .tcb-ladder-op {
+  font-family: var(--c-han);
+  font-weight: 700;
+}
+
+.tcb-ladder-load {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-load {
+  color: #8a5a12;
+}
+
+.tcb-ladder-source {
+  margin-top: 0.4rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-soft);
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-source {
+  color: #7a4a3c;
+}
+
+.tcb-ladder-human {
+  font-family: var(--c-han);
+  font-weight: 900;
+  font-size: var(--t-h3, 1.375rem);
+  line-height: 1.2;
+}
+
+.tcb-ladder-literal {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-soft);
+  overflow-wrap: anywhere;
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-literal {
+  color: #7a4a3c;
+}
+
+.tcb-ladder-literal s {
+  text-decoration-color: #a8552f;
+  text-decoration-thickness: 2px;
+}
+
+/* The riser: the load, as height. Each riser grows to its load on its own
+   beat as the staircase comes up the page; reduced motion shows it full. */
+.tcb-ladder-riser {
+  display: block;
+  height: calc(1.25rem + var(--load) * 1.5rem);
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--c-gold) 30%, transparent),
+    color-mix(in srgb, var(--c-gold) 10%, transparent)
+  );
+  border: 1px solid var(--c-rule);
+  border-top: 0;
+  transform-origin: bottom;
+}
+
+@keyframes tcb-riser {
+  from {
+    transform: scaleY(0.06);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* One timeline for the staircase, so the four risers share a beat and
+       differ only by their place in it. */
+    .tcb-ladder {
+      view-timeline-name: --tcb-ladder;
+    }
+
+    .tcb-ladder-riser {
+      animation: tcb-riser linear both;
+      animation-timeline: --tcb-ladder;
+      animation-range: entry 10% entry calc(50% + var(--i) * 12%);
+    }
+  }
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-riser {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--c-gold) 70%, transparent),
+    color-mix(in srgb, var(--c-gold) 22%, transparent)
+  );
+}
+
+.tcb-ladder-read {
+  padding: 1.1rem 1.25rem 1.3rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 6px;
+  background: var(--c-cream);
+  color: var(--c-deep);
+}
+
+.tcb-ladder-read-k {
+  margin-bottom: 0.6rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: #8a5a12;
+}
+
+.tcb-ladder-read .tcb-copy p {
+  max-width: 60ch;
+  color: #4a1311;
+}
+
+@media (max-width: 767px) {
+  .tcb-ladder-steps {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tcb-ladder-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-radius: 6px;
+    border-bottom: 0;
+  }
+
+  .tcb-ladder-riser {
+    height: calc(0.5rem + var(--load) * 0.6rem);
+    border-radius: 0 0 6px 6px;
+  }
+}
+
+/* ------------------------------------------------------ coding manual deck */
+.tcb-deck {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tcb-deck-stack {
+  display: grid;
+  min-height: 17rem;
+}
+
+/* The card in front, and the edges of the cards behind it, share one cell;
+   the card paints last, with its own paper, so the edges read as a stack. */
+.tcb-deck-card {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 6px;
+  background: var(--c-cream);
+  color: var(--c-deep);
+  box-shadow:
+    0 1px 2px rgb(20 4 4 / 0.08),
+    0 24px 48px -26px rgb(20 4 4 / 0.6);
+}
+
+/* The edges of the cards under the top one: a ruled strip each. */
+.tcb-deck-edge {
+  grid-area: 1 / 1;
+  align-self: start;
+  height: 100%;
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c-cream) 80%, var(--c-red));
+  box-shadow: 0 1px 2px rgb(20 4 4 / 0.06);
+  transform: translateY(calc(var(--edge, 0) * -8px)) scale(calc(1 - var(--edge, 0) * 0.02));
+}
+
+.tcb-deck-k {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: #8a5a12;
+}
+
+.tcb-deck-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h2, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+:lang(zh) .tcb-deck-title {
+  font-family: var(--c-han);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tcb-deck-load {
+  font-family: var(--c-ui);
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.6;
+}
+
+:lang(zh) .tcb-deck-load {
+  line-height: 1.8;
+}
+
+.tcb-deck-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+}
+
+.tcb-deck-codes code {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c-gold, #c9a25a) 14%, transparent);
+  color: #4a1311;
+  font-size: var(--t-small, 1rem);
+}
+
+.tcb-deck-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.tcb-deck-nav > button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-size: var(--t-body, 1.1875rem);
+  transition:
+    background-color 200ms var(--c-ease),
+    border-color 200ms var(--c-ease);
+}
+
+.tcb-deck-nav > button:hover {
+  border-color: var(--c-gold);
+  background: color-mix(in srgb, var(--c-gold) 18%, transparent);
+}
+
+.tcb-deck-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcb-deck-dots button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 4px;
+  color: var(--c-soft);
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-deck-dots button[aria-pressed='true'] {
+  border-color: var(--c-gold);
+  background: var(--c-gold);
+  color: var(--c-deep);
+}
+
+.tcb-deck-count {
+  margin-left: auto;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------- the market table */
+.tcb-markets-k {
+  margin-bottom: 1.25rem;
+}
+
+.tcb-markets-wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.tcb-markets {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--c-rule-paper);
+  background: var(--c-cream);
+  color: var(--c-deep);
+  text-align: left;
+}
+
+.tcb-markets thead th {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 2px solid #4a1311;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  font-weight: 600;
+  color: #4a1311;
+  vertical-align: bottom;
+}
+
+.tcb-markets tbody th,
+.tcb-markets td {
+  padding: 0.85rem 0.9rem;
+  border-top: 1px solid var(--c-rule-paper);
+  vertical-align: baseline;
+}
+
+.tcb-markets tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--c-gold, #c9a25a) 9%, transparent);
+}
+
+.tcb-markets-source {
+  display: block;
+  font-family: var(--c-latin);
+  font-style: italic;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.25;
+}
+
+.tcb-markets-year {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  font-style: normal;
+  color: #7a4a3c;
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-markets td {
+  font-family: var(--c-han);
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.tcb-markets-cap {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  line-height: 1.55;
+  color: var(--c-soft);
+}
+
+@media (max-width: 767px) {
+  .tcb-markets {
+    display: block;
+    border: 0;
+    background: none;
+  }
+
+  .tcb-markets thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tcb-markets tbody {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tcb-markets tbody tr {
+    display: grid;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--c-rule-paper);
+    border-radius: 6px;
+    background: var(--c-cream);
+  }
+
+  .tcb-markets tbody tr:nth-child(even) {
+    background: var(--c-cream);
+  }
+
+  .tcb-markets tbody th {
+    padding: 0 0 0.6rem;
+    border: 0;
+  }
+
+  .tcb-markets td {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.35rem 0;
+    border: 0;
+    font-size: var(--t-body, 1.1875rem);
+  }
+
+  .tcb-markets td::before {
+    content: attr(data-k);
+    min-width: 6.5rem;
+    font-family: var(--c-ui);
+    font-size: var(--t-small, 1rem);
+    font-weight: 400;
+    color: #7a4a3c;
+  }
+}
+
+/* ------------------------------------------------------------- the poster */
+.tcb-poster-band {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.tcb-poster {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.tcb-poster-open {
+  display: block;
+  width: min(100%, 34rem);
+  padding: 10px;
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 4px;
+  background: var(--c-cream);
+  box-shadow:
+    0 40px 80px -34px rgb(20 4 4 / 0.65),
+    0 12px 28px rgb(20 4 4 / 0.25);
+  transition: transform 420ms var(--c-ease);
+}
+
+.tcb-poster-open:hover {
+  transform: translateY(-3px);
+}
+
+.tcb-poster-open:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 4px;
+}
+
+.tcb-poster-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tcb-poster-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  max-width: 34rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-soft);
+}
+
+.tcb-poster-link {
+  border-bottom: 1px solid var(--c-gold);
+  color: var(--c-gold);
+  font-size: var(--t-small, 1rem);
+  transition: color 200ms var(--c-ease);
+}
+
+.tcb-poster-link:hover {
+  color: var(--c-ink);
+}
+
+.tcb-poster-dialog {
+  width: min(94vw, 64rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #1a0806;
+  color: var(--c-paper);
+}
+
+.tcb-poster-dialog::backdrop {
+  background: rgb(14 4 3 / 0.82);
+}
+
+.tcb-poster-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tcb-poster-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #c9a25a;
+  border-radius: 999px;
+  background: #1a0806;
+  color: var(--c-paper);
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+}
+
+/* -------------------------------------------------------------- the ledger */
+.tcb-ledger {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+}
+
+.tcb-ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  gap: 0.4rem 2rem;
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.tcb-ledger-head {
+  grid-column: 1;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.tcb-ledger-label {
+  font-family: var(--font-display);
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tcb-ledger-state {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-gold);
+}
+
+:lang(zh) .tcb-ledger-label {
+  font-family: var(--c-han);
+  font-weight: 700;
+}
+
+.tcb-ledger-detail {
+  grid-column: 1;
+  max-width: 60ch;
+  font-family: var(--c-ui);
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.65;
+  color: var(--c-soft);
+}
+
+:lang(zh) .tcb-ledger-detail {
+  max-width: 34em;
+  line-height: 1.8;
+}
+
+/* The state, as four ticks. */
+.tcb-ticks {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  gap: 3px;
+  justify-self: end;
+  align-self: start;
+  margin-top: 0.45rem;
+}
+
+.tcb-ticks span {
+  width: 0.8rem;
+  height: 0.5rem;
+  background: var(--c-rule);
+}
+
+.tcb-ticks span[data-tick='filled'] {
+  background: var(--c-gold);
+}
+
+.tcb-ledger-label {
+  grid-column: 1;
+}
+
+@media (max-width: 767px) {
+  .tcb-ledger li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcb-ticks {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* ---------------------------------------------------------- references */
+.tcb-refs {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+  padding-top: 1.5rem;
+}
+
+.tcb-refs li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  line-height: 1.6;
+  color: var(--c-soft);
+}
+
+.tcb-refs-n {
+  color: var(--c-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-refs a {
+  border-bottom: 1px solid var(--c-rule);
+  transition: border-color 200ms var(--c-ease);
+}
+
+.tcb-refs a:hover {
+  border-color: var(--c-gold);
+}
+
+.tcb-refs-note {
+  max-width: 60ch;
+  margin-top: 1.5rem;
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  line-height: 1.6;
+  color: var(--c-soft);
+}
+
+/* ------------------------------------------------------------ narrow */
+@media (max-width: 1023px) {
+  .tcb h2 {
+    max-width: none;
+  }
+
+  .tcb-diagram-sub {
+    text-align: left;
+  }
+}
+
+.tcb-tiers-foot {
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-rule);
+}
