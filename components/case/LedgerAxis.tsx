@@ -41,7 +41,7 @@ export function LedgerAxis({
   const current = items[open];
 
   return (
-    <div className="ledger">
+    <div className="ledger" style={{ '--nodes': items.length } as React.CSSProperties}>
       <div className="ledger-axis" role="tablist" aria-label={UI.evidence[locale]}>
         <span className="ledger-line" aria-hidden="true" />
         {items.map((item, i) => (
