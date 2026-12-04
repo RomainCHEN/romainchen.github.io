@@ -1,0 +1,392 @@
+/* ---------------------------------------------------------------------------
+   Spokely's case body, part two: the meters, the paper / spoken slider, the
+   drawn marks and the pipeline plate.
+
+   Every figure, bar and mark in here has to earn its shape: a meter states
+   its own scale, the slider clips one sentence against itself, a mark
+   specimen is a real fragment of the demo score, and the pipeline plate says
+   only what the studio's schema says.
+   --------------------------------------------------------------------------- */
+
+/* ------------------------------------------------------------- meters */
+.spb-meters {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .spb-meters {
+    grid-column: 4 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spb-meter-lead {
+    grid-column: 1 / 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.spb-meter {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  border: 1px solid var(--spb-line);
+  border-radius: 12px;
+  background: var(--spb-panel);
+  box-shadow: var(--spb-shadow);
+}
+
+.spb-meter-lead {
+  justify-content: flex-end;
+  padding: clamp(1.4rem, 2.6vw, 2.2rem);
+}
+
+.spb-meter-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: var(--t-h2, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--spb-ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.spb-meter-value[data-lead='true'] {
+  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
+}
+
+.spb-meter-value small {
+  font-family: var(--font-sans);
+  font-size: var(--t-small, 1rem);
+  letter-spacing: 0;
+  color: var(--spb-muted);
+}
+
+.spb-meter-cells {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.spb-meter-cells i {
+  height: 2.1rem;
+  border-radius: 2px;
+  background: var(--spb-fill);
+  transform-origin: bottom;
+  animation: spb-cell 520ms var(--spb-pop) both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+
+@keyframes spb-cell {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+}
+
+.spb-meter-axis {
+  position: relative;
+  display: block;
+  height: 1.35rem;
+  border-left: 1px solid var(--spb-line-strong);
+  border-right: 1px solid var(--spb-line-strong);
+}
+
+.spb-meter-axis i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--from);
+  right: calc(100% - var(--to));
+  border-radius: 2px;
+  background: var(--spb-fill);
+  clip-path: inset(0 0 0 0);
+}
+
+.spb-meter-axis b {
+  position: absolute;
+  top: 50%;
+  left: var(--at);
+  translate: 0 -50%;
+  padding-inline: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--spb-muted);
+  background: var(--spb-panel);
+}
+
+.spb-meter-axis b:last-child {
+  translate: -100% -50%;
+}
+
+.spb-meter-pair {
+  display: grid;
+  gap: 2px;
+  padding-block: 0.3rem 0.35rem;
+  border-bottom: 1px solid var(--spb-line-strong);
+}
+
+.spb-meter-pair i {
+  display: block;
+  height: 0.35rem;
+  width: var(--to);
+  margin-left: var(--from, 0);
+  border-radius: 2px;
+  background: var(--spb-fill);
+}
+
+.spb-meter-pair i + i {
+  background: var(--spb-ink);
+  opacity: 0.5;
+}
+
+.spb-meter-label {
+  margin-top: auto;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.45;
+  color: var(--spb-ink);
+  text-wrap: pretty;
+}
+
+.spb-meter-note {
+  font-size: var(--t-small, 1rem);
+  line-height: 1.45;
+  color: var(--spb-muted);
+}
+
+/* ------------------------------------------------------ paper / spoken */
+/* One sentence, twice, in the same place: the two layers share every
+   typographic value, so each word sits under itself across the divider. */
+.spb-compare {
+  margin: 0;
+}
+
+.spb-compare-stage {
+  container-type: inline-size;
+  position: relative;
+  min-height: clamp(11rem, 20vw, 14rem);
+  border: 1px solid var(--spb-line);
+  border-radius: 14px;
+  background: var(--spb-panel);
+  box-shadow: var(--spb-shadow);
+  overflow: hidden;
+}
+
+/* The sentence is drawn to fit its plate on one line, so no word ever lands
+   on a second line on one side and not the other. */
+.spb-compare-layer {
+  position: absolute;
+  top: 50%;
+  left: clamp(1.1rem, 3vw, 2rem);
+  right: clamp(1.1rem, 3vw, 2rem);
+  translate: 0 -50%;
+  margin: 0;
+}
+
+.spb-compare-layer,
+.spb-compare-layer .sp-score {
+  font-family: var(--font-sans);
+  font-size: min(1.5rem, calc((100cqw - 4.5rem) / 17));
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.spb-compare-layer .sp-score {
+  padding-top: 0;
+}
+
+.spb-compare-paper {
+  z-index: 1;
+  color: var(--spb-soft);
+  /* Neither layer takes the pointer: the range input above owns the plate,
+     and the two layers are read through the divider. */
+  pointer-events: none;
+}
+
+.spb-compare-spoken {
+  z-index: 2;
+  clip-path: inset(0 0 0 var(--at));
+  background: var(--spb-panel);
+  pointer-events: none;
+}
+
+/* Weak forms keep their size here: the layers must stay word for word. */
+.spb-compare-spoken .sp-score[data-weak] .sp-t[data-weak] {
+  font-size: 1em;
+  font-weight: 420;
+}
+
+.spb-compare-tags {
+  position: absolute;
+  inset: 0.9rem 1rem auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-small, 1rem);
+  color: var(--spb-muted);
+}
+
+.spb-compare-line {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 1px;
+  background: var(--spb-line-strong);
+}
+
+.spb-compare-knob {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.35rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--spb-line-strong);
+  border-radius: 50%;
+  background: var(--spb-panel);
+  pointer-events: none;
+}
+
+.spb-compare-knob::before,
+.spb-compare-knob::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0.28rem;
+  height: 1px;
+  background: var(--spb-ink);
+}
+
+.spb-compare-knob::before {
+  left: 0.2rem;
+}
+
+.spb-compare-knob::after {
+  right: 0.2rem;
+}
+
+.spb-compare-range {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: col-resize;
+}
+
+.spb-compare-stage:has(.spb-compare-range:focus-visible) {
+  outline: 2px solid var(--spb-accent);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------ the marks */
+/* Six marks as a legend, three across and two down: the drawn mark, the
+   words it stands for, and the guard in the code, level in every cell. */
+.spb-marks ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .spb-marks ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .spb-marks {
+    height: 100%;
+  }
+
+  .spb-marks ol {
+    height: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+  }
+}
+
+.spb-marks li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.35rem 0.55rem;
+  padding: 0.9rem 0 1rem;
+  border-bottom: 1px solid var(--spb-line);
+  align-content: start;
+}
+
+.spb-mark-n {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--spb-muted);
+}
+
+.spb-mark-sample {
+  display: block;
+  min-width: 0;
+  justify-self: start;
+}
+
+.spb-mark-sample .sp-score {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  padding-top: 0;
+  white-space: nowrap;
+}
+
+.spb-mark-ends {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-style: normal;
+}
+
+.spb-mark-ends span {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #8f5a12;
+}
+
+.spb-mark-cell {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.spb-mark-cell b {
+  display: block;
+  font-size: var(--t-body, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--spb-ink);
+  text-wrap: pretty;
+}
+
+.spb-mark-cell span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.45;
+  color: var(--spb-soft);
+  text-wrap: pretty;
+}
+
+.spb-mark-cell small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--spb-muted);
+  text-wrap: pretty;
+}
