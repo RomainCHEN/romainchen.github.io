@@ -1,0 +1,323 @@
+/* IELTS Coach: the coverage map and the generated site's tabs. Tokens are
+   declared on .ie-stage and .ie-site in ielts.css. */
+
+.ie-cov-compact {
+  padding: 4px 14px 0;
+}
+
+.ie-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.ie-grid i,
+.ie-cov-cells button {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #e8eaf6;
+  transition: background-color 250ms var(--ease-out);
+}
+
+.ie-grid i[data-tone='todo'],
+.ie-cov-cells button[data-tone='todo'] {
+  background: var(--todo-bg);
+}
+
+.ie-grid i[data-tone='done'],
+.ie-cov-cells button[data-tone='done'] {
+  background: #26a69a;
+}
+
+.ie-grid-k {
+  padding: 10px 0 16px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+/* The full map, as the coverage review lists it: a card per section. */
+.ie-cov-sec {
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ie-cov-sec + .ie-cov-sec {
+  margin-top: 8px;
+}
+
+.ie-cov-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ie-cov-sec[data-mainland='false'] .ie-cov-head {
+  color: var(--ink-2);
+}
+
+.ie-cov-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ie-cov-cells button {
+  padding: 0;
+  border: 0;
+  cursor: default;
+  min-width: 0;
+}
+
+.ie-cov-cells button[data-at='true'] {
+  outline: 2px solid var(--navy);
+  outline-offset: 1px;
+}
+
+.ie-cov-cells button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.ie-cov-name {
+  margin-top: 10px;
+  min-height: 3.2em;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Inside the review page, the name stays in view while the map scrolls. */
+.ie-review .ie-cov-name {
+  position: sticky;
+  bottom: 0;
+  margin: 10px -16px -16px;
+  padding: 10px 16px 12px;
+  background: rgb(244 245 250 / 0.96);
+  border-top: 1px solid var(--bd);
+}
+
+.ie-cov-name b {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ie-cov-meta {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* The generated site, one tab per page. */
+.ie-site {
+  margin-top: 2.5rem;
+}
+
+.ie-site-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.ie-site-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--w-rule);
+  background: transparent;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    border-color 200ms;
+}
+
+.ie-site-tab[aria-selected='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.ie-site-tab:focus-visible,
+.ie-replay-btn:focus-visible,
+.ie-site-shot:focus-visible {
+  outline: 2px solid var(--w-accent-ink);
+  outline-offset: 2px;
+}
+
+.ie-site-frame {
+  --frame-ground: var(--bg);
+  --frame-rule: var(--bd);
+  --frame-chrome: #fff;
+  --frame-muted: var(--ink-2);
+}
+
+.ie-site-panel {
+  height: min(70svh, 680px);
+  overflow: hidden;
+}
+
+.ie-site-shot {
+  height: 100%;
+  overflow: auto;
+}
+
+.ie-site-img {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.ie-review {
+  height: 100%;
+  overflow: auto;
+}
+
+.ie-review-hero {
+  padding: 22px 16px 18px;
+  background: var(--hero);
+  color: #fff;
+  text-align: center;
+}
+
+.ie-review-t {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ie-review-s {
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.ie-review-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.ie-site-note {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--w-ink-soft);
+}
+
+.ie-replay {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.ie-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--w-rule);
+  background: transparent;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ie-replay-btn::before {
+  content: '';
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
+
+.ie-replay-btn:hover {
+  border-color: var(--w-ink);
+}
+
+/* Before the first run, with scripting on: nothing has landed yet. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .ie-in {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .js .stage[data-run='0'] .ie-hl {
+    background-size: 0% 100%;
+  }
+
+  .js .stage[data-run='0'] .ie-expr {
+    opacity: 0;
+  }
+
+  .js .stage[data-run='0'] .ie-grid i[data-tone='done'] {
+    background: var(--todo-bg);
+  }
+}
+
+/* Between the desktop composition and a phone: the three pieces shrink
+   together rather than overlap more. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .chapter .ie-stage {
+    height: 520px;
+  }
+
+  .chapter .ie-form {
+    width: 270px;
+  }
+
+  .chapter .ie-answer {
+    left: 120px;
+    width: 340px;
+  }
+
+  .chapter .ie-phone {
+    --pw: 230px;
+  }
+}
+
+/* Narrow: the form and the answer stack, and the phone follows at the
+   foot, flat; nothing is left out. */
+@media (max-width: 1023px) {
+  .ie-stage {
+    height: auto;
+    display: grid;
+    gap: 16px;
+    justify-items: stretch;
+  }
+
+  .ie-form,
+  .ie-answer,
+  .ie-phone {
+    position: relative;
+    inset: auto;
+    rotate: none;
+    width: auto;
+  }
+
+  .ie-form {
+    max-width: 420px;
+  }
+
+  .ie-answer {
+    margin-left: clamp(0px, 8vw, 80px);
+  }
+
+  .ie-phone {
+    --pw: 260px;
+    width: var(--pw);
+    justify-self: end;
+  }
+}

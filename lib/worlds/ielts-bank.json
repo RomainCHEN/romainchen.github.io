@@ -1,0 +1,541 @@
+{
+ "season": "2026年9-12月",
+ "cutoff": "2026-09-24",
+ "sections": [
+  {
+   "key": "part1_new",
+   "topics": [
+    {
+     "id": "new-1",
+     "en": "Travelling",
+     "zh": "旅行"
+    },
+    {
+     "id": "new-2",
+     "en": "Rubbish and recycling",
+     "zh": "垃圾与回收"
+    },
+    {
+     "id": "new-3",
+     "en": "Tiredness",
+     "zh": "疲惫"
+    },
+    {
+     "id": "new-4",
+     "en": "Shoes",
+     "zh": "鞋子"
+    },
+    {
+     "id": "new-5",
+     "en": "Politeness",
+     "zh": "礼貌"
+    },
+    {
+     "id": "new-6",
+     "en": "Fruit and vegetables",
+     "zh": "水果和蔬菜"
+    },
+    {
+     "id": "new-7",
+     "en": "Advertisement",
+     "zh": "广告"
+    },
+    {
+     "id": "new-8",
+     "en": "Paper",
+     "zh": "纸"
+    },
+    {
+     "id": "new-9",
+     "en": "Secondary school",
+     "zh": "中学"
+    },
+    {
+     "id": "new-10",
+     "en": "Name",
+     "zh": "名字"
+    },
+    {
+     "id": "new-11",
+     "en": "Opportunities",
+     "zh": "机会"
+    }
+   ]
+  },
+  {
+   "key": "part23_new",
+   "topics": [
+    {
+     "id": "new-1",
+     "en": "A Time You Made an Important Decision and Were Happy with the Result",
+     "zh": "对结果开心的重要决定"
+    },
+    {
+     "id": "new-2",
+     "en": "A Person You Know Who Did Something Difficult and Was Successful",
+     "zh": "做困难事情并成功的人"
+    },
+    {
+     "id": "new-3",
+     "en": "A Happy Person You Know",
+     "zh": "快乐人士"
+    },
+    {
+     "id": "new-4",
+     "en": "A Time You Watched a Famous Person Being Interviewed",
+     "zh": "看过的名人采访"
+    },
+    {
+     "id": "new-5",
+     "en": "A Person You Know Who Is Very Organized",
+     "zh": "有条理的人"
+    },
+    {
+     "id": "new-6",
+     "en": "A Noisy Place You Have Been to",
+     "zh": "嘈杂地"
+    },
+    {
+     "id": "new-7",
+     "en": "A Natural Place in Your City that You Enjoy Visiting",
+     "zh": "喜欢的城市自然之地"
+    },
+    {
+     "id": "new-8",
+     "en": "A Time When You Saved Money to Buy Something Special",
+     "zh": "攒钱买特别物品"
+    },
+    {
+     "id": "new-9",
+     "en": "A New Skill You Learned When You Were a Child",
+     "zh": "小时候学到的新技能"
+    },
+    {
+     "id": "new-10",
+     "en": "A Person You Know Who Really Likes Taking Photos",
+     "zh": "喜欢拍照的人"
+    },
+    {
+     "id": "new-11",
+     "en": "Someone Who Is Older than You that You Admire",
+     "zh": "尊敬的比你年长的人"
+    },
+    {
+     "id": "new-12",
+     "en": "A Time When You Received Good Service in a Shop/store/company",
+     "zh": "好的购物服务"
+    },
+    {
+     "id": "new-13",
+     "en": "A Person Who Is Good at Making Things by Hand",
+     "zh": "擅长做手工的人"
+    },
+    {
+     "id": "new-14",
+     "en": "An Enjoyable Evening You Had with Your Friends",
+     "zh": "和朋友度过的愉快夜晚"
+    },
+    {
+     "id": "new-15",
+     "en": "An Activity You Do Regularly that You Think Is a Waste of Time",
+     "zh": "浪费时间的活动"
+    },
+    {
+     "id": "new-16",
+     "en": "A Crowded Place You Went to",
+     "zh": "拥挤地方"
+    },
+    {
+     "id": "new-17",
+     "en": "A Person Who Learns History and Loves History",
+     "zh": "学习并喜欢历史的人"
+    },
+    {
+     "id": "new-18",
+     "en": "A Person Who Taught You a New Skill",
+     "zh": "教你新技能的人"
+    },
+    {
+     "id": "new-19",
+     "en": "A Movie/film You Don't Like",
+     "zh": "不喜欢的电影"
+    },
+    {
+     "id": "new-20",
+     "en": "A Short Trip You Often Take but Do Not Like",
+     "zh": "不喜欢的短途旅行"
+    },
+    {
+     "id": "new-21",
+     "en": "A Popular Person",
+     "zh": "受欢迎的人"
+    },
+    {
+     "id": "new-22",
+     "en": "A Successful Sportsperson You Admire",
+     "zh": "钦佩的运动员"
+    },
+    {
+     "id": "new-23",
+     "en": "A Public Building You Enjoy Visiting",
+     "zh": "喜欢的公共建筑"
+    },
+    {
+     "id": "new-24",
+     "en": "A Party for a Special Event that Impressed You a Lot",
+     "zh": "印象深刻的聚会"
+    },
+    {
+     "id": "new-25",
+     "en": "A Person You Know Who Has Healthy Habits and a Healthy Daily Routine",
+     "zh": "有健康习惯和作息的人"
+    },
+    {
+     "id": "new-26",
+     "en": "A Book You Enjoyed Reading and that Made You Happy",
+     "zh": "读起来开心的书"
+    },
+    {
+     "id": "new-27",
+     "en": "A Time When You Helped Someone",
+     "zh": "帮助他人"
+    },
+    {
+     "id": "new-28",
+     "en": "A Time When Someone Talked About Something You Were Not Interested in but You Kept Listening",
+     "zh": "听不感兴趣的话"
+    }
+   ]
+  },
+  {
+   "key": "part1_retained",
+   "topics": [
+    {
+     "id": "retained-1",
+     "en": "Music",
+     "zh": "音乐"
+    },
+    {
+     "id": "retained-2",
+     "en": "Teachers",
+     "zh": "老师"
+    },
+    {
+     "id": "retained-3",
+     "en": "Social media",
+     "zh": "社交媒体"
+    },
+    {
+     "id": "retained-4",
+     "en": "Tidiness",
+     "zh": "整洁"
+    },
+    {
+     "id": "retained-5",
+     "en": "Websites",
+     "zh": "网站"
+    },
+    {
+     "id": "retained-6",
+     "en": "Watch",
+     "zh": "手表"
+    },
+    {
+     "id": "retained-7",
+     "en": "Shopping",
+     "zh": "购物"
+    },
+    {
+     "id": "retained-8",
+     "en": "Cars",
+     "zh": "汽车"
+    },
+    {
+     "id": "retained-9",
+     "en": "Public gardens and parks",
+     "zh": "公园和花园"
+    },
+    {
+     "id": "retained-10",
+     "en": "Science",
+     "zh": "科学"
+    },
+    {
+     "id": "retained-11",
+     "en": "Mirrors",
+     "zh": "镜子"
+    },
+    {
+     "id": "retained-12",
+     "en": "Outer space and stars",
+     "zh": "外太空和星星"
+    },
+    {
+     "id": "retained-13",
+     "en": "Singing",
+     "zh": "唱歌"
+    },
+    {
+     "id": "retained-14",
+     "en": "Clothing",
+     "zh": "服装"
+    },
+    {
+     "id": "retained-15",
+     "en": "Jokes & Comedies",
+     "zh": "笑话和喜剧"
+    },
+    {
+     "id": "retained-16",
+     "en": "Headphones",
+     "zh": "耳机"
+    },
+    {
+     "id": "retained-17",
+     "en": "Morning time",
+     "zh": "早晨"
+    }
+   ]
+  },
+  {
+   "key": "part1_essential",
+   "topics": [
+    {
+     "id": "essential-1",
+     "en": "Work or studies",
+     "zh": "工作或学习"
+    },
+    {
+     "id": "essential-2",
+     "en": "Home/accommodation",
+     "zh": "住所"
+    },
+    {
+     "id": "essential-3",
+     "en": "Hometown",
+     "zh": "家乡"
+    },
+    {
+     "id": "essential-4",
+     "en": "The area you live in",
+     "zh": "居住区域"
+    },
+    {
+     "id": "essential-5",
+     "en": "The city you live in",
+     "zh": "居住的城市"
+    }
+   ]
+  },
+  {
+   "key": "part23_retained",
+   "topics": [
+    {
+     "id": "retained-1",
+     "en": "A Tall Building You Like or Dislike",
+     "zh": "喜欢或不喜欢的高建筑"
+    },
+    {
+     "id": "retained-2",
+     "en": "An Interesting Video",
+     "zh": "有趣视频"
+    },
+    {
+     "id": "retained-3",
+     "en": "A Boring Place",
+     "zh": "去过的无聊地方"
+    },
+    {
+     "id": "retained-4",
+     "en": "A Time When You Got Up Early",
+     "zh": "早起经历"
+    },
+    {
+     "id": "retained-5",
+     "en": "A Person Who Loves to Grow Plants",
+     "zh": "喜欢在家/花园种菜的人"
+    },
+    {
+     "id": "retained-6",
+     "en": "A New Law You Would Like to Introduce",
+     "zh": "想颁布的新法律"
+    },
+    {
+     "id": "retained-7",
+     "en": "A Friend from Your Childhood",
+     "zh": "发小"
+    },
+    {
+     "id": "retained-8",
+     "en": "Medical Field Career",
+     "zh": "想从事医疗行业的人"
+    },
+    {
+     "id": "retained-9",
+     "en": "A Person with a Successful Business",
+     "zh": "拥有成功商业的人"
+    },
+    {
+     "id": "retained-10",
+     "en": "A Plan That You Had to Change Recently",
+     "zh": "近期改变的计划"
+    },
+    {
+     "id": "retained-11",
+     "en": "Working in a Group",
+     "zh": "在团队中工作"
+    },
+    {
+     "id": "retained-12",
+     "en": "An Important Decision",
+     "zh": "重要决定"
+    },
+    {
+     "id": "retained-13",
+     "en": "A Live Sports Event",
+     "zh": "喜欢的现场体育赛事"
+    },
+    {
+     "id": "retained-14",
+     "en": "Food for Special Occasions",
+     "zh": "特别场合的食物"
+    },
+    {
+     "id": "retained-15",
+     "en": "Good at Learning Languages",
+     "zh": "擅长学习和说语言的人"
+    },
+    {
+     "id": "retained-16",
+     "en": "A Challenging Technological Problem",
+     "zh": "遇到的科技问题"
+    },
+    {
+     "id": "retained-17",
+     "en": "An Advertisement with a Famous Person",
+     "zh": "名人出演的广告"
+    },
+    {
+     "id": "retained-18",
+     "en": "A Place to Recommend",
+     "zh": "推荐旅行过的地方"
+    },
+    {
+     "id": "retained-19",
+     "en": "A Home to Visit but Not Live In",
+     "zh": "喜欢拜访但不想住的家"
+    },
+    {
+     "id": "retained-20",
+     "en": "A Story/Book with Animals",
+     "zh": "包含动物的故事或书"
+    },
+    {
+     "id": "retained-21",
+     "en": "A Law on Environmental Protection",
+     "zh": "保护环境的法律"
+    },
+    {
+     "id": "retained-22",
+     "en": "A Time When You Sent a Message or an Email to Someone but Received No Reply for a Long Time",
+     "zh": "很久没收到回复的信息"
+    },
+    {
+     "id": "retained-23",
+     "en": "A Long-term Goal/Ambition",
+     "zh": "长久目标/抱负"
+    },
+    {
+     "id": "retained-24",
+     "en": "Changing an Important Opinion",
+     "zh": "改变重要想法"
+    },
+    {
+     "id": "retained-25",
+     "en": "Environmental Law to Introduce",
+     "zh": "想要颁布的环保法律"
+    },
+    {
+     "id": "retained-26",
+     "en": "Local News",
+     "zh": "当地新闻"
+    },
+    {
+     "id": "retained-27",
+     "en": "A Recent Change",
+     "zh": "近期改变"
+    }
+   ]
+  },
+  {
+   "key": "part1_nonmainland",
+   "topics": [
+    {
+     "id": "nonmainland-1",
+     "en": "Lost and found",
+     "zh": "失物招领"
+    },
+    {
+     "id": "nonmainland-2",
+     "en": "Computers/tablets",
+     "zh": "电脑/平板"
+    },
+    {
+     "id": "nonmainland-3",
+     "en": "Collecting things",
+     "zh": "收藏物品"
+    },
+    {
+     "id": "nonmainland-4",
+     "en": "Street market",
+     "zh": "街边市场"
+    },
+    {
+     "id": "nonmainland-5",
+     "en": "Feeling bored",
+     "zh": "感到无聊"
+    },
+    {
+     "id": "nonmainland-6",
+     "en": "Friends",
+     "zh": "朋友"
+    }
+   ]
+  },
+  {
+   "key": "part23_nonmainland",
+   "topics": [
+    {
+     "id": "nonmainland-1",
+     "en": "A Course that Impressed You a Lot",
+     "zh": "印象深刻的课程"
+    },
+    {
+     "id": "nonmainland-2",
+     "en": "A City that You Have Been to and Would Like to Visit Again",
+     "zh": "想再去一次的城市"
+    },
+    {
+     "id": "nonmainland-3",
+     "en": "A Person You Only Met Once Recently and Want to Know More About",
+     "zh": "一见且想继续了解的人"
+    },
+    {
+     "id": "nonmainland-4",
+     "en": "A Gift You Would Like to Buy for Your Friend",
+     "zh": "送朋友的礼物"
+    },
+    {
+     "id": "nonmainland-5",
+     "en": "An Occasion that You Lost Something in Public",
+     "zh": "公共场所丢物品"
+    },
+    {
+     "id": "nonmainland-6",
+     "en": "A Way/change that Helps You Save a Lot of Time",
+     "zh": "节约时间的方法/改变"
+    }
+   ]
+  }
+ ]
+}

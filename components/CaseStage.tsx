@@ -1,4 +1,6 @@
 import { CaseHero } from './CaseHero';
+import { IeltsSiteTabs } from './worlds/IeltsSiteTabs';
+import { IeltsStage } from './worlds/IeltsStage';
 import { PaperCraftStage } from './worlds/PaperCraftStage';
 import { UI } from '@/content/site';
 import { WORLD_FONTS } from '@/lib/fonts';
@@ -17,6 +19,13 @@ export function CaseStage({ project, locale }: { project: Project; locale: Local
       return (
         <World project={project}>
           <PaperCraftStage label={UI.pcStageOperable[locale]} locale={locale} operable />
+        </World>
+      );
+    case 'ielts-coach':
+      return (
+        <World project={project}>
+          <IeltsStage label={UI.ieStageOperable[locale]} locale={locale} operable />
+          <IeltsSiteTabs locale={locale} />
         </World>
       );
     default:
