@@ -247,10 +247,12 @@
     }
   }
 
+  /* Narrow: the stage follows the copy at full width, 32px under the link
+     (the link's own 0.3rem underline padding counts toward it). */
   .chapter-grid {
     display: grid;
     width: 100%;
-    gap: 2.5rem;
+    gap: calc(2rem - 0.3rem);
     align-items: center;
   }
 
