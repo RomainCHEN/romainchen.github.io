@@ -472,53 +472,29 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interlinear gloss
-
-     Real <ruby>, so the browser positions the gloss over its own word and the
-     two stay together through any wrap.
-     ------------------------------------------------------------------------ */
-  .gloss {
-    ruby-position: over;
-    ruby-align: center;
-  }
-
-  .gloss > rt {
-    font-family: var(--font-han);
-    font-weight: 600;
-    /* Floor of 12px at the smallest display size, and it never crowds the
-       line above because each display line reserves room for it. */
-    font-size: max(0.75rem, 0.2em);
-    line-height: 1.1;
-    letter-spacing: 0.08em;
-    color: var(--mark-red);
-  }
-
-  /* English gloss over Chinese: Latin needs no letterspacing and sets in the
-     interface face, where a small size still resolves. */
-  :lang(zh) .gloss > rt {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: 0;
-  }
-
-  /* ------------------------------------------------------------------------
      The translation swap
 
      Two slots, four pieces of type. The base slot is the word's place in the
-     line; the gloss slot sits above it, where ruby puts an annotation. At rest
+     line; the gloss slot sits above it, centred over the whole word. At rest
      the word is in the base slot and its gloss above; swapped, the gloss holds
      the base slot at display size and the word takes the gloss slot, in red.
 
-     The resting pair is a real <ruby> and owns the layout. The swapped pair is
-     absolutely placed over the same two slots. Every piece only fades and
-     slides by a fraction of an em, with the one flow curve: the departing
-     reading drops away downward, the arriving one comes down into place, so
-     the eye reads one exchange rather than two cross-fades. Nothing changes
-     size, so the line never reflows.
+     Only the resting word is in flow, so the word's box is exactly the word
+     and a line with a gloss is set like a line without one. The room above
+     each line is reserved by the statement's line height, the same for every
+     line, wrapped or not. The other three pieces are placed against the
+     word's box. Every piece only fades and slides by a fraction of an em,
+     with the one flow curve: the departing reading drops away downward, the
+     arriving one comes down into place, so the eye reads one exchange rather
+     than two cross-fades. Nothing changes size, so the line never reflows.
      ------------------------------------------------------------------------ */
   .gloss-swap {
     position: relative;
     display: inline-block;
+    white-space: nowrap;
+    /* The word's own type box, not the statement's tall line: the slots are
+       placed against it. */
+    line-height: 1.04;
     cursor: pointer;
     border-radius: 2px;
     /* How much the risen gloss is scaled to stay within the word's width. */
@@ -533,17 +509,55 @@
       opacity 240ms var(--ease-flow);
   }
 
-  /* The swapped pair, over the resting one. */
+  /* Every piece but the resting word is placed, centred on the word. */
+  .gloss-over-rest,
   .gloss-base-turn,
   .gloss-over-turn {
     position: absolute;
     left: 50%;
     white-space: nowrap;
     pointer-events: none;
+  }
+
+  .gloss-base-turn,
+  .gloss-over-turn {
     opacity: 0;
   }
 
-  /* The base slot: bottom-aligned with the resting word's line box, so the
+  /* The gloss slot, above the word's box. Han over Latin by default, at a
+     size that never drops below 14px on the narrowest display size. */
+  .gloss-over {
+    font-size: max(0.875rem, 0.2em);
+    line-height: 1;
+  }
+
+  .gloss-over-rest,
+  .gloss-over-turn {
+    bottom: calc(100% + 0.12em);
+    color: var(--mark-red);
+  }
+
+  .gloss-over-rest {
+    transform: translateX(-50%);
+    font-family: var(--font-han);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    /* Letterspacing hangs after the last character; the same space before
+       the first keeps the gloss centred on its glyphs. */
+    padding-left: 0.08em;
+  }
+
+  /* English gloss over Chinese: Latin needs no letterspacing and sets in the
+     interface face, where a small size still resolves. */
+  :lang(zh) .gloss-over-rest {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0;
+    padding-left: 0;
+  }
+
+  /* The base slot: bottom-aligned with the resting word's box, so the
      baselines of the two readings coincide. */
   .gloss-base-turn {
     bottom: 0;
@@ -563,33 +577,31 @@
     letter-spacing: -0.02em;
   }
 
-  /* The gloss slot: the same size, face and height ruby gives the resting
-     gloss, so the arriving word lands exactly where the gloss stood. The
-     swap's own box starts at the top of the ruby annotation, so the slot is
-     its top edge. */
+  /* The word, arriving where its gloss stood, at the same size. */
   .gloss-over-turn {
-    top: 0;
     transform: translate(-50%, -0.2em);
     font-family: var(--font-display);
     font-weight: 400;
     font-style: normal;
-    font-size: max(0.75rem, 0.2em);
-    line-height: 1.1;
     letter-spacing: 0.01em;
-    color: var(--mark-red);
   }
 
   :lang(zh) .gloss-over-turn {
     font-family: var(--font-han);
     font-weight: 600;
     letter-spacing: 0.08em;
+    padding-left: 0.08em;
   }
 
   /* Swapped: the resting reading drops away, the other comes down into place. */
-  .gloss-swap[data-swapped='true'] .gloss-base-rest,
-  .gloss-swap[data-swapped='true'] .gloss-over-rest {
+  .gloss-swap[data-swapped='true'] .gloss-base-rest {
     opacity: 0;
     transform: translateY(0.3em);
+  }
+
+  .gloss-swap[data-swapped='true'] .gloss-over-rest {
+    opacity: 0;
+    transform: translate(-50%, 0.3em);
   }
 
   .gloss-swap[data-swapped='true'] .gloss-base-turn {
@@ -612,9 +624,12 @@
       transition: none;
     }
 
-    .gloss-swap[data-swapped='true'] .gloss-base-rest,
-    .gloss-swap[data-swapped='true'] .gloss-over-rest {
+    .gloss-swap[data-swapped='true'] .gloss-base-rest {
       transform: none;
+    }
+
+    .gloss-swap[data-swapped='true'] .gloss-over-rest {
+      transform: translateX(-50%);
     }
 
     .gloss-base-turn,
@@ -1285,20 +1300,39 @@
     font-weight: 300;
   }
 
-  /* One block per display line, so a line can be clipped on its own and the
-     gloss above a word has room rather than crowding the line above. */
+  /* One block per display line, so a line can be clipped on its own.
+
+     Every line, and every row of a line that wraps, reserves the same room
+     for a gloss above it, in its line height rather than in padding, so the
+     baselines are evenly spaced whichever words carry a gloss. Half of the
+     room falls inside each line box, above its type; the statement's own
+     padding gives the first line the other half. */
+  .statement-type {
+    --gloss-room: calc(max(0.875rem, 0.2em) + 0.18em);
+    padding-top: calc(var(--gloss-room) / 2);
+  }
+
   .statement-line {
     display: block;
-    /* Room for the interlinear gloss over the first word of a line. */
-    padding-top: 0.26em;
+    line-height: calc(1.04em + var(--gloss-room));
+  }
+
+  .statement-type-zh .statement-line {
+    line-height: calc(1.16em + var(--gloss-room));
   }
 
   .statement-line-inner {
     display: block;
   }
 
+  /* Words a line must not break between. */
+  .statement-keep {
+    white-space: nowrap;
+  }
+
   /* The gap a breath bar is drawn in. Sized in em so it holds the mark at
-     every display size, and it replaces the space it was opened out of. */
+     every display size. It holds the space it was opened out of, preserved,
+     so the line copies as the sentence. */
   .statement-breath {
     display: inline-block;
     width: 0.4em;
@@ -1306,6 +1340,8 @@
        the baseline it sits on. */
     height: 0.66em;
     vertical-align: baseline;
+    white-space: pre;
+    overflow: hidden;
   }
 
   /* A full-width comma already carries half an em of space after it, so the

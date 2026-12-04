@@ -1,13 +1,23 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Document, BASE_METADATA } from '@/components/Document';
 import { Masthead } from '@/components/Masthead';
 import { Footer } from '@/components/Footer';
 import { UI } from '@/content/site';
+import { notoSerifSC } from '@/lib/fonts';
 import { asLocale, isLocale, localeParams, HTML_LANG } from '@/lib/locale';
+
+export const metadata: Metadata = BASE_METADATA;
 
 export function generateStaticParams() {
   return localeParams();
 }
 
+/**
+ * The root layout for every page that has a language. It renders <html> itself
+ * so the document's `lang` is the page's language in the server markup and
+ * after every client-side move between /en/ and /zh/.
+ */
 export default async function LocaleLayout({
   children,
   params,
@@ -20,9 +30,7 @@ export default async function LocaleLayout({
   const locale = asLocale(raw);
 
   return (
-    // The <html> lang attribute is set on the root; this mirrors it onto the
-    // subtree so screen readers switch voice on the Chinese pages.
-    <div lang={HTML_LANG[locale]}>
+    <Document lang={HTML_LANG[locale]} fonts={notoSerifSC.variable}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
@@ -32,6 +40,6 @@ export default async function LocaleLayout({
       <Masthead locale={locale} />
       <main id="main">{children}</main>
       <Footer locale={locale} />
-    </div>
+    </Document>
   );
 }

@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
     // next/image's optimizer needs a server; static export has none.
     unoptimized: true,
   },
+  experimental: {
+    // The site has three root layouts (the language gate, [locale], and this
+    // 404), so there is no single layout a not-found page could render in.
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

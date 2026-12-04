@@ -64,7 +64,7 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       title={`${UI.toggleTheme[locale]}: ${READABLE[mode]}`}
       className="press tint flex h-8 w-8 items-center justify-center rounded-full border border-rule-strong text-ink-soft hover:text-ink"
     >
-      <span aria-hidden="true" className="text-[0.8rem] leading-none">
+      <span aria-hidden="true" className="text-base leading-none">
         {GLYPH[mode]}
       </span>
     </button>

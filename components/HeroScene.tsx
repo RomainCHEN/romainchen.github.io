@@ -18,9 +18,9 @@ const LIFT = 0.14;
  *
  *   first half   nothing moves and the remaining marks are drawn, because a
  *                mark drawn on a sliding line is illegible;
- *   second half  the statement recedes to 0.8, lifts and tones back towards
- *                the secondary ink, and the poster rises into the space it
- *                frees, keeping the same gap below the statement.
+ *   second half  the statement recedes to 0.8 and lifts, at full ink, and the
+ *                poster rises into the space it frees, keeping the same gap
+ *                below the statement.
  *
  * Every value is a function of scroll position, so scrolling back up runs it
  * backwards exactly. When the pin releases, the poster is already where it
@@ -99,13 +99,13 @@ export function HeroScene({
             .to(
               words,
               {
+                // Receding is scale and lift only. The type stays at full
+                // ink: the statement and the line under it are still being
+                // read when the scene ends, and a faded end state leaves
+                // them below contrast for as long as they are on screen.
                 scale: SCALE,
                 yPercent: -LIFT * 100,
                 transformOrigin: 'left top',
-                // Toward the secondary ink by fading the type into the ground.
-                // Opacity composites; a colour tween would repaint every glyph
-                // of display type on every frame.
-                opacity: 0.66,
                 ease: 'none',
                 duration: 0.55,
               },
@@ -123,6 +123,9 @@ export function HeroScene({
             animation: timeline,
             invalidateOnRefresh: true,
             onUpdate: (self) => pinned.style.setProperty('--scene-p', self.progress.toFixed(4)),
+            // The masthead stays put while the scene plays: the scene is long,
+            // and the home page is where a reader most often wants the nav.
+            onToggle: (self) => document.documentElement.toggleAttribute('data-scene', self.isActive),
             // The poster ends the scene raised by `freed`; the section after
             // the scene has to come up by the same amount, or a gap that size
             // opens under the poster the moment the pin releases.
@@ -138,6 +141,7 @@ export function HeroScene({
           return () => {
             trigger.kill();
             timeline.kill();
+            document.documentElement.removeAttribute('data-scene');
             host.style.marginBottom = '';
             gsap.set([words, handoff.current], { clearProps: 'all' });
           };

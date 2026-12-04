@@ -1,28 +1,27 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
-import type { Locale } from '@/content/types';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * A word in the opening statement that carries its translation above it.
  *
- * Pointing at it, focusing it or tapping it swaps the two readings: the word
- * sinks to gloss size above the line and the gloss rises into the word's place
- * at display size. It is the move the person whose site this is makes for a
- * living, a translator writing above the line and then choosing which reading
- * is the text.
+ * Pointing at it or tapping it swaps the two readings: the word sinks to gloss
+ * size above the line and the gloss rises into the word's place at display
+ * size. It is the move the person whose site this is makes for a living, a
+ * translator writing above the line and then choosing which reading is the
+ * text. From the keyboard it is a toggle button.
  *
- * Four pieces of type, two slots. The base slot holds the word at rest and the
- * gloss when swapped; the gloss slot above it holds the gloss at rest and the
- * word when swapped. The resting pair is a real <ruby>, which reserves the
- * word's width in the line and keeps the gloss over its own word through any
- * wrap. The swapped pair is laid over it and starts hidden. The exchange is
- * transform and opacity on four elements that never change size, so the line
- * the word sits in never reflows.
+ * Four pieces of type, two slots, all inside one inline-block the size of the
+ * word. The word at rest is the only piece in flow, so the line it sits in is
+ * set exactly as if there were no gloss. The other three are placed against
+ * that box: the gloss slot is centred over the whole word, the base slot is the
+ * word's own place. The exchange is transform and opacity on elements that
+ * never change size, so nothing reflows and the line's height never depends on
+ * whether it carries a gloss: the statement's line height reserves the room.
  *
- * Only the resting word is read by assistive technology: the heading already
- * says the sentence once, and "Translation 翻译" read aloud is a stutter. With
- * scripting off the word simply sits under its gloss.
+ * The heading the sentence belongs to is read from a plain-text copy, so this
+ * control is named by `label` alone. With scripting off the word simply sits
+ * under its gloss.
  */
 export function GlossWord({
   /** The word as the statement reads it. */
@@ -31,21 +30,23 @@ export function GlossWord({
   gloss,
   /** Identifies the word to the mark layer. */
   word,
-  locale,
+  /** The control's accessible name. */
+  label,
   /** Tells the statement which word is showing its other reading. */
   onSwap,
 }: {
   children: string;
   gloss: string;
   word?: string;
-  locale: Locale;
+  label: string;
   onSwap?: (word: string | undefined, on: boolean) => void;
 }) {
   const [swapped, setSwapped] = useState(false);
-  const id = useId();
   const selfRef = useRef<HTMLSpanElement>(null);
   const restRef = useRef<HTMLSpanElement>(null);
   const turnRef = useRef<HTMLSpanElement>(null);
+  /** The pointer that started the current press, read when its click lands. */
+  const pointer = useRef<string | null>(null);
 
   /**
    * The gloss rises to display size, but never wider than the room the word
@@ -94,22 +95,30 @@ export function GlossWord({
       tabIndex={0}
       role="button"
       aria-pressed={swapped}
-      aria-describedby={id}
-      // A pointer device swaps on enter and back on leave, which is what makes
-      // it feel like holding the page up to the light. A touch screen has no
-      // hover to leave, so a tap toggles and a second tap puts it back.
+      aria-label={label}
+      // Three inputs, one state each. A mouse swaps on enter and back on
+      // leave, which is what makes it feel like holding the page up to the
+      // light. A tap toggles once. A key toggles on Enter or Space, as any
+      // button does. Focus alone never swaps: a tap focuses before it clicks,
+      // and a swap on focus would be undone by the click that follows it.
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') set(true);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse') set(false);
       }}
-      onFocus={() => set(true)}
-      onBlur={() => set(false)}
-      onClick={(event) => {
-        // A mouse click lands while the word is already swapped by hover;
-        // toggling then would flip it straight back.
-        if ((event.nativeEvent as PointerEvent).pointerType === 'mouse') return;
+      onPointerDown={(event) => {
+        pointer.current = event.pointerType;
+      }}
+      onClick={() => {
+        // The pointer type is taken from the press rather than the click,
+        // because Safari's click is a MouseEvent with no pointer type. A
+        // mouse click lands while hover has already swapped the word, so it
+        // does nothing. A click with no press before it comes from assistive
+        // technology activating the button, and toggles like a tap.
+        const type = pointer.current;
+        pointer.current = null;
+        if (type === 'mouse') return;
         set(!swapped);
       }}
       onKeyDown={(event) => {
@@ -122,28 +131,22 @@ export function GlossWord({
       {/* Resting: the word in the base slot, its gloss above. The base is an
           inline wrapper the mark layer measures, so its box is the word's own
           type box, and the inline-block inside it is what moves. */}
-      <ruby className="gloss">
-        <span data-word-base>
-          <span ref={restRef} className="gloss-base gloss-base-rest">
-            {children}
-          </span>
+      <span data-word-base>
+        <span ref={restRef} className="gloss-base gloss-base-rest" aria-hidden="true">
+          {children}
         </span>
-        <rt aria-hidden="true">
-          <span className="gloss-over gloss-over-rest">{gloss}</span>
-        </rt>
-      </ruby>
+      </span>
+      <span className="gloss-over gloss-over-rest" aria-hidden="true">
+        {gloss}
+      </span>
 
-      {/* Swapped: laid over the base slot and the gloss slot, taking no room
-          of its own. The gloss at display size, the word at gloss size. */}
+      {/* Swapped: the gloss at display size in the base slot, the word at
+          gloss size above it. */}
       <span ref={turnRef} className="gloss-base gloss-base-turn" aria-hidden="true">
         {gloss}
       </span>
       <span className="gloss-over gloss-over-turn" aria-hidden="true">
         {children}
-      </span>
-
-      <span id={id} className="sr-only">
-        {locale === 'en' ? `Show the Chinese reading: ${gloss}` : `显示英文原词：${gloss}`}
       </span>
     </span>
   );

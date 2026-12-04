@@ -27,10 +27,13 @@ function useTucked(): boolean {
       frame = 0;
       const y = window.scrollY;
       const delta = y - last;
-      if (y < 96) setTucked(false);
+      // A pinned scene marks the document while it plays; the bar holds
+      // still for it.
+      const scene = document.documentElement.hasAttribute('data-scene');
+      if (y < 96 || scene) setTucked(false);
       else if (delta > 6) setTucked(true);
       else if (delta < -6) setTucked(false);
-      if (Math.abs(delta) > 6 || y < 96) last = y;
+      if (Math.abs(delta) > 6 || y < 96 || scene) last = y;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

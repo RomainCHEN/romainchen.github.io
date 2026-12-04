@@ -132,6 +132,7 @@ export const UI = {
   },
   currentSection: { en: 'On this page', zh: '本页位置' },
   evidence: { en: 'Evidence so far', zh: '实证进度' },
+  glossGroup: { en: 'Words with a translation', zh: '带译文的词' },
 } as const;
 
 export function t(dict: L, locale: Locale): string {
@@ -176,6 +177,8 @@ export interface StatementRun {
   breath?: boolean;
   /** Ends the display line after this run. */
   br?: boolean;
+  /** Never breaks the line between this run and the next. */
+  keep?: boolean;
   /** Set in italic, the way a title is. */
   em?: boolean;
 }
@@ -183,7 +186,8 @@ export interface StatementRun {
 export const STATEMENT: L<StatementRun[]> = {
   en: [
     { text: 'Translation', gloss: '翻译', mark: 'translation' },
-    { text: ' × ' },
+    { text: ' ' },
+    { text: '× ', keep: true },
     { text: 'Computer Science.', gloss: '计算机科学', mark: 'cs', br: true },
     { text: 'From ' },
     { text: 'language,', mark: 'language' },

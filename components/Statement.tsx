@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { GlossWord } from './GlossWord';
 import { MarkLayer, type MarkSpec } from './MarkLayer';
-import { STATEMENT } from '@/content/site';
+import { STATEMENT, UI, statementText } from '@/content/site';
 import type { Locale } from '@/content/types';
 
 /**
@@ -43,6 +43,13 @@ export function statementMarks(locale: Locale): MarkSpec[] {
 /**
  * The opening statement, set as large as it reads comfortably.
  *
+ * Two layers. The heading is the plain sentence, for assistive technology,
+ * search and the tab title's neighbours; it is visually hidden. The setting a
+ * sighted reader sees is a group whose words are hidden from assistive
+ * technology, because the heading already says them, and whose glossed words
+ * are toggle buttons named by the word and its translation. Nothing focusable
+ * is ever inside an aria-hidden subtree.
+ *
  * The first frame shows the sentence at final size and final colour: this is
  * the page's largest contentful paint and it is text, so it never starts at
  * opacity 0 and never waits for a script. The entrance is a CSS animation per
@@ -68,51 +75,71 @@ export function Statement({ locale }: { locale: Locale }) {
   }
   if (lines[lines.length - 1].length === 0) lines.pop();
 
+  const render = (run: (typeof runs)[number], j: number) => {
+    if (run.breath) {
+      // A gap wide enough to hold the breath bar. It holds the space it was
+      // opened out of, so copying the line copies the sentence.
+      return (
+        <span key={j} aria-hidden="true" data-word={run.mark} className="statement-breath">
+          {locale === 'en' ? ' ' : ''}
+        </span>
+      );
+    }
+    if (run.gloss) {
+      const word = (
+        <GlossWord
+          key={j}
+          gloss={run.gloss}
+          word={run.mark}
+          label={`${run.text.replace(/[.,，。]/g, '')} · ${run.gloss}`}
+          onSwap={onSwap}
+        >
+          {run.text}
+        </GlossWord>
+      );
+      return run.em ? <em key={j}>{word}</em> : word;
+    }
+    const Tag = run.em ? 'em' : 'span';
+    return (
+      <Tag key={j} data-word={run.mark} aria-hidden="true">
+        {run.text}
+      </Tag>
+    );
+  };
+
+  /** A line's runs, with each `keep` run bound to the one after it. */
+  const setLine = (line: typeof runs) => {
+    const out: React.ReactNode[] = [];
+    for (let j = 0; j < line.length; j += 1) {
+      if (line[j].keep && j + 1 < line.length) {
+        out.push(
+          <span key={`k${j}`} className="statement-keep">
+            {render(line[j], j)}
+            {render(line[j + 1], j + 1)}
+          </span>,
+        );
+        j += 1;
+      } else {
+        out.push(render(line[j], j));
+      }
+    }
+    return out;
+  };
+
   return (
     <div className="statement relative">
-      <h1 className={`statement-type text-ink ${locale === 'zh' ? 'statement-type-zh' : ''}`}>
+      <h1 className="sr-only">{statementText(locale)}</h1>
+      <div
+        role="group"
+        aria-label={UI.glossGroup[locale]}
+        className={`statement-type text-ink ${locale === 'zh' ? 'statement-type-zh' : ''}`}
+      >
         {lines.map((line, i) => (
           <span key={i} className="statement-line" style={{ '--line': i } as React.CSSProperties}>
-            <span className="statement-line-inner">
-              {line.map((run, j) => {
-                if (run.breath) {
-                  // A gap wide enough to hold the breath bar. Hidden from
-                  // assistive technology because it is punctuation of the
-                  // setting, not of the sentence.
-                  return (
-                    <span
-                      key={j}
-                      aria-hidden="true"
-                      data-word={run.mark}
-                      className="statement-breath"
-                    />
-                  );
-                }
-                if (run.gloss) {
-                  const word = (
-                    <GlossWord
-                      key={j}
-                      gloss={run.gloss}
-                      word={run.mark}
-                      locale={locale}
-                      onSwap={onSwap}
-                    >
-                      {run.text}
-                    </GlossWord>
-                  );
-                  return run.em ? <em key={j}>{word}</em> : word;
-                }
-                const Tag = run.em ? 'em' : 'span';
-                return (
-                  <Tag key={j} data-word={run.mark}>
-                    {run.text}
-                  </Tag>
-                );
-              })}
-            </span>
+            <span className="statement-line-inner">{setLine(line)}</span>
           </span>
         ))}
-      </h1>
+      </div>
       <MarkLayer marks={marks} hidden={swapped} />
     </div>
   );
