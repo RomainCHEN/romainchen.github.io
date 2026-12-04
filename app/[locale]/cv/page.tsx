@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/Reveal';
+import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
+import '@/components/brand/brand.css';
 import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, SKILLS } from '@/content/cv';
 import { ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
+import { orgLogos, skillGlyphs } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
 
@@ -96,19 +99,46 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
         </div>
       </header>
 
+      <div className="relative">
+      {/* The section index, sticky in the margin from lg up and screen only.
+          It is an overlay on the page grid, so the sections below keep the
+          markup the print rules expect; on a wide screen their headings move
+          into the body column (brand.css) to leave it the margin. */}
+      <div className="cv-rail canvas field" data-print="hide">
+        <nav aria-label={UI.contents[locale]} className="col-margin">
+          <ol className="cv-index">
+            {[...CV_SECTIONS, { id: 'skills', heading: SKILLS.heading }].map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="tint text-base text-ink-soft hover:text-ink">
+                  {s.heading[locale]}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+
       {CV_SECTIONS.map((section, i) => (
         <Reveal as="section" key={section.id} className="canvas field py-8" delay={i * 30}>
-          <div className="col-margin mb-3 lg:mb-0">
+          <div className="cv-head col-margin mb-3 lg:mb-0">
             <h2
+              id={section.id}
               data-print-label
-              className="font-display text-xl leading-tight text-ink under-masthead lg:sticky lg:pt-5"
+              className="font-display text-xl leading-tight text-ink lg:pt-5"
             >
               {section.heading[locale]}
             </h2>
           </div>
           <div className="col-body border-t border-rule">
             {section.entries.map((entry) => (
-              <div key={entry.title.en} className="border-b border-rule py-6">
+              <div key={entry.title.en} className="cv-entry border-b border-rule py-6">
+                {orgLogos(entry.org?.en).length > 0 ? (
+                  <div className="cv-logos" data-print="hide">
+                    {orgLogos(entry.org?.en).map((logo) => (
+                      <OrgLogo key={logo.src} logo={logo} locale={locale} size={section.id === 'education' ? 56 : 40} />
+                    ))}
+                  </div>
+                ) : null}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
                   <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
                     {entry.title[locale]}
@@ -147,29 +177,49 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
       ))}
 
       <Reveal as="section" className="canvas field py-8">
-        <div className="col-margin mb-3 lg:mb-0">
+        <div className="cv-head col-margin mb-3 lg:mb-0">
           <h2
+            id="skills"
             data-print-label
-            className="font-display text-xl leading-tight text-ink under-masthead lg:sticky lg:pt-5"
+            className="font-display text-xl leading-tight text-ink lg:pt-5"
           >
             {SKILLS.heading[locale]}
           </h2>
         </div>
         <div className="col-body border-t border-rule pt-6">
-          <dl data-skills className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {/* On screen each group is a grid of named marks; on paper the
+              cells run inline and brand.css restores the " · " joins. */}
+          <dl data-skills className="grid gap-y-8">
             {SKILLS.groups.map((group) => (
               <div key={group.label.en}>
                 <dt data-print-label className="text-aux text-muted">
                   {group.label[locale]}
                 </dt>
-                <dd className="mt-2 text-base leading-relaxed text-ink-soft">
-                  {group.items[locale].join(' · ')}
+                <dd className="mt-3 text-base leading-relaxed text-ink-soft">
+                  <ul className="skill-grid">
+                    {group.items[locale].map((item) => {
+                      const glyphs = skillGlyphs(item);
+                      return (
+                        <li key={item} className="skill-cell brand-item">
+                          {glyphs.length ? (
+                            <span className="skill-marks">
+                              {glyphs.map((g) => (
+                                <BrandGlyph key={g.title} glyph={g} />
+                              ))}
+                            </span>
+                          ) : null}
+                          <span>{item}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </dd>
               </div>
             ))}
           </dl>
         </div>
       </Reveal>
+      </div>
     </>
   );
 }
