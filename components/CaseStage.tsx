@@ -1,4 +1,5 @@
 import { CaseHero } from './CaseHero';
+import { SpokelyStage } from './worlds/spokely/SpokelyStage';
 import type { Locale, Project } from '@/content/types';
 
 /**
@@ -8,6 +9,8 @@ import type { Locale, Project } from '@/content/types';
  */
 export function CaseStage({ project, locale }: { project: Project; locale: Locale }) {
   switch (project.slug) {
+    case 'spokely':
+      return <SpokelyStage locale={locale} operable />;
     default:
       return <CaseHero project={project} locale={locale} />;
   }
