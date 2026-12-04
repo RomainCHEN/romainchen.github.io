@@ -7,7 +7,7 @@
 
 .ie-grid {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(11, 1fr);
   gap: 4px;
 }
 
@@ -16,7 +16,7 @@
   aspect-ratio: 1;
   border-radius: 3px;
   background: #e8eaf6;
-  transition: background-color 250ms var(--ease-out);
+  transition: background-color 600ms var(--ease-out);
 }
 
 .ie-grid i[data-tone='todo'],
@@ -27,6 +27,16 @@
 .ie-grid i[data-tone='done'],
 .ie-cov-cells button[data-tone='done'] {
   background: #26a69a;
+}
+
+/* On the phone the cells are small: the review page's pink and green, set
+   strong enough to read at that size (coral #e91e63, teal #00897b). */
+.ie-grid i[data-tone='todo'] {
+  background: #f8a5c2;
+}
+
+.ie-grid i[data-tone='done'] {
+  background: var(--teal);
 }
 
 .ie-grid-k {
@@ -264,7 +274,7 @@
   }
 
   .js .stage[data-run='0'] .ie-grid i[data-tone='done'] {
-    background: var(--todo-bg);
+    background: #f8a5c2;
   }
 }
 

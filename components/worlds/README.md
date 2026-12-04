@@ -88,8 +88,11 @@ Inside a stage, declare the artefact's own tokens on the stage's root class
 - `.frame-browser` + `.frame-chrome` (`<i/><i/><i/><span>title</span>`),
   `.frame-phone > .frame-screen`. Override `--frame-ground`, `--frame-rule`,
   `--frame-chrome`, `--frame-muted` per world.
-- Curves: `--ease-out` for anything large, `--ease-pop` only for small
-  objects (a tick, a stamp, a chip).
+- Curves: `--ease-out` (`cubic-bezier(.2,.8,.2,1)`) for anything large,
+  `--ease-pop` (`cubic-bezier(.3,1.4,.5,1)`) only for small objects (a
+  tick, a stamp, a chip). A step's entrance runs 600 to 900ms; only hover
+  and press feedback is shorter. Under reduced motion the stage shows its
+  finished state at once.
 
 ## Rules
 

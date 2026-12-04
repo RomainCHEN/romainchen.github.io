@@ -14,9 +14,11 @@ import './grounded.css';
  * the release title takes its place while, behind the card, the 55% of films
  * whose release title shares no literal word with the original light up.
  * Then the series and the micro-drama, and back to the film, which is how
- * the card rests.
+ * the card rests. The card is the subject and sits in front; the field is
+ * the ground behind it. The three titles' switches sit at the card's foot and
+ * follow the run.
  *
- * Operable (the case-study head), the three titles are the reader's to pick;
+ * Operable (the case-study head), the switches are the reader's to press;
  * each pick plays its own change.
  */
 
@@ -125,21 +127,25 @@ function Card({ locale, run, still, operable }: { locale: Locale; run: number; s
             </p>
           </div>
 
-          {operable ? (
-            <div className="gt-picks" role="group" aria-label={COPY.choose[locale]}>
-              {TITLES.map((t, i) => (
-                <button
-                  key={t.source}
-                  type="button"
-                  aria-pressed={view.index === i}
-                  onClick={() => setPick((p) => ({ index: i, n: p.n + 1 }))}
-                >
-                  <span lang="zh-Hans">{t.source}</span>
-                  <span className="gt-pick-medium">{t.medium[locale]}</span>
-                </button>
-              ))}
-            </div>
-          ) : null}
+          <div
+            className="gt-picks"
+            role={operable ? 'group' : undefined}
+            aria-label={operable ? COPY.choose[locale] : undefined}
+            aria-hidden={hidden}
+          >
+            {TITLES.map((t, i) => (
+              <button
+                key={t.source}
+                type="button"
+                tabIndex={operable ? undefined : -1}
+                aria-pressed={view.index === i}
+                onClick={operable ? () => setPick((p) => ({ index: i, n: p.n + 1 })) : undefined}
+              >
+                <span lang="zh-Hans">{t.source}</span>
+                <span className="gt-pick-medium">{t.medium[locale]}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

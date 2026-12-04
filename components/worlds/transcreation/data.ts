@@ -4,19 +4,20 @@ import type { L, Locale, Project } from '@/content/types';
  * The corpus study's stage data.
  *
  * The sheet is the study's real Chinese-to-English corpus sheet, page 1
- * (public/work/transcreation/corpus-dataset-full.webp, 5200 × 3677). The rows
- * below are read off that image, cell for cell, so the text the stage sets
- * over a row is the text in it. Titles are the artefact and are not
- * translated.
+ * (public/work/transcreation/corpus-dataset-full.webp, 5200 × 3677). The stage
+ * shows a crop of it per row at the sheet's own pixels: the header row over
+ * that row and the next, columns 中文原名 to 英文官方译名 (x 584 to 1976).
+ * The rows below are read off that image, cell for cell, so the text the
+ * stage sets over a row is the text in it. Titles are the artefact and are
+ * not translated.
  */
-export const SHEET = { src: '/work/transcreation/corpus-dataset-full.webp', w: 5200, h: 3677 } as const;
-
-/**
- * The table's frame on the sheet, in image pixels: its outer edges, the
- * left edge of the 中文原名 column and the right edge of the 英文官方译名
- * column (measured from the ruling).
- */
-export const TABLE = { left: 113, top: 336, right: 5001, bottom: 3098, source: 586, released: 1973 } as const;
+export const CROP = {
+  w: 1392,
+  h: 691,
+  /** The picked row inside the crop, under the 95 px header row. */
+  rowTop: 95,
+  rowBottom: 392,
+} as const;
 
 export interface Row {
   /** 序号 on the sheet. */
@@ -26,9 +27,8 @@ export interface Row {
   released: string;
   deepseek: string;
   gemini: string;
-  /** Top and bottom of the row on the sheet, in image pixels. */
-  top: number;
-  bottom: number;
+  /** The crop of the sheet with this row under the header. */
+  crop: string;
 }
 
 export const ROWS: Row[] = [
@@ -39,8 +39,7 @@ export const ROWS: Row[] = [
     released: 'Once Upon a Time in China',
     deepseek: 'Wong Fei-hung’s Soaring Ambition',
     gemini: 'Wong Fei-hung: Soaring Ambition',
-    top: 2209,
-    bottom: 2505,
+    crop: '/work/transcreation/corpus-row-7.webp',
   },
   {
     n: 1,
@@ -49,8 +48,7 @@ export const ROWS: Row[] = [
     released: 'A Touch of Zen',
     deepseek: 'The Chivalrous Woman',
     gemini: 'The Swordswoman',
-    top: 430,
-    bottom: 726,
+    crop: '/work/transcreation/corpus-row-1.webp',
   },
   {
     n: 8,
@@ -59,40 +57,9 @@ export const ROWS: Row[] = [
     released: 'Raise the Red Lantern',
     deepseek: 'The Big Red Lanterns Hang High',
     gemini: 'Raise the Great Red Lantern High',
-    top: 2505,
-    bottom: 2802,
+    crop: '/work/transcreation/corpus-row-8.webp',
   },
 ];
-
-/** A view of the sheet: a rectangle in image pixels, at the table's aspect. */
-export interface View {
-  x: number;
-  y: number;
-  w: number;
-}
-
-const ASPECT = (TABLE.right - TABLE.left) / (TABLE.bottom - TABLE.top);
-
-/** The whole table. */
-export const WHOLE: View = { x: TABLE.left, y: TABLE.top, w: TABLE.right - TABLE.left };
-
-/**
- * Pushed in on a row: from the source-title column to the release-title
- * column, the row in the upper part of the view (the card covers the lower
- * part), held inside the table. The poster thumbnails on the right stay
- * outside the view, at their own size.
- */
-export function rowView(row: Row): View {
-  const w = TABLE.released - TABLE.source;
-  const h = w / ASPECT;
-  const mid = (row.top + row.bottom) / 2;
-  const y = Math.min(Math.max(mid - h * 0.27, TABLE.top), TABLE.bottom - h);
-  return { x: TABLE.source, y, w };
-}
-
-export function viewHeight(view: View): number {
-  return view.w / ASPECT;
-}
 
 /** The four schema operations, from the case study's own `schemas` section, in load order. */
 export interface LadderCase {
@@ -111,8 +78,8 @@ export function ladder(project: Project): LadderCase[] {
 
 export const COPY = {
   label: {
-    en: 'The study’s Chinese-to-English corpus sheet, page 1. The view pushes in on row 7, the 1991 film 黄飞鸿之壮志凌云 with its three renderings set over the row. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
-    zh: '这项研究的汉译英语料表第一页。画面推近到第 7 行《黄飞鸿之壮志凌云》（1991），在这一行上叠出三种译法：官方译名 Once Upon a Time in China，DeepSeek R1 的 Wong Fei-hung’s Soaring Ambition，以及 Gemini 2.5 Pro 的 Wong Fei-hung: Soaring Ambition。',
+    en: 'Two rows of the study’s Chinese-to-English corpus sheet, page 1, with their Chinese title, genre and English release title. Row 7, the 1991 film 黄飞鸿之壮志凌云, is ruled, with its three renderings on a card beside it. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
+    zh: '这项研究的汉译英语料表第一页中的两行，列出中文原名、影片类型和英文官方译名。第 7 行《黄飞鸿之壮志凌云》（1991）用金框标出，旁边的卡片列出三种译法：官方译名 Once Upon a Time in China，DeepSeek R1 的 Wong Fei-hung’s Soaring Ambition，以及 Gemini 2.5 Pro 的 Wong Fei-hung: Soaring Ambition。',
   },
   group: {
     en: 'Rows of the corpus sheet with their three renderings, and the four schema operations by cognitive load',
