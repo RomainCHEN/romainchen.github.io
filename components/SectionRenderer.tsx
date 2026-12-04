@@ -1,20 +1,18 @@
 import Image from 'next/image';
-import { CountedChange } from './CountedChange';
-import { EvidenceLedger } from './EvidenceLedger';
 import { Exhibit } from './Exhibit';
 import { Fold } from './Fold';
 import { LoopDiagram } from './LoopDiagram';
-import { Pipeline } from './Pipeline';
-import { Reveal } from './Reveal';
 import { SchemaCases } from './SchemaCases';
+import { LedgerAxis } from './case/LedgerAxis';
+import { RollingValue } from './case/RollingValue';
+import { Scrolly } from './case/Scrolly';
+import { planFor } from './case/plan';
 import { PaperCraftWalkthrough } from './worlds/PaperCraftWalkthrough';
 import './stack.css';
 import './case-type.css';
 import { UI } from '@/content/site';
 import { figureBox, WIDE_VIEWPORT, wideFigureWidth } from '@/lib/figure';
-import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
-import { worldOf } from '@/lib/worlds';
 import type { Locale, Section } from '@/content/types';
 
 /** Slug used for the in-page contents list in the margin. */
@@ -29,9 +27,16 @@ export function sectionId(section: Section, i: number): string | null {
   return `section-${i}`;
 }
 
+/**
+ * Every section of a case study sits on the world ground the page sets, and
+ * reads the world's inks and faces from the --w-* variables it inherits. The
+ * form a section takes comes from components/case/plan.ts, so the content
+ * stays data and no two neighbours share a form.
+ */
+
 function Heading({ text, id }: { text: string; id: string | null }) {
   return (
-    <h2 id={id ?? undefined} className="mb-6 font-display text-xl leading-tight text-ink sm:text-2xl">
+    <h2 id={id ?? undefined} className="case-h">
       {text}
     </h2>
   );
@@ -39,7 +44,7 @@ function Heading({ text, id }: { text: string; id: string | null }) {
 
 function Prose({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className="prose-body case-prose measure">
+    <div className="case-prose">
       {paragraphs.map((paragraph, i) => (
         <p key={i}>{inline(paragraph)}</p>
       ))}
@@ -47,32 +52,60 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-/** A caption or a table note: one line of explanation where the figure needs it. */
+/** A caption or a table note. */
 function Note({ children }: { children: React.ReactNode }) {
-  return <p className="case-caption measure mt-3 text-muted text-pretty">{children}</p>;
+  return <p className="case-caption">{children}</p>;
 }
 
 /**
- * The body of a data table, scrolling sideways in its own region on a phone.
- * Headings are ordinary text in the interface face: a table's column names are
- * content, not decoration, and do not need the small-caps treatment.
+ * A paragraph split at its first sentence, for the forms that set a title
+ * phrase beside a description. No word is dropped or rewritten: the two parts
+ * together are the paragraph. A split that would break an emphasis marker, or
+ * leave nothing after it, is not made.
  */
+function split(paragraph: string): { head: string; rest: string } {
+  // A sentence ends at a full stop followed by a capital, a digit or a quote
+  // (English), or at a Chinese full stop, so "et al." and "e.g." do not split.
+  const m = paragraph.match(/^(.{16,}?(?:[.!?](?=\s+["“'(]?[A-Z0-9])|[。！？]))\s*(\S[\s\S]*)$/);
+  if (!m) return { head: paragraph, rest: '' };
+  const [, head, rest] = m;
+  if ((head.match(/\*/g) ?? []).length % 2 === 1 || (head.match(/`/g) ?? []).length % 2 === 1) {
+    return { head: paragraph, rest: '' };
+  }
+  return { head, rest };
+}
+
+/** One section's shell: the world's spacing and the entrance. */
+function Band({
+  children,
+  form,
+  className = '',
+}: {
+  children: React.ReactNode;
+  form: string;
+  className?: string;
+}) {
+  return (
+    <section data-form={form} className={`case-band canvas ${className}`.trim()}>
+      {children}
+    </section>
+  );
+}
+
+/** A table: first column sticky, rows lit on hover, cards on a phone. */
 function Table({ section, locale }: { section: Extract<Section, { kind: 'table' }>; locale: Locale }) {
   const label = section.heading ? section.heading[locale] : UI.facts[locale];
+  const head = section.head.map((cell) => cell[locale]);
   return (
     <>
-      <div tabIndex={0} role="region" aria-label={label} className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+      <div tabIndex={0} role="region" aria-label={label} className="case-table-wrap w-panel">
+        <table className="case-table">
           <caption className="sr-only">{label}</caption>
           <thead>
             <tr>
-              {section.head.map((cell) => (
-                <th
-                  key={cell.en}
-                  scope="col"
-                  className="border-b border-rule-strong py-2.5 pr-6 align-bottom text-aux font-medium text-ink-soft"
-                >
-                  {cell[locale]}
+              {head.map((cell) => (
+                <th key={cell} scope="col">
+                  {cell}
                 </th>
               ))}
             </tr>
@@ -80,14 +113,17 @@ function Table({ section, locale }: { section: Extract<Section, { kind: 'table' 
           <tbody>
             {section.rows.map((row, i) => (
               <tr key={i}>
-                {row.map((cell, j) => (
-                  <td
-                    key={j}
-                    className="border-b border-rule py-3 pr-6 align-top text-base leading-relaxed text-ink-soft"
-                  >
-                    {inline(cell[locale])}
-                  </td>
-                ))}
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row" data-label={head[j]}>
+                      {inline(cell[locale])}
+                    </th>
+                  ) : (
+                    <td key={j} data-label={head[j]}>
+                      {inline(cell[locale])}
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>
@@ -95,6 +131,116 @@ function Table({ section, locale }: { section: Extract<Section, { kind: 'table' 
       </div>
       {section.caption ? <Note>{inline(section.caption[locale])}</Note> : null}
     </>
+  );
+}
+
+type FigureSection = Extract<Section, { kind: 'figure' }>;
+
+/** A figure that rises out of a mask as it enters, and may leave the column on a wide screen. */
+function FigurePlate({
+  figure,
+  locale,
+  caption = true,
+}: {
+  figure: FigureSection;
+  locale: Locale;
+  caption?: boolean;
+}) {
+  const box = figureBox(figure.w, figure.h);
+  const wide = wideFigureWidth(figure.w, figure.h);
+  const strip = figure.w && figure.h ? figure.w / figure.h > 3 : false;
+  return (
+    <figure className="case-figure" style={{ '--box': `${box.width}px`, '--wide': `${wide}px` } as React.CSSProperties}>
+      <div
+        tabIndex={strip ? 0 : undefined}
+        role={strip ? 'region' : undefined}
+        aria-label={strip ? figure.alt[locale] : undefined}
+        className={`case-figure-frame w-panel ${strip ? 'overflow-x-auto sm:overflow-hidden' : ''}`}
+      >
+        <Image
+          src={figure.src}
+          alt={figure.alt[locale]}
+          width={figure.w ?? 2400}
+          height={figure.h ?? 1500}
+          sizes={`(min-width: ${WIDE_VIEWPORT}px) ${wide}px, ${box.sizes}`}
+          className={`case-figure-img ${strip ? 'min-w-[44rem] sm:min-w-0' : ''}`}
+        />
+      </div>
+      {caption ? (
+        <figcaption className="case-caption">
+          {inline(figure.caption[locale])}
+          {figure.full ? (
+            <>
+              {' '}
+              <a href={figure.full} target="_blank" rel="noopener noreferrer" className="link-draw whitespace-nowrap">
+                {UI.fullSize[locale]} ↗
+              </a>
+            </>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+type MetricItem = Extract<Section, { kind: 'metrics' }>['items'][number];
+
+function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
+  return (
+    <div className="case-metric w-panel">
+      <dt className="case-metric-label">{inline(item.label[locale])}</dt>
+      <dd className="case-metric-value tnum">
+        <RollingValue value={item.value} />
+        {item.unit ? <span className="case-metric-unit">{item.unit[locale]}</span> : null}
+      </dd>
+      {item.note ? <dd className="case-metric-note">{inline(item.note[locale])}</dd> : null}
+    </div>
+  );
+}
+
+/** Paragraphs as stacked cards: number and title phrase left, the rest right. */
+function Cards({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <ol className="stack">
+      {paragraphs.map((paragraph, i) => {
+        const { head, rest } = split(paragraph);
+        return (
+          <li key={i} className="stack-card w-panel" style={{ '--n': i } as React.CSSProperties}>
+            <span className="stack-n tnum" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p className="stack-title">{inline(head)}</p>
+            {rest ? <p className="stack-body">{inline(rest)}</p> : null}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Steps from paragraphs: the first sentence is the step's head. */
+function paragraphSteps(paragraphs: string[]) {
+  return paragraphs.map((paragraph, i) => {
+    const { head, rest } = split(paragraph);
+    return { key: String(i), head: inline(head), body: rest ? <p>{inline(rest)}</p> : null };
+  });
+}
+
+/**
+ * The plate for steps with no figure of their own: the step numbers as a
+ * column of large figures, the current one in the world's accent, with its
+ * head beside it. It is the steps' map, drawn.
+ */
+function IndexPlate({ heads }: { heads: React.ReactNode[] }) {
+  return (
+    <div className="index-plate w-panel" aria-hidden="true">
+      {heads.map((head, i) => (
+        <div key={i} className="index-plate-row" data-step={i} data-on={i === 0 ? 'true' : 'false'}>
+          <span className="index-plate-n tnum">{String(i + 1).padStart(2, '0')}</span>
+          <span className="index-plate-head">{head}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -107,176 +253,169 @@ export function SectionRenderer({
   section: Section;
   index: number;
   locale: Locale;
-  /** The project's slug, for sections drawn in its own world. */
+  /** The project's slug: the form plan is per project. */
   project: string;
 }) {
   const id = sectionId(section, index);
+  const planned = planFor(project)[index];
+  const form = planned?.form ?? 'pull';
+
+  if (form === 'none') {
+    // A lede's first paragraph is set in the case head; any follow-on
+    // paragraphs are set here at lede size.
+    if (section.kind === 'lede' && section.body[locale].length > 1) {
+      return (
+        <Band form="lede">
+          <div className="case-lede">
+            {section.body[locale].slice(1).map((paragraph, i) => (
+              <p key={i}>{inline(paragraph)}</p>
+            ))}
+          </div>
+        </Band>
+      );
+    }
+    return null;
+  }
 
   switch (section.kind) {
     /* ------------------------------------------------------------------ */
-    case 'lede':
-      // The lede is set large in the case-study header itself; here it has
-      // nothing left to say, so a lede section renders only its follow-on
-      // paragraphs, at reading size.
-      return section.body[locale].length > 1 ? (
-        <section className="canvas field pb-6">
-          <div className="col-body">
-            <div className="case-lede measure">
-              {section.body[locale].slice(1).map((paragraph, i) => (
-                <p key={i}>{inline(paragraph)}</p>
-              ))}
-            </div>
-          </div>
-        </section>
+    case 'prose': {
+      const heading = section.heading ? <Heading text={section.heading[locale]} id={id} /> : null;
+      const note = section.note ? (
+        <aside className="case-aside w-panel">
+          <p>{inline(section.note[locale])}</p>
+        </aside>
       ) : null;
+      const paragraphs = section.body[locale];
 
-    /* ------------------------------------------------------------------ */
-    case 'prose':
-      if (section.stack) {
-        // Stacked cards: each paragraph a card that sticks a little lower
-        // than the last, so they pile up as the reader scrolls; the heading
-        // stays with them. Not wrapped in Reveal, whose transform would break
-        // the sticky positioning; the cards enter on their own (stack.css).
+      if (form === 'cards') {
         return (
-          <section className="canvas field py-10">
-            <div className="col-body">
-              <div className="stack-head">
-                {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-              </div>
-              <ol className="stack">
-                {section.body[locale].map((paragraph, i) => (
-                  <li key={i} className="stack-card" style={{ '--n': i } as React.CSSProperties}>
-                    <span className="stack-n tnum" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <p className="prose-body">{inline(paragraph)}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
+          <Band form="cards">
+            <div className="stack-head">{heading}</div>
+            <Cards paragraphs={paragraphs} />
+            {note}
+          </Band>
         );
       }
+
+      if (form === 'scrolly') {
+        const steps = paragraphSteps(paragraphs);
+        const plate = planned.figure ? (
+          <FigurePlate figure={planned.figure} locale={locale} />
+        ) : (
+          <IndexPlate heads={steps.map((s) => s.head)} />
+        );
+        return (
+          <Band form="scrolly">
+            {heading}
+            <Scrolly plate={plate} steps={steps} label={section.heading?.[locale] ?? ''} />
+            {note}
+          </Band>
+        );
+      }
+
+      // Pull: the strongest line, which the content puts first, set as a
+      // display quote across the column; the rest follows at reading size.
+      const { head, rest } = split(paragraphs[0]);
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            <Prose paragraphs={section.body[locale]} />
-            {section.note ? (
-              <aside className="measure mt-6 border-l-2 border-rule-strong pl-4">
-                <p className="text-aux leading-relaxed text-ink-soft text-pretty">
-                  {inline(section.note[locale])}
-                </p>
-              </aside>
-            ) : null}
+        <Band form="pull">
+          {heading}
+          <p className="case-pull">{inline(head)}</p>
+          <div className="case-pull-rest">
+            <Prose paragraphs={[rest, ...paragraphs.slice(1)].filter(Boolean)} />
+            {note}
           </div>
-        </Reveal>
-      );
-
-    /* ------------------------------------------------------------------ */
-    case 'figure': {
-      const box = figureBox(section.w, section.h);
-      const wide = wideFigureWidth(section.w, section.h);
-      // A strip much wider than it is tall shrinks to an unreadable sliver on
-      // a phone. Below sm it keeps a readable width and scrolls sideways
-      // inside its frame instead.
-      const strip = section.w && section.h ? section.w / section.h > 3 : false;
-
-      return (
-        <Reveal as="section" className="canvas field py-10">
-          <figure className="col-body case-figure" style={{ '--wide': `${wide}px` } as React.CSSProperties}>
-            <div
-              tabIndex={strip ? 0 : undefined}
-              role={strip ? 'region' : undefined}
-              aria-label={strip ? section.alt[locale] : undefined}
-              className={`case-figure-frame relative border border-rule bg-raise ${
-                strip ? 'overflow-x-auto sm:overflow-hidden' : 'overflow-hidden'
-              }`}
-              style={{ maxWidth: `${box.width}px` }}
-            >
-              <Image
-                src={section.src}
-                alt={section.alt[locale]}
-                width={section.w ?? 2400}
-                height={section.h ?? 1500}
-                sizes={`(min-width: ${WIDE_VIEWPORT}px) ${wide}px, ${box.sizes}`}
-                className={`h-auto w-full ${strip ? 'min-w-[44rem] sm:min-w-0' : ''}`}
-              />
-            </div>
-            <figcaption className="case-caption measure mt-3 text-muted text-pretty">
-              {inline(section.caption[locale])}
-              {section.full ? (
-                <>
-                  {' '}
-                  <a
-                    href={section.full}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-draw whitespace-nowrap text-ink"
-                  >
-                    {UI.fullSize[locale]} ↗
-                  </a>
-                </>
-              ) : null}
-            </figcaption>
-          </figure>
-        </Reveal>
+        </Band>
       );
     }
 
     /* ------------------------------------------------------------------ */
-    case 'metrics':
-      // Each figure is drawn as a quantity, a bar filled to its share, with the
-      // number beside it as text. Pairs written "a → b" draw both, the before
-      // as a hairline and the after as ink, so a change reads as a length.
+    case 'figure':
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-          </div>
-          <div className="col-wide">
-            <dl className="case-metrics">
-              {section.items.map((item) => (
-                <Metric key={item.label.en} item={item} locale={locale} />
-              ))}
-            </dl>
-          </div>
-        </Reveal>
+        <Band form="figure">
+          <FigurePlate figure={section} locale={locale} />
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
-    case 'pipeline':
+    case 'metrics':
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            <Heading text={section.heading[locale]} id={id} />
-            <Prose paragraphs={section.intro[locale]} />
-            <Pipeline stages={section.stages} label={section.heading[locale]} locale={locale} />
-          </div>
-        </Reveal>
+        <Band form="numbers">
+          {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
+          <dl className="case-metrics" data-count={section.items.length}>
+            {section.items.map((item) => (
+              <Metric key={item.label.en} item={item} locale={locale} />
+            ))}
+          </dl>
+        </Band>
       );
+
+    /* ------------------------------------------------------------------ */
+    case 'pipeline': {
+      const steps = section.stages.map((stage) => ({
+        key: stage.id,
+        head: stage.title[locale],
+        body: (
+          <dl className="scrolly-dl">
+            <dt>{UI.what[locale]}</dt>
+            <dd>{stage.what[locale]}</dd>
+            <dt>{UI.why[locale]}</dt>
+            <dd>{stage.why[locale]}</dd>
+          </dl>
+        ),
+      }));
+      return (
+        <Band form={form}>
+          <Heading text={section.heading[locale]} id={id} />
+          <div className="case-intro">
+            <Prose paragraphs={section.intro[locale]} />
+          </div>
+          {form === 'cards' ? (
+            <ol className="stack">
+              {steps.map((s, i) => (
+                <li key={s.key} className="stack-card w-panel" style={{ '--n': i } as React.CSSProperties}>
+                  <span className="stack-n tnum" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p className="stack-title">{s.head}</p>
+                  <div className="stack-body">{s.body}</div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <Scrolly
+              plate={<IndexPlate heads={steps.map((s) => s.head)} />}
+              steps={steps}
+              label={section.heading[locale]}
+            />
+          )}
+        </Band>
+      );
+    }
 
     /* ------------------------------------------------------------------ */
     case 'schemas':
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            <Heading text={section.heading[locale]} id={id} />
+        <Band form="compare">
+          <Heading text={section.heading[locale]} id={id} />
+          <div className="case-intro">
             <Prose paragraphs={section.intro[locale]} />
+          </div>
+          <div className="case-compare w-panel">
             <SchemaCases cases={section.cases} label={section.heading[locale]} locale={locale} />
           </div>
-        </Reveal>
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
     case 'loops':
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            <Heading text={section.heading[locale]} id={id} />
+        <Band form="diagram">
+          <Heading text={section.heading[locale]} id={id} />
+          <div className="case-intro">
             <Prose paragraphs={section.intro[locale]} />
           </div>
-          <div className="col-wide mt-8">
+          <div className="case-diagram w-panel">
             <LoopDiagram
               alt={section.alt}
               online={section.online}
@@ -286,28 +425,20 @@ export function SectionRenderer({
               locale={locale}
             />
           </div>
-          <div className="col-body">
-            <Note>{inline(section.caption[locale])}</Note>
-          </div>
-        </Reveal>
+          <Note>{inline(section.caption[locale])}</Note>
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
     case 'walkthrough':
-      // A band of the project's own world, so its device sits on its own
-      // ground. Not wrapped in Reveal: the device inside is sticky, and an
-      // entrance transform on an ancestor would make it scroll away.
+      // A deeper band of the same world ground, so its device has a stage.
+      // Not animated as a whole: the device inside is sticky.
       return (
-        <section
-          data-world={worldOf(project)}
-          className={`case-world-band py-16 sm:py-20 ${WORLD_FONTS[project] ?? ''}`.trim()}
-        >
+        <section data-form="walkthrough" className="case-band case-walk">
           <div className="canvas">
-            <div className="field">
-              <div className="col-body">
-                <Heading text={section.heading[locale]} id={id} />
-                <Prose paragraphs={section.intro[locale]} />
-              </div>
+            <Heading text={section.heading[locale]} id={id} />
+            <div className="case-intro">
+              <Prose paragraphs={section.intro[locale]} />
             </div>
             <div className="mt-10">
               <PaperCraftWalkthrough steps={section.steps} locale={locale} label={UI.walkthroughSteps[locale]} />
@@ -318,16 +449,15 @@ export function SectionRenderer({
 
     /* ------------------------------------------------------------------ */
     case 'evidence':
-      // Never folded: a study that has not been run is stated on the page,
-      // where a reader skimming for evidence sees it.
+      // Never folded: a study that has not been run is stated on the page.
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            <Heading text={section.heading[locale]} id={id} />
+        <Band form="ledger">
+          <Heading text={section.heading[locale]} id={id} />
+          <div className="case-intro">
             <Prose paragraphs={section.intro[locale]} />
-            <EvidenceLedger items={section.items} locale={locale} />
           </div>
-        </Reveal>
+          <LedgerAxis items={section.items} locale={locale} />
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
@@ -342,158 +472,75 @@ export function SectionRenderer({
         </>
       );
       return (
-        <section className="canvas field py-6">
-          <div className="col-body">
-            {section.heading ? (
-              <Fold id={id} heading={section.heading[locale]}>
-                {body}
-              </Fold>
-            ) : (
-              body
-            )}
-          </div>
-        </section>
+        <Band form="fold">
+          {section.heading ? (
+            <Fold id={id} heading={section.heading[locale]}>
+              {body}
+            </Fold>
+          ) : (
+            body
+          )}
+        </Band>
       );
     }
 
     /* ------------------------------------------------------------------ */
     case 'table':
       // Folded unless the content says the table is the argument itself.
-      // A table with no heading has nothing to fold behind, so it stays open.
       if (section.heading && section.collapsed !== false) {
         return (
-          <section className="canvas field py-6">
-            <div className="col-body">
-              <Fold id={id} heading={section.heading[locale]}>
-                <Table section={section} locale={locale} />
-              </Fold>
-            </div>
-          </section>
+          <Band form="table">
+            <Fold id={id} heading={section.heading[locale]}>
+              <Table section={section} locale={locale} />
+            </Fold>
+          </Band>
         );
       }
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <div className="col-body">
-            {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-          </div>
-          <div className="col-body case-table">
-            <Table section={section} locale={locale} />
-          </div>
-        </Reveal>
+        <Band form="table">
+          {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
+          <Table section={section} locale={locale} />
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
     case 'quote':
       return (
-        <Reveal as="section" className="canvas field py-14">
-          <blockquote className="col-body case-quote">
-            <p className="case-quote-text text-pretty">{inline(section.body[locale])}</p>
-            {section.cite ? (
-              <cite className="mt-5 block text-base not-italic text-muted">{section.cite[locale]}</cite>
-            ) : null}
+        <Band form="quote">
+          <blockquote className="case-quote">
+            <p className="case-quote-text">{inline(section.body[locale])}</p>
+            {section.cite ? <cite className="case-quote-cite">{section.cite[locale]}</cite> : null}
           </blockquote>
-        </Reveal>
+        </Band>
       );
 
     /* ------------------------------------------------------------------ */
     case 'refs':
       return (
-        <section className="canvas field py-6">
-          <div className="col-body">
-            <Fold id={id} heading={section.heading[locale]}>
-              <ol className="space-y-3">
-                {section.items.map((item, i) => (
-                  <li key={i} className="measure flex gap-4 text-aux leading-relaxed text-ink-soft">
-                    <span className="w-6 shrink-0 font-mono text-data text-muted tnum">{i + 1}</span>
-                    <span>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="tint underline decoration-rule-strong underline-offset-2 hover:text-ink"
-                        >
-                          {item.text}
-                        </a>
-                      ) : (
-                        item.text
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              {section.note ? <Note>{inline(section.note[locale])}</Note> : null}
-            </Fold>
-          </div>
-        </section>
+        <Band form="fold">
+          <Fold id={id} heading={section.heading[locale]}>
+            <ol className="case-refs">
+              {section.items.map((item, i) => (
+                <li key={i}>
+                  <span className="case-refs-n tnum">{i + 1}</span>
+                  <span>
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.text}
+                      </a>
+                    ) : (
+                      item.text
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {section.note ? <Note>{inline(section.note[locale])}</Note> : null}
+          </Fold>
+        </Band>
       );
+
+    case 'lede':
+      return null;
   }
-}
-
-type MetricItem = Extract<Section, { kind: 'metrics' }>['items'][number];
-
-/**
- * Parse "a / b", "a → b", "a → b" with a unit "of n", into drawable parts. A
- * value that is not a share of something, a latency or a count, is returned
- * as null and set as text only: inventing a denominator to draw it would put a
- * number on the page the content does not state.
- */
-function share(item: MetricItem): { from?: number; to: number; of: number } | null {
-  const value = item.value.replace(/,/g, '');
-  const unitOf = item.unit?.en.match(/^of\s+(\d+)/)?.[1];
-  const arrow = value.match(/^(\d+)\s*→\s*(\d+)$/);
-  if (arrow && unitOf) return { from: Number(arrow[1]), to: Number(arrow[2]), of: Number(unitOf) };
-  const slash = value.match(/^(\d+)\s*\/\s*(\d+)$/);
-  if (slash && Number(slash[1]) <= Number(slash[2])) return { to: Number(slash[1]), of: Number(slash[2]) };
-  return null;
-}
-
-function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
-  const s = share(item);
-  return (
-    <div className="flex flex-col border-t border-rule-strong pt-5">
-      <dt className="order-3 mt-3 text-body leading-snug text-ink-soft text-pretty">
-        {inline(item.label[locale])}
-      </dt>
-      <dd className="case-metric-value order-1 font-display font-light text-ink tnum">
-        {s?.from !== undefined ? (
-          <CountedChange from={s.from} to={s.to} />
-        ) : (
-          <span className="whitespace-nowrap">{item.value}</span>
-        )}
-        {/* A Chinese unit ("/ 40") reads as part of the number, so it takes
-            the number's size and ink; an English one ("of 40") is a gloss. */}
-        {item.unit ? (
-          <span
-            className={`case-metric-unit ml-2 whitespace-nowrap ${locale === 'zh' ? 'text-ink' : 'text-muted'}`}
-            data-zh={locale === 'zh' ? 'true' : undefined}
-          >
-            {item.unit[locale]}
-          </span>
-        ) : null}
-      </dd>
-      {s ? (
-        <dd className="order-2 mt-4" aria-hidden="true">
-          {/* The track is the denominator. The earlier value, where there is
-              one, is a hatched length under the new one, so a fall reads as
-              ink giving way to the length it used to be. */}
-          <span className="relative block h-2 w-full bg-rule">
-            {s.from !== undefined ? (
-              <span
-                className="metric-before absolute inset-y-0 left-0"
-                style={{ width: `${(s.from / s.of) * 100}%` }}
-              />
-            ) : null}
-            <span
-              className="absolute inset-y-0 left-0 bg-ink"
-              style={{ width: `${(s.to / s.of) * 100}%` }}
-            />
-          </span>
-        </dd>
-      ) : null}
-      {item.note ? (
-        <dd className="case-caption order-4 mt-1.5 text-muted">{inline(item.note[locale])}</dd>
-      ) : null}
-    </div>
-  );
 }

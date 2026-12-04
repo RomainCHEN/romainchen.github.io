@@ -1,19 +1,151 @@
-/* Case-study body type (SectionRenderer). Three clear levels: the lede's
-   follow-on at 24px, reading text at 19px, captions and notes at 16px. Key
-   numbers are set as display figures, and from 1600px up figures and tables
-   step out of the body column into the margins beside it. */
+/* ---------------------------------------------------------------------------
+   Case-study body (SectionRenderer and components/case/*).
+
+   Every section sits on the world ground the article sets and takes the
+   world's inks and faces from the inherited --w-* variables, falling back to
+   the site's paper and ink where a page sets no world. Layers are told apart
+   by panels, borders and shadows, never by another ground.
+
+   Type, in three clear steps: lede 24–28px in ink, headings in the world's
+   display face at 36–48px, reading text 19px in the soft ink, captions 16px
+   in a muted ink. Line length is in em (about 34 characters a line in
+   Chinese).
+
+   Motion uses one curve, cubic-bezier(.2,.8,.2,1). Scroll-driven effects run
+   on view() timelines inside @supports and prefers-reduced-motion, so a
+   browser without them, or a reader who asks for less motion, gets the
+   finished page.
+   --------------------------------------------------------------------------- */
+
+.case-band,
+.case-walk {
+  --c-ground: var(--w-ground, var(--ground));
+  --c-ink: var(--w-ink, var(--ink));
+  --c-ink-soft: var(--w-ink-soft, var(--ink-soft));
+  --c-accent: var(--w-accent-ink, var(--mark-red));
+  --c-fill: var(--w-accent, var(--mark-red));
+  --c-display: var(--w-display, var(--font-display));
+  --c-display-weight: var(--w-display-weight, 400);
+  --c-display-track: var(--w-display-track, -0.015em);
+  --c-line: color-mix(in srgb, var(--c-ink) 14%, transparent);
+  --c-line-strong: color-mix(in srgb, var(--c-ink) 28%, transparent);
+  --c-muted: color-mix(in srgb, var(--c-ink-soft) 84%, var(--c-ground));
+  /* A panel is the ground lifted a step toward light, on any world. */
+  --c-panel: var(--c-ground);
+  --c-panel: oklch(from var(--c-ground) calc(l + 0.035) c h);
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 28px rgb(0 0 0 / 0.07);
+  --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--c-ink);
+}
+
+/* Components shared with the rest of the site read the site's tokens; inside
+   a band those tokens are the world's. Set on the children, so the band's
+   own --c-* values (which read the site tokens) resolve first. */
+.case-band > *,
+.case-walk > * {
+  --ink: var(--c-ink);
+  --ink-soft: var(--c-ink-soft);
+  --muted: var(--c-muted);
+  --rule: var(--c-line);
+  --rule-strong: var(--c-line-strong);
+  --raise: var(--c-panel);
+  --mark-red: var(--c-accent);
+  --accent: var(--c-accent);
+}
+
+/* The panel: anything set on the world ground that is not text. */
+.w-panel {
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background: var(--c-panel);
+  box-shadow: var(--c-shadow);
+}
+
+/* ---------------------------------------------------------------- grid */
+.case-band,
+.case-walk > .canvas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  align-content: start;
+}
+
+.case-band {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.case-band > *,
+.case-walk > .canvas > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .case-band,
+  .case-walk > .canvas {
+    column-gap: 2rem;
+  }
+
+  .case-band > *,
+  .case-walk > .canvas > * {
+    grid-column: 4 / 12;
+  }
+
+  /* Plates that need more than the reading column keep its left edge and
+     run to the canvas edge. */
+  .case-band > :is(.case-metrics, .ledger, .case-compare, .case-diagram, .case-table-wrap, .fold, .stack),
+  .case-walk > .canvas > .mt-10 {
+    grid-column: 4 / -1;
+  }
+
+  /* A stepped plate spreads over the whole canvas: the plate in the margin
+     and body, the steps to the right. */
+  .case-band > .scrolly {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------- type */
+.case-h {
+  max-width: 20em;
+  margin-bottom: 1.75rem;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(2.25rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1.08;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .case-h {
+  max-width: 16em;
+  line-height: 1.25;
+}
+
+.case-band .fold .case-h,
+.case-band .fold h2 {
+  margin: 0;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
+  color: var(--c-ink);
+}
 
 .case-lede {
-  font-family: var(--font-display);
-  font-variation-settings: 'opsz' 24;
-  font-size: 1.5rem;
-  line-height: 1.5;
-  color: var(--ink);
+  max-width: 32em;
+  font-family: var(--c-display);
+  font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.75rem);
+  line-height: 1.45;
+  color: var(--c-ink);
+  text-wrap: pretty;
 }
 
 :lang(zh) .case-lede {
+  max-width: 26em;
   font-family: var(--font-sans);
-  font-size: 1.375rem;
+  font-size: clamp(1.375rem, 1.15rem + 0.45vw, 1.5rem);
   line-height: 1.75;
 }
 
@@ -22,23 +154,176 @@
 }
 
 .case-prose {
+  max-width: 36em;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 19;
   font-size: 1.1875rem;
+  line-height: 1.68;
+  color: var(--c-ink-soft);
+  text-wrap: pretty;
 }
 
 :lang(zh) .case-prose {
-  font-size: 1.1875rem;
+  max-width: 34em;
+  font-family: var(--font-sans);
   line-height: 1.85;
 }
 
-.case-caption {
-  font-size: 1rem;
-  line-height: 1.55;
+.case-prose > * + * {
+  margin-top: 1.1em;
 }
 
-/* Metrics: the figures fill the plate's width, two or four across. */
+.case-prose strong {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.case-prose a {
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 0.18em;
+}
+
+.case-caption {
+  max-width: 42em;
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--c-muted);
+  text-wrap: pretty;
+}
+
+:lang(zh) .case-caption {
+  max-width: 40em;
+}
+
+.case-caption a {
+  color: var(--c-ink);
+}
+
+.case-intro {
+  margin-bottom: 2.5rem;
+}
+
+.case-aside {
+  max-width: 40em;
+  margin-top: 2rem;
+  padding: 1.1rem 1.35rem;
+  border-left: 3px solid var(--c-accent);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-ink-soft);
+}
+
+/* --------------------------------------------------- the pull line */
+.case-pull {
+  max-width: 24em;
+  margin-block: 0.5rem 2.75rem;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem);
+  line-height: 1.2;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .case-pull {
+  max-width: 20em;
+  font-size: clamp(1.75rem, 1.3rem + 1vw, 2.375rem);
+  line-height: 1.45;
+}
+
+.case-pull::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1.5rem;
+  background: var(--c-fill);
+}
+
+@media (min-width: 1024px) {
+  .case-band > .case-pull {
+    grid-column: 4 / -1;
+  }
+}
+
+/* ----------------------------------------------------- stacked cards */
+.case-band .stack {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.case-band .stack-card {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  transform-origin: 50% 0;
+}
+
+.case-band .stack-n {
+  grid-row: 1 / span 2;
+  font-family: var(--c-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--c-accent);
+}
+
+.stack-title {
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--c-ink);
+  text-wrap: pretty;
+}
+
+.stack-body {
+  max-width: 36em;
+  font-size: 1.1875rem;
+  line-height: 1.68;
+  color: var(--c-ink-soft);
+  text-wrap: pretty;
+}
+
+:lang(zh) .stack-body {
+  line-height: 1.85;
+}
+
+@media (min-width: 1024px) {
+  .case-band .stack-head {
+    position: static;
+    background: none;
+  }
+
+  .case-band .stack-card {
+    grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 2rem;
+    min-height: 15rem;
+    position: sticky;
+    top: calc(var(--masthead-h) + 2rem + var(--n, 0) * 18px);
+  }
+
+  .case-band .stack-n {
+    grid-row: auto;
+  }
+
+  .case-band .stack-card:not(:has(.stack-body)) .stack-title {
+    grid-column: 2 / -1;
+  }
+}
+
+/* ------------------------------------------------------- big numbers */
 .case-metrics {
   display: grid;
-  gap: 2.5rem 2.5rem;
+  gap: 1.25rem;
 }
 
 @media (min-width: 640px) {
@@ -48,98 +333,823 @@
 }
 
 @media (min-width: 1280px) {
-  .case-metrics {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  .case-metrics[data-count='3'],
+  .case-metrics[data-count='4'] {
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
   }
 }
 
-.case-metrics > div {
+@media (min-width: 1600px) {
+  .case-metrics[data-count='4'] {
+    --cols: 4;
+  }
+
+  .case-metrics[data-count='3'] {
+    --cols: 3;
+  }
+}
+
+.case-metric {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
   container-type: inline-size;
 }
 
-/* Sized to its own cell, so the widest value ("360 / 373") fills it and
-   never runs into the next. */
 .case-metric-value {
+  order: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.25rem;
-  font-size: clamp(2.5rem, 19cqi, 5rem);
+  column-gap: 0.4rem;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(3.5rem, min(6vw, 17cqi), 6rem);
   line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-@media (max-width: 639px) {
-  .case-metric-value {
-    font-size: clamp(2.5rem, 14cqi, 3.5rem);
-  }
+  color: var(--c-ink);
 }
 
 .case-metric-unit {
-  margin-left: 0 !important;
+  font-family: var(--font-sans);
   font-size: 1rem;
   letter-spacing: 0;
+  color: var(--c-muted);
 }
 
-.case-metric-unit[data-zh] {
-  font-size: 0.45em;
+.case-metric-label {
+  order: 2;
+  margin-top: 1.1rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--c-ink);
+  text-wrap: pretty;
 }
 
-/* Quotes: display size, a heavy red rule, set off from the prose. */
-.case-quote {
-  border-left: 4px solid var(--mark-red);
-  padding-left: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.case-quote-text {
-  max-width: 26ch;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-variation-settings: 'opsz' 60;
-  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-:lang(zh) .case-quote-text {
-  max-width: 18em;
-  font-family: var(--font-han);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+.case-metric-note {
+  order: 3;
+  margin-top: 0.5rem;
+  font-size: 1rem;
   line-height: 1.5;
+  color: var(--c-muted);
 }
 
-/* Wide screens: a figure grows to its wide budget (--wide, from
-   lib/figure.ts) and is centred on the body column, spilling into the
-   margins on both sides; a table runs from the margin column to the canvas
-   edge. */
+.case-metric::before {
+  content: '';
+  order: 0;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 1.25rem;
+  background: var(--c-fill);
+}
+
+.roll {
+  display: inline-grid;
+}
+
+.roll > * {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.roll-size {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------- fixed plate, steps */
+.scrolly {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.scrolly-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.scrolly-step {
+  padding: 1.35rem 1.5rem;
+  transition:
+    border-color 300ms var(--c-ease),
+    box-shadow 300ms var(--c-ease),
+    opacity 300ms var(--c-ease);
+}
+
+.scrolly-step-head {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+
+.scrolly-step-head:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.scrolly-n {
+  flex: none;
+  min-width: 2rem;
+  color: var(--c-accent);
+}
+
+.scrolly-step-body {
+  margin-top: 0.75rem;
+  padding-left: 3rem;
+  font-size: 1.1875rem;
+  line-height: 1.68;
+  color: var(--c-ink-soft);
+  text-wrap: pretty;
+}
+
+:lang(zh) .scrolly-step-body {
+  line-height: 1.85;
+}
+
+.scrolly-dl dt {
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--c-muted);
+}
+
+.scrolly-dl dt:first-child {
+  margin-top: 0;
+}
+
+.scrolly-dl dd {
+  margin-top: 0.25rem;
+}
+
+.scrolly-plate .case-figure {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .scrolly {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .scrolly-plate {
+    position: sticky;
+    top: calc(var(--masthead-h) + 2rem);
+  }
+
+  .scrolly-steps {
+    gap: 0;
+    padding-block: 6vh 24vh;
+  }
+
+  .scrolly-step {
+    min-height: 42vh;
+    margin-bottom: 1.25rem;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+
+  .scrolly-step[aria-current='step'] {
+    opacity: 1;
+    border-color: var(--c-line-strong);
+    box-shadow: var(--c-shadow);
+  }
+
+  .scrolly-step[aria-current='step'] .scrolly-n {
+    color: var(--c-fill);
+  }
+}
+
+/* The plate drawn for steps with no figure: their numbers and heads. */
+.index-plate {
+  display: grid;
+  gap: 0.25rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.index-plate-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--c-line);
+  color: var(--c-muted);
+  transition: color 300ms var(--c-ease);
+}
+
+.index-plate-row:first-child {
+  border-top: 0;
+}
+
+.index-plate-n {
+  font-family: var(--c-display);
+  font-size: clamp(2rem, 1.4rem + 1.4vw, 3.25rem);
+  line-height: 1;
+  color: var(--c-line-strong);
+  transition:
+    color 300ms var(--c-ease),
+    transform 300ms var(--c-ease);
+  transform-origin: 0 80%;
+}
+
+.index-plate-head {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.index-plate-row[data-on='true'] {
+  color: var(--c-ink);
+}
+
+.index-plate-row[data-on='true'] .index-plate-n {
+  color: var(--c-fill);
+  transform: scale(1.12);
+}
+
+@media (max-width: 1023px) {
+  .index-plate {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- figure */
+.case-figure {
+  margin: 0;
+}
+
+.case-figure-frame {
+  position: relative;
+  max-width: var(--box);
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.case-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (min-width: 1600px) {
-  .case-figure {
+  .case-band[data-form='figure'] > .case-figure {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .case-figure > .case-figure-frame {
+  .case-band[data-form='figure'] .case-figure-frame {
     width: 100%;
-    max-width: min(var(--wide), 100%) !important;
+    max-width: min(var(--wide), 100%);
   }
 
-  /* The caption starts at the frame's left edge and keeps its measure. */
-  .case-figure > figcaption {
+  .case-band[data-form='figure'] .case-figure > figcaption {
     align-self: stretch;
     margin-inline: max(0px, calc((100% - var(--wide)) / 2));
   }
+}
 
-  .case-table {
+/* ------------------------------------------------------------ compare */
+.case-compare {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.case-compare [role='tablist'] {
+  border-radius: 10px;
+}
+
+.case-compare s {
+  text-decoration-color: var(--c-fill);
+}
+
+/* ------------------------------------------------------------- diagram */
+.case-diagram {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* --------------------------------------------------------- walkthrough */
+.case-walk {
+  --c-ground-deep: color-mix(in srgb, var(--c-ground) 93%, #000);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--c-ground-deep);
+}
+
+/* --------------------------------------------------------------- ledger */
+.ledger {
+  --axis-gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.ledger-axis {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ledger-line {
+  display: none;
+}
+
+.ledger-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  background: var(--c-panel);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 250ms var(--c-ease),
+    box-shadow 250ms var(--c-ease),
+    transform 250ms var(--c-ease);
+}
+
+.ledger-node[aria-selected='true'] {
+  border-color: var(--c-fill);
+  box-shadow: var(--c-shadow);
+}
+
+.ledger-node:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.ledger-label {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--c-ink);
+  text-wrap: pretty;
+}
+
+.ledger-state {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+
+.ledger-dot {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--c-fill);
+  background: transparent;
+  flex: none;
+}
+
+[data-fill='solid'] > .ledger-dot,
+.ledger-dot[data-fill='solid'] {
+  background: var(--c-fill);
+}
+
+[data-fill='half'] > .ledger-dot,
+.ledger-dot[data-fill='half'] {
+  background: linear-gradient(90deg, var(--c-fill) 50%, transparent 50%);
+}
+
+[data-fill='dashed'] > .ledger-dot,
+.ledger-dot[data-fill='dashed'] {
+  border-style: dashed;
+  border-color: var(--c-line-strong);
+}
+
+.ledger-detail {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.ledger-detail-state {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--c-accent);
+}
+
+.ledger-detail-label {
+  margin-top: 0.4rem;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--c-ink);
+}
+
+.ledger-detail-body {
+  max-width: 36em;
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.68;
+  color: var(--c-ink-soft);
+  text-wrap: pretty;
+}
+
+:lang(zh) .ledger-detail-body {
+  line-height: 1.85;
+}
+
+.ledger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--c-muted);
+}
+
+.ledger-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  /* The axis: nodes spread along a line, the dot on the line and the label
+     under it. */
+  .ledger-axis {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: var(--axis-gap);
+    padding-top: 1.75rem;
+  }
+
+  .ledger-line {
+    display: block;
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    top: calc(1.75rem + 1.6rem);
+    height: 2px;
+    background: var(--c-line-strong);
+  }
+
+  .ledger-node {
+    grid-template-columns: 1fr;
+    align-content: start;
+    justify-items: start;
+    gap: 0.6rem;
+    padding: 1rem;
+    min-height: 9.5rem;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .ledger-node .ledger-dot {
+    position: relative;
+    z-index: 1;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-block: 0.25rem 0.4rem;
+    box-shadow: 0 0 0 5px var(--c-ground);
+  }
+
+  .ledger-node:hover,
+  .ledger-node[aria-selected='true'] {
+    background: var(--c-panel);
+    border-color: var(--c-line);
+  }
+
+  .ledger-node[aria-selected='true'] {
+    border-color: var(--c-fill);
+    transform: translateY(-3px);
+  }
+
+  .ledger-node[aria-selected='true'] .ledger-dot {
+    box-shadow: 0 0 0 5px var(--c-panel);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-detail {
+    animation: ledger-in 320ms var(--c-ease) both;
+  }
+
+  @keyframes ledger-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* --------------------------------------------------------------- table */
+.case-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.case-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.case-table thead th {
+  position: sticky;
+  top: 0;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--c-line-strong);
+  background: var(--c-panel);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--c-muted);
+  vertical-align: bottom;
+}
+
+.case-table tbody th,
+.case-table tbody td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--c-line);
+  vertical-align: top;
+  color: var(--c-ink-soft);
+  transition: background-color 200ms var(--c-ease);
+}
+
+.case-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* The first column holds the row's name: it stays put while the row
+   scrolls sideways. */
+.case-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 11rem;
+  background: var(--c-panel);
+  font-weight: 500;
+  color: var(--c-ink);
+  box-shadow: inset -1px 0 0 var(--c-line);
+}
+
+.case-table thead tr > :first-child {
+  z-index: 2;
+}
+
+.case-table tbody tr:hover > * {
+  background: color-mix(in srgb, var(--c-fill) 10%, var(--c-panel));
+}
+
+/* A phone: each row a card, each cell labelled by its column. */
+@media (max-width: 639px) {
+  .case-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .case-table,
+  .case-table tbody,
+  .case-table tr,
+  .case-table th,
+  .case-table td {
+    display: block;
+  }
+
+  .case-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .case-table tbody tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    background: var(--c-panel);
+    box-shadow: var(--c-shadow);
+    overflow: hidden;
+  }
+
+  .case-table tbody tr > * {
+    position: static;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    box-shadow: none;
+  }
+
+  .case-table tbody tr > :first-child {
+    border-bottom: 1px solid var(--c-line-strong);
+    font-size: 1.125rem;
+  }
+
+  .case-table tbody tr > :last-child {
+    border-bottom: 0;
+  }
+
+  .case-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.875rem;
+    color: var(--c-muted);
+  }
+}
+
+/* --------------------------------------------------------------- folds */
+.case-band .fold {
+  border-color: var(--c-line);
+}
+
+.case-band .fold > div {
+  padding-top: 0.5rem;
+}
+
+.case-refs {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 48em;
+}
+
+.case-refs li {
+  display: flex;
+  gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--c-ink-soft);
+}
+
+.case-refs-n {
+  flex: none;
+  width: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+.case-refs a {
+  text-decoration: underline;
+  text-decoration-color: var(--c-line-strong);
+  text-underline-offset: 0.18em;
+}
+
+.case-refs a:hover {
+  color: var(--c-ink);
+}
+
+/* --------------------------------------------------------------- quote */
+.case-quote {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.case-quote-text {
+  max-width: 24em;
+  font-family: var(--c-display);
+  font-weight: var(--c-display-weight);
+  letter-spacing: var(--c-display-track);
+  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem);
+  line-height: 1.2;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+
+.case-quote-text::before {
+  content: '“';
+  display: block;
+  height: 0.6em;
+  font-size: 2.5em;
+  line-height: 1;
+  color: var(--c-fill);
+}
+
+.case-quote-cite {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--c-muted);
+}
+
+@media (min-width: 1024px) {
+  .case-band > .case-quote {
     grid-column: 2 / -1;
   }
 }
 
+/* ---------------------------------------------------------------- motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-band > :is(.case-h, .case-pull, .case-intro, .case-prose, .case-pull-rest, .case-metrics, .ledger, .case-compare, .case-diagram, .case-table-wrap, .case-quote) {
+      animation: case-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    @keyframes case-rise {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+    }
+
+    /* Figures rise out of a mask from below while settling from 1.04. */
+    .case-figure-frame {
+      animation: case-unmask linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .case-figure-img {
+      animation: case-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    @keyframes case-unmask {
+      from {
+        clip-path: inset(100% 0 0 0 round 12px);
+      }
+      to {
+        clip-path: inset(0 0 0 0 round 12px);
+      }
+    }
+
+    @keyframes case-settle {
+      from {
+        scale: 1.04;
+      }
+    }
+
+    /* A card being covered settles back to 0.95. */
+    @media (min-width: 1024px) {
+      .case-band .stack-card {
+        animation: case-card linear both;
+        animation-timeline: view();
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+
+      .case-band .stack-card:last-child {
+        animation: none;
+      }
+
+      @keyframes case-card {
+        to {
+          scale: 0.95;
+        }
+      }
+    }
+  }
+}
+
+/* --------------------------------------------------------------- print */
+.ledger-print {
+  display: none;
+}
+
 @media print {
-  .case-figure > .case-figure-frame {
-    max-width: 100% !important;
+  .ledger-print {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 9pt;
+  }
+
+  .ledger-detail,
+  .ledger-legend {
+    display: none !important;
+  }
+
+  .case-band,
+  .case-walk {
+    padding-block: 1rem !important;
+    background: none !important;
+  }
+
+  .w-panel {
+    box-shadow: none !important;
+  }
+
+  .scrolly-step {
+    opacity: 1 !important;
+    min-height: 0 !important;
+  }
+
+  .scrolly-plate,
+  .ledger-legend {
+    position: static !important;
+  }
+
+  .case-band .stack-card {
+    position: static !important;
   }
 }
