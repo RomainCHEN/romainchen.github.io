@@ -14,7 +14,7 @@ export const papercraft: Project = {
   slug: 'papercraft',
   index: '01',
   title: 'PaperCraft',
-  titleZh: 'PaperCraft：面向剑桥 KET / PET 的人在回路大模型出题',
+  titleZh: 'PaperCraft：面向剑桥 KET / PET 的教师在环大模型出题',
   subtitle: {
     en: 'Teacher-in-the-loop LLM exercise authoring for Cambridge KET and PET',
     zh: '程序核查官方规格，教师反复做出的修改经确认后沉淀为规则',
@@ -37,7 +37,7 @@ export const papercraft: Project = {
     'TypeScript',
     'Supabase',
     { en: 'LLM pipeline', zh: '大模型管线' },
-    { en: 'Human-in-the-loop', zh: '人在回路' },
+    { en: 'Human-in-the-loop', zh: '教师在环' },
     'CEFR',
   ],
   hero: {
@@ -575,7 +575,7 @@ export const papercraft: Project = {
       ],
       note: {
         en: 'From 61 references in the B.S. final report and manuscript *Teacher-in-the-Loop LLM Exercise Authoring for Cambridge KET and PET* (MPU, Nov 2026).',
-        zh: '节选自澳门理工大学毕设结题报告（61 篇）与在撰手稿《面向剑桥 KET 与 PET 考试的人在回路大模型出题》（拟投 *IEEE TLT*）。',
+        zh: '节选自澳门理工大学毕设结题报告（61 篇）与在撰手稿《面向剑桥 KET 与 PET 考试的教师在环大模型出题》（拟投 *IEEE TLT*）。',
       },
     },
   ],

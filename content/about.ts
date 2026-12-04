@@ -68,7 +68,7 @@ export const CURRENTLY: L<string[]> = {
     'Reading on evidence-centred design, item response theory and Best–Worst Scaling in reception studies.',
   ],
   zh: [
-    'PaperCraft 已于 2026 年 11 月完成两位教师试点并结题，手稿《面向剑桥 KET 与 PET 考试的人在回路大模型出题》拟投 *IEEE TLT*。',
+    'PaperCraft 已于 2026 年 11 月完成两位教师试点并结题，手稿《面向剑桥 KET 与 PET 考试的教师在环大模型出题》拟投 *IEEE TLT*。',
     '开源上线英语韵律乐谱工作室 Spokely（spokely.z-chen.dev，MIT），不改原稿一字即可排出语调与停顿，附带经 ASR 核对的示范音与反证边界。',
     '广外本科毕业论文《有据可依的影视剧片名译创》（陈朗教授指导）已于 2026 年 11 月通过开题，正推进分层编码。',
     '和三人课题组对照三层认知图式手册，推进 100 对中英电影片名语料的正式编码。',
