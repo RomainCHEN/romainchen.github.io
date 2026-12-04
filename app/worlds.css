@@ -132,24 +132,109 @@
    Chapters
    --------------------------------------------------------------------------- */
 @layer components {
-  /* Each chapter fills its whole height with its own ground, and the next
-     one's ground starts at its edge: a hard cut between worlds. The chapter
-     is at least one screen tall and grows with its stage; its padding keeps
-     at least 160px around the stage, the room StageFit zooms a tall stage
-     down to (components/StageFit.tsx). */
+  /* Each chapter fills its whole height with its own ground and meets the
+     next at a hard edge. The chapter is at least one screen tall and grows
+     with its stage; StageFit zooms a tall stage down to the room its
+     padding leaves (components/StageFit.tsx). */
   .chapter {
     position: relative;
     background-color: var(--w-ground);
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: clamp(5rem, 12vh, 8rem);
+    padding-block: 5rem;
     overflow-x: clip;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 899px) {
     .chapter {
       align-items: flex-start;
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     Pages (home page)
+
+     The opening screen and the chapters are pages in a stack, each in a
+     .page-slot (components/PageStack.tsx). Each slot sticks, and the next
+     comes up from below and covers it, with a 24px rounded head and a faint
+     shadow along its top edge. A slot taller than the screen sticks once its
+     foot reaches the bottom (--page-top), so all of it is seen first.
+
+     The slot being covered settles back to 0.96 and dims, driven by the
+     covering slot's view timeline: a stuck slot does not move, so its own
+     would not. Each slot names its timeline (--self) and is handed the next
+     one's (--next); the stack lists the names in timeline-scope. The range
+     is the next slot's entry, its head travelling from the foot of the
+     screen to its top, which is exactly the covering; it starts a quarter
+     in, so the strip of the first chapter showing under the opening screen
+     does not dim it. The opening screen only dims: its scene pins the
+     statement with position: fixed, which a scaled ancestor would break.
+
+     Below 900px, and under reduced motion, the pages are ordinary blocks in
+     the flow and meet at hard edges.
+     ------------------------------------------------------------------------- */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .page-slot {
+      position: sticky;
+      top: var(--page-top, 0px);
+      /* Its own stacking context, so its veil never paints over the next. */
+      z-index: 0;
+      view-timeline-name: var(--self, none);
+      transform-origin: 50% 30%;
+    }
+
+    .page-slot + .page-slot {
+      overflow: clip;
+      border-radius: 24px 24px 0 0;
+      box-shadow:
+        0 -1px 0 rgb(0 0 0 / 0.05),
+        0 -14px 32px -10px rgb(0 0 0 / 0.14);
+    }
+
+    .page-slot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @supports (animation-timeline: view()) {
+      .page-slot,
+      .page-slot::after {
+        animation-timeline: var(--next, none);
+        animation-range: entry 25% entry 100%;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+      }
+
+      .page-slot {
+        animation-name: page-under;
+      }
+
+      .page-slot:first-child {
+        animation-name: none;
+      }
+
+      .page-slot::after {
+        animation-name: page-veil;
+      }
+    }
+  }
+
+  @keyframes page-under {
+    to {
+      scale: 0.96;
+    }
+  }
+
+  @keyframes page-veil {
+    to {
+      opacity: 0.22;
     }
   }
 

@@ -5,6 +5,7 @@ import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
 import { EnterObserver } from '@/components/EnterObserver';
 import { HeroScene } from '@/components/HeroScene';
+import { PageStack } from '@/components/PageStack';
 import { Reveal } from '@/components/Reveal';
 import { WorkIndex } from '@/components/WorkIndex';
 import { inline } from '@/lib/inline';
@@ -42,31 +43,27 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       {/* ------------------------------------------------------------------
-          The opening. The statement and the line that says who is saying
-          it. No buttons, no portrait, no scroll hint: the sentence is the
-          page, and the first chapter's ground rises under it.
+          The opening and the work, one page each, stacked so each chapter
+          comes up from below and covers the page before it. The opening is
+          the statement and the line that says who is saying it; each
+          chapter is a project in its own world, and its title is a section
+          heading of the page.
          ------------------------------------------------------------------ */}
-      <HeroScene
-        locale={locale}
-        note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
-      />
-
-      {/* ------------------------------------------------------------------
-          The work, one chapter a project, each in its own world.
-         ------------------------------------------------------------------ */}
-      <h2 id="work-heading" className="sr-only">
-        {UI.selectedWork[locale]}
-      </h2>
       <EnterObserver />
-      {PROJECTS.map((project) => (
-        <Chapter
-          key={project.slug}
-          project={project}
+      <PageStack>
+        <HeroScene
           locale={locale}
-          as="h3"
-          stage={<ChapterStage project={project} locale={locale} />}
+          note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
         />
-      ))}
+        {PROJECTS.map((project) => (
+          <Chapter
+            key={project.slug}
+            project={project}
+            locale={locale}
+            stage={<ChapterStage project={project} locale={locale} />}
+          />
+        ))}
+      </PageStack>
 
       {/* ------------------------------------------------------------------
           The index: every project, by year, once more and plainly.

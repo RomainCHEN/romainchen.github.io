@@ -11,18 +11,16 @@ const LIFT = 0.14;
 /**
  * The opening scene, driven by scroll position rather than by time.
  *
- * The stage holds the statement and the line under it. It pins, and over
- * roughly 120vh of scrolling on a desktop (80vh on a phone) the scene plays
- * frame by frame:
+ * The stage holds the statement and the line under it. Over roughly 85vh of
+ * scrolling on a wide screen, while the first chapter comes up and covers it,
+ * and over 80vh pinned on a phone, the scene plays frame by frame:
  *
  *   first half   nothing moves and the remaining marks are drawn, because a
  *                mark drawn on a sliding line is illegible;
  *   second half  the statement recedes to 0.8 and lifts, at full ink.
  *
  * Every value is a function of scroll position, so scrolling back up runs it
- * backwards exactly. When the pin releases, the first chapter follows with no
- * gap: the scene's own bottom margin gives back the height the statement
- * freed by receding.
+ * backwards exactly.
  *
  * The scene writes `--scene-p` onto the stage; the scrubbed marks read it in
  * CSS, so drawing them costs no render per frame.
@@ -79,12 +77,11 @@ export function HeroScene({
       const media = gsap.matchMedia();
       media.add(
         {
-          desktop: '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
-          phone: '(max-width: 767px) and (prefers-reduced-motion: no-preference)',
+          desktop: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
+          phone: '(max-width: 899px) and (prefers-reduced-motion: no-preference)',
         },
         (context) => {
           const { desktop } = context.conditions as { desktop: boolean };
-          const distance = desktop ? 1.2 : 0.8;
 
           const timeline = gsap
             .timeline({ paused: true })
@@ -105,26 +102,41 @@ export function HeroScene({
               0.45,
             );
 
-          const trigger = ScrollTrigger.create({
-            trigger: pinned,
-            start: 'top top',
-            end: () => `+=${window.innerHeight * distance}`,
-            pin: pinned,
-            pinSpacing: true,
+          const shared = {
             scrub: true,
             animation: timeline,
             invalidateOnRefresh: true,
-            onUpdate: (self) => pinned.style.setProperty('--scene-p', self.progress.toFixed(4)),
+            onUpdate: (self: ScrollTrigger) => pinned.style.setProperty('--scene-p', self.progress.toFixed(4)),
             // The masthead stays put while the scene plays: the scene is long,
             // and the home page is where a reader most often wants the nav.
-            onToggle: (self) => document.documentElement.toggleAttribute('data-scene', self.isActive),
-            // The statement ends the scene raised by `freed`; the chapter after
-            // the scene comes up by the same amount, or a gap that size opens
-            // under the statement the moment the pin releases.
-            onRefresh: () => {
-              host.style.marginBottom = `${-freed()}px`;
-            },
-          });
+            onToggle: (self: ScrollTrigger) =>
+              document.documentElement.toggleAttribute('data-scene', self.isActive),
+          };
+
+          // On a wide screen the opening is the first page of the stack and
+          // sticks in CSS (see "Pages" in worlds.css); the scene plays while
+          // the first chapter comes up over it, so nothing pins here.
+          // On a phone the pages are ordinary blocks, so the scene pins the
+          // statement itself and gives back the height it frees by receding,
+          // or a gap that size opens under it when the pin releases.
+          const trigger = desktop
+            ? ScrollTrigger.create({
+                ...shared,
+                trigger: pinned,
+                start: 0,
+                end: () => `+=${window.innerHeight * 0.85}`,
+              })
+            : ScrollTrigger.create({
+                ...shared,
+                trigger: pinned,
+                start: 'top top',
+                end: () => `+=${window.innerHeight * 0.8}`,
+                pin: pinned,
+                pinSpacing: true,
+                onRefresh: () => {
+                  host.style.marginBottom = `${-freed()}px`;
+                },
+              });
 
           // Fonts settle after the first layout and move every box; re-read the
           // trigger's geometry once they have.
@@ -155,8 +167,10 @@ export function HeroScene({
   return (
     <div ref={root}>
       <div ref={stage}>
-        {/* The first screen: the statement and the line under it. */}
-        <div className="canvas flex min-h-[calc(84svh-var(--masthead-h))] flex-col justify-center pt-8 pb-16">
+        {/* The first screen: the statement and the line under it. It stops
+            15svh short of the fold, so the first chapter's ground and the
+            top of its stage show under it and say the page goes on. */}
+        <div className="canvas flex min-h-[calc(85svh-var(--masthead-h))] flex-col justify-center pt-8 pb-12">
           <div ref={statement} data-edge="canvas" className="will-change-transform">
             <Statement locale={locale} />
             <div className="mt-8 sm:mt-10">{note}</div>
