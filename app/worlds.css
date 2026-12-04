@@ -136,13 +136,54 @@
   .chapter {
     position: relative;
     background-color: var(--w-ground);
-    /* At least as tall as the largest viewport, so a chapter's exit and the
-       next one's entry are the same stretch of scroll; see the grounds below. */
-    min-height: 100lvh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding-block: clamp(5rem, 12vh, 8rem);
     overflow-x: clip;
+    /* Content above the crossing bands. */
+    isolation: isolate;
+  }
+
+  /* The crossing between grounds. A band at the head of each chapter runs
+     from the ground before it (--w-prev, set by the component) to its own,
+     and the last chapter runs back to paper at its foot. The page ground
+     therefore changes with the scroll position and only there, in both
+     directions, at no cost: it is paint, not script. The bands are tall
+     enough to read as a change of light rather than a seam, and short
+     enough that each chapter sits on its own ground while it is read. */
+  .chapter::before,
+  .chapter[data-last='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: var(--crossing);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* The band ends before the copy starts, so no text ever sits on a ground
+     that is between two colours. */
+  .chapter {
+    --crossing: min(30svh, 16rem);
+    padding-top: max(clamp(5rem, 12vh, 8rem), calc(var(--crossing) + 2rem));
+  }
+
+  @media (max-width: 1023px) {
+    .chapter {
+      --crossing: 8rem;
+      align-items: flex-start;
+    }
+  }
+
+  .chapter::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--w-prev), var(--w-ground));
+  }
+
+  .chapter[data-last='true']::after {
+    bottom: 0;
+    background: linear-gradient(to bottom, var(--w-ground), var(--ground));
   }
 
   .chapter-grid {
@@ -321,8 +362,14 @@
 @layer components {
   .stage {
     position: relative;
+    min-width: 0;
+    max-width: 100%;
     perspective: 1600px;
     font-family: var(--w-ui);
+  }
+
+  .chapter-stage {
+    min-width: 0;
   }
 
   .stage-layer {

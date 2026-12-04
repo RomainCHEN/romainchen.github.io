@@ -58,8 +58,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {UI.selectedWork[locale]}
       </h2>
       <EnterObserver />
-      {PROJECTS.map((project) => (
-        <Chapter key={project.slug} project={project} locale={locale} as="h3" stage={<ChapterStage project={project} locale={locale} />} />
+      {PROJECTS.map((project, i) => (
+        <Chapter
+          key={project.slug}
+          project={project}
+          locale={locale}
+          as="h3"
+          previous={PROJECTS[i - 1]}
+          last={i === PROJECTS.length - 1}
+          stage={<ChapterStage project={project} locale={locale} />}
+        />
       ))}
 
       {/* ------------------------------------------------------------------

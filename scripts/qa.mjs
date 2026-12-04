@@ -247,11 +247,42 @@ const HIDDEN = () => {
       node = node.parentElement;
     }
     if (!hidden) continue;
+    // A scroll-driven entrance (animation-timeline: view()) holds its start
+    // state until its element is scrolled to; out of the viewport that is
+    // correct, and ENTERED below checks it finishes once it is in view.
+    const scrollDriven = node
+      .getAnimations()
+      .some((a) => a.timeline && typeof ViewTimeline !== 'undefined' && a.timeline instanceof ViewTimeline);
+    const box = node.getBoundingClientRect();
+    if (scrollDriven && (box.bottom < 0 || box.top > window.innerHeight)) continue;
     const label = `${el.tagName.toLowerCase()} ${hidden}: "${(el.textContent || el.getAttribute('alt') || '').trim().slice(0, 36)}"`;
     if (seen.has(label)) continue;
     seen.add(label);
     problems.push(`content left hidden, ${label}`);
   }
+  return problems.slice(0, 6);
+};
+
+/**
+ * Every entrance ends fully visible once it is in view: each [data-enter]
+ * block and chapter stage is scrolled to the middle of the viewport, and its
+ * opacity, through all its ancestors, must have reached 1.
+ */
+const ENTERED = async () => {
+  const problems = [];
+  const opacity = (el) => {
+    let o = 1;
+    for (let n = el; n && n !== document.body; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity);
+    return o;
+  };
+  for (const el of document.querySelectorAll('[data-enter] > *, .chapter-stage')) {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise((r) => setTimeout(r, 60));
+    const o = opacity(el);
+    if (o < 0.98) problems.push(`entrance not finished in view (opacity ${o.toFixed(2)}): "${(el.textContent || '').trim().slice(0, 36)}"`);
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
   return problems.slice(0, 6);
 };
 
@@ -319,7 +350,11 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await new Promise((r) => setTimeout(r, 250));
 
-      const problems = [...(await page.evaluate(AUDIT)), ...(await page.evaluate(HIDDEN))];
+      const problems = [
+        ...(await page.evaluate(AUDIT)),
+        ...(await page.evaluate(HIDDEN)),
+        ...(await page.evaluate(ENTERED)),
+      ];
       const all = [...errors, ...problems];
 
       const label = `${theme}-${viewport.name}-${route.replace(/\//g, '_')}`;
@@ -370,6 +405,7 @@ for (const mode of ['reduced-motion', 'no-js']) {
       await new Promise((r) => setTimeout(r, 400));
 
       const problems = [...(await page.evaluate(HIDDEN))];
+      if (mode === 'reduced-motion') problems.push(...(await page.evaluate(ENTERED)));
       if (mode === 'reduced-motion') {
         const pinned = await page.evaluate(() => document.querySelectorAll('.pin-spacer').length);
         if (pinned) problems.push(`${pinned} pinned section(s) under reduced motion`);

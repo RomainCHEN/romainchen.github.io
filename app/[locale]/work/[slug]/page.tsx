@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CaseContents, CaseContentsBar } from '@/components/CaseContents';
-import { CaseHero } from '@/components/CaseHero';
+import { CaseStage } from '@/components/CaseStage';
 import { PosterArt } from '@/components/Poster';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
@@ -138,7 +138,7 @@ export default async function CaseStudy({
         </div>
 
         <div className="mt-10 sm:mt-12">
-          <CaseHero project={project} locale={locale} />
+          <CaseStage project={project} locale={locale} />
         </div>
 
         <div className="field mt-10">

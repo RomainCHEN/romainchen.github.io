@@ -73,7 +73,8 @@ export function Stage({
       className={`stage ${className}`.trim()}
       data-run={run}
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse' && run > 0 && !still) setRun((n) => n + 1);
+        // An operable stage is the reader's to drive; hover never restarts it.
+        if (event.pointerType === 'mouse' && run > 0 && !still && !operable) setRun((n) => n + 1);
       }}
     >
       {children({ run, still })}
@@ -94,4 +95,27 @@ export function sequence(delays: number[], apply: (step: number) => void): () =>
     timers.push(window.setTimeout(() => apply(i + 1), at));
   });
   return () => timers.forEach((t) => window.clearTimeout(t));
+}
+
+/**
+ * The step a stage's artefact is showing, from 0 (its start) to
+ * `delays.length` (finished).
+ *
+ * Before the first run, and whenever motion is reduced, it is finished: that
+ * is what the server renders, so a page with scripting off shows the finished
+ * artefact. (With scripting on, CSS keyed on `.js .stage[data-run='0']` shows
+ * the start until the first run; see the world's stylesheet.) When `run`
+ * changes it drops to 0 in the same render, then advances step by step after
+ * each delay, and a newer run cancels an older one.
+ */
+export function useSteps(run: number, still: boolean, delays: readonly number[]): number {
+  const [state, setState] = useState({ run: 0, step: delays.length });
+  useEffect(() => {
+    if (run === 0 || still) return;
+    return sequence([...delays], (step) => setState({ run, step }));
+    // The delays are a module constant per world.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run, still]);
+  if (run === 0 || still) return delays.length;
+  return state.run === run ? state.step : 0;
 }

@@ -1,0 +1,14 @@
+import { CaseHero } from './CaseHero';
+import type { Locale, Project } from '@/content/types';
+
+/**
+ * The stage at the head of a project's case study: the same stage as its
+ * chapter on the home page, larger and operable. A world registers its stage
+ * here and in ChapterStage.tsx; see components/worlds/README.md.
+ */
+export function CaseStage({ project, locale }: { project: Project; locale: Locale }) {
+  switch (project.slug) {
+    default:
+      return <CaseHero project={project} locale={locale} />;
+  }
+}
