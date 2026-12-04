@@ -1,0 +1,77 @@
+/* Brand marks. Screen only: paper keeps the CV exactly as it prints. */
+
+.brand-glyph {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  min-width: 20px;
+  min-height: 20px;
+  fill: var(--ink-soft);
+  transition: fill 160ms var(--ease-flow);
+}
+
+.brand-item:hover .brand-glyph,
+.brand-item:focus-within .brand-glyph,
+.brand-item:focus .brand-glyph {
+  fill: var(--brand);
+}
+
+.brand-logo {
+  flex: none;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Skill groups as a grid of marks, each with its name. */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.skill-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--raise);
+  border-radius: 6px;
+  outline-offset: 2px;
+}
+
+.skill-cell:hover,
+.skill-cell:focus {
+  border-color: var(--rule-strong);
+}
+
+.skill-marks {
+  display: flex;
+  gap: 0.35rem;
+}
+
+@media print {
+  .brand-glyph,
+  .brand-logo,
+  .skill-marks {
+    display: none !important;
+  }
+
+  /* On paper a skill group is one line of text again. */
+  .skill-grid {
+    display: inline !important;
+  }
+
+  .skill-cell {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    min-height: 0 !important;
+  }
+
+  .skill-cell + .skill-cell::before {
+    content: ' · ';
+  }
+}
