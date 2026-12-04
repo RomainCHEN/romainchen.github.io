@@ -3,6 +3,7 @@ import { StageFit } from './StageFit';
 import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
+import { projectTitle } from '@/lib/locale';
 import { UI, path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
@@ -34,6 +35,7 @@ export function Chapter({
 }) {
   const href = path(locale, 'work', project.slug);
   const id = `chapter-${project.slug}`;
+  const title = projectTitle(project, locale);
   return (
     <section
       id={id}
@@ -48,9 +50,9 @@ export function Chapter({
             <Heading
               id={`${id}-title`}
               className="chapter-title"
-              data-long={project.title.length > 24 ? 'true' : 'false'}
+              data-long={title.length > 24 ? 'true' : 'false'}
             >
-              {project.title}
+              {title}
             </Heading>
             <p className="chapter-line">{inline(project.blurb[locale])}</p>
             <p className="chapter-fact">
@@ -58,7 +60,7 @@ export function Chapter({
             </p>
             <Link href={href} className="chapter-link">
               {UI.readCase[locale]}
-              <span className="sr-only">: {project.title}</span>
+              <span className="sr-only">: {title}</span>
             </Link>
           </div>
           <StageFit>{stage}</StageFit>

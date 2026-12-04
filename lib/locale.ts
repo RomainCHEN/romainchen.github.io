@@ -1,4 +1,4 @@
-import { LOCALES, type Locale } from '@/content/types';
+import { LOCALES, type Locale, type Project } from '@/content/types';
 
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
@@ -18,3 +18,8 @@ export const HTML_LANG: Record<Locale, string> = {
   en: 'en',
   zh: 'zh-Hans',
 };
+
+/** A project's title as a page in this language shows it. */
+export function projectTitle(project: Pick<Project, 'title' | 'titleZh'>, locale: Locale): string {
+  return locale === 'zh' && project.titleZh ? project.titleZh : project.title;
+}

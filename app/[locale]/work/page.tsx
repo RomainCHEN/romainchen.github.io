@@ -15,12 +15,12 @@ export function generateStaticParams() {
 
 const INTRO: L<string[]> = {
   en: [
-    'Language models produce fluent drafts in seconds. The harder question is which decisions belong to the person, and how the interface and checks around the model should hold that line. These five projects test that question across classrooms, audiovisual translation, spoken prosody, and exam preparation.',
-    'PaperCraft tracks teacher edits and turns recurring fixes into auditable rules. Two translation projects code film and series titles by cultural-schema operations and wrap an unchanged model in an ablatable harness. Spokely constrains an LLM to token indices only so it can lay out prosody cues on a speaker’s script without altering a word. IELTS Coach interviews the learner first so every generated answer starts from their own memories.',
+    'Language models draft fluent text in seconds. The harder question is which decisions belong to the person, and how the interface and checks around the model hold that line. These five projects test that question across classrooms, audiovisual translation, spoken prosody and exam preparation.',
+    'PaperCraft logs teacher edits and turns recurring fixes into auditable rules. Two translation projects code titles by cultural-schema operations and wrap an unchanged model in an ablatable harness. Spokely limits an LLM to token indices so it marks prosody without altering a word. IELTS Coach interviews the learner first so every draft starts from their own memories.',
   ],
   zh: [
-    '大语言模型几秒就能写出通顺的初稿。真正难的是划清人机分工，看清哪些判断必须留给人，外层的界面和检查又该怎么托住这道边界。下面五个项目分别落在课堂出题、影视翻译、口语韵律和雅思备考里，用具体系统和语料研究回答这件事。',
-    'PaperCraft 记录教师改题的每一笔，把反复出现的修改提炼成可审查的规则。两项影视翻译研究先按文化图式给片名分类，再把这套规律写成可消融的约束框架（harness）。Spokely 只让模型返回词下标，一字不改，把英文讲稿排成韵律乐谱。IELTS Coach 则把顺序倒过来，动笔前先访谈学习者，让范文直接取材于本人经历。',
+    '大模型几秒就能写出通顺初稿。真正难的是划清人机边界，看清哪些判断必须留给人，外层的界面与校验又该如何托住这条线。下面五个项目分别落在课堂出题、影视翻译、口语韵律和雅思备考里，用具体系统和语料研究回答这个问题。',
+    'PaperCraft 记录教师每次改题，把反复出现的修改提炼成可审查的规则。两项影视翻译研究按文化图式给片名编码，再将规律写成可消融的约束框架。Spokely 只让模型返回词下标，一字不改地排出英文韵律乐谱。IELTS Coach 则倒转流程，先访谈学习者，再基于本人经历起草范文。',
   ],
 };
 

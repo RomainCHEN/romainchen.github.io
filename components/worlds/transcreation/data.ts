@@ -78,8 +78,8 @@ export function ladder(project: Project): LadderCase[] {
 
 export const COPY = {
   label: {
-    en: 'Two rows of the study’s Chinese-to-English corpus sheet, page 1, with their Chinese title, genre and English release title. Row 7, the 1991 film 黄飞鸿之壮志凌云, is ruled, with its three renderings on a card beside it. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
-    zh: '这项研究的汉译英语料表第一页中的两行，列出中文原名、影片类型和英文官方译名。第 7 行《黄飞鸿之壮志凌云》（1991）用金框标出，旁边的卡片列出三种译法：官方译名 Once Upon a Time in China，DeepSeek R1 的 Wong Fei-hung’s Soaring Ambition，以及 Gemini 2.5 Pro 的 Wong Fei-hung: Soaring Ambition。',
+    en: 'Two rows of the study’s Chinese-to-English corpus sheet, page 1, with their Chinese title, genre and English release title. Row 7 holds the 1991 film 黄飞鸿之壮志凌云 and is ruled, with its three renderings on a card beside it. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
+    zh: '这项研究的汉译英语料表第一页中的两行，列出中文原名、影片类型和英文官方译名。第 7 行《黄飞鸿之壮志凌云》（1991）用金框标出。旁边的卡片列出三种译法。官方译名是 Once Upon a Time in China。DeepSeek R1 译作 Wong Fei-hung’s Soaring Ambition。Gemini 2.5 Pro 译作 Wong Fei-hung: Soaring Ambition。',
   },
   group: {
     en: 'Rows of the corpus sheet with their three renderings, and the four schema operations by cognitive load',

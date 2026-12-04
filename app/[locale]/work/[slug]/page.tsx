@@ -14,7 +14,7 @@ import { LOCALES, type Locale, type Project } from '@/content/types';
 import { figureBox } from '@/lib/figure';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
-import { asLocale } from '@/lib/locale';
+import { asLocale, projectTitle } from '@/lib/locale';
 import { worldOf } from '@/lib/worlds';
 
 export function generateStaticParams() {
@@ -30,12 +30,13 @@ export async function generateMetadata({
   const locale = asLocale(rawLocale);
   const project = getProject(slug);
   if (!project) return {};
+  const title = projectTitle(project, locale);
   return {
-    title: `${project.title}: ${project.subtitle[locale]}`,
+    title: `${title}: ${project.subtitle[locale]}`,
     description: project.blurb[locale],
     alternates: { canonical: path(locale, 'work', slug) },
     openGraph: {
-      title: project.title,
+      title,
       description: project.blurb[locale],
       images: project.hero ? [{ url: project.hero.src }] : undefined,
     },
@@ -76,7 +77,7 @@ function Neighbour({ project, locale, label }: { project: Project; locale: Local
     >
       <span className="neighbour-label">{label}</span>
       <span className="neighbour-name">
-        <span className="link-draw">{project.title}</span>
+        <span className="link-draw">{projectTitle(project, locale)}</span>
       </span>
       <span className="neighbour-line">{inline(project.subtitle[locale])}</span>
     </Link>
@@ -122,6 +123,7 @@ export default async function CaseStudy({
   if (!project) notFound();
 
   const neighbours = projectNeighbours(slug);
+  const title = projectTitle(project, locale);
   const lede = project.sections.find((s) => s.kind === 'lede');
   const sections = project.sections.map((section, i) => ({ section, id: sectionId(section, i) }));
   const contents = sections.flatMap(({ section, id }) =>
@@ -153,8 +155,8 @@ export default async function CaseStudy({
           <div className="canvas pt-12 sm:pt-16">
             <div className="field">
               <div className="col-wide">
-                <h1 className="case-title" data-long={project.title.length > 24 ? 'true' : 'false'}>
-                  {project.title}
+                <h1 className="case-title" data-long={title.length > 24 ? 'true' : 'false'}>
+                  {title}
                 </h1>
                 <p className="case-subtitle measure-display">{inline(project.subtitle[locale])}</p>
               </div>

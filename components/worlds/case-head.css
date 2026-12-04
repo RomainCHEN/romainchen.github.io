@@ -21,6 +21,13 @@
   line-height: 1.45;
 }
 
+/* A thesis title in Chinese runs to forty characters; at the display size it
+   would fill the screen, so it sets as a heading. */
+:lang(zh) .case-title[data-long='true'] {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.25;
+}
+
 .case-meta {
   margin-top: 1.25rem;
   font-family: var(--w-ui);

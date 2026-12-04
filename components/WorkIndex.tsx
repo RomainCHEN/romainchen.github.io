@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PROJECTS } from '@/content/projects';
 import { path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
+import { projectTitle } from '@/lib/locale';
 
 /** The first year in the project's period, as written. */
 function year(project: Project): string {
@@ -24,7 +25,7 @@ export function WorkIndex({ locale, headingId }: { locale: Locale; headingId: st
           >
             <span className="font-mono text-data text-muted tnum">{year(project)}</span>
             <span className="font-display text-lg text-ink">
-              <span className="link-draw">{project.title}</span>
+              <span className="link-draw">{projectTitle(project, locale)}</span>
             </span>
           </Link>
         </li>
