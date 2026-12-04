@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PROJECTS } from '@/content/projects';
 import { path } from '@/content/site';
+import { natureAndRole } from '@/lib/project-meta';
 import type { Locale, Project } from '@/content/types';
 import { projectTitle } from '@/lib/locale';
 
@@ -26,6 +27,9 @@ export function WorkIndex({ locale, headingId }: { locale: Locale; headingId: st
             <span className="font-mono text-data text-muted tnum">{year(project)}</span>
             <span className="font-display text-lg text-ink">
               <span className="link-draw">{projectTitle(project, locale)}</span>
+              <span className="mt-1 block font-sans text-[17px] leading-normal text-ink-soft">
+                {natureAndRole(project, locale)}
+              </span>
             </span>
           </Link>
         </li>

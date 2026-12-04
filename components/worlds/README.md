@@ -85,9 +85,12 @@ Inside a stage, declare the artefact's own tokens on the stage's root class
 - `.stage-layer` tilts with `--rx`, `--ry`, `--rz`; flat below 1024px.
 - `[data-depth]` with `style={{ '--depth': n }}` drifts ±n px with the
   scroll (CSS only).
-- `.frame-browser` + `.frame-chrome` (`<i/><i/><i/><span>title</span>`),
-  `.frame-phone > .frame-screen`. Override `--frame-ground`, `--frame-rule`,
-  `--frame-chrome`, `--frame-muted` per world.
+- `.frame-browser` + `.frame-chrome` (`<i/><i/><i/><span>title</span>`).
+  Override `--frame-ground`, `--frame-rule`, `--frame-chrome`,
+  `--frame-muted` per world.
+- A phone is `<Device kind="iphone" width={…}>` from `components/Device.tsx`:
+  Apple's bezel image over the content, with the iOS status bar. Never draw a
+  device frame in CSS.
 - Curves: `--ease-out` (`cubic-bezier(.2,.8,.2,1)`) for anything large,
   `--ease-pop` (`cubic-bezier(.3,1.4,.5,1)`) only for small objects (a
   tick, a stamp, a chip). A step's entrance runs 600 to 900ms; only hover

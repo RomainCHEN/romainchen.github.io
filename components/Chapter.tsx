@@ -4,6 +4,7 @@ import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
 import { projectTitle } from '@/lib/locale';
+import { natureAndRole } from '@/lib/project-meta';
 import { UI, path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
@@ -55,6 +56,9 @@ export function Chapter({
               {title}
             </Heading>
             <p className="chapter-line">{inline(project.blurb[locale])}</p>
+            <p className="mt-6 font-[family-name:var(--w-ui)] text-[17px] leading-normal text-[var(--w-ink-soft)]">
+              {natureAndRole(project, locale)}
+            </p>
             <p className="chapter-fact">
               <b>{project.chapter.figure}</b> {project.chapter.fact[locale]}
             </p>

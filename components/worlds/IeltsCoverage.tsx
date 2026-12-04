@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { UI } from '@/content/site';
-import { IE_BANK, IE_DONE, IE_HUB, IE_SECTIONS, type BankTopic } from '@/lib/worlds/ielts';
+import { IE_BANK, IE_DONE, IE_SECTIONS, type BankTopic } from '@/lib/worlds/ielts';
 import type { Locale } from '@/content/types';
 import './ielts.css';
 import './ielts-site.css';
@@ -29,7 +29,7 @@ const CELLS: Cell[] = (() => {
  *
  * `lit` is how many of the prepared topics show as prepared, so a stage run
  * can light them one by one. Compact, it is the phone's grid of the 88
- * mainland topics, 11 by 8, with one line under it: 85 pink, 3 green. Operable, it is the review page's sections, each with
+ * mainland topics, 11 by 8: 85 pink, 3 green. Operable, it is the review page's sections, each with
  * its count, and pointing at or focusing a cell names the topic in the line
  * under the map. The cells are one tab stop; the arrow keys move between them.
  */
@@ -46,7 +46,6 @@ export function IeltsCoverage({ lit, operable, locale }: { lit: number; operable
             <i key={`${c.section}:${c.id}`} data-tone={isLit(c) ? 'done' : 'todo'} />
           ))}
         </div>
-        <p className="ie-grid-k">{IE_HUB.grid}</p>
       </div>
     );
   }

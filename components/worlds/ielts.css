@@ -79,16 +79,6 @@
   text-overflow: ellipsis;
 }
 
-.ie-fiction {
-  margin-top: 14px;
-  font-size: 14px;
-  color: #7a5d00;
-  background: #fff8e1;
-  border: 1px solid #ffe082;
-  border-radius: 10px;
-  padding: 6px 10px;
-}
-
 .ie-answer {
   left: 190px;
   top: 250px;
@@ -185,25 +175,16 @@
   right: 0;
   top: 0;
   rotate: 4deg;
-  box-shadow:
-    0 44px 80px -30px rgb(10 14 40 / 0.65),
-    0 16px 34px rgb(10 14 40 / 0.22);
+  filter: drop-shadow(0 30px 34px rgb(10 14 40 / 0.45)) drop-shadow(0 8px 14px rgb(10 14 40 / 0.18));
 }
 
-.ie-phone .frame-screen {
+.ie-phone-screen {
+  height: 100%;
   background: var(--bg);
 }
 
-/* On the dark ground the phone's own body would vanish: a hairline rim. */
-.dark .ie-phone {
-  box-shadow:
-    0 0 0 1px rgb(188 193 228 / 0.28),
-    0 44px 80px -30px rgb(0 0 0 / 0.75),
-    0 16px 34px rgb(0 0 0 / 0.3);
-}
-
 .ie-phone-top {
-  padding: 28px 16px 18px;
+  padding: 56px 16px 18px;
   background-color: var(--navy);
   background-image: var(--hero);
   color: #fff;
