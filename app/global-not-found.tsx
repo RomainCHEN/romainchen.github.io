@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { Document, BASE_METADATA } from '@/components/Document';
 import { NotFoundMark } from '@/components/NotFoundMark';
 import { UI, path } from '@/content/site';
-import { notoSerifSC } from '@/lib/fonts';
 
 export const metadata: Metadata = {
   ...BASE_METADATA,
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   const d = UI.notFoundDraft;
   return (
-    <Document lang="en" fonts={notoSerifSC.variable}>
+    <Document lang="en">
       <main id="main" className="canvas flex min-h-dvh flex-col justify-center py-24">
         <NotFoundMark
           title={UI.notFoundTitle.en}

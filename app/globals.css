@@ -76,11 +76,16 @@
 
   --font-display: var(--font-newsreader), 'Iowan Old Style', 'Palatino Linotype', Palatino,
     'Songti SC', 'Source Han Serif SC', serif;
-  --font-han: var(--font-noto-serif-sc), 'Songti SC', 'Source Han Serif SC', serif;
+  /* The Han face is loaded on Chinese pages only. English pages set their few
+     Han characters (the name, the glosses) in the reader's system serif, so
+     the variable is undefined there and the fallback inside var() keeps the
+     stack valid: an undefined var() with no fallback voids the whole list. */
+  --font-han: var(--font-noto-serif-sc, 'Songti SC'), 'Songti SC', 'STSong', 'Noto Serif CJK SC',
+    'Source Han Serif SC', serif;
   /* Latin from the display face, Han from the Han face, in one stack: the
      display face has no Han glyphs, so each character finds its own face. */
-  --font-display-han: var(--font-newsreader), var(--font-noto-serif-sc), 'Songti SC',
-    'Source Han Serif SC', serif;
+  --font-display-han: var(--font-newsreader), var(--font-noto-serif-sc, 'Songti SC'), 'Songti SC',
+    'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
   --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, monospace;

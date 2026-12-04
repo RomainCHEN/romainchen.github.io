@@ -1,0 +1,228 @@
+/* ---------------------------------------------------------------------------
+   Worlds
+
+   The shell is a quiet annotated book in paper and ink. Each project's chapter
+   is its own world: the ground, inks, accent and faces below come from the
+   project's own design tokens (sources in lib/worlds.ts) and are declared
+   under [data-world], so they apply inside a chapter, a case-study head or a
+   neighbour link and stop at its edge.
+
+   Neighbouring chapters alternate light and dark grounds, in both themes, so
+   no two chapters run together.
+   --------------------------------------------------------------------------- */
+:root {
+  /* The paper every world is entered from and returns to. */
+  --w-paper: var(--ground);
+  /* One family of curves, shared with the shell: a long settle for anything
+     large, and a small overshoot only for small objects. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+[data-world] {
+  color: var(--w-ink);
+}
+
+[data-world='papercraft'] {
+  --w-ground: #f2f0ed;
+  --w-ink: #1a1a1a;
+  --w-ink-soft: #4a4a4a;
+  --w-accent: #c44d20;
+  --w-accent-ink: #a83f18;
+  --w-rule: #e8e5e0;
+  --w-display: var(--font-pc-display), 'Source Serif 4', Georgia, serif;
+  --w-display-weight: 650;
+  --w-display-track: -0.02em;
+  --w-ui: var(--font-pc-ui), 'DM Sans', system-ui, sans-serif;
+}
+
+[data-world='grounded'] {
+  --w-ground: #0d1620;
+  --w-ink: #eef5f7;
+  --w-ink-soft: #cfe3ea;
+  --w-accent: #f29b38;
+  --w-accent-ink: #f29b38;
+  --w-rule: #26384a;
+  --w-display: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --w-display-weight: 400;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+[data-world='spokely'] {
+  --w-ground: #ebe1d1;
+  --w-ink: #191510;
+  --w-ink-soft: #554c3f;
+  --w-accent: #d8462a;
+  --w-accent-ink: #a63a22;
+  --w-rule: #d9cdb9;
+  --w-display: var(--font-sp-display), 'Instrument Serif', Georgia, serif;
+  --w-display-weight: 400;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-sp-ui), 'Geist', system-ui, sans-serif;
+}
+
+[data-world='transcreation'] {
+  --w-ground: #6e1d1b;
+  --w-ink: #f8efe0;
+  --w-ink-soft: #efe3cf;
+  --w-accent: #c9a25a;
+  --w-accent-ink: #e2c286;
+  --w-rule: #8e3a36;
+  --w-display: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --w-display-weight: 500;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+[data-world='ielts'] {
+  --w-ground: #e8eaf6;
+  --w-ink: #1a237e;
+  --w-ink-soft: #454a72;
+  --w-accent: #ffc107;
+  --w-accent-ink: #3949ab;
+  --w-rule: #d3d6ec;
+  --w-display: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --w-display-weight: 800;
+  --w-display-track: -0.03em;
+  --w-ui: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+/* Dark theme: the light worlds take a dark ground of their own hue, the dark
+   worlds deepen, and the light/dark alternation becomes a hue alternation. */
+.dark [data-world='papercraft'] {
+  --w-ground: #24211d;
+  --w-ink: #f2eee7;
+  --w-ink-soft: #c9c2b6;
+  --w-accent: #e0794c;
+  --w-accent-ink: #ec8a5e;
+  --w-rule: #3a3631;
+}
+
+.dark [data-world='grounded'] {
+  --w-ground: #0a121b;
+}
+
+.dark [data-world='spokely'] {
+  --w-ground: #2a2014;
+  --w-ink: #f4ede0;
+  --w-ink-soft: #d3c5ae;
+  --w-accent: #ff6a45;
+  --w-accent-ink: #ff8a6b;
+  --w-rule: #46392a;
+}
+
+.dark [data-world='transcreation'] {
+  --w-ground: #531614;
+}
+
+.dark [data-world='ielts'] {
+  --w-ground: #151a3c;
+  --w-ink: #e8eaf6;
+  --w-ink-soft: #bcc1e4;
+  --w-accent-ink: #9fa8f0;
+  --w-rule: #2b3266;
+}
+
+/* ---------------------------------------------------------------------------
+   Chapters
+   --------------------------------------------------------------------------- */
+@layer components {
+  .chapter {
+    position: relative;
+    background-color: var(--w-ground);
+    /* At least as tall as the largest viewport, so a chapter's exit and the
+       next one's entry are the same stretch of scroll; see the grounds below. */
+    min-height: 100lvh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(5rem, 12vh, 8rem);
+    overflow-x: clip;
+  }
+
+  .chapter-grid {
+    display: grid;
+    width: 100%;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .chapter-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 4vw, 4.5rem);
+    }
+  }
+
+  .chapter-copy {
+    max-width: 32rem;
+  }
+
+  .chapter-title {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-variation-settings: normal;
+    font-size: clamp(3rem, 5.2vw, 4.5rem);
+    line-height: 0.98;
+    color: var(--w-ink);
+    text-wrap: balance;
+  }
+
+  /* A long name sets smaller rather than running to four lines. */
+  .chapter-title[data-long='true'] {
+    font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+    line-height: 1.04;
+  }
+
+  .chapter-line {
+    margin-top: 1.4rem;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 19;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--w-ink-soft);
+    text-wrap: pretty;
+  }
+
+  :lang(zh) .chapter-line {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+
+  .chapter-fact {
+    margin-top: 1.25rem;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+  }
+
+  .chapter-fact b {
+    font-weight: 600;
+    color: var(--w-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .chapter-link {
+    display: inline-block;
+    margin-top: 1.75rem;
+    padding-bottom: 0.3rem;
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--w-ink);
+    background: linear-gradient(var(--w-accent), var(--w-accent)) 0 100% / 1.5rem 2px no-repeat;
+    transition: background-size 360ms var(--ease-out);
+  }
+
+  .chapter-link:hover,
+  .chapter-link:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  [data-world] :focus-visible {
+    outline-color: var(--w-accent);
+  }
+}
