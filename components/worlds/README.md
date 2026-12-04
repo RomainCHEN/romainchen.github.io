@@ -16,10 +16,30 @@ chapter on the home page, and the head of its case study.
    variable) and add its `.variable` class to `WORLD_FONTS[slug]`. Use it
    only through `--w-display` / `--w-ui`.
 4. **Stage.** Write `components/worlds/<Name>Stage.tsx` and add a case for the
-   slug in `components/ChapterStage.tsx` (home) and `components/CaseStage.tsx`
-   (case-study head). Data the stage draws (titles, scores, ratios) goes in
+   slug in `components/ChapterStage.tsx` (home and work page) and
+   `components/CaseStage.tsx` (case-study head); a slug with no case fails
+   the build. Data the stage draws (titles, scores, ratios) goes in
    `lib/worlds/<name>.ts` with its source in a comment, never in the
-   component.
+   component. Import the stage's own stylesheet from the component, so only
+   pages that show it load it.
+5. **Hero figure.** Set `hero.after` to the English heading of the section
+   the project's figure illustrates; the case study places it there.
+
+## The case study around a stage
+
+`app/[locale]/work/[slug]/page.tsx`, top to bottom:
+
+- **Head**, in the world (`.case-head`, `data-case-head`): the name in the
+  world's display face, the subtitle, and the stage, operable.
+- The lede, the fact bar, and the **evidence summary**: each ledger line's
+  label and state, linking to the full ledger.
+- The sections, in order. A section kind can draw in the project's world:
+  `walkthrough` (one fixed device, steps that scroll past it) puts its
+  band on the world's ground. A `prose` section with `stack: true` sets each
+  paragraph as a card in a sticky stack.
+- The film, then **previous and next**, each on its own world's ground.
+- **Contents**: the capsule at the foot of the window (`CaseNav`). Its
+  links, and a hash on arrival, open the fold that holds the target.
 
 ## CSS variables a world declares
 
