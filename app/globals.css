@@ -813,16 +813,18 @@
     max-width: 34ch;
   }
 
+  /* A Han character is one em wide and about two ch, so Chinese is capped in
+     em: the number is the characters per line. */
   :lang(zh) .measure {
-    max-width: 36ch;
+    max-width: 34em;
   }
 
   :lang(zh) .measure-tight {
-    max-width: 30ch;
+    max-width: 28em;
   }
 
   :lang(zh) .measure-display {
-    max-width: 22ch;
+    max-width: 20em;
   }
 
   .under-masthead {
