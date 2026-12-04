@@ -1,0 +1,272 @@
+/* ---------------------------------------------------------------------------
+   Spokely's case body.
+
+   The page says what Spokely says: a script read as a score. The ground is
+   the world's paper, the display face Instrument Serif, the interface Geist.
+   The score keeps the studio's own inks and five tone colours (spokely.css,
+   docs/visual-grammar.md), restated here because the body is drawn outside
+   .sp-stage and the score must look the same in both places.
+
+   Type comes in the case scale and nothing else: --t-h2 for section heads,
+   --t-lede for the scored paragraph and the small conclusions, --t-body for
+   prose, --t-small for captions and controls, --t-num for a figure. Each is
+   read with the shared fallback, so the body holds if the scale moves.
+   --------------------------------------------------------------------------- */
+.spb {
+  --spb-ink: var(--w-ink, #191510);
+  --spb-soft: var(--w-ink-soft, #554c3f);
+  --spb-muted: color-mix(in srgb, var(--w-ink-soft, #554c3f) 78%, var(--w-ground, #ebe1d1));
+  --spb-line: color-mix(in srgb, var(--spb-ink) 14%, transparent);
+  --spb-line-strong: color-mix(in srgb, var(--spb-ink) 28%, transparent);
+  --spb-accent: var(--w-accent-ink, #a63a22);
+  --spb-fill: var(--w-accent, #d8462a);
+  --spb-panel: color-mix(in srgb, var(--w-ground, #ebe1d1) 55%, #faf6ee);
+  --spb-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px rgb(60 44 20 / 0.09);
+  --spb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spb-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  /* The case scale, stated once for this body so every use resolves to the
+     same four steps whether or not the shared tokens have landed yet. */
+  --t-lede: 1.5rem;
+  --t-h2: 2.25rem;
+  --t-h3: 1.375rem;
+  --t-body: 1.1875rem;
+  --t-small: 1rem;
+  --t-num: clamp(3rem, 4vw, 4.5rem);
+
+  /* The score, in the studio's inks. */
+  --sp-ink: var(--spb-ink);
+  --sp-ink-soft: var(--spb-soft);
+  --sp-muted: var(--spb-muted);
+  --sp-rule: var(--w-rule, #d9cdb9);
+  --sp-accent: var(--spb-accent);
+  --sp-link: #2e5b4e;
+  --sp-fall: #a63a22;
+  --sp-rise: #2e5b4e;
+  --sp-fall-rise: #8f5a12;
+  --sp-rise-fall: #2f5f80;
+  --sp-ease: var(--spb-ease);
+
+  color: var(--spb-ink);
+  font-family: var(--font-sans);
+}
+
+.dark .spb {
+  --spb-panel: color-mix(in srgb, var(--w-ground, #2a2014) 60%, #1c1610);
+  --spb-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
+  --sp-link: #8fd3bd;
+  --sp-fall: #ff8a6b;
+  --sp-rise: #8fd3bd;
+  --sp-fall-rise: #f0bf6a;
+  --sp-rise-fall: #9ec7ea;
+}
+
+/* ---------------------------------------------------------------- grid */
+.spb-band {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.spb-band .field {
+  align-items: start;
+}
+
+.spb-band > .field > * {
+  grid-column: 1 / -1;
+}
+
+/* The body column. Everything shares its left edge; a wide plate keeps that
+   edge and runs to the canvas's right edge, which is the most the grid
+   allows without a spread that leaves the column. */
+.spb-text,
+.spb-wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .spb-text {
+    grid-column: 4 / 12;
+  }
+
+  .spb-wide {
+    grid-column: 4 / -1;
+  }
+}
+
+/* The left edge is the body column's on every spread; only a section head
+   and a deliberate full-width plate go anywhere else, and neither does. */
+.spb-head {
+  grid-row: 1;
+  max-width: 22em;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: var(--t-h2, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--spb-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .spb-head {
+  max-width: 18em;
+  font-family: var(--font-sans);
+  font-size: calc(var(--t-h2, 2.25rem) * 0.85);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.spb-head + .spb-text {
+  margin-top: 0;
+}
+
+.spb-prose {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.68;
+  color: var(--spb-soft);
+  text-wrap: pretty;
+}
+
+:lang(zh) .spb-prose {
+  max-width: 34em;
+  line-height: 1.85;
+}
+
+.spb-prose > p + p {
+  margin-top: 1.1em;
+}
+
+.spb-prose strong {
+  font-weight: 600;
+  color: var(--spb-ink);
+}
+
+.spb-prose em {
+  font-style: italic;
+}
+
+.spb-caption {
+  margin-top: 0.85rem;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.5;
+  color: var(--spb-muted);
+}
+
+.spb-table-head {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 5fr);
+  gap: 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--spb-line-strong);
+  font-size: var(--t-small, 1rem);
+  color: var(--spb-muted);
+}
+
+/* ------------------------------------------------------------ spreads */
+/* Text and plate, side by side on one baseline; the plate runs to the
+   canvas's right edge, which the grid allows and the prose measure does not. */
+.spb-split-plate {
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .spb-band[data-form='split'] > .field > .spb-split-text {
+    grid-column: 4 / 8;
+    grid-row: 2;
+  }
+
+  .spb-band[data-form='split'] > .field > .spb-split-plate {
+    grid-column: 8 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-plate {
+    grid-column: 4 / 8;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-text {
+    grid-column: 8 / -1;
+    grid-row: 2;
+  }
+}
+
+/* A split's two halves meet at the top, so the prose and the plate start on
+   the same line whatever their heights. */
+.spb-split-plate,
+.spb-split-text {
+  align-self: start;
+}
+
+
+/* ------------------------------------------------------------- figures */
+.spb-figure {
+  margin: 0;
+}
+
+.spb-figure .case-figure-frame {
+  max-width: var(--box);
+}
+
+.spb-figure .case-caption {
+  max-width: var(--box);
+}
+
+.spb-figure .srb-frame {
+  border-color: var(--spb-line-strong);
+}
+
+/* --------------------------------------------------------------- refs */
+.spb-refs summary {
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.spb-refs summary::-webkit-details-marker {
+  color: var(--spb-accent);
+}
+
+.spb-refs ol {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 72ch;
+  counter-reset: ref;
+}
+
+.spb-refs li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  font-size: var(--t-small, 1rem);
+  line-height: 1.55;
+  color: var(--spb-soft);
+}
+
+.spb-refs li::before {
+  counter-increment: ref;
+  content: counter(ref);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--spb-muted);
+}
+
+.spb-refs a {
+  text-decoration: underline;
+  text-decoration-color: var(--spb-line-strong);
+  text-underline-offset: 0.16em;
+}
+
+.spb-refs a:hover {
+  color: var(--spb-ink);
+}
+
+/* --------------------------------------------------------------- print */
+@media print {
+  .spb-band {
+    padding-block: 1rem;
+  }
+}
