@@ -132,6 +132,11 @@
   color: #6b6458;
 }
 
+.cv-tile-letter:lang(zh) {
+  font-family: var(--font-han);
+  font-size: 1.125rem;
+}
+
 /* Two schools share one row: pad the panel to the wider tile. */
 .cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
   padding-left: calc(4.25rem + 1.25rem);

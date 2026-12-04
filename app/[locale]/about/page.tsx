@@ -195,7 +195,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <Entry
                   className="cv-entry about-tl-entry"
                   label={`${T.details[locale]}: ${entry.title[locale]}`}
-                  lead={<LogoTile orgEn={entry.org?.en} title={entry.title.en} locale={locale} />}
+                  lead={<LogoTile org={entry.org} title={entry.title} locale={locale} />}
                   head={
                     <>
                       <h3 className="font-display text-lg leading-snug text-ink text-pretty">
@@ -236,7 +236,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     {mark.logo ? <OrgLogo logo={mark.logo} locale={locale} size={32} /> : null}
                     {mark.glyph ? <BrandGlyph glyph={mark.glyph} /> : null}
                     {!mark.logo && !mark.glyph ? (
-                      <LogoTile orgEn={entry.org?.en} title={entry.title.en} locale={locale} />
+                      <LogoTile org={entry.org} title={entry.title} locale={locale} />
                     ) : null}
                   </div>
                   <h3 className="mt-4 font-display text-lg leading-snug text-ink text-pretty">
