@@ -3,22 +3,36 @@
  *
  * Every string here is product copy, quoted from the live research page
  * (fyp.z-chen.dev/research, "The teacher loop, followed through one
- * exercise") and the review workspace screenshot
- * (public/research/workspace-review-2026-10-23.png in the PaperCraft repo).
- * It is the artefact, so it is not translated; the steps' own explanations,
- * which are the site's words, are bilingual and live in the case study.
+ * exercise", src/components/research/LoopWalkthrough.tsx in the PaperCraft
+ * repo) and the review workspace screenshot
+ * (public/research/workspace-review-2026-10-23.png). It is the artefact, so
+ * it is not translated; the steps' own explanations, which are the site's
+ * words, are bilingual and live in the case study
+ * (content/projects/papercraft.ts, the walkthrough section).
  */
 export const PC_DRAFT = {
   window: 'A2 Key Reading · Part 4 · Travel & holidays',
+  exam: 'A2 Key',
+  part: 'Reading Part 4 · Travel & holidays',
   badges: ['A2 Key', 'Cloze MC'],
   draft: 'draft #1',
+  nextDraft: 'draft #2',
   passage: ['Every summer, many families ', '(1)', ' to a small island near the coast. They go there by boat…'],
   options: [
     { letter: 'A', text: 'travel', key: true },
     { letter: 'B', text: 'come' },
     { letter: 'C', text: 'visit', edit: 'drive' },
   ],
-  editLog: { when: 'Edit log · 27 Oct, 15:05', what: 'changed question 1 option C “visit” → “drive”' },
+  keyLabel: 'key',
+  editLog: { when: 'Edit log · 27 Oct, 15:05', what: 'changed question 1 option C', from: '“visit”', to: '“drive”' },
+} as const;
+
+/** What the prompt carries for the first draft. */
+export const PC_PROMPT = {
+  head: 'In the prompt',
+  spec: 'Handbook specification for A2 Reading Part 4 · six gaps, three options each',
+  rules: 'Rules this teacher accepted · ',
+  rulesNote: 'applied only after acceptance',
 } as const;
 
 /** The deterministic program checks the draft passes before review. */
@@ -29,14 +43,17 @@ export const PC_CHECKS = [
   { name: 'Key letter spread', detail: 'balanced, no repeating pattern' },
 ] as const;
 
+/** The trace panel's heading in the review workspace. */
+export const PC_TRACE = 'How this was made';
+
 /** The failure message a check sends back with the original task. */
-export const PC_RETRY = 'PREVIOUS ATTEMPT FAILED VALIDATION: “The passage has 5 gaps for 6 questions…”';
+export const PC_RETRY = 'on failure: PREVIOUS ATTEMPT FAILED VALIDATION: “The passage has 5 gaps for 6 questions…”';
 
 /** The rule a pilot teacher accepted, as the proposal card shows it. */
 export const PC_RULE = {
   head: 'Learned from your edits · awaiting your decision',
-  inForceHead: 'Your rules used for this draft',
   text: '“Across the six gaps, vary the tested word classes so the exercise includes nouns, adjectives, prepositions or other lexico-grammatical items, not only verbs or gerunds.”',
+  source: 'accepted by a pilot teacher · A2 Reading Part 4',
   accept: 'Start using this',
   reword: 'Reword first',
   refuse: 'No thanks',
@@ -45,24 +62,24 @@ export const PC_RULE = {
 
 /** The three exercises whose edits the offline distiller groups into one shape. */
 export const PC_EVIDENCE = [
-  'exercise 1 · question 1 option C',
-  'exercise 2 · question 3 option B',
-  'exercise 3 · question 2 option A',
+  'exercise 1 · question n option C',
+  'exercise 2 · question n option B',
+  'exercise 3 · question n option A',
 ] as const;
 
-export const PC_EVIDENCE_NOTE = 'grouped as one field shape (question n option) · same exam part · 3 distinct exercises';
-export const PC_AUDIT = 'Second model, three votes · majority → queued for the teacher';
+export const PC_EVIDENCE_NOTE = 'grouped as one field shape · same exam part · 3 distinct exercises';
+export const PC_AUDIT = { head: 'Second model, three votes', result: 'majority → queued for the teacher' } as const;
 
 /** The next draft lists the rules it used. */
 export const PC_NEXT = {
-  draft: 'draft #2',
   head: 'Your rules used',
   rule: 'Vary the tested word classes across the six gaps',
+  result: 'Offline, 40 paired topics: drafts following it rose from 27 to 39',
 } as const;
 
 /**
- * The paired offline result for the other pilot teacher's word-class rule,
- * the one the home page leads with: drafts following it, of 40 paired topics,
- * with the rule off and on (content/projects/papercraft.ts, metrics).
+ * The paired offline result for this teacher's word-class rule, as the next
+ * draft's card reports it: drafts following it, of 40 paired topics, with the
+ * rule off and on (content/projects/papercraft.ts, rule B in the table).
  */
-export const PC_RESULT = { off: 7, on: 36, of: 40 } as const;
+export const PC_RESULT = { off: 27, on: 39, of: 40 } as const;

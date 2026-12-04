@@ -478,3 +478,26 @@
     animation-delay: 0s !important;
   }
 }
+
+/* A band of a project's world inside its case study. */
+@layer components {
+  .case-world-band {
+    position: relative;
+    z-index: 1;
+    background-color: var(--w-ground);
+  }
+}
+
+/* The stage at the head of a case study, on its world's ground. */
+@layer components {
+  .case-stage {
+    background-color: var(--w-ground);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    overflow-x: clip;
+  }
+
+  .case-stage-inner {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+}

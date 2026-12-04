@@ -242,6 +242,79 @@ export const papercraft: Project = {
       },
     },
     {
+      // Copy from the live research page (fyp.z-chen.dev/research, "The
+      // teacher loop, followed through one exercise"). The Chinese is a
+      // placeholder for the copy pass.
+      kind: 'walkthrough',
+      heading: { en: 'The teacher loop, followed through one exercise', zh: '跟着一道题，走完教师闭环' },
+      intro: {
+        en: ['The exercise beside the steps is the same item at each step, from draft to the rule that shapes the next draft.'],
+        zh: ['步骤旁边始终是同一道题。从初稿开始，一直到影响下一份初稿的那条规则。'],
+      },
+      steps: [
+        {
+          tag: { en: 'Model', zh: '模型' },
+          tone: 'model',
+          view: 'prompt',
+          title: { en: "A model drafts to the exam's specification", zh: '模型按考试规格写初稿' },
+          body: {
+            en: "The teacher picks A2 Key Reading Part 4 and a topic. The prompt carries the part's handbook specification and the rules this teacher has accepted, nothing more.",
+            zh: '教师选定 A2 Key 阅读第 4 部分和一个话题。prompt 里只有这一部分的手册规格，以及这位教师已经采纳的规则。',
+          },
+        },
+        {
+          tag: { en: 'Program', zh: '程序' },
+          tone: 'program',
+          view: 'checks',
+          title: { en: 'Deterministic program checks test it before anyone sees it', zh: '交给人看之前，先过确定性程序检查' },
+          body: {
+            en: "Fixed rules count the questions, gaps, options and key letters. A failed check sends the original task back with the check's own message; the failed draft is not sent back. At most three calls.",
+            zh: '固定规则清点题数、空格、选项和答案字母。检查不通过，就把原任务连同检查给出的提示一起重发，失败的初稿不会发回去。最多调用三次。',
+          },
+        },
+        {
+          tag: { en: 'Teacher', zh: '教师' },
+          tone: 'teacher',
+          view: 'edit',
+          title: { en: 'The teacher corrects one field, and the correction is kept', zh: '教师改一处，改动被记下来' },
+          body: {
+            en: 'Option C read “visit to”, which grammar alone rules out. The teacher changes it to “drive”, which only the next sentence rules out. The event log keeps the field, the before and the after.',
+            zh: '选项 C 原来是 “visit to”，单凭语法就能排除。教师改成 “drive”，要读到下一句才能排除。事件日志记下改动的位置、改前和改后。',
+          },
+        },
+        {
+          tag: { en: 'Offline', zh: '离线' },
+          tone: 'offline',
+          view: 'distil',
+          title: { en: 'A correction that recurs becomes a proposed rule', zh: '反复出现的改动变成候选规则' },
+          body: {
+            en: 'A program groups edits by exam part and field shape. Three exercises with the same kind of change become evidence; one model words a rule, and a second model votes three times on whether the evidence supports it.',
+            zh: '程序按题型部分和字段形状给改动分组。三道练习里出现同一种改动，就成为证据。一个模型据此写出规则，另一个模型投三次票，判断证据是否站得住。',
+          },
+        },
+        {
+          tag: { en: 'Teacher', zh: '教师' },
+          tone: 'teacher',
+          view: 'decide',
+          title: { en: 'Only the teacher can put a rule in force', zh: '规则只有教师能启用' },
+          body: {
+            en: 'The proposal arrives with the edits behind it. The teacher accepts it, rewords it or refuses it, and can stop using it later. Nothing the audit passes reaches a prompt on its own.',
+            zh: '候选规则连同背后的改动一起送到教师面前。教师可以采纳、改写或拒绝，采纳后也可以随时停用。审计通过的规则，不会自己进入 prompt。',
+          },
+        },
+        {
+          tag: { en: 'Next draft', zh: '下一份初稿' },
+          tone: 'next',
+          view: 'next',
+          title: { en: 'Later drafts follow the rule the teacher accepted', zh: '之后的初稿遵循教师采纳的规则' },
+          body: {
+            en: "Each new draft lists the rules it used. In paired offline tests on 40 topics, this teacher's word-class rule raised compliance from 27 to 39 drafts, and the other teacher's from 7 to 36.",
+            zh: '每份新初稿都列出它用到的规则。在 40 个话题的离线配对测试里，这位教师的词类规则让遵循的初稿从 27 份升到 39 份，另一位教师的从 7 份升到 36 份。',
+          },
+        },
+      ],
+    },
+    {
       kind: 'table',
       heading: { en: 'Check coverage and human boundaries', zh: '检查覆盖范围与人工边界' },
       head: [

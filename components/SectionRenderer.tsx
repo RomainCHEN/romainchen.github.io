@@ -7,9 +7,12 @@ import { LoopDiagram } from './LoopDiagram';
 import { Pipeline } from './Pipeline';
 import { Reveal } from './Reveal';
 import { SchemaCases } from './SchemaCases';
+import { PaperCraftWalkthrough } from './worlds/PaperCraftWalkthrough';
 import { UI } from '@/content/site';
 import { figureBox } from '@/lib/figure';
+import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
+import { worldOf } from '@/lib/worlds';
 import type { Locale, Section } from '@/content/types';
 
 /** Slug used for the in-page contents list in the margin. */
@@ -97,10 +100,13 @@ export function SectionRenderer({
   section,
   index,
   locale,
+  project,
 }: {
   section: Section;
   index: number;
   locale: Locale;
+  /** The project's slug, for sections drawn in its own world. */
+  project: string;
 }) {
   const id = sectionId(section, index);
 
@@ -250,6 +256,30 @@ export function SectionRenderer({
             <Note>{inline(section.caption[locale])}</Note>
           </div>
         </Reveal>
+      );
+
+    /* ------------------------------------------------------------------ */
+    case 'walkthrough':
+      // A band of the project's own world, so its device sits on its own
+      // ground. Not wrapped in Reveal: the device inside is sticky, and an
+      // entrance transform on an ancestor would make it scroll away.
+      return (
+        <section
+          data-world={worldOf(project)}
+          className={`case-world-band py-16 sm:py-20 ${WORLD_FONTS[project] ?? ''}`.trim()}
+        >
+          <div className="canvas">
+            <div className="field">
+              <div className="col-body">
+                <Heading text={section.heading[locale]} id={id} />
+                <Prose paragraphs={section.intro[locale]} />
+              </div>
+            </div>
+            <div className="mt-10">
+              <PaperCraftWalkthrough steps={section.steps} locale={locale} label={UI.walkthroughSteps[locale]} />
+            </div>
+          </div>
+        </section>
       );
 
     /* ------------------------------------------------------------------ */

@@ -100,6 +100,23 @@ export type Section =
       items: { label: L; state: Evidence; detail: L }[];
     }
   | {
+      /**
+       * One item followed through a loop, a step at a time: the steps scroll
+       * past a fixed device that shows the same item at each step. `view`
+       * names what the device shows; the project's world draws it.
+       */
+      kind: 'walkthrough';
+      heading: L;
+      intro: Paragraphs;
+      steps: {
+        tag: L;
+        tone: 'model' | 'program' | 'teacher' | 'offline' | 'next';
+        view: 'prompt' | 'checks' | 'edit' | 'distil' | 'decide' | 'next';
+        title: L;
+        body: L;
+      }[];
+    }
+  | {
       kind: 'table';
       heading?: L;
       head: L[];

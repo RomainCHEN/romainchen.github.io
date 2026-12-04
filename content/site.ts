@@ -129,6 +129,16 @@ export const UI = {
   evidence: { en: 'Evidence so far', zh: '实证进度' },
   glossGroup: { en: 'Words with a translation', zh: '带译文的词' },
   readCase: { en: 'Read the case study', zh: '阅读案例' },
+  pcRunChecks: { en: 'Run the checks again', zh: '重新运行检查' },
+  pcStage: {
+    en: 'The PaperCraft review workspace. An A2 Key Reading Part 4 draft passes four program checks, the teacher changes option C from “visit” to “drive”, and a rule learned from such edits arrives for the teacher to accept.',
+    zh: 'PaperCraft 的审阅工作台。一份 A2 Key 阅读第 4 部分的初稿通过四项程序检查，教师把选项 C 从 “visit” 改成 “drive”，系统据此学到的规则送到教师面前，由教师决定是否采用。',
+  },
+  pcStageOperable: {
+    en: 'The PaperCraft review workspace, operable. Run the checks, then decide on the proposed rule.',
+    zh: '可以操作的 PaperCraft 审阅工作台。运行检查之后，由你决定是否采用系统提出的规则。',
+  },
+  walkthroughSteps: { en: 'Steps of the teacher loop', zh: '教师闭环的步骤' },
 } as const;
 
 export function t(dict: L, locale: Locale): string {

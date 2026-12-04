@@ -19,6 +19,10 @@ import { useEffect, useRef, useState } from 'react';
  *
  * Under reduced motion the stage never plays: the world shows its finished
  * state, which every world renders when `still` is true.
+ *
+ * `replay` starts a new run on demand, for an operable stage's own control
+ * (PaperCraft's "Run the checks"). Under reduced motion it still counts, so a
+ * world can reset what the reader did, but the steps jump to the end.
  */
 export function Stage({
   label,
@@ -35,7 +39,7 @@ export function Stage({
    */
   operable?: boolean;
   className?: string;
-  children: (state: { run: number; still: boolean }) => React.ReactNode;
+  children: (state: { run: number; still: boolean; replay: () => void }) => React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(0);
@@ -77,7 +81,7 @@ export function Stage({
         if (event.pointerType === 'mouse' && run > 0 && !still && !operable) setRun((n) => n + 1);
       }}
     >
-      {children({ run, still })}
+      {children({ run, still, replay: () => setRun((n) => n + 1) })}
     </div>
   );
 }

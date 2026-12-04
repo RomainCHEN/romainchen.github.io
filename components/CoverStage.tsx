@@ -12,9 +12,11 @@ import type { Locale, Project } from '@/content/types';
 export function CoverStage({ project, locale }: { project: Project; locale: Locale }) {
   const hero = project.hero;
   if (!hero) return null;
-  const src = hero.thumb?.src ?? hero.src;
-  const w = hero.thumb?.w ?? hero.w ?? 2400;
-  const h = hero.thumb?.h ?? hero.h ?? 1500;
+  // The full cover, not the index thumbnail: the stage is shown at half the
+  // page width, and the thumbnail is too small to stay sharp at that size.
+  const src = hero.src;
+  const w = hero.w ?? 2400;
+  const h = hero.h ?? 1500;
   return (
     <Stage label={hero.alt[locale]}>
       {() => (

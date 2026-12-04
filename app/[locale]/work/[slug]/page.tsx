@@ -225,7 +225,7 @@ export default async function CaseStudy({
         ) : null}
 
         {project.sections.map((section, i) => (
-          <SectionRenderer key={i} section={section} index={i} locale={locale} />
+          <SectionRenderer key={i} section={section} index={i} locale={locale} project={project.slug} />
         ))}
         {project.film ? (
           <section className="canvas field py-10" data-print="hide">
