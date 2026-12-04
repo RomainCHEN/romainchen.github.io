@@ -71,9 +71,15 @@ function Sheet({
       >
         <figure className="tc-frame" data-depth style={{ '--depth': 6 } as React.CSSProperties} aria-hidden="true">
           <figcaption className="tc-tab">{COPY.sheet[locale]}</figcaption>
-          <div className="tc-sheet" data-step={step}>
-            <Image key={row.n} src={row.crop} alt="" width={CROP.w} height={CROP.h} sizes="(min-width: 1024px) 60vw, 100vw" />
-            <span key={row.n} className="tc-band" data-on={step >= 2 ? 'true' : 'false'} style={band} />
+          {/* One crop at a time: a new row replaces the crop by its key, and
+              the sheet keeps the crop's ratio so its height never moves. */}
+          <div
+            className="tc-sheet"
+            data-step={step}
+            style={{ aspectRatio: `${CROP.w} / ${CROP.h}` }}
+          >
+            <Image key={`crop-${row.n}`} src={row.crop} alt="" width={CROP.w} height={CROP.h} sizes="(min-width: 1024px) 60vw, 100vw" />
+            <span key={`band-${row.n}`} className="tc-band" data-on={step >= 2 ? 'true' : 'false'} style={band} />
           </div>
         </figure>
 
