@@ -137,7 +137,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                         <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
                           {entry.title[locale]}
                         </h3>
-                        <p data-print-label className="cv-when whitespace-nowrap font-mono text-data text-muted tnum">
+                        <p data-print-label className="cv-when font-mono text-data text-muted tnum sm:whitespace-nowrap">
                           {entry.when[locale]}
                         </p>
                       </div>

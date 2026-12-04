@@ -127,9 +127,24 @@ const AUDIT = async (HEIGHT) => {
     const size = parseFloat(style(el).fontSize);
     for (const r of range.getClientRects()) {
       if (r.width < 2 || r.height < 2) continue;
-      lines.push({ el, text, size, x: r.left, y: r.top + scrollY, w: r.width, h: r.height });
+      lines.push({ el, node, text, size, x: r.left, y: r.top + scrollY, w: r.width, h: r.height });
     }
   }
+
+  /** Whether the last character on a line is a full-width closing mark. */
+  const endsWithClosingMark = (line) => {
+    const t = line.node.textContent ?? '';
+    const r = document.createRange();
+    const top = line.y - scrollY;
+    for (let i = t.length - 1; i >= 0; i--) {
+      r.setStart(line.node, i);
+      r.setEnd(line.node, i + 1);
+      const c = r.getBoundingClientRect();
+      if (c.width === 0 || c.top >= top + line.h || c.bottom <= top) continue;
+      return '）」』】〉》，。、；：！？'.includes(t[i]) && Math.abs(c.right - (line.x + line.w)) < 1;
+    }
+    return false;
+  };
 
   // 2. Clipped and outside: purely geometric, from the boxes as laid out.
   const truncated = new Set();
@@ -159,7 +174,10 @@ const AUDIT = async (HEIGHT) => {
     let block = el;
     while (block.parentElement && ['inline', 'contents'].includes(style(block).display)) block = block.parentElement;
     const b = block.getBoundingClientRect();
-    if (box.left < b.left - 2 || box.right > b.right + 2 || box.top < b.top - slackY || box.bottom > b.bottom + slackY) {
+    // A full-width closing mark at the end of a line has its blank half
+    // hung past the box (text-spacing-trim); its ink stays inside.
+    const hung = box.right > b.right + 2 && box.right <= b.right + size * 0.5 && endsWithClosingMark(line);
+    if (box.left < b.left - 2 || (box.right > b.right + 2 && !hung) || box.top < b.top - slackY || box.bottom > b.bottom + slackY) {
       const dx = Math.max(b.left - box.left, box.right - b.right);
       problems.add(`outside ${label(block)} by ${Math.round(Math.max(dx, 0))}px: "${snippet(text)}"`);
     }
