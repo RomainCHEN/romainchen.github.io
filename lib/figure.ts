@@ -65,6 +65,25 @@ export function figureBox(w?: number, h?: number): FigureBox {
   return { width, sizes: `(min-width: ${width}px) ${width}px, 100vw` };
 }
 
+/** From this viewport width up, a figure may leave the body column. */
+export const WIDE_VIEWPORT = 1600;
+
+/** The wide-screen budgets, used only at WIDE_VIEWPORT and up. */
+const WIDE_MAX_WIDTH = 1280;
+const WIDE_MAX_HEIGHT = 720;
+
+/**
+ * The same rule as figureBox, with the wide-screen budgets: rule 2 (never
+ * wider than half the file) still holds, so a figure grows past the body
+ * column only as far as its source allows.
+ */
+export function wideFigureWidth(w?: number, h?: number): number {
+  if (!w || !h) return WIDE_MAX_WIDTH;
+  const heightCap = Math.round((WIDE_MAX_HEIGHT * w) / h);
+  const width = Math.min(WIDE_MAX_WIDTH, Math.max(Math.floor(w / 2), MIN_USEFUL), heightCap);
+  return Math.max(width, figureBox(w, h).width);
+}
+
 /**
  * Figures whose source is too small to be displayed at MIN_USEFUL and stay
  * sharp, with the reason and what would fix it.
