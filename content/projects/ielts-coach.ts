@@ -26,7 +26,7 @@ export const ieltsCoach: Project = {
     zh: '教学设计 · Agent 架构 · 语言测评',
   },
   tags: [
-    { en: 'Agent skill', zh: 'Agent skill' },
+    { en: 'Agent skill', zh: 'Agent Skill' },
     'MCP',
     'Python',
     { en: 'Rubric alignment', zh: '对照评分标准' },
@@ -133,7 +133,7 @@ export const ieltsCoach: Project = {
           'A lightweight MCP vision proxy routes Writing Task 1 charts to a vision endpoint so learners can keep using text-only models.',
         ],
         zh: [
-          '内置反 AI 套话清单，生成时逐条排查套路开头和机械连接词，比笼统要求「写自然点」更可核查。',
+          '内置反 AI 套话清单，生成时逐条排查套路开头、多余引号和机械连接词，比笼统要求「写自然点」更可核查。',
           '跨会话 JSON 状态支持漏练自动重排，换季更新题库时也自动承接沿用话题的进度。',
           '自带轻量 MCP 视觉代理，把 Task 1 图表转给独立视觉接口，纯文本主力模型照样能练图表题。',
         ],

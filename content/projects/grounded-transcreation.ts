@@ -19,19 +19,19 @@ export const groundedTranscreation: Project = {
   titleZh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
   subtitle: {
     en: 'Corpus Evidence, Multimodal Co-text and an LLM Harness',
-    zh: '广外翻译学本科毕业论文开题方案，以三层官方译名语料与四步可消融框架约束大模型片名译创',
+    zh: '广外翻译学本科毕业论文开题方案：三层片名语料、四步消融实验与双语受众盲评',
   },
   blurb: {
     en: 'My GDUFS B.A. thesis proposal on Chinese-to-English title transcreation across films, series and micro-dramas. Keeping the base model fixed, it tests whether precedent retrieval, corpus rules and a synopsis self-check help on unseen works.',
     zh: '广外翻译学本科毕业论文开题方案，面向电影、剧集与微短剧的中译英片名。保持底层模型不变，检验先例检索与简介自检等约束模块能否在零记忆新作上做出好译名。',
   },
   period: {
-    en: 'Oct 2026 to Apr 2027 · Thesis proposal',
-    zh: '2026 年 10 月至 2027 年 4 月 · 毕设开题',
+    en: 'Oct 2026 to Apr 2027 · Proposal approved',
+    zh: '2026 年 10 月至 2027 年 4 月 · 已开题',
   },
   role: {
-    en: 'Sole author, B.A. thesis',
-    zh: '独立作者（本科毕业论文）',
+    en: 'Sole author',
+    zh: '独立作者',
   },
   discipline: {
     en: 'Multimodal translation · Cognitive translation studies · LLM harness',
@@ -103,7 +103,7 @@ export const groundedTranscreation: Project = {
           'DeepL clings to literal defaults (*Fireworks in Broad Daylight*), while frontier models recite famous titles from memory. This thesis wraps an unchanged model in an ablatable harness.',
         ],
         zh: [
-          '官方英文片名常跳出字面：《白日焰火》译作 *Black Coal, Thin Ice*，《琅琊榜》译作 *Nirvana in Fire*。',
+          '官方英文片名常跳出字面。电影《白日焰火》译作 *Black Coal, Thin Ice*，剧集《琅琊榜》译作 *Nirvana in Fire*；微短剧《万里江山入我怀》则译作 *Ruling Over All I See*。',
           'DeepL 容易困在直译，前沿模型碰到知名片又直接背答案。这篇论文不换底层模型，把规律写成可消融的约束框架（harness）。',
         ],
       },
@@ -121,7 +121,7 @@ export const groundedTranscreation: Project = {
         ],
         zh: [
           '这项选题接着 2025 年的三人图式研究和 PaperCraft 的框架思路往下做。想看清干预有没有用，先得排除模型背出旧译名。',
-          '两级探测里，`deepseek-flash` 背出了全部 8 部知名电影和 12 部 2025 新作里的 5 部。两个模型对随机抽出的 30 部微短剧全是零召回，正好用作干净测试集。',
+          '两级探测里，`deepseek-flash` 背出了全部 8 部知名电影和 12 部 2025 新作里的 5 部。`deepseek-flash` 与 `claude-opus-5.5` 对随机抽出的 30 部微短剧全是零召回，正好用作干净测试集。',
         ],
       },
     },
@@ -137,7 +137,7 @@ export const groundedTranscreation: Project = {
           'After screening 3,240 films and 1,464 series on English Wikipedia (~55% zero literal overlap via CC-CEDICT), Study 1 builds a Wikidata, IMDb and micro-drama corpus (platform practice reported separately), validates stratified coding via blind Cohen’s κ, and freezes precedents and rules.',
         ],
         zh: [
-          '片名从来不是孤零零出现的，它跟着海报与简介一起面向观众，不同媒介看重的标题功能也不同（Adami & Ramos Pinto, 2020；Kaindl, 2020）。',
+          '片名从来不是孤零零出现的，它跟着海报与简介一起面向观众，不同媒介看重的标题功能也不同（Adami & Ramos Pinto, 2020；Genette, 1997；Kaindl, 2020）。',
           '初筛 3,240 部电影和 1,464 部剧集（约 55% 零实词重合）后，研究一整合三层已发行语料，经盲编测 Cohen’s κ 复核后冻结先例与规则。',
         ],
       },
@@ -209,7 +209,7 @@ export const groundedTranscreation: Project = {
           },
           state: 'piloted',
           detail: {
-            en: 'Screened 3,240 films and 1,464 series (~55% zero literal overlap); confirmed 0 / 30 micro-drama recall across `deepseek-flash` and `claude-opus-5.5`.',
+            en: 'Screened 3,240 films and 1,464 series (~55% zero literal overlap); confirmed 0 / 30 micro-drama recall across deepseek-flash and claude-opus-5.5.',
             zh: '完成 3,240 部电影与 1,464 部剧集初筛（约 55% 零实词重合），两模型对 30 部微短剧全部零召回。',
           },
         },

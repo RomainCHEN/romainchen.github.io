@@ -18,7 +18,7 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
       en: [
         'In 2024 I was taking data structures and translation theory while teaching Cambridge KET to two primary classes.',
         'Weekly prep meant combing past papers and rewriting items by hand. An LLM wrote a tidy worksheet in seconds, yet I still spent evenings fixing the same slips. That raised one question: *which judgements must stay with the teacher*, and which belong to code? Almost nobody logs that boundary, so I built PaperCraft to record it.',
-        'Translation seminars posed a twin puzzle. People credit human translators with "cultural sensitivity" without saying how to observe it. Audiovisual titles gave me a clean probe: once each rendering is coded by cultural-schema operation, human transcreation and model defaults can be compared on evidence.',
+        'Translation seminars posed a twin puzzle. People credit human translators with “cultural sensitivity” without saying how to observe it. Audiovisual titles gave me a clean probe: once each rendering is coded by cultural-schema operation, human transcreation and model defaults can be compared on evidence.',
       ],
       zh: [
         '2024 年，我一边修数据结构和翻译理论，一边带两个小学剑桥 KET 班。',
@@ -32,7 +32,7 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
     body: {
       en: [
         'Most of my projects begin by turning a loose phrase into something countable.',
-        '"Teacher effort", "item quality" and "cultural sensitivity" stay circular until someone defines the evidence and builds a tool to log it. I build those tools end to end: auth, database schemas, LLM routing with typed repair, Word and PDF export, and deployment.',
+        '“Teacher effort”, “item quality” and “cultural sensitivity” stay circular until someone defines the evidence and builds a tool to log it. I build those tools end to end: auth, database schemas, LLM routing with typed repair, Word and PDF export, and deployment.',
         'Research software only captures honest behaviour if people can stand using it, so engineering is part of the method. In summer 2026 I used the same stack at a listed manufacturer, deploying quantised models on its internal network. Six years of public writing (technology essays with six-figure readerships, etymology notes, alumni profiles and a short film) keep my claims plain.',
       ],
       zh: [
