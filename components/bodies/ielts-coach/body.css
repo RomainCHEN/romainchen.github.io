@@ -1,0 +1,611 @@
+/* IELTS Coach's case body. The page's world (indigo ground, indigo ink) is
+   inherited; the generated study site's own palette — indigo gradient, amber,
+   pink — appears only inside panels. One screen holds one thing. */
+
+.ie-body {
+  font-family: var(--w-ui, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
+  --navy: #1a237e;
+  --navy-2: #3949ab;
+  --gold: #ffc107;
+  --coral: #e91e63;
+  --hero: linear-gradient(135deg, #1a237e 0%, #3949ab 62%, #e65100 150%);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --line: color-mix(in srgb, var(--w-ink, #1a237e) 14%, transparent);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 18px 40px rgb(26 35 126 / 0.12);
+}
+
+.ie-band {
+  padding-block: clamp(4.5rem, 9vh, 7rem);
+}
+
+.ie-band > * {
+  min-width: 0;
+}
+
+/* ------------------------------------------------- 1. text spread */
+
+.ie-text {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.ie-text:not(:has(.ie-h)) {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .ie-text {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .ie-text-side {
+    grid-column: 1 / 5;
+  }
+
+  .ie-text .ie-prose {
+    grid-column: 5 / 12;
+  }
+}
+
+.ie-kicker {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: var(--t-small, 1rem);
+  font-weight: 700;
+}
+
+.ie-h {
+  font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
+  font-size: var(--t-h2, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--w-ink, #1a237e);
+  text-wrap: balance;
+}
+
+.ie-prose {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.7;
+  color: var(--w-ink-soft, #454a72);
+}
+
+:lang(zh) .ie-prose {
+  max-width: 34em;
+  line-height: 1.85;
+}
+
+.ie-prose > * + *,
+.ie-lede > * + * {
+  margin-top: 0.9em;
+}
+
+.ie-prose strong {
+  font-weight: 700;
+  color: var(--w-ink, #1a237e);
+}
+
+/* The lede spread has no heading, so its first line carries the size. */
+.ie-text:not(:has(.ie-h)) .ie-prose {
+  max-width: 22em;
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--t-lede, 1.5rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--w-ink, #1a237e);
+}
+
+:lang(zh) .ie-text:not(:has(.ie-h)) .ie-prose {
+  max-width: 18em;
+  line-height: 1.7;
+}
+
+.ie-prose em {
+  font-style: normal;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0 0.28em;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------ 2. the contrast, full width */
+
+.ie-contrast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ie-card {
+  color: #1f2340;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.6rem 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.6;
+}
+
+.ie-card-bad s {
+  text-decoration: line-through 2px var(--coral);
+  background: #fce4ec;
+  color: var(--coral);
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 0 0.18em;
+}
+
+.ie-card-own {
+  background: var(--hero);
+  color: #fff;
+  border-color: transparent;
+}
+
+.ie-card-own mark {
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 5px;
+  padding: 0 0.2em;
+}
+
+.ie-line + .ie-line {
+  margin-top: 0.6em;
+}
+
+.ie-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 6.5rem;
+  color: var(--w-ink, #1a237e);
+  font-size: var(--t-small, 1rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .ie-contrast {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------- 3. the journey: fixed rail, scrolling cards */
+
+.ie-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .ie-journey {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+
+  .ie-rail {
+    position: sticky;
+    top: 18vh;
+  }
+}
+
+.ie-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ie-rail li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: baseline;
+}
+
+.ie-node {
+  grid-row: span 2;
+  align-self: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 2px solid var(--navy-2);
+  background: var(--w-ground, #e8eaf6);
+}
+
+.ie-stop-name {
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 750;
+  color: var(--w-ink, #1a237e);
+}
+
+.ie-rail code {
+  grid-column: 2;
+  font-size: 0.9rem;
+  color: var(--navy-2);
+}
+
+.ie-step-card + .ie-step-card {
+  margin-top: 2.5rem;
+}
+
+.ie-shot {
+  max-height: 34rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: #1f2340;
+}
+
+.ie-shot img {
+  width: 100%;
+  height: auto;
+}
+
+.ie-pad {
+  padding: 1.4rem 1.6rem;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.6;
+}
+
+.ie-shot-title {
+  font-weight: 750;
+  color: var(--navy);
+}
+
+.ie-shot-cue,
+.ie-shot-meta {
+  margin: 0.6rem 0 0.8rem;
+  color: #5c6080;
+  font-size: var(--t-small, 1rem);
+}
+
+.ie-pad ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.ie-pad li + li {
+  margin-top: 0.35rem;
+}
+
+.ie-shot-meta b {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.ie-shot-last {
+  margin-top: 0.9rem;
+}
+
+.ie-shot-last s {
+  text-decoration: line-through 2px var(--coral);
+  color: var(--coral);
+}
+
+.ie-shot-last mark {
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 4px;
+  padding: 0 0.18em;
+}
+
+.ie-step-caption {
+  margin-top: 0.7rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--w-ink-soft, #454a72);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ie-step-card {
+      animation: ie-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes ie-arrive {
+  from {
+    opacity: 0.35;
+    translate: 0 2rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ------------------------------------------------------- 4. the bank */
+
+.ie-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.ie-filter {
+  padding: 0.3em 0.85em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--w-ink, #1a237e);
+  font-size: var(--t-small, 1rem);
+  font-weight: 650;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ie-filter[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.ie-count {
+  margin-left: auto;
+  font-size: var(--t-small, 1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--w-ink, #1a237e);
+}
+
+.ie-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ie-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gold) 80%, #fff);
+  cursor: default;
+  outline: none;
+  transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.ie-cell[data-mainland='false'] {
+  background: color-mix(in srgb, var(--w-ink, #1a237e) 15%, transparent);
+}
+
+.ie-cell[data-on='false'] {
+  opacity: 0.16;
+}
+
+.ie-cell:hover,
+.ie-cell:focus-visible {
+  transform: scale(1.3);
+  z-index: 2;
+}
+
+.ie-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.35;
+  box-shadow: var(--shadow);
+  z-index: 3;
+}
+
+.ie-cell:hover .ie-tip,
+.ie-cell:focus-visible .ie-tip {
+  display: flex;
+  flex-direction: column;
+}
+
+.ie-tip i {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.ie-tip small {
+  margin-top: 0.15rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 700px) {
+  .ie-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ----------------------------------------------------- 5. the choices */
+
+.ie-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.ie-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 16rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.6;
+  color: #1f2340;
+}
+
+.ie-choice-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: 0.9rem;
+  border-radius: 50%;
+  background: var(--hero);
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.ie-choice code {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  color: var(--navy-2);
+  font-size: var(--t-small, 1rem);
+}
+
+@media (max-width: 800px) {
+  .ie-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------- 6. the table */
+
+.ie-table {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+  font-size: var(--t-small, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.ie-table th,
+.ie-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.ie-table th {
+  font-weight: 750;
+  color: var(--w-ink, #1a237e);
+}
+
+.ie-table td {
+  color: var(--w-ink-soft, #454a72);
+}
+
+.ie-table tr[data-total='true'] td {
+  font-weight: 750;
+  color: var(--navy);
+  background: var(--gold);
+}
+
+/* --------------------------------------------- 7. the generated site */
+
+.ie-site-page + .ie-site-page {
+  margin-top: 2.5rem;
+}
+
+.ie-site-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.ie-site-page figcaption {
+  margin-top: 0.7rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--w-ink-soft, #454a72);
+}
+
+.ie-site-page figcaption::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 0.05em;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ie-site-page img,
+    .ie-shot {
+      animation: ie-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes ie-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    scale: 1.04;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    scale: 1;
+  }
+}
+
+/* ------------------------------------------------------------ 8. refs */
+
+.ie-refs {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.6;
+  color: var(--w-ink-soft, #454a72);
+}
+
+.ie-refs li + li {
+  margin-top: 0.7rem;
+}
+
+.ie-refs a {
+  color: var(--w-ink, #1a237e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ie-cell,
+  .ie-choice code {
+    transition: none;
+  }
+}
