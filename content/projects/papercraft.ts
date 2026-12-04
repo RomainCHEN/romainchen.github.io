@@ -101,7 +101,7 @@ export const papercraft: Project = {
         ],
         zh: [
           '带两个 KET 班时，出题慢并不是卡点。大模型几秒就能出完练习，我每周却在反复修同样的规格错漏和难度跑偏。',
-          'PaperCraft 覆盖 A2 Key 与 B1 Preliminary 读写全部 15 种题型，程序核查官方规格，教师反复改过的地方经确认后沉淀为规则。',
+          'PaperCraft 覆盖 A2 Key 与 B1 Preliminary 读写全部 15 种题型，用程序拦下规格错漏，并把教师反复改过的地方提炼成需经确认才生效的规则。',
         ],
       },
     },
@@ -126,7 +126,7 @@ export const papercraft: Project = {
         {
           value: '30 → 0',
           unit: { en: 'of 32', zh: '/ 32' },
-          label: { en: 'simulated edits on a countable rule (refused vs accepted)', zh: '份模拟教师需改的可计数规则初稿（拒 → 采）' },
+          label: { en: 'simulated edits on a countable rule (refused vs accepted)', zh: '份模拟教师需改初稿（可计数规则，拒 → 采）' },
         },
         {
           value: '31 → 17',
@@ -358,7 +358,7 @@ export const papercraft: Project = {
           'On 11 September, 13 of 33 A2 Part 4 drafts keyed every gap A; prompting left 41 of 72 on A. Option permutation balanced the next 20 drafts.',
         ],
         zh: [
-          '盲做加挑刺双模型复查 77 道题库题，查出 2 道多解题，其中 1 道光看原文就成立：4 点游泳通知里，「带泳衣」和「下午集合」都对。',
+          '盲做与对抗复核双模型检查 77 道题库原题，查出 2 道多解题，其中 1 道仅看原文就成立：4 点游泳通知里，「带泳衣」和「下午集合」都对。',
           '9 月 11 日的 33 份 A2 Part 4 有 13 份全选 A，靠 prompt 仍有 41 / 72 是 A。改成程序重排选项后，后续 20 份全部均衡。',
         ],
       },
@@ -426,7 +426,7 @@ export const papercraft: Project = {
         ],
         zh: [
           '模拟教师测试里，起草时可数清的标准（两道以上功能词答案）让需改初稿从 30 / 31 降到 0 / 32。',
-          '「答案不能最长」写进 prompt 没用。改成程序阻断后，长度线索从 31 降到 17 / 84（2.81 vs 1.06 次），改题减半，仍有 25 / 32 份要改。',
+          '「答案不能最长」写进 prompt 没用。改成程序阻断后，84 题里的长度线索题从 31 降到 17 道（调用 2.81 vs 1.06 次），平均改题减半（3.0 → 1.5），仍有 25 / 32 份要改。',
         ],
       },
     },

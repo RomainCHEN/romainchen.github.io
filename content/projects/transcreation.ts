@@ -324,7 +324,7 @@ export const transcreation: Project = {
           'Building this descriptive lens in 2025 led straight into my 2026 B.A. thesis (*Grounded Transcreation*), turning schema rules into an ablatable harness on unseen works.',
         ],
         zh: [
-          'PaperCraft 用批改日志测教师的不可替代判断，这项研究用图式操作测译者的文化判断，两者都把人的判断放进了可观测的因变量一侧。',
+          'PaperCraft 用批改日志记录教师难以替代的教学判断，这项研究用图式操作记录译者的文化判断，两者都把人的判断做成可观测的因变量。',
           '2025 年搭起的描述框架，直接长成了我 2026 年的本科毕业论文《有据可依的影视剧片名译创》。我把图式规律写成可消融的约束框架，放到零记忆新作上逐项检验。',
         ],
       },

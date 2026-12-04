@@ -1,10 +1,10 @@
 # Zeming (Romain) Chen (陈泽铭)
 
-Undergraduate, dual degree in Translation and Computer Science, Guangdong University of Foreign Studies & Macao Polytechnic University
+Dual-degree undergraduate in Translation Studies (Guangdong University of Foreign Studies) and Computer Science (Macao Polytechnic University)
 
 contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · LinkedIn: www.linkedin.com/in/zaamingcan · sspai: sspai.com/u/f60fywrz · Instagram: instagram.com/zaaming.can
 
-**Research interests**, Human–AI complementarity in education · Learning analytics · Teacher-facing tools · Language assessment · Human-centered AI · Agent design & evaluation · Self-improving agent loops
+**Research interests**, Human–AI complementarity in education · Learning analytics · Teacher-facing tools · Language assessment · Human-centred AI · Agent design & evaluation · Self-improving agent loops
 
 ## Education
 
@@ -87,4 +87,4 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 
 ---
 
-*Last updated 2026-12-02.*
+*Last updated 2026-12-05.*

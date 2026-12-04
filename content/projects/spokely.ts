@@ -231,8 +231,8 @@ export const spokely: Project = {
           id: '01',
           title: { en: 'Tokenise & chunk', zh: '分词与切块' },
           what: {
-            en: 'Normalises whitespace only and splits scripts into <= 100-token chunks without crossing paragraphs (`tokenize.ts`).',
-            zh: '仅规整空白字符，按句界切为不超过 100 词且不跨段的文本块（`tokenize.ts`）。',
+            en: 'Normalises whitespace only and splits scripts into <= 100-token chunks without crossing paragraphs.',
+            zh: '仅规整空白字符，按句界切为不超过 100 词且不跨段的文本块。',
           },
           why: {
             en: 'Freezing server tokens makes exact preservation verifiable end to end.',
@@ -255,8 +255,8 @@ export const spokely: Project = {
           id: '03',
           title: { en: 'Deterministic normaliser', zh: '确定性规范修复' },
           what: {
-            en: 'Repairs gaps, enforces 3–8 word groups (9 if no safe split), picks nuclei, caps two peaks and filters links (`normalize.ts`).',
-            zh: '修补覆盖缺口，控制 3 至 8 词意群、选调核、限两峰并过滤连读（`normalize.ts`）。',
+            en: 'Repairs gaps, enforces 3–8 word groups (9 if no safe split), picks nuclei, caps two peaks and filters links.',
+            zh: '修补覆盖缺口，控制 3 至 8 词意群、选调核、限两峰并过滤连读。',
           },
           why: {
             en: 'Structural invariants belong in code rather than prompt reminders.',
@@ -267,8 +267,8 @@ export const spokely: Project = {
           id: '04',
           title: { en: 'Audit & fallback', zh: '结构审计与兜底' },
           what: {
-            en: 'Flags bad boundaries or nuclei for targeted review; timed-out chunks fall back to offline rules (`audit.ts`, `fallback.ts`).',
-            zh: '标出非法边界与调核触发定向复核，超时块单独回退到离线规则（`audit.ts`、`fallback.ts`）。',
+            en: 'Flags bad boundaries or nuclei for targeted review; timed-out chunks fall back to offline rules.',
+            zh: '标出非法边界与调核触发定向复核，超时块单独回退到离线规则。',
           },
           why: {
             en: 'Provider errors degrade one paragraph cleanly instead of breaking the script.',
@@ -298,7 +298,7 @@ export const spokely: Project = {
           'Because TTS also misreads initialisms (*NYU*) and rare words (*prosody*), every clip passes MiMo ASR checks (`speech-verify.ts`, calibrated on 22 transcripts) with up to three tries in 50 s; still-wrong lines are skipped and marked `!`.',
         ],
         zh: [
-          '12 次 MiMo TTS 复测表明无种子时提示词控重音不稳。因此停顿改由代码保证：按意群合成、裁掉首尾静音、按谱插停顿并 0.85–1.5× 调速。',
+          '12 次 MiMo TTS 复测表明，无种子时靠提示词控制重音并不稳定。因此停顿改由代码保证：按意群合成、裁掉首尾静音、按谱面插入停顿，并支持 0.85–1.5× 联动调速。',
           '合成音还会读错 *NYU*、*prosody* 等词。每段播前过 MiMo ASR 核对（基于 22 份转写校准），50 秒内最多重试三次，仍错则跳过并标叹号。',
         ],
       },
@@ -326,7 +326,7 @@ export const spokely: Project = {
           'The UI states it does not fix individual sounds or remove accent bias, flags low-confidence plans with `?` and one-click alternatives, and exposes all six layers as opt-in toggles.',
         ],
         zh: [
-          '代码之外，仓库公开了 176 篇研究笔记与 40 篇 2023–2026 年时效审计文献。其中五项反证直接改写了界面与主张，没有藏进脚注。',
+          '代码之外，仓库公开了 176 篇参考文献与 40 篇 2023–2026 年时效审计文献。其中五项反证直接改写了界面与主张，没有藏进脚注。',
           '工作台写明不纠单音、不宣称消除口音偏见，用问号和一键换读法标出低置信方案，六个图层也全部做成按需开关。',
         ],
       },
