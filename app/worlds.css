@@ -253,7 +253,7 @@
   }
 
   .chapter-copy {
-    max-width: 32rem;
+    min-width: 0;
   }
 
   .chapter-title {
