@@ -7,6 +7,7 @@ import { CaseStage } from '@/components/CaseStage';
 import { EvidenceSummary } from '@/components/EvidenceLedger';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
+import { BODIES } from '@/components/bodies';
 import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { getProject, projectNeighbours, projectSlugs } from '@/content/projects';
 import { UI, path } from '@/content/site';
@@ -207,12 +208,19 @@ export default async function CaseStudy({
       </header>
 
       <div className="mt-10">
-        {sections.map(({ section }, i) => (
-          <div key={i} className="contents">
-            <SectionRenderer section={section} index={i} locale={locale} project={slug} />
-            {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
-          </div>
-        ))}
+        {(() => {
+          const Body = BODIES[slug];
+          return Body ? (
+            <Body project={project} locale={locale} />
+          ) : (
+            sections.map(({ section }, i) => (
+              <div key={i} className="contents">
+                <SectionRenderer section={section} index={i} locale={locale} project={slug} />
+                {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
+              </div>
+            ))
+          );
+        })()}
         {project.film ? (
           <section className="canvas field py-10" data-print="hide">
             <div className="col-body">
