@@ -10,7 +10,8 @@ import type { Locale } from '@/content/types';
  * Nothing downloads until the reader presses play: `preload="none"` and a
  * poster frame, so a case study does not spend three megabytes on a film the
  * reader may not want. The play control is a real button laid over the poster
- * frame; once pressed it hands over to the browser's own controls, which are
+ * frame, its disc in the lower right corner, which both posters leave empty;
+ * once pressed it hands over to the browser's own controls, which are
  * the accessible ones. Captions, where the film has them, are attached as
  * tracks in both languages, with the page's language as the default.
  */
@@ -66,7 +67,7 @@ export function PromoFilm({
         <button
           type="button"
           onClick={play}
-          className="press group absolute inset-0 flex items-center justify-center"
+          className="press group absolute inset-0 flex items-end justify-end p-[3%]"
           aria-label={`${UI.playVideo[locale]}: ${title}`}
         >
           <span className="film-play flex h-16 w-16 items-center justify-center rounded-full bg-ink text-ground sm:h-20 sm:w-20">

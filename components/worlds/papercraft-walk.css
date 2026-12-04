@@ -91,9 +91,11 @@
   gap: 8px;
 }
 
+/* Name on one line, detail under it: the longest pair does not fit one
+   row on a phone. */
 .pc-checks li {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: 22px minmax(0, 1fr);
   align-items: center;
   column-gap: 10px;
   font-size: 15px;
@@ -104,14 +106,14 @@
 }
 
 .pc-checks li em {
+  grid-column: 2;
   font-style: normal;
   font-size: 14px;
   color: var(--mut);
-  text-align: right;
 }
 
 .pc-checks .pc-tick {
-  grid-row: auto;
+  grid-row: span 2;
 }
 
 .pc-retry {
