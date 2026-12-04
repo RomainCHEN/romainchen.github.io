@@ -1,0 +1,145 @@
+/* Case-study body type (SectionRenderer). Three clear levels: the lede's
+   follow-on at 24px, reading text at 19px, captions and notes at 16px. Key
+   numbers are set as display figures, and from 1600px up figures and tables
+   step out of the body column into the margins beside it. */
+
+.case-lede {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 24;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+:lang(zh) .case-lede {
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  line-height: 1.75;
+}
+
+.case-lede > * + * {
+  margin-top: 0.9em;
+}
+
+.case-prose {
+  font-size: 1.1875rem;
+}
+
+:lang(zh) .case-prose {
+  font-size: 1.1875rem;
+  line-height: 1.85;
+}
+
+.case-caption {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Metrics: the figures fill the plate's width, two or four across. */
+.case-metrics {
+  display: grid;
+  gap: 2.5rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .case-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .case-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+.case-metrics > div {
+  container-type: inline-size;
+}
+
+/* Sized to its own cell, so the widest value ("360 / 373") fills it and
+   never runs into the next. */
+.case-metric-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.25rem;
+  font-size: clamp(2.5rem, 19cqi, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 639px) {
+  .case-metric-value {
+    font-size: clamp(2.5rem, 14cqi, 3.5rem);
+  }
+}
+
+.case-metric-unit {
+  margin-left: 0 !important;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.case-metric-unit[data-zh] {
+  font-size: 0.45em;
+}
+
+/* Quotes: display size, a heavy red rule, set off from the prose. */
+.case-quote {
+  border-left: 4px solid var(--mark-red);
+  padding-left: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.case-quote-text {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 60;
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+:lang(zh) .case-quote-text {
+  max-width: 18em;
+  font-family: var(--font-han);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.5;
+}
+
+/* Wide screens: a figure grows to its wide budget (--wide, from
+   lib/figure.ts) and is centred on the body column, spilling into the
+   margins on both sides; a table runs from the margin column to the canvas
+   edge. */
+@media (min-width: 1600px) {
+  .case-figure {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .case-figure > .case-figure-frame {
+    width: 100%;
+    max-width: min(var(--wide), 100%) !important;
+  }
+
+  /* The caption starts at the frame's left edge and keeps its measure. */
+  .case-figure > figcaption {
+    align-self: stretch;
+    margin-inline: max(0px, calc((100% - var(--wide)) / 2));
+  }
+
+  .case-table {
+    grid-column: 2 / -1;
+  }
+}
+
+@media print {
+  .case-figure > .case-figure-frame {
+    max-width: 100% !important;
+  }
+}

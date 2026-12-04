@@ -9,8 +9,9 @@ import { Reveal } from './Reveal';
 import { SchemaCases } from './SchemaCases';
 import { PaperCraftWalkthrough } from './worlds/PaperCraftWalkthrough';
 import './stack.css';
+import './case-type.css';
 import { UI } from '@/content/site';
-import { figureBox } from '@/lib/figure';
+import { figureBox, WIDE_VIEWPORT, wideFigureWidth } from '@/lib/figure';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
 import { worldOf } from '@/lib/worlds';
@@ -38,7 +39,7 @@ function Heading({ text, id }: { text: string; id: string | null }) {
 
 function Prose({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className="prose-body measure">
+    <div className="prose-body case-prose measure">
       {paragraphs.map((paragraph, i) => (
         <p key={i}>{inline(paragraph)}</p>
       ))}
@@ -48,7 +49,7 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 
 /** A caption or a table note: one line of explanation where the figure needs it. */
 function Note({ children }: { children: React.ReactNode }) {
-  return <p className="measure mt-3 text-aux leading-relaxed text-muted text-pretty">{children}</p>;
+  return <p className="case-caption measure mt-3 text-muted text-pretty">{children}</p>;
 }
 
 /**
@@ -120,7 +121,11 @@ export function SectionRenderer({
       return section.body[locale].length > 1 ? (
         <section className="canvas field pb-6">
           <div className="col-body">
-            <Prose paragraphs={section.body[locale].slice(1)} />
+            <div className="case-lede measure">
+              {section.body[locale].slice(1).map((paragraph, i) => (
+                <p key={i}>{inline(paragraph)}</p>
+              ))}
+            </div>
           </div>
         </section>
       ) : null;
@@ -171,6 +176,7 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'figure': {
       const box = figureBox(section.w, section.h);
+      const wide = wideFigureWidth(section.w, section.h);
       // A strip much wider than it is tall shrinks to an unreadable sliver on
       // a phone. Below sm it keeps a readable width and scrolls sideways
       // inside its frame instead.
@@ -178,12 +184,12 @@ export function SectionRenderer({
 
       return (
         <Reveal as="section" className="canvas field py-10">
-          <figure className="col-body">
+          <figure className="col-body case-figure" style={{ '--wide': `${wide}px` } as React.CSSProperties}>
             <div
               tabIndex={strip ? 0 : undefined}
               role={strip ? 'region' : undefined}
               aria-label={strip ? section.alt[locale] : undefined}
-              className={`relative border border-rule bg-raise ${
+              className={`case-figure-frame relative border border-rule bg-raise ${
                 strip ? 'overflow-x-auto sm:overflow-hidden' : 'overflow-hidden'
               }`}
               style={{ maxWidth: `${box.width}px` }}
@@ -193,11 +199,11 @@ export function SectionRenderer({
                 alt={section.alt[locale]}
                 width={section.w ?? 2400}
                 height={section.h ?? 1500}
-                sizes={box.sizes}
+                sizes={`(min-width: ${WIDE_VIEWPORT}px) ${wide}px, ${box.sizes}`}
                 className={`h-auto w-full ${strip ? 'min-w-[44rem] sm:min-w-0' : ''}`}
               />
             </div>
-            <figcaption className="measure mt-3 text-aux leading-relaxed text-muted text-pretty">
+            <figcaption className="case-caption measure mt-3 text-muted text-pretty">
               {inline(section.caption[locale])}
               {section.full ? (
                 <>
@@ -227,7 +233,9 @@ export function SectionRenderer({
         <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
-            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          </div>
+          <div className="col-wide">
+            <dl className="case-metrics">
               {section.items.map((item) => (
                 <Metric key={item.label.en} item={item} locale={locale} />
               ))}
@@ -367,6 +375,8 @@ export function SectionRenderer({
         <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
             {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
+          </div>
+          <div className="col-body case-table">
             <Table section={section} locale={locale} />
           </div>
         </Reveal>
@@ -375,13 +385,11 @@ export function SectionRenderer({
     /* ------------------------------------------------------------------ */
     case 'quote':
       return (
-        <Reveal as="section" className="canvas field py-10">
-          <blockquote className="col-body border-l-2 border-mark-red pl-6">
-            <p className="measure-display font-display text-xl leading-relaxed text-ink text-pretty">
-              {inline(section.body[locale])}
-            </p>
+        <Reveal as="section" className="canvas field py-14">
+          <blockquote className="col-body case-quote">
+            <p className="case-quote-text text-pretty">{inline(section.body[locale])}</p>
             {section.cite ? (
-              <cite className="mt-3 block text-aux not-italic text-muted">{section.cite[locale]}</cite>
+              <cite className="mt-5 block text-base not-italic text-muted">{section.cite[locale]}</cite>
             ) : null}
           </blockquote>
         </Reveal>
@@ -443,11 +451,11 @@ function share(item: MetricItem): { from?: number; to: number; of: number } | nu
 function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
   const s = share(item);
   return (
-    <div className="flex flex-col border-t border-rule pt-4">
-      <dt className="order-3 mt-3 text-base leading-snug text-ink-soft text-pretty">
+    <div className="flex flex-col border-t border-rule-strong pt-5">
+      <dt className="order-3 mt-3 text-body leading-snug text-ink-soft text-pretty">
         {inline(item.label[locale])}
       </dt>
-      <dd className="order-1 font-display text-3xl font-light text-ink tnum">
+      <dd className="case-metric-value order-1 font-display font-light text-ink tnum">
         {s?.from !== undefined ? (
           <CountedChange from={s.from} to={s.to} />
         ) : (
@@ -457,14 +465,15 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
             the number's size and ink; an English one ("of 40") is a gloss. */}
         {item.unit ? (
           <span
-            className={`ml-2 whitespace-nowrap ${locale === 'zh' ? 'text-ink' : 'text-aux text-muted'}`}
+            className={`case-metric-unit ml-2 whitespace-nowrap ${locale === 'zh' ? 'text-ink' : 'text-muted'}`}
+            data-zh={locale === 'zh' ? 'true' : undefined}
           >
             {item.unit[locale]}
           </span>
         ) : null}
       </dd>
       {s ? (
-        <dd className="order-2 mt-3" aria-hidden="true">
+        <dd className="order-2 mt-4" aria-hidden="true">
           {/* The track is the denominator. The earlier value, where there is
               one, is a hatched length under the new one, so a fall reads as
               ink giving way to the length it used to be. */}
@@ -483,7 +492,7 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
         </dd>
       ) : null}
       {item.note ? (
-        <dd className="order-4 mt-1.5 text-aux leading-relaxed text-muted">{inline(item.note[locale])}</dd>
+        <dd className="case-caption order-4 mt-1.5 text-muted">{inline(item.note[locale])}</dd>
       ) : null}
     </div>
   );
