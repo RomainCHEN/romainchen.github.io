@@ -3,16 +3,12 @@ import type { Project } from '../types';
 /**
  * The GDUFS B.A. thesis proposal in Translation Studies (2026–2027).
  *
- * Distinct from the 2025 three-person English–Chinese film-title study
- * (`transcreation.ts`): this is an individual undergraduate thesis supervised
- * by Prof. Chen Lang that turns Chinese-to-English audiovisual title
- * transcreation across films, television series and micro-dramas into an
- * ablatable LLM harness.
+ * Official English title: Grounded Transcreation of Chinese Audiovisual
+ * Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness.
  *
- * Evidence discipline: proposal stage (approved Nov 2026). Only the
- * preliminary corpus screening and LLM memorisation probes have run; corpus
- * coding, harness ablations, reader evaluation and the creator prototype are
- * planned and labelled accordingly.
+ * Evidence discipline: approved proposal stage (November 2026). Only the
+ * preliminary corpus screening and LLM memorisation probes have run; coding,
+ * harness ablations, reader evaluation and web prototype are planned.
  */
 export const groundedTranscreation: Project = {
   slug: 'grounded-transcreation',
@@ -23,8 +19,8 @@ export const groundedTranscreation: Project = {
     zh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
   },
   blurb: {
-    en: 'My B.A. thesis proposal at GDUFS. It studies Chinese-to-English title transcreation across films, series and micro-dramas, and wraps an unchanged LLM in an ablatable harness with precedent retrieval, corpus rules and a synopsis self-check.',
-    zh: '我在广外的翻译学本科毕业论文开题方案。研究电影、剧集和微短剧的中译英片名规律，底层模型保持不变，在外层搭起带先例检索和简介自检的可消融约束框架（harness）。',
+    en: 'My GDUFS B.A. thesis proposal on Chinese-to-English title transcreation across films, series and micro-dramas. It tests whether precedent retrieval, corpus rules and a synopsis self-check improve an unchanged LLM on works it cannot recall.',
+    zh: '我在广外的翻译学本科毕设开题方案，研究电影、剧集与微短剧的中译英片名。保持底层模型不变，检验先例检索与简介自检等约束模块能否帮它在未知新作上做好译创。',
   },
   period: {
     en: 'Oct 2026 to Apr 2027 · Thesis proposal',
@@ -49,19 +45,19 @@ export const groundedTranscreation: Project = {
     src: '/work/grounded-transcreation/cover.webp',
     w: 2400,
     h: 920,
-    after: 'Research design and lineage',
+    after: 'Zero-recall micro-dramas separate real translation from training memory',
     thumb: { src: '/work/grounded-transcreation/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'Architecture of the Grounded Transcreation thesis across three linked studies: a three-layer released title corpus (3,240 films, 1,464 series, and micro-dramas with 0 of 30 recalled in memorisation probes), a four-step ablatable LLM harness with an explicit synopsis self-check, and a Best–Worst Scaling reader evaluation.',
-      zh: 'Grounded Transcreation 毕业论文的三项递进研究架构图。左侧为三层已发行片名语料，含 3,240 部电影、1,464 部剧集及 30 部零记忆召回微短剧。中间为四步可消融大模型 harness，右侧为最佳与最差受众盲评及创作者原型。',
+      zh: 'Grounded Transcreation 毕业论文三项递进研究架构图：左侧三层已发行片名语料（含 3,240 部电影、1,464 部剧集与 30 部零召回微短剧），中间四步可消融大模型 harness，右侧受众盲评与创作者原型。',
     },
   },
   links: [],
   chapter: {
     figure: '~55%',
     fact: {
-      en: 'of screened films and series share no literal word with their English title',
-      zh: '的初筛电影和剧集，英文片名与原名零字面重合',
+      en: 'of 3,240 films and 1,464 series on English Wikipedia share zero literal content words with their Chinese title',
+      zh: '的英文维基中译英片名与原名零实词重合（初筛 3,240 部电影与 1,464 部剧集）',
     },
   },
   facts: [
@@ -75,8 +71,8 @@ export const groundedTranscreation: Project = {
     {
       label: { en: 'Memorisation control', zh: '模型记忆控制' },
       value: {
-        en: 'Two-level title and plot probes (8 / 8 famous films & 5 / 12 2025 releases recalled; 0 / 30 micro-dramas)',
-        zh: '片名与剧情两级探测（8 部知名电影全背出、2025 新作召回 5 / 12；30 部微短剧零召回）',
+        en: '8 / 8 famous films & 5 / 12 2025 releases recalled; 0 / 30 micro-dramas',
+        zh: '8 / 8 知名电影、5 / 12 2025 新作被背出；30 部微短剧零召回',
       },
     },
     {
@@ -90,7 +86,7 @@ export const groundedTranscreation: Project = {
       label: { en: 'Status', zh: '当前阶段' },
       value: {
         en: 'Proposal approved Nov 2026; stratified coding and experiments next',
-        zh: '开题报告于 2026 年 11 月获导师审定，接下来开展编码与实验',
+        zh: '开题报告 2026 年 11 月获审定，接下来推进编码与实验',
       },
     },
   ],
@@ -100,108 +96,122 @@ export const groundedTranscreation: Project = {
       kind: 'lede',
       body: {
         en: [
-          'For English-speaking audiences, the English title is often the first contact with a Chinese film, series or micro-drama, and official release titles routinely leave the literal wording behind. The film 白日焰火 became *Black Coal, Thin Ice*, the series 琅琊榜 became *Nirvana in Fire*, and the micro-drama 万里江山入我怀 became *Ruling Over All I See*.',
-          'Machine translation clings to the literal default (DeepL renders 白日焰火 as *Fireworks in Broad Daylight*), while a frontier LLM prompted with a famous work often recalls the release title from training memory instead of translating. This thesis asks whether corpus-grounded title transcreation can be built as an explicit, ablatable harness around an unchanged model.',
+          'Official English titles routinely leave literal wording behind. The film 白日焰火 became *Black Coal, Thin Ice*, the series 琅琊榜 became *Nirvana in Fire*, and the micro-drama 万里江山入我怀 became *Ruling Over All I See*.',
+          'DeepL clings to literal defaults (*Fireworks in Broad Daylight*), while frontier LLMs recite famous titles from memory. This thesis wraps an unchanged model in an ablatable harness.',
         ],
         zh: [
-          '面向英语观众时，英文片名往往是接触中国电影、剧集和微短剧的第一道门槛。官方发行译名常常大幅跳出字面，比如《白日焰火》译为 *Black Coal, Thin Ice*，《琅琊榜》译为 *Nirvana in Fire*。微短剧《万里江山入我怀》则译为 *Ruling Over All I See*。',
-          '机器翻译容易困在字面直译里，比如 DeepL 会将《白日焰火》直译为 *Fireworks in Broad Daylight*。前沿大模型碰到知名作品，又常直接背出训练数据里的现成译名。这篇本科毕业论文想检验的是，能不能从三类媒介的官方译名里整理出译创规律，再写成套在模型外层、能逐项拆解的约束框架（harness）。',
+          '官方英文片名常跳出字面：《白日焰火》译作 *Black Coal, Thin Ice*，《琅琊榜》译作 *Nirvana in Fire*。',
+          'DeepL 容易困在直译，前沿模型碰到知名片又直接背答案。这篇毕设把规律做成可消融的模型约束框架（harness）。',
         ],
       },
     },
     {
       kind: 'prose',
       heading: {
-        en: 'Research design and lineage',
-        zh: '研究思路与实验设计',
+        en: 'Zero-recall micro-dramas separate real translation from training memory',
+        zh: '零召回微短剧把真翻译和背答案分开',
       },
       body: {
         en: [
-          'This thesis bridges two earlier projects. Our 2025 team study mapped how human translators and frontier models diverge on cultural schemas, while PaperCraft showed how an auditable harness separates model generation from checkable constraints. Moving from description to intervention meant removing test-set memorisation first: in two-level probes, `deepseek-flash` recalled 8 of 8 famous films and 5 of 12 2025 releases, whereas neither `deepseek-flash` nor `claude-opus-5.5` recognised any of 30 randomly drawn micro-dramas.',
-          'Real titles also travel with posters and synopses (Adami & Ramos Pinto, 2020) and weight title functions differently across media (Genette, 1997; Kaindl, 2020). After screening 3,240 films and 1,464 series with English Wikipedia entries (~55% zero literal overlap with CC-CEDICT), Study 1 builds a three-layer corpus from Wikidata, IMDb and platform micro-dramas (reported separately as platform practice), coding a stratified sample with blind Cohen’s κ validation before freezing precedents and rules.',
-          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translation begins from a literal default until a monitor catches a mismatch. Study 2 turns that monitor into a four-step harness tested on unknown works with text-free posters and synopses against DeepL, direct prompts, single-step ablations and a no-poster condition. Cross-family judge `mimo-v2.6-pro` pre-scores candidates in reversed order before manual checks, while Study 3 runs blind Best–Worst Scaling with L1 English and L1 Chinese readers alongside a web prototype.',
+          'Moving from our 2025 schema study and PaperCraft’s harness design to title intervention required blocking memorisation first.',
+          'In two-level title and plot probes, `deepseek-flash` recalled 8 of 8 famous films and 5 of 12 2025 releases. Neither `deepseek-flash` nor `claude-opus-5.5` recognised any of 30 randomly sampled micro-dramas, making unseen works a clean test bed.',
         ],
         zh: [
-          '这项选题承接了前面的两项工作。2025 年的三人课题梳理了人工译者和大模型在片名文化图式上的差异，PaperCraft 则验证了怎样把约束和自检写进模型外层的 harness。要从描述走向干预，先得排除测试集泄题。两级探测中，`deepseek-flash` 背出了全部 8 部知名电影和 12 部 2025 新作中的 5 部，但两个模型对随机抽出的 30 部微短剧均为零召回。',
-          '现实中，片名总和海报、简介一起出现（Adami & Ramos Pinto, 2020）。不同媒介对标题功能的侧重也不一样（Genette, 1997; Kaindl, 2020）。初筛 3,240 部电影和 1,464 部剧集的英文维基译名后（约 55% 零字面重合），研究一整合 Wikidata、IMDb 与微短剧平台译名（作为平台实践单独分析）。分层编码并经盲编测 Cohen’s κ 复核后，冻结先例库和规则。',
-          '按引力假说（Halverson, 2017）和监控模型（Tirkkonen-Condit, 2005），译者往往先想到字面译法，发现不对才触发改写。研究二把这套监控写成四步 harness，在零记忆新作上配去字海报和简介，对比 DeepL、直接提示、单模块与去海报消融。生成结果先由第三方模型 `mimo-v2.6-pro` 正反换序预评，再做人工抽检。研究三用最佳与最差量表请双语读者盲评，并用同一套代码做出网页原型。',
+          '这项选题承接了 2025 年的三人图式研究和 PaperCraft 的框架思路。要检验干预效果，先得排除模型背出旧答案。',
+          '两级探测中，`deepseek-flash` 背出了全部 8 部知名电影和 12 部 2025 新作中的 5 部，但两个模型对随机抽出的 30 部微短剧均为零召回，适合作为干净测试集。',
+        ],
+      },
+    },
+    {
+      kind: 'prose',
+      heading: {
+        en: 'Three release layers ground rules across films, series and micro-dramas',
+        zh: '三层已发行语料覆盖电影、剧集与微短剧',
+      },
+      body: {
+        en: [
+          'Real titles travel with posters and synopses (Adami & Ramos Pinto, 2020) and weigh title functions differently by medium (Genette, 1997; Kaindl, 2020).',
+          'After screening 3,240 films and 1,464 series on English Wikipedia (~55% zero literal overlap via CC-CEDICT), Study 1 builds a Wikidata, IMDb and micro-drama corpus (platform practice reported separately), validates stratified coding with blind Cohen’s κ, and freezes precedents and rules.',
+        ],
+        zh: [
+          '真实片名总伴随海报与简介出现，不同媒介对标题功能的侧重也不同（Adami & Ramos Pinto, 2020；Kaindl, 2020）。',
+          '初筛 3,240 部电影与 1,464 部剧集（约 55% 零实词重合）后，研究一整合三层语料，经盲编测 Cohen’s κ 复核后冻结先例与规则。',
+        ],
+      },
+    },
+    {
+      kind: 'prose',
+      heading: {
+        en: 'A four-step monitor harness turns translation theory into ablations',
+        zh: '四步监控框架把翻译理论变成可消融实验',
+      },
+      body: {
+        en: [
+          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translators start from a literal default until monitoring flags a mismatch. Study 2 operationalises that monitor as four ablatable steps on unseen works with text-free posters and synopses.',
+          'Cross-family judge `mimo-v2.6-pro` pre-scores candidates in reversed order before manual checks; Study 3 runs blind Best–Worst Scaling with L1 English and Chinese readers beside a web prototype.',
+        ],
+        zh: [
+          '按引力假说和监控模型，译者先想到字面译法，察觉不对才改写。研究二将其写成四步框架，在零记忆新作上配去字海报和简介做消融对比。',
+          '结果由异厂模型 `mimo-v2.6-pro` 换序预评并人工抽检；研究三用最佳与最差量表请双语读者盲评，并用同套代码搭出网页原型。',
         ],
       },
     },
     {
       kind: 'table',
-      // A proposal: this design is the argument of the page, and nothing else
-      // on it summarises the modules, so it stays open.
       collapsed: false,
       heading: {
-        en: 'Harness modules and ablations',
-        zh: 'Harness 模块与消融设计',
+        en: 'Each harness step maps to a translation habit and one ablation',
+        zh: '四步框架分别对应译者习惯与单项消融',
       },
       head: [
         { en: 'Harness module', zh: 'Harness 模块' },
-        { en: 'Translation-practice counterpart', zh: '对应的翻译实践环节' },
-        { en: 'Experimental role in Study 2', zh: '在研究二中的实验角色' },
+        { en: 'Translation counterpart', zh: '对应翻译实践' },
+        { en: 'Role in Study 2', zh: '研究二实验角色' },
       ],
       rows: [
         [
-          { en: '1. Retrieval of coded precedents', zh: '1. 检索已编码先例' },
-          { en: 'Consulting parallel texts', zh: '查阅平行文本与先例译名' },
-          { en: 'Removed in Ablation 1', zh: '消融条件 1 中移除' },
+          { en: '1. Coded precedent retrieval', zh: '1. 检索已编码先例' },
+          { en: 'Consulting parallel texts', zh: '查阅平行文本与先例' },
+          { en: 'Removed in Ablation 1', zh: '消融 1 中移除' },
         ],
         [
-          {
-            en: '2. Corpus-derived three-tier rules (acceptable / needs-calibration / prohibited)',
-            zh: '2. 语料归纳的三级规则（可接受 / 需校准 / 禁用）',
-          },
-          { en: 'Translation norms and style guides', zh: '遵循翻译规范与风格指南' },
-          { en: 'Removed in Ablation 2', zh: '消融条件 2 中移除' },
+          { en: '2. Three-tier corpus rules', zh: '2. 语料三级规则（可接受 / 需校准 / 禁用）' },
+          { en: 'Norms and style guides', zh: '翻译规范与风格指南' },
+          { en: 'Removed in Ablation 2', zh: '消融 2 中移除' },
         ],
         [
-          {
-            en: '3. Explicit self-check of the literal default against synopsis and genre cues',
-            zh: '3. 对照剧情简介与类型线索显式自检字面译法',
-          },
-          { en: 'Cognitive monitoring (Tirkkonen-Condit, 2005)', zh: '认知监控机制（Tirkkonen-Condit, 2005）' },
-          { en: 'Removed in Ablation 3', zh: '消融条件 3 中移除' },
+          { en: '3. Literal-default self-check', zh: '3. 对照简介与类型显式自检' },
+          { en: 'Cognitive monitoring (Tirkkonen-Condit, 2005)', zh: '认知监控（Tirkkonen-Condit, 2005）' },
+          { en: 'Removed in Ablation 3', zh: '消融 3 中移除' },
         ],
         [
-          {
-            en: '4. Structured justification for each candidate title',
-            zh: '4. 为每个候选译名生成可核查的理据说明',
-          },
-          { en: 'Translator’s note', zh: '译者注与改写说明' },
-          {
-            en: 'Retained across harness runs; accuracy scored against synopsis',
-            zh: '各框架条件均保留，对照简介检验理据准确度',
-          },
+          { en: '4. Structured justification', zh: '4. 可核查的候选理据说明' },
+          { en: 'Translator’s note', zh: '译者注' },
+          { en: 'Retained; checked against synopsis', zh: '全程保留，对照简介核查' },
         ],
       ],
       caption: {
-        en: 'Because the four steps inside the harness are fixed, each of the first three can be removed in turn on the same unknown works to isolate its contribution.',
-        zh: '框架内部步骤固定，前三个模块可以在同一批零记忆作品上逐一拆掉，单独检验每一步的实际作用。',
+        en: 'Tested against DeepL, three direct-prompt co-text levels and a no-poster ablation on the same zero-recall works.',
+        zh: '在同一批零记忆作品上，同步对照 DeepL、三档直接提示与去海报消融条件。',
       },
     },
     {
       kind: 'evidence',
-      heading: { en: 'Current stage', zh: '当前进展' },
+      heading: { en: 'Proposal approved; coding and experiments start next', zh: '开题已通过，编码与实验即将展开' },
       intro: {
-        en: [
-          'This thesis is at the approved proposal stage, scheduled for defence in April 2027. Preliminary screening and memorisation checks are done; coding and controlled experiments have not yet run.',
-        ],
-        zh: [
-          '这篇毕业论文目前处于开题通过阶段，计划 2027 年 4 月答辩。前期语料初筛和模型记忆探测已完成，正式编码和受控实验尚未开展。',
-        ],
+        en: ['Approved in November 2026 for an April 2027 defence; screening and memorisation probes are done, while coding and experiments remain planned.'],
+        zh: ['开题于 2026 年 11 月通过，计划 2027 年 4 月答辩；初筛与记忆探测已完成，正式编码与实验待开展。'],
       },
       items: [
         {
           label: {
             en: 'Preliminary corpus screening and LLM memorisation probes',
-            zh: '前期三层语料初筛与大模型记忆探测',
+            zh: '前期语料初筛与大模型记忆探测',
           },
           state: 'piloted',
           detail: {
-            en: 'Completed English Wikipedia literal-overlap screening across films and series (~55% zero overlap) and ran two-level recognition probes on deepseek-flash and claude-opus-5.5, confirming zero recall on the micro-drama set.',
-            zh: '已完成电影与剧集英文维基片名的字面重合度初筛，零实词重合率均约 55%。另外在 deepseek-flash 与 claude-opus-5.5 上跑完两级记忆探测，确认微短剧测试集零召回。',
+            en: 'Screened 3,240 films and 1,464 series (~55% zero literal overlap) and confirmed 0 / 30 recall on micro-dramas across `deepseek-flash` and `claude-opus-5.5`.',
+            zh: '完成 3,240 部电影与 1,464 部剧集初筛（约 55% 零实词重合），并确认两模型对 30 部微短剧零召回。',
           },
         },
         {
@@ -211,26 +221,26 @@ export const groundedTranscreation: Project = {
           },
           state: 'designed',
           detail: {
-            en: 'Proposal (51 bilingual references) approved by supervisor Prof. Chen Lang in November 2026, fixing the four-step harness ablation matrix and the Best–Worst Scaling reader protocol.',
-            zh: '开题报告（含 51 篇中英文文献）已于 2026 年 11 月获导师陈朗教授审定，确定四步框架消融矩阵和受众最佳与最差盲评方案。',
+            en: '51-reference proposal approved by Prof. Chen Lang in November 2026, locking the four-step ablation matrix and Best–Worst Scaling protocol.',
+            zh: '含 51 篇文献的开题报告于 2026 年 11 月获陈朗教授审定，锁定消融矩阵与盲评方案。',
           },
         },
         {
           label: {
             en: 'Stratified corpus coding, harness ablations, reader study and prototype',
-            zh: '分层语料编码、框架消融实验、受众盲评与网页原型',
+            zh: '分层语料编码、框架消融、受众盲评与原型',
           },
           state: 'planned',
           detail: {
-            en: 'Scheduled for December 2026 to January 2027: blind subsample validation (Cohen’s κ), freezing precedents and three-tier rules, running Study 2 ablations, collecting L1 EN/ZH Best–Worst Scaling judgements, and shipping the demonstration web agent.',
-            zh: '计划 2026 年 12 月至 2027 年 1 月陆续推进：完成盲编信度检验后冻结先例库和三级规则，跑完研究二消融对照、收集双语受众盲评，并搭建调用同一套 harness 代码的创作者演示原型。',
+            en: 'Scheduled for Dec 2026 to Jan 2027: blind Cohen’s κ check, frozen rules, Study 2 ablations, L1 EN/ZH blind evaluation and web prototype.',
+            zh: '计划 2026 年 12 月至 2027 年 1 月推进盲编信度检验、冻结规则、消融实验、双语盲评与网页原型。',
           },
         },
       ],
     },
     {
       kind: 'refs',
-      heading: { en: 'Selected references', zh: '核心参考文献' },
+      heading: { en: 'Selected references (8 of 51)', zh: '核心参考文献（节选 8 / 51）' },
       items: [
         {
           text: 'Adami, E., & Ramos Pinto, S. (2020). Meaning-(re)making in a world of untranslated signs: Towards a research agenda on multimodality, culture, and translation. In M. Boria et al. (Eds.), Translation and multimodality: Beyond words (pp. 71–93). Routledge.',
@@ -262,7 +272,7 @@ export const groundedTranscreation: Project = {
         },
       ],
       note: {
-        en: 'Selected from the 51 references (35 English, 16 Chinese) in the approved GDUFS B.A. thesis proposal (November 2026).',
+        en: 'Selected from the 51 references (35 English, 16 Chinese) in the approved GDUFS B.A. thesis proposal *Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness* (November 2026).',
         zh: '节选自经导师审定的广外本科毕业论文开题报告（2026 年 11 月，共 51 篇中英文参考文献）。',
       },
     },
