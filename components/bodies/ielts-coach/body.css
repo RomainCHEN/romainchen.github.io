@@ -1,0 +1,150 @@
+/* IELTS Coach's case body: one learner's season. The page's world (indigo
+   ground, indigo ink) is inherited; the generated study site's own palette
+   (indigo gradient, amber, pink) appears on panels the site itself owns.
+   Type uses the case page's six sizes only, always with a fallback. */
+
+.ie-body {
+  --ie-ink: var(--w-ink, #1a237e);
+  --ie-soft: var(--w-ink-soft, #454a72);
+  --ie-panel: color-mix(in oklab, var(--w-ground, #e8eaf6) 60%, #ffffff);
+  --ie-line: color-mix(in srgb, var(--ie-ink) 14%, transparent);
+  --ie-line-strong: color-mix(in srgb, var(--ie-ink) 26%, transparent);
+  --ie-navy: #1a237e;
+  --ie-indigo: #3949ab;
+  --ie-gold: #ffc107;
+  --ie-coral: #c2185b;
+  --ie-gradient: linear-gradient(135deg, #1a237e 0%, #3949ab 62%, #e65100 150%);
+  --ie-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px rgb(26 35 126 / 0.12);
+  --ie-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--w-ui, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
+  color: var(--ie-ink);
+}
+
+.dark .ie-body {
+  --ie-panel: color-mix(in oklab, var(--w-ground, #151a3c) 78%, #ffffff);
+}
+
+.ie-body section {
+  position: relative;
+}
+
+.ie-band {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+/* One screen: the heading above, the page's single subject below. The .ie-in
+   element also carries .col-wide, so its left edge is the body column's. */
+.ie-in {
+  min-width: 0;
+}
+
+.ie-h {
+  max-width: 20em;
+  font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
+  font-size: var(--t-h2, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+  color: var(--ie-ink);
+}
+
+:lang(zh) .ie-h {
+  max-width: 16em;
+  line-height: 1.3;
+}
+
+.ie-prose {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.7;
+  color: var(--ie-soft);
+}
+
+:lang(zh) .ie-prose {
+  max-width: 34em;
+  line-height: 1.85;
+}
+
+.ie-prose p + p {
+  margin-top: 0.9em;
+}
+
+.ie-prose strong {
+  font-weight: 700;
+  color: var(--ie-ink);
+}
+
+.ie-prose code {
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--ie-ink) 8%, transparent);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* A capsule tag, in the review page's language: it always names the thing. */
+.ie-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.18em 0.7em;
+  border-radius: 999px;
+  font-size: var(--t-small, 1rem);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ie-tag[data-tone='gold'] {
+  background: var(--ie-gold);
+  color: var(--ie-navy);
+}
+
+.ie-tag[data-tone='pink'] {
+  background: #fce4ec;
+  color: #ad1457;
+}
+
+.ie-tag[data-tone='quiet'] {
+  background: color-mix(in srgb, var(--ie-ink) 8%, transparent);
+  color: var(--ie-soft);
+}
+
+.ie-tag[data-tone='line'] {
+  border: 1px solid var(--ie-line-strong);
+  color: var(--ie-ink);
+}
+
+.ie-tag code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.92em;
+}
+
+/* The big count: the page's one display number, in the bank. */
+.ie-count {
+  font-family: var(--w-display, 'Segoe UI', system-ui, sans-serif);
+  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ie-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ie-rise {
+      animation: ie-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  @keyframes ie-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+}
