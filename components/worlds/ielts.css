@@ -185,6 +185,9 @@
   right: 0;
   top: 0;
   rotate: 4deg;
+  box-shadow:
+    0 44px 80px -30px rgb(10 14 40 / 0.65),
+    0 16px 34px rgb(10 14 40 / 0.22);
 }
 
 .ie-phone .frame-screen {
@@ -195,7 +198,8 @@
 .dark .ie-phone {
   box-shadow:
     0 0 0 1px rgb(188 193 228 / 0.28),
-    0 30px 60px -28px rgb(0 0 0 / 0.6);
+    0 44px 80px -30px rgb(0 0 0 / 0.75),
+    0 16px 34px rgb(0 0 0 / 0.3);
 }
 
 .ie-phone-top {

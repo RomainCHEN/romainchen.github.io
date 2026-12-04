@@ -28,8 +28,8 @@ const CELLS: Cell[] = (() => {
  * only outside the mainland. Colours from the generated review page.
  *
  * `lit` is how many of the prepared topics show as prepared, so a stage run
- * can light them one by one. Compact, it is the phone's 10 by 10 grid with
- * one line under it. Operable, it is the review page's sections, each with
+ * can light them one by one. Compact, it is the phone's grid of the 88
+ * mainland topics, 11 by 8, with one line under it: 85 pink, 3 green. Operable, it is the review page's sections, each with
  * its count, and pointing at or focusing a cell names the topic in the line
  * under the map. The cells are one tab stop; the arrow keys move between them.
  */
@@ -42,8 +42,8 @@ export function IeltsCoverage({ lit, operable, locale }: { lit: number; operable
     return (
       <div className="ie-cov ie-cov-compact" aria-hidden="true">
         <div className="ie-grid">
-          {CELLS.map((c) => (
-            <i key={`${c.section}:${c.id}`} data-tone={isLit(c) ? 'done' : c.mainland ? 'todo' : 'off'} />
+          {CELLS.filter((c) => c.mainland).map((c) => (
+            <i key={`${c.section}:${c.id}`} data-tone={isLit(c) ? 'done' : 'todo'} />
           ))}
         </div>
         <p className="ie-grid-k">{IE_HUB.grid}</p>
