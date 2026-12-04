@@ -68,13 +68,11 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
       </header>
 
       <EnterObserver />
-      {PROJECTS.map((project, i) => (
+      {PROJECTS.map((project) => (
         <Chapter
           key={project.slug}
           project={project}
           locale={locale}
-          previous={PROJECTS[i - 1]}
-          last={i === PROJECTS.length - 1}
           stage={<ChapterStage project={project} locale={locale} />}
         />
       ))}

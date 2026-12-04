@@ -13,8 +13,7 @@
 :root {
   /* The paper every world is entered from and returns to. */
   --w-paper: var(--ground);
-  /* Each world's ground by name, so a chapter can name its neighbours' for
-     the crossing between them (see the grounds section below). */
+  /* Each world's ground by name. */
   --g-papercraft: #f2f0ed;
   --g-grounded: #0d1620;
   --g-spokely: #ebe1d1;
@@ -141,49 +140,14 @@
     align-items: center;
     padding-block: clamp(5rem, 12vh, 8rem);
     overflow-x: clip;
-    /* Content above the crossing bands. */
-    isolation: isolate;
   }
 
-  /* The crossing between grounds. A band at the head of each chapter runs
-     from the ground before it (--w-prev, set by the component) to its own,
-     and the last chapter runs back to paper at its foot. The page ground
-     therefore changes with the scroll position and only there, in both
-     directions, at no cost: it is paint, not script. The bands are tall
-     enough to read as a change of light rather than a seam, and short
-     enough that each chapter sits on its own ground while it is read. */
-  .chapter::before,
-  .chapter[data-last='true']::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    height: var(--crossing);
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /* The band ends before the copy starts, so no text ever sits on a ground
-     that is between two colours. */
-  .chapter {
-    --crossing: min(30svh, 16rem);
-    padding-top: max(clamp(5rem, 12vh, 8rem), calc(var(--crossing) + 2rem));
-  }
-
+  /* Each chapter fills its whole height with its own ground, and the next
+     one's ground starts at its edge: a hard cut between worlds. */
   @media (max-width: 1023px) {
     .chapter {
-      --crossing: 8rem;
       align-items: flex-start;
     }
-  }
-
-  .chapter::before {
-    top: 0;
-    background: linear-gradient(to bottom, var(--w-prev), var(--w-ground));
-  }
-
-  .chapter[data-last='true']::after {
-    bottom: 0;
-    background: linear-gradient(to bottom, var(--w-ground), var(--ground));
   }
 
   .chapter-grid {
