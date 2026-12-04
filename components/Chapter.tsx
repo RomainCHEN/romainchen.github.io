@@ -56,7 +56,7 @@ export function Chapter({
               {title}
             </Heading>
             <p className="chapter-line">{inline(project.blurb[locale])}</p>
-            <p className="mt-6 font-[family-name:var(--w-ui)] text-[17px] leading-normal text-[var(--w-ink-soft)]">
+            <p className="mt-6 font-[family-name:var(--w-ui)] text-aux leading-normal text-[var(--w-ink-soft)]">
               {natureAndRole(project, locale)}
             </p>
             <p className="chapter-fact">

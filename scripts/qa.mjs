@@ -24,7 +24,7 @@ const CHROME =
 
 const ROOT = path.join(process.cwd(), 'out');
 const SHOTS = path.join(process.cwd(), '.qa');
-const PORT = 4321;
+let PORT = 0;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -60,7 +60,10 @@ function serve() {
       res.writeHead(404, { 'content-type': 'text/html' });
       res.end('not found');
     });
-    server.listen(PORT, () => resolve(server));
+    server.listen(PORT, () => {
+      PORT = server.address().port;
+      resolve(server);
+    });
   });
 }
 

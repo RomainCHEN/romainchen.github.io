@@ -30,7 +30,7 @@
   font-family: var(--font-display);
   font-weight: 300;
   font-variation-settings: 'opsz' 60;
-  font-size: clamp(2.25rem, 3.2vw, 3rem);
+  font-size: clamp(2.5rem, 3.2vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -41,7 +41,7 @@
 :lang(zh) .about-opening {
   font-family: var(--font-han);
   font-weight: 600;
-  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  font-size: clamp(2.25rem, 2.8vw, 2.75rem);
   line-height: 1.35;
   letter-spacing: 0;
   max-width: 14em;
@@ -90,17 +90,31 @@
   }
 
   .about-hero-grid {
-    /* The same two columns and gap as the degree cards below, so the text
-       starts on the second card's edge. */
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
+    /* The page's twelve columns: the portrait over five, the opening over
+       seven, so the text starts on the six column line. */
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
     align-items: center;
+  }
+
+  .about-hero-grid > :first-child {
+    grid-column: 1 / 6;
+  }
+
+  .about-hero-grid > :last-child {
+    grid-column: 6 / -1;
   }
 
   .about-portrait {
     width: 100%;
     max-width: 24rem;
     justify-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-hero-grid {
+    column-gap: 2rem;
   }
 }
 
@@ -208,7 +222,6 @@
 
 :lang(zh) .about-lesson {
   font-family: var(--font-sans);
-  font-size: 1.125rem;
   line-height: 1.75;
 }
 
@@ -240,11 +253,26 @@
   text-align: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+  /* Two cards over the page's twelve columns, six each, so the second card
+     starts on the seventh line. They stack below this width, where half the
+     canvas would leave a line of prose too short to read. */
   .about-degrees {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: stretch;
+  }
+
+  .about-degree {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The two cards are one height, and the disclosure sits at the foot of
+     each, wherever the copy above it ends. */
+  .about-degree > .xp {
+    margin-top: auto;
   }
 
   .about-times {
@@ -261,9 +289,7 @@
   .about-degrees:hover .about-times {
     transform: rotate(90deg);
   }
-}
 
-@media (min-width: 1024px) {
   .about-degree {
     padding: 2.25rem 2.5rem;
   }
@@ -333,11 +359,11 @@
   font-family: var(--font-display);
   font-weight: 300;
   font-variation-settings: 'opsz' 48;
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-size: var(--text-2xl);
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--ink);
-  max-width: 46ch;
+  max-width: 30ch;
   text-wrap: balance;
 }
 
@@ -353,10 +379,14 @@
 @media (min-width: 1280px) {
   .about-cols {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 3rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
     align-items: start;
     padding-top: 1.5rem;
+  }
+
+  .about-cols > * {
+    grid-column: span 6;
   }
 
   .about-cols > * + * {
@@ -379,9 +409,18 @@
 }
 
 @media (min-width: 1280px) {
+  /* The page's twelve columns: the rows over seven, the cards over five. */
   .about-split {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: 4rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .about-split > :first-child {
+    grid-column: 1 / 8;
+  }
+
+  .about-split > :last-child {
+    grid-column: 8 / -1;
   }
 }
 
@@ -424,7 +463,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(15rem, 17rem);
-  align-items: start;
+  align-items: stretch;
   gap: 1rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;

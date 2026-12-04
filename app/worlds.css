@@ -352,9 +352,19 @@
   }
 
   @media (min-width: 1024px) {
+    /* The page's twelve columns: the copy over five, the stage over seven,
+       each starting on a column line. */
     .chapter-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(2.5rem, 4vw, 4.5rem);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .chapter-copy {
+      grid-column: 1 / 6;
+    }
+
+    .chapter-grid > :last-child {
+      grid-column: 6 / -1;
     }
   }
 
@@ -385,6 +395,7 @@
      The fact under it is the second voice: a step smaller, in the soft ink,
      a different face, and its figure carries the weight. */
   .chapter-line {
+    max-width: 30em;
     margin-top: 1.4rem;
     font-family: var(--font-display);
     font-variation-settings: 'opsz' 24;
@@ -396,11 +407,12 @@
 
   :lang(zh) .chapter-line {
     font-family: var(--font-sans);
-    font-size: 1.25rem;
+    font-size: var(--t-h3);
     line-height: 1.8;
   }
 
   .chapter-fact {
+    max-width: 32em;
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid var(--w-rule);

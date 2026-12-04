@@ -52,7 +52,7 @@ export async function generateMetadata({
 function FactBar({ project, locale }: { project: Project; locale: Locale }) {
   const facts = project.facts.map((f) => ({ label: f.label[locale], value: f.value[locale] }));
   return (
-    <dl className="grid gap-x-10 gap-y-5 border-y border-rule py-6 sm:grid-cols-2 xl:grid-cols-3">
+    <dl className="fact-bar grid gap-x-10 gap-y-5 border-y border-rule py-6 sm:grid-cols-2 xl:grid-cols-3">
       {facts.map((fact) => (
         <div key={fact.label}>
           <dt className="text-aux text-muted">{fact.label}</dt>

@@ -21,6 +21,7 @@
  * Motion is reduced, so every stage shows its finished state.
  *
  * Run against the built export:  node scripts/overlap-audit.mjs
+ * Or against a served copy:      node scripts/overlap-audit.mjs http://127.0.0.1:4400
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -32,7 +33,10 @@ const CHROME =
   `${process.env.HOME}/.cache/puppeteer/chrome/mac_arm-149.0.7827.22/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 
 const ROOT = path.join(process.cwd(), 'out');
-const PORT = 4417;
+let PORT = 0;
+// An origin may be passed on the command line, so a hosted copy of the same
+// export can be audited: node scripts/overlap-audit.mjs http://127.0.0.1:4400
+const BASE = (process.argv[2] ?? '').replace(/\/$/, '');
 const WIDTHS = [390, 1440, 1920];
 const HEIGHT = 900;
 
@@ -290,20 +294,26 @@ const AUDIT = async (HEIGHT) => {
   return [...problems];
 };
 
-const server = await new Promise((resolve) => {
-  const s = http.createServer((req, res) => {
-    const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
-    for (const file of [path.join(ROOT, url), path.join(ROOT, url, 'index.html')]) {
-      if (fs.existsSync(file) && fs.statSync(file).isFile()) {
-        res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
-        fs.createReadStream(file).pipe(res);
-        return;
-      }
-    }
-    res.writeHead(404).end('not found');
-  });
-  s.listen(PORT, () => resolve(s));
-});
+const server = BASE
+  ? null
+  : await new Promise((resolve) => {
+      const s = http.createServer((req, res) => {
+        const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
+        for (const file of [path.join(ROOT, url), path.join(ROOT, url, 'index.html')]) {
+          if (fs.existsSync(file) && fs.statSync(file).isFile()) {
+            res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
+            fs.createReadStream(file).pipe(res);
+            return;
+          }
+        }
+        res.writeHead(404).end('not found');
+      });
+      s.listen(PORT, () => {
+        PORT = s.address().port;
+        resolve(s);
+      });
+    });
+const origin = BASE || `http://127.0.0.1:${PORT}`;
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,
@@ -317,7 +327,7 @@ for (const width of WIDTHS) {
     const page = await browser.newPage();
     await page.setViewport({ width, height: HEIGHT, deviceScaleFactor: 1 });
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-    await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${origin}${route}`, { waitUntil: 'networkidle0' });
     // Load every lazy image and let every reveal fire, then settle.
     await page.evaluate(async () => {
       for (const img of document.querySelectorAll('img')) img.loading = 'eager';
@@ -342,7 +352,7 @@ for (const width of WIDTHS) {
 }
 
 await browser.close();
-server.close();
+server?.close();
 
 console.log(
   total === 0

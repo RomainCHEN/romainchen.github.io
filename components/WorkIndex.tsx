@@ -27,7 +27,7 @@ export function WorkIndex({ locale, headingId }: { locale: Locale; headingId: st
             <span className="font-mono text-data text-muted tnum">{year(project)}</span>
             <span className="font-display text-lg text-ink">
               <span className="link-draw">{projectTitle(project, locale)}</span>
-              <span className="mt-1 block font-sans text-[17px] leading-normal text-ink-soft">
+              <span className="mt-1 block font-sans text-aux leading-normal text-ink-soft">
                 {natureAndRole(project, locale)}
               </span>
             </span>

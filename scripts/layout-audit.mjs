@@ -6,16 +6,16 @@
  * overflow. This one checks whether it is *well set*, which is a different
  * question and the one that produced visible complaints:
  *
- *   - Does every block share one left edge? Mixed containers are what made
- *     figures look randomly offset.
+ *   - Does every structural grid sit on the page's twelve-column field? A
+ *     grid with its own tracks is what made figures look randomly offset.
  *   - Is any figure disproportionate, either taller than the budget or soft
  *     because it is displayed wider than half its pixel width?
  *   - Are measures within a readable range? Latin prose wants roughly 45 to 85
  *     characters a line; CJK wants fewer.
  *   - Is the vertical rhythm regular, or are there gaps big enough to read as
  *     mistakes?
- *   - Is the type scale actually a scale, or has it drifted into a dozen
- *     arbitrary sizes?
+ *   - Does running text sit on the five-size scale, with display type only at
+ *     the largest sizes?
  *
  * Run against the built export:  node scripts/layout-audit.mjs
  */
@@ -33,7 +33,7 @@ const CHROME =
   `${process.env.HOME}/.cache/puppeteer/chrome/mac_arm-149.0.7827.22/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 
 const ROOT = path.join(process.cwd(), 'out');
-const PORT = 4413;
+let PORT = 0;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -87,59 +87,86 @@ const AUDIT = (SOFT) => {
   const round = (n) => Math.round(n);
 
   /* ---------------------------------------------------------------- */
-  /* Reference left edge: the prose column                            */
+  /* The field: one twelve-column grid under every block              */
   /* ---------------------------------------------------------------- */
-  // The body column is the page's spine; measure everything against it.
-  const reference = document.querySelector('main .col-body') ?? document.querySelector('.prose-body');
-  const refLeft = reference ? round(reference.getBoundingClientRect().left) : null;
+  // The page is set on a twelve-column field whose column starts are the only
+  // places a block may begin. A grid that runs the canvas width is a
+  // statement about the page's structure, so its tracks must sit on those
+  // lines. Grids inside a card are that card's own composition and are not
+  // measured against the page.
+  const canvas = document.querySelector('main .canvas') ?? document.querySelector('.canvas');
+  const fieldOf = (element) => {
+    const style = getComputedStyle(element);
+    const rect = element.getBoundingClientRect();
+    const padLeft = parseFloat(style.paddingLeft);
+    const padRight = parseFloat(style.paddingRight);
+    const width = rect.width - padLeft - padRight;
+    const gap = parseFloat(style.columnGap) || (window.innerWidth >= 1024 ? 32 : 24);
+    const column = (width - 11 * gap) / 12;
+    return {
+      left: rect.left + padLeft,
+      width,
+      gap,
+      column,
+      lines: [...Array(12)].map((_, i) => rect.left + padLeft + i * (column + gap)),
+    };
+  };
+  const field = canvas ? fieldOf(canvas) : null;
 
-  if (refLeft !== null) {
-    // Every block that carries content should start on the same vertical line.
-    //
-    // There is exactly one other edge a block may sit on: a plate laid out
-    // across the full canvas, marked `data-edge="canvas"` (the poster wall,
-    // whose 16:9 plates and their captions run the canvas width, and a
-    // chronology whose dates hang in the margin column). Inside such a plate
-    // each item must sit on the canvas edge or on a column of the plate's own
-    // grid, which is checked separately below; it is exempt from the body edge.
-    const blocks = document.querySelectorAll(
-      'figure, [role="tablist"], table, dl, ol, ul, blockquote, h2, .prose-body',
-    );
-    const offsets = new Map();
-    for (const el of blocks) {
-      const rect = el.getBoundingClientRect();
-      if (rect.width < 40 || rect.height < 8) continue;
-      // Skip anything living in the margin column or the page chrome.
-      if (el.closest('header, footer, nav, aside, .col-margin, [data-edge="canvas"]')) continue;
-      // List markers legitimately hang; measure the list box, not its bullets.
-      const offset = round(rect.left) - refLeft;
-      if (Math.abs(offset) > 3) {
-        const key = `${el.tagName.toLowerCase()}${el.getAttribute('role') ? `[${el.getAttribute('role')}]` : ''} ${offset > 0 ? '+' : ''}${offset}`;
-        offsets.set(key, (offsets.get(key) ?? 0) + 1);
+  if (field) {
+    const onLine = (field, x) => field.lines.some((line) => Math.abs(line - x) <= 3);
+    const nameOf = (el) => {
+      const cls = String(el.className ?? '').trim().split(/\s+/).slice(0, 2).join('.');
+      return `${el.tagName.toLowerCase()}${cls ? `.${cls}` : ''}`;
+    };
+
+    for (const grid of document.querySelectorAll('main *')) {
+      const style = getComputedStyle(grid);
+      if (!style.display.includes('grid')) continue;
+      if (grid.closest('.stage, .device, .frame-browser, .device-screen, [data-print], [data-edge="canvas"], svg')) continue;
+      const tracks = style.gridTemplateColumns.split(' ').filter((t) => /px$/.test(t)).map(parseFloat);
+      if (tracks.length < 2) continue;
+      // A grid states the page's structure when it is a canvas's own layout or
+      // a canvas's direct child. Deeper grids compose inside a block.
+      const parent = grid.parentElement;
+      const structural = grid.classList.contains('canvas') || parent?.classList.contains('canvas');
+      if (!structural) continue;
+      const rect = grid.getBoundingClientRect();
+      if (rect.width < 80) continue;
+      // A grid speaks for the page's structure when it runs its canvas width.
+      const own = grid.closest('.canvas') ?? canvas;
+      if (!own) continue;
+      const gridField = fieldOf(own);
+      if (Math.abs(rect.width - gridField.width) > 2) continue;
+      const gap = parseFloat(style.columnGap) || 0;
+      const starts = [];
+      let x = rect.left + parseFloat(style.paddingLeft);
+      for (const track of tracks) {
+        starts.push(x);
+        x += track + gap;
+      }
+      const off = starts.filter((start) => !onLine(gridField, start));
+      if (off.length) {
+        problems.push(
+          `${nameOf(grid)} is off the field: ${off.length} of ${tracks.length} columns start away from a line (${off
+            .slice(0, 3)
+            .map(round)
+            .join(', ')}; gap ${round(gap)})`,
+        );
       }
     }
-    for (const [key, count] of offsets) {
-      problems.push(`left edge drifts: ${key}px (${count}x)`);
-    }
 
-    // Canvas-edge plates: each direct item must start on the canvas edge or on
-    // one of the plate's own grid tracks, never at an arbitrary offset.
-    for (const plate of document.querySelectorAll('[data-edge="canvas"]')) {
-      const canvas = plate.closest('.canvas');
-      if (!canvas) {
-        problems.push('canvas-edge plate outside a .canvas');
-        continue;
-      }
-      const edge = round(canvas.getBoundingClientRect().left + parseFloat(getComputedStyle(canvas).paddingLeft));
-      const tracks = new Set([edge]);
-      for (const child of plate.querySelectorAll(':scope > *, :scope > * > *')) {
-        const r = child.getBoundingClientRect();
-        if (r.width > 40) tracks.add(round(r.left));
-      }
-      // A plate's own grid has at most three distinct column starts (full,
-      // two-up, and the body column for its text); more means drift.
-      if (tracks.size > 3) {
-        problems.push(`canvas-edge plate has ${tracks.size} left edges: ${[...tracks].sort((a, b) => a - b).join(', ')}`);
+    // A canvas that is not itself a grid keeps its children on the first line.
+    for (const element of document.querySelectorAll('main .canvas')) {
+      if (element.closest('.canvas') !== element) continue;
+      if (getComputedStyle(element).display.includes('grid')) continue;
+      const ownField = fieldOf(element);
+      for (const child of element.children) {
+        const rect = child.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 8) continue;
+        if (child.hasAttribute('data-edge')) continue;
+        if (/absolute|fixed/.test(getComputedStyle(child).position)) continue;
+        if (!onLine(ownField, rect.left)) problems.push(`${nameOf(child)} starts at ${round(rect.left)}, off the field`);
       }
     }
   }
@@ -181,8 +208,10 @@ const AUDIT = (SOFT) => {
     const text = (el.textContent ?? '').trim();
     if (text.length < 60) continue;
     // Margin notes are narrow by design, and label rows are flex containers of
-    // spans rather than running prose.
-    if (el.closest('.col-margin, aside, nav, header, footer')) continue;
+    // spans rather than running prose. The same goes for the product
+    // replicas a case study shows and the cards in a scrolling strip: they
+    // are composed at a fixed width, not set as a column of text.
+    if (el.closest('.col-margin, aside, nav, header, footer, .stage, .pc-walk, .frame-browser, .device, .about-cards, .stack-card, .scrolly-step')) continue;
     // A list item that wraps a heading and a paragraph is a container, and its
     // concatenated text is not a line of prose.
     if (el.querySelector('p, h1, h2, h3, h4, ul, ol, dl')) continue;
@@ -204,7 +233,8 @@ const AUDIT = (SOFT) => {
     // Upper bound is about comfortable reading; the lower bound only matters
     // when there is room to spare, so it scales with the viewport.
     const max = cjk ? 42 : 82;
-    const roomy = window.innerWidth > 700;
+    // A display line is set short on purpose.
+    const roomy = window.innerWidth > 700 && !el.closest('.case-pull, .about-quote, .about-opening, .coda-invite');
     const min = roomy ? (cjk ? 18 : 45) : 0;
     if (chars > max) problems.push(`measure too wide: ${chars} ${cjk ? 'CJK' : 'chars'} in ${Math.round(width)}px — "${text.slice(0, 26)}"`);
     if (min && chars < min) problems.push(`measure too narrow: ${chars} ${cjk ? 'CJK' : 'chars'} — "${text.slice(0, 26)}"`);
@@ -223,16 +253,41 @@ const AUDIT = (SOFT) => {
   }
 
   /* ---------------------------------------------------------------- */
-  /* Type scale: how many distinct sizes are in play                  */
+  /* Type scale: five sizes and a figure                                 */
   /* ---------------------------------------------------------------- */
-  const sizes = new Set();
-  for (const el of document.querySelectorAll('main p, main li, main h1, main h2, main h3, main dt, main dd, main figcaption, main span')) {
+  // Every page sets running text on the site's scale, --t-small to --t-h2:
+  // 16, 19, 22, 24 and 36px, with 14px reserved for monospaced data. A
+  // display line is 40px or more; a page may show two sizes that large.
+  // Nothing in between is allowed, and a product replica is its own design.
+  const root = getComputedStyle(document.documentElement);
+  const tokens = ['--t-small', '--t-body', '--t-h3', '--t-lede', '--t-h2'].map(
+    (name) => Math.round(parseFloat(root.getPropertyValue(name)) * 16 * 2) / 2,
+  );
+  tokens.push(36, 14);
+  const display = new Set();
+  const offScale = new Map();
+  for (const el of document.querySelectorAll('main p, main li, main dt, main dd, main figcaption')) {
     const text = (el.textContent ?? '').trim();
     if (!text || el.children.length) continue;
-    sizes.add(Math.round(parseFloat(getComputedStyle(el).fontSize) * 2) / 2);
+    if (el.closest('.stage, .pc-walk, .frame-browser, .device, .sr-only')) continue;
+    const size = Math.round(parseFloat(getComputedStyle(el).fontSize) * 2) / 2;
+    if (size >= 40) {
+      display.add(size);
+      continue;
+    }
+    if (tokens.some((token) => Math.abs(token - size) <= 0.6)) continue;
+    if (!offScale.has(size)) {
+      const cls = String(el.className ?? '').trim().split(/\s+/).slice(0, 2).join('.');
+      offScale.set(size, `${el.tagName.toLowerCase()}${cls ? `.${cls}` : ''}`);
+    }
   }
-  if (sizes.size > 9) {
-    problems.push(`type scale has ${sizes.size} sizes: ${[...sizes].sort((a, b) => a - b).join(', ')}`);
+  if (offScale.size) {
+    problems.push(
+      `running text off the type scale: ${[...offScale].map(([size, el]) => `${size}px (${el})`).join(', ')}`,
+    );
+  }
+  if (display.size > 2) {
+    problems.push(`display type has ${display.size} sizes: ${[...display].sort((a, b) => a - b).join(', ')}`);
   }
 
   return problems;
@@ -251,7 +306,10 @@ const server = await new Promise((resolve) => {
     }
     res.writeHead(404).end('not found');
   });
-  s.listen(PORT, () => resolve(s));
+  s.listen(PORT, () => {
+    PORT = s.address().port;
+    resolve(s);
+  });
 });
 
 const browser = await puppeteer.launch({

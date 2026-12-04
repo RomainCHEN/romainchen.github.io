@@ -6,10 +6,11 @@
    the site's paper and ink where a page sets no world. Layers are told apart
    by panels, borders and shadows, never by another ground.
 
-   Type, in three clear steps: lede 24–28px in ink, headings in the world's
-   display face at 36–48px, reading text 19px in the soft ink, captions 16px
-   in a muted ink. Line length is in em (about 34 characters a line in
-   Chinese).
+   Type, in five sizes, shared with the rest of the site through the --t-*
+   tokens: a lede at 24px in ink, section headings at 36px, sub-headings at
+   22px, reading text at 19px in the soft ink, and captions and labels at
+   16px in a muted ink. A figure's number is its own size, once a screen.
+   Line length is in em (about 34 characters a line in Chinese).
 
    Motion uses one curve, cubic-bezier(.2,.8,.2,1). Scroll-driven effects run
    on view() timelines inside @supports and prefers-reduced-motion, so a
@@ -112,7 +113,7 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(2.25rem, 1.5rem + 1.6vw, 3rem);
+  font-size: var(--t-h2);
   line-height: 1.08;
   color: var(--c-ink);
   text-wrap: balance;
@@ -129,14 +130,14 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(1.625rem, 1.2rem + 0.9vw, 2.125rem);
+  font-size: var(--t-h3);
   color: var(--c-ink);
 }
 
 .case-lede {
   max-width: 32em;
   font-family: var(--c-display);
-  font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.75rem);
+  font-size: var(--t-lede);
   line-height: 1.45;
   color: var(--c-ink);
   text-wrap: pretty;
@@ -145,7 +146,7 @@
 :lang(zh) .case-lede {
   max-width: 26em;
   font-family: var(--font-sans);
-  font-size: clamp(1.375rem, 1.15rem + 0.45vw, 1.5rem);
+  font-size: var(--t-lede);
   line-height: 1.75;
 }
 
@@ -154,10 +155,10 @@
 }
 
 .case-prose {
-  max-width: 36em;
+  max-width: 31em;
   font-family: var(--font-display);
   font-variation-settings: 'opsz' 19;
-  font-size: 1.1875rem;
+  font-size: var(--t-body);
   line-height: 1.68;
   color: var(--c-ink-soft);
   text-wrap: pretty;
@@ -186,9 +187,9 @@
 }
 
 .case-caption {
-  max-width: 42em;
+  max-width: 32em;
   margin-top: 0.9rem;
-  font-size: 1rem;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--c-muted);
   text-wrap: pretty;
@@ -211,7 +212,7 @@
   margin-top: 2rem;
   padding: 1.1rem 1.35rem;
   border-left: 3px solid var(--c-accent);
-  font-size: 1rem;
+  font-size: var(--t-small);
   line-height: 1.6;
   color: var(--c-ink-soft);
 }
@@ -223,7 +224,7 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem);
+  font-size: var(--t-h2);
   line-height: 1.2;
   color: var(--c-ink);
   text-wrap: balance;
@@ -231,7 +232,7 @@
 
 :lang(zh) .case-pull {
   max-width: 20em;
-  font-size: clamp(1.75rem, 1.3rem + 1vw, 2.375rem);
+  font-size: var(--t-h2);
   line-height: 1.45;
 }
 
@@ -270,7 +271,7 @@
 .case-band .stack-n {
   grid-row: 1 / span 2;
   font-family: var(--c-display);
-  font-size: 1.75rem;
+  font-size: var(--t-lede);
   line-height: 1.1;
   color: var(--c-accent);
 }
@@ -279,7 +280,7 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
+  font-size: var(--t-h3);
   line-height: 1.3;
   color: var(--c-ink);
   text-wrap: pretty;
@@ -287,7 +288,7 @@
 
 .stack-body {
   max-width: 36em;
-  font-size: 1.1875rem;
+  font-size: var(--t-body);
   line-height: 1.68;
   color: var(--c-ink-soft);
   text-wrap: pretty;
@@ -322,8 +323,13 @@
 }
 
 /* ------------------------------------------------------- big numbers */
+/* Every card in the set is the height of the tallest, row to row. On a wide
+   screen the set takes the band's own columns, so each card starts on a
+   column line: two cards of four columns across the eight-column body. */
 .case-metrics {
   display: grid;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 1.25rem;
 }
 
@@ -333,20 +339,18 @@
   }
 }
 
-@media (min-width: 1280px) {
-  .case-metrics[data-count='3'],
-  .case-metrics[data-count='4'] {
-    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1600px) {
-  .case-metrics[data-count='4'] {
-    --cols: 4;
+@media (min-width: 1024px) {
+  /* Over columns 4 to 12, in the band's own column width and gap, so each
+     card begins on a column line. */
+  .case-band > .case-metrics {
+    grid-column: 4 / -1;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 2rem;
   }
 
-  .case-metrics[data-count='3'] {
-    --cols: 3;
+  .case-band > .case-metrics > .case-metric {
+    grid-column: span 4;
   }
 }
 
@@ -366,14 +370,14 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(3.5rem, min(6vw, 17cqi), 6rem);
+  font-size: var(--t-num);
   line-height: 1;
   color: var(--c-ink);
 }
 
 .case-metric-unit {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--t-small);
   letter-spacing: 0;
   color: var(--c-muted);
 }
@@ -381,7 +385,7 @@
 .case-metric-label {
   order: 2;
   margin-top: 1.1rem;
-  font-size: 1.1875rem;
+  font-size: var(--t-body);
   line-height: 1.45;
   color: var(--c-ink);
   text-wrap: pretty;
@@ -390,7 +394,7 @@
 .case-metric-note {
   order: 3;
   margin-top: 0.5rem;
-  font-size: 1rem;
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--c-muted);
 }
@@ -432,6 +436,7 @@
 }
 
 .scrolly-step {
+  max-width: 34em;
   padding: 1.35rem 1.5rem;
   transition:
     border-color 300ms var(--c-ease),
@@ -447,7 +452,7 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+  font-size: var(--t-h3);
   line-height: 1.35;
   color: var(--c-ink);
   cursor: pointer;
@@ -468,7 +473,7 @@
 .scrolly-step-body {
   margin-top: 0.75rem;
   padding-left: 3rem;
-  font-size: 1.1875rem;
+  font-size: var(--t-body);
   line-height: 1.68;
   color: var(--c-ink-soft);
   text-wrap: pretty;
@@ -481,7 +486,7 @@
 .scrolly-dl dt {
   margin-top: 0.75rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--t-small);
   color: var(--c-muted);
 }
 
@@ -509,14 +514,16 @@
     top: calc(var(--masthead-h) + 2rem);
   }
 
+  /* One step enters as the last leaves: the cards and the plate stay paired,
+     with no run of empty screen between them. */
   .scrolly-steps {
     gap: 0;
-    padding-block: 6vh 24vh;
+    padding-block: 10vh 18vh;
   }
 
   .scrolly-step {
     min-height: 0;
-    margin-bottom: 30vh;
+    margin-bottom: 22vh;
     opacity: 0.72;
     box-shadow: none;
   }
@@ -560,7 +567,7 @@
 
 .index-plate-n {
   font-family: var(--c-display);
-  font-size: clamp(2rem, 1.4rem + 1.4vw, 3.25rem);
+  font-size: var(--t-num);
   line-height: 1;
   color: var(--c-line-strong);
   transition:
@@ -570,7 +577,7 @@
 }
 
 .index-plate-head {
-  font-size: 1.0625rem;
+  font-size: var(--t-small);
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -731,7 +738,7 @@
 }
 
 .ledger-label {
-  font-size: 1.0625rem;
+  font-size: var(--t-small);
   line-height: 1.35;
   color: var(--c-ink);
   text-wrap: pretty;
@@ -740,7 +747,7 @@
 .ledger-state {
   grid-column: 2;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.35;
   color: var(--c-muted);
 }
@@ -778,7 +785,7 @@
 
 .ledger-detail-state {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   color: var(--c-accent);
 }
 
@@ -786,7 +793,7 @@
   margin-top: 0.4rem;
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
-  font-size: clamp(1.375rem, 1.1rem + 0.6vw, 1.75rem);
+  font-size: var(--t-h3);
   line-height: 1.25;
   color: var(--c-ink);
 }
@@ -794,7 +801,7 @@
 .ledger-detail-body {
   max-width: 36em;
   margin-top: 0.75rem;
-  font-size: 1.1875rem;
+  font-size: var(--t-body);
   line-height: 1.68;
   color: var(--c-ink-soft);
   text-wrap: pretty;
@@ -809,7 +816,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   margin-top: 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--t-small);
   color: var(--c-muted);
 }
 
@@ -906,7 +913,7 @@
   border-collapse: separate;
   border-spacing: 0;
   text-align: left;
-  font-size: 1.0625rem;
+  font-size: var(--t-small);
   line-height: 1.55;
 }
 
@@ -916,7 +923,7 @@
   padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--c-line-strong);
   background: var(--c-panel);
-  font-size: 0.9375rem;
+  font-size: var(--t-small);
   font-weight: 500;
   color: var(--c-muted);
   vertical-align: bottom;
@@ -999,7 +1006,7 @@
 
   .case-table tbody tr > :first-child {
     border-bottom: 1px solid var(--c-line-strong);
-    font-size: 1.125rem;
+    font-size: var(--t-body);
   }
 
   .case-table tbody tr > :last-child {
@@ -1010,7 +1017,7 @@
     content: attr(data-label);
     display: block;
     margin-bottom: 0.2rem;
-    font-size: 0.875rem;
+    font-size: var(--t-small);
     color: var(--c-muted);
   }
 }
@@ -1033,7 +1040,7 @@
 .case-refs li {
   display: flex;
   gap: 1rem;
-  font-size: 1rem;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--c-ink-soft);
 }
@@ -1042,7 +1049,7 @@
   flex: none;
   width: 1.5rem;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   color: var(--c-muted);
 }
 
@@ -1066,7 +1073,7 @@
   font-family: var(--c-display);
   font-weight: var(--c-display-weight);
   letter-spacing: var(--c-display-track);
-  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.75rem);
+  font-size: var(--t-h2);
   line-height: 1.2;
   color: var(--c-ink);
   text-wrap: balance;
@@ -1084,7 +1091,7 @@
 .case-quote-cite {
   display: block;
   margin-top: 1.5rem;
-  font-size: 1rem;
+  font-size: var(--t-small);
   font-style: normal;
   color: var(--c-muted);
 }

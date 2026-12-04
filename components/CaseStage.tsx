@@ -27,7 +27,7 @@ export function CaseStage({ project, locale }: { project: Project; locale: Local
       </div>
       <div className="case-stage">
         <div className="canvas">
-          <div className="case-stage-inner">
+          <div className="case-stage-inner" data-edge="canvas">
             <Operable project={project} locale={locale} />
           </div>
         </div>
