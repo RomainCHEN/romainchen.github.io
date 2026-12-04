@@ -12,7 +12,7 @@ import './worlds/case-head.css';
 
 /**
  * The foot of a project's case-study head: the one line with the project's
- * role and period, and the same stage as its chapter on the home page, 1.15
+ * nature, role and period, and the same stage as its chapter on the home page, 1.15
  * times larger and operable. It sits inside the case head, which carries the
  * project's world and ground. A world registers its stage here and in
  * ChapterStage.tsx; see components/worlds/README.md.

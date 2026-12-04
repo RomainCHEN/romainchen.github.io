@@ -16,6 +16,7 @@
     "qa": "npm run build && node scripts/qa.mjs",
     "review": "npm run build && node scripts/review.mjs",
     "layout": "npm run build && node scripts/layout-audit.mjs",
+    "overlap": "npm run build && node scripts/overlap-audit.mjs",
     "zh": "node scripts/chinese-audit.mjs",
     "copy": "tsx scripts/export-copy.ts",
     "copy:import": "tsx scripts/import-copy.ts",

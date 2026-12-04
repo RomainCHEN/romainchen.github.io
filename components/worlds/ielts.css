@@ -30,7 +30,7 @@
 
 .ie-stage {
   position: relative;
-  height: 560px;
+  height: 620px;
 }
 
 .ie-form,
@@ -79,9 +79,11 @@
   text-overflow: ellipsis;
 }
 
+/* The answer overlaps the form's foot, below its last field, so every
+   field stays readable. */
 .ie-answer {
   left: 190px;
-  top: 250px;
+  top: 330px;
   width: 380px;
   padding: 18px 20px;
   z-index: 2;
