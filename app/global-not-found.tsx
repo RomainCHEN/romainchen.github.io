@@ -63,6 +63,9 @@ export default function NotFound() {
           <Link href={path('en', 'about')} className="link-draw text-ink">
             About
           </Link>
+          <Link href={path('en', 'cv')} className="link-draw text-ink">
+            CV
+          </Link>
           <Link href={path('zh')} className="link-draw text-ink-soft" lang="zh-Hans">
             中文
           </Link>
