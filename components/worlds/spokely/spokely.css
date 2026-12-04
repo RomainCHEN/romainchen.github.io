@@ -1,0 +1,570 @@
+/* ---------------------------------------------------------------------------
+   Spokely's stage
+
+   Tokens are Spokely's own (src/app/globals.css: the paper palette, the
+   .score variables, and the .teleprompter theme for the rehearsal stage).
+   Encodings follow docs/visual-grammar.md.
+
+   Each layer is a number from 0 to 1 on the score (--weak, --focus, …), and
+   every mark is computed from it: a weak form's size and weight, the
+   nucleus's weight, a contour's stroke offset. Turning a layer on therefore
+   draws its marks in place, with the transitions below, and the start of a
+   run (every layer 0, the Plain tab) needs one rule.
+   --------------------------------------------------------------------------- */
+.sp-stage {
+  --sp-paper: #f4ede0;
+  --sp-raise: #faf6ee;
+  --sp-ink: #191510;
+  --sp-ink-soft: #554c3f;
+  --sp-muted: #5e5446;
+  --sp-rule: #d9cdb9;
+  --sp-accent: #d8462a;
+  --sp-accent-ink: #a63a22;
+  --sp-link: #2e5b4e;
+  --sp-fall: #a63a22;
+  --sp-rise: #2e5b4e;
+  --sp-fall-rise: #8f5a12;
+  --sp-rise-fall: #2f5f80;
+  --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  font-family: var(--font-sp-ui), 'Geist', system-ui, sans-serif;
+  color: var(--sp-ink);
+}
+
+/* The rehearsal stage: Spokely's .teleprompter theme. */
+.sp-rehearsal,
+.sp-card[data-rehearse='true'] {
+  --sp-raise: #0f0d0a;
+  --sp-ink: #f7f0e4;
+  --sp-ink-soft: #ded3c2;
+  --sp-muted: #c2b5a2;
+  --sp-rule: #332e26;
+  --sp-accent: #ff6a45;
+  --sp-accent-ink: #ff8a6c;
+  --sp-link: #7fbfa3;
+  --sp-fall: #ff6a45;
+  --sp-rise: #a8e0c6;
+  --sp-fall-rise: #f2c879;
+  --sp-rise-fall: #a9cde8;
+}
+
+.sp-stage .stage-layer {
+  padding-bottom: 9.5rem;
+}
+
+.sp-stage[data-operable='true'] .stage-layer {
+  padding-bottom: 0;
+}
+
+.sp-card {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  padding: 20px 26px 18px;
+  border: 1px solid var(--sp-rule);
+  border-radius: 22px;
+  background: var(--sp-raise);
+  color: var(--sp-ink);
+  box-shadow:
+    0 40px 80px -34px rgb(60 44 20 / 0.38),
+    0 12px 30px rgb(60 44 20 / 0.1);
+  transition:
+    background-color 420ms var(--ease-out),
+    border-color 420ms var(--ease-out);
+}
+
+.sp-stage[data-operable='true'] .sp-card {
+  width: 100%;
+  padding: 24px clamp(20px, 3vw, 40px) 22px;
+}
+
+.sp-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sp-rule);
+}
+
+.sp-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--sp-rule);
+  border-radius: 999px;
+}
+
+.sp-tabs button,
+.sp-layers button,
+.sp-rehearse {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 999px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms var(--ease-pop);
+}
+
+.sp-tabs button {
+  padding: 7px 12px;
+  color: var(--sp-muted);
+}
+
+.sp-tabs button[aria-pressed='true'] {
+  background: var(--sp-ink);
+  color: var(--sp-raise);
+}
+
+.sp-meta {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--sp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-rehearse {
+  padding: 9px 14px;
+  border: 1px solid var(--sp-ink);
+  color: var(--sp-ink);
+}
+
+.sp-rehearse[aria-pressed='true'] {
+  background: var(--sp-ink);
+  color: var(--sp-raise);
+}
+
+.sp-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sp-rule);
+}
+
+.sp-layers button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--sp-rule);
+  color: var(--sp-muted);
+}
+
+.sp-layers button[aria-pressed='true'] {
+  border-color: var(--sp-ink);
+  background: var(--sp-ink);
+  color: var(--sp-raise);
+}
+
+.sp-layers button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sp-stage[data-operable='true'] button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.sp-stage[data-operable='false'] button {
+  pointer-events: none;
+}
+
+.sp-stage :focus-visible {
+  outline: 2px solid var(--sp-accent-ink);
+  outline-offset: 2px;
+}
+
+.sp-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sp-muted);
+}
+
+/* The rehearsal stage behind the card, its lines in the part left showing. */
+.sp-rehearsal {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  height: 14.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px 54px;
+  border-radius: 18px;
+  background: #0f0d0a;
+  color: var(--sp-ink-soft);
+  transform: rotate(2.2deg);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+/* Under the lines: the card covers the stage's top. */
+.sp-rehearsal-label {
+  position: absolute;
+  bottom: 18px;
+  left: 24px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sp-muted);
+}
+
+@media (max-width: 1023px) {
+  .sp-stage .stage-layer {
+    padding-bottom: 0;
+  }
+
+  .sp-card {
+    width: 100%;
+    padding: 18px 18px 16px;
+  }
+
+  .sp-rehearsal {
+    position: relative;
+    width: 86%;
+    height: auto;
+    margin: -12px 0 0 auto;
+    padding: 30px 20px 50px;
+    transform: rotate(1.2deg);
+  }
+
+  .sp-rehearsal-label {
+    bottom: 16px;
+    left: 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The score (Spokely's .score rules, docs/visual-grammar.md)
+   --------------------------------------------------------------------------- */
+.sp-score {
+  font-size: 21px;
+  line-height: 1.62;
+  letter-spacing: -0.012em;
+  color: var(--sp-ink-soft);
+  padding-top: 18px;
+}
+
+.sp-stage[data-operable='true'] .sp-score {
+  font-size: clamp(19px, 1.2vw + 6px, 25px);
+}
+
+.sp-para + .sp-para {
+  margin-top: 1.1em;
+  padding-top: 0.9em;
+  border-top: 1px dashed var(--sp-rule);
+}
+
+.sp-line {
+  position: relative;
+  padding-left: 1.05em;
+  text-indent: -1.05em;
+  margin-bottom: 0.32em;
+  transition: margin-bottom 520ms var(--ease-out);
+}
+
+.sp-line:last-child {
+  margin-bottom: 0;
+}
+
+.sp-score[data-pauses] .sp-line[data-pause='micro'] {
+  margin-bottom: 0.42em;
+}
+
+.sp-score[data-pauses] .sp-line[data-pause='breath'] {
+  margin-bottom: 0.95em;
+}
+
+.sp-score[data-pauses] .sp-line:last-child {
+  margin-bottom: 0;
+}
+
+/* The Plain tab: the script as written, one paragraph after another. */
+.sp-score[data-plain] .sp-line {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  text-indent: 0;
+}
+
+.sp-t {
+  position: relative;
+  font-weight: 440;
+  border-radius: 2px;
+  transition:
+    font-size 460ms var(--sp-ease),
+    font-weight 320ms ease,
+    color 320ms ease,
+    text-decoration-color 320ms ease;
+}
+
+/* Weak forms: smaller and lighter, never fainter (R3). */
+.sp-score[data-weak] .sp-t[data-weak] {
+  font-size: 0.86em;
+  font-weight: 390;
+  letter-spacing: 0;
+  color: var(--sp-muted);
+}
+
+/* Focus: the nucleus bold, an accent underline until tones draw its contour. */
+.sp-t[data-nucleus] {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.19em;
+  text-decoration-skip-ink: none;
+}
+
+.sp-score[data-focus] .sp-t[data-nucleus] {
+  font-weight: 660;
+  color: var(--sp-ink);
+  text-decoration-color: var(--sp-accent);
+}
+
+.sp-score[data-focus][data-tones] .sp-t[data-nucleus] {
+  text-decoration-color: transparent;
+}
+
+/* The anchor: semibold with a hollow dot under it. */
+.sp-t[data-anchor]::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.36em;
+  width: 0.27em;
+  height: 0.27em;
+  translate: -50% 0;
+  border: 1.4px solid var(--sp-ink-soft);
+  border-radius: 999px;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 260ms ease,
+    scale 360ms var(--ease-pop);
+}
+
+.sp-score[data-focus] .sp-t[data-anchor] {
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+
+.sp-score[data-focus] .sp-t[data-anchor]::after {
+  opacity: 0.72;
+  scale: 1;
+}
+
+.sp-rehearsal .sp-t[data-anchor]::after,
+.sp-card[data-rehearse='true'] .sp-t[data-anchor]::after {
+  border-color: var(--sp-muted);
+}
+
+/* The stressed syllable, tinted with the focus layer. */
+.sp-peak {
+  border-radius: 2px;
+  padding-bottom: 0.02em;
+  background: linear-gradient(180deg, transparent 56%, transparent 56%);
+  transition: background 320ms ease;
+}
+
+.sp-score[data-focus] .sp-peak {
+  background: linear-gradient(
+    180deg,
+    transparent 56%,
+    color-mix(in srgb, var(--sp-accent) 24%, transparent) 56%
+  );
+}
+
+/* Tone contour under the nucleus, stroked in when the tones layer comes on. */
+.sp-contour {
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: -0.4em;
+  height: 0.46em;
+  pointer-events: none;
+}
+
+.sp-contour svg,
+.sp-link svg,
+.sp-join svg {
+  display: block;
+  overflow: visible;
+}
+
+.sp-contour svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sp-contour path,
+.sp-link path,
+.sp-join path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.sp-contour path {
+  stroke-width: 2.1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-dashoffset 760ms var(--sp-ease);
+}
+
+.sp-contour[data-tone='fall'] { color: var(--sp-fall); }
+.sp-contour[data-tone='rise'] { color: var(--sp-rise); }
+.sp-contour[data-tone='fall-rise'] { color: var(--sp-fall-rise); }
+.sp-contour[data-tone='rise-fall'] { color: var(--sp-rise-fall); }
+
+.sp-score[data-tones] .sp-contour path {
+  stroke-dashoffset: 0;
+}
+
+/* Link arc under the junction after a word. */
+.sp-link {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+  color: var(--sp-link);
+}
+
+.sp-link svg {
+  position: absolute;
+  left: -0.62em;
+  bottom: -0.34em;
+  width: 1.5em;
+  height: 0.62em;
+}
+
+.sp-link path {
+  stroke-width: 1.5;
+  transition: stroke-dashoffset 480ms var(--sp-ease);
+}
+
+.sp-score[data-links] .sp-link path {
+  stroke-dashoffset: 0;
+}
+
+/* Chunks: the tie replaces the space before a joined word. */
+.sp-join {
+  display: none;
+  width: 0.4em;
+  height: 0.28em;
+  margin: 0 -0.02em;
+  vertical-align: -0.02em;
+  color: var(--sp-link);
+}
+
+.sp-join svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sp-join path {
+  stroke-width: 1.4;
+  transition: stroke-dashoffset 420ms var(--sp-ease) 120ms;
+}
+
+.sp-score[data-chunks] .sp-join {
+  display: inline-flex;
+}
+
+.sp-score[data-chunks] .sp-join path {
+  stroke-dashoffset: 0;
+}
+
+.sp-score[data-chunks] .sp-gap-join {
+  display: none;
+}
+
+.sp-score[data-chunks] .sp-t[data-joined] {
+  margin-left: -0.035em;
+}
+
+/* The rehearsal stage sets its lines larger and further apart. */
+.sp-score-stage {
+  padding-top: 0;
+  font-size: 19px;
+}
+
+.sp-score-stage .sp-t[data-nucleus],
+.sp-score-stage .sp-t[data-anchor] {
+  color: var(--sp-ink);
+}
+
+@media (max-width: 1023px) {
+  .sp-score,
+  .sp-stage[data-operable='true'] .sp-score {
+    font-size: 17px;
+  }
+
+  .sp-score-stage {
+    font-size: 17px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Before the first run (scripting on, motion allowed): the Plain tab, which
+   the run then scores. The server renders the finished score, so a page
+   without scripting, and a reader who has asked for less motion, see it.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .sp-score .sp-line {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    text-indent: 0;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-t {
+    font-size: 1em;
+    font-weight: 440;
+    color: var(--sp-ink-soft);
+    text-decoration-color: transparent;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-t::after {
+    opacity: 0;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-peak {
+    background: none;
+  }
+
+  .js .stage[data-run='0'] .sp-score path {
+    stroke-dashoffset: 1;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-join {
+    display: none;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-gap-join {
+    display: inline;
+  }
+
+  .js .stage[data-run='0'] .sp-layers button {
+    border-color: var(--sp-rule);
+    background: transparent;
+    color: var(--sp-muted);
+  }
+
+  .js .stage[data-run='0'] .sp-tabs button:first-child {
+    background: transparent;
+    color: var(--sp-muted);
+  }
+
+  .js .stage[data-run='0'] .sp-tabs button:last-child {
+    background: var(--sp-ink);
+    color: var(--sp-raise);
+  }
+}

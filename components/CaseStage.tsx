@@ -2,6 +2,7 @@ import { CaseHero } from './CaseHero';
 import { IeltsSiteTabs } from './worlds/IeltsSiteTabs';
 import { IeltsStage } from './worlds/IeltsStage';
 import { PaperCraftStage } from './worlds/PaperCraftStage';
+import { SpokelyStage } from './worlds/spokely/SpokelyStage';
 import { UI } from '@/content/site';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
@@ -26,6 +27,12 @@ export function CaseStage({ project, locale }: { project: Project; locale: Local
         <World project={project}>
           <IeltsStage label={UI.ieStageOperable[locale]} locale={locale} operable />
           <IeltsSiteTabs locale={locale} />
+        </World>
+      );
+    case 'spokely':
+      return (
+        <World project={project}>
+          <SpokelyStage locale={locale} operable />
         </World>
       );
     default:
