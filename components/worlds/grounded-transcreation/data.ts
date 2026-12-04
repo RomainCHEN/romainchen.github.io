@@ -63,7 +63,7 @@ export function field(): Tier[] {
 
 export const COPY = {
   label: {
-    en: 'A title card that turns a Chinese title into its English release title: 白日焰火’s literal rendering, Fireworks in Broad Daylight, is struck out and Black Coal, Thin Ice takes its place; 琅琊榜 becomes Nirvana in Fire and 万里江山入我怀 becomes Ruling Over All I See. Behind it, a field of dots in which 55% light up: the share of Chinese films whose English release title shares no literal word with the original.',
+    en: 'A title card that turns a Chinese title into its English release title. For the film 白日焰火 the literal rendering Fireworks in Broad Daylight is struck out and Black Coal, Thin Ice takes its place. The series 琅琊榜 becomes Nirvana in Fire, and the micro-drama 万里江山入我怀 becomes Ruling Over All I See. Behind it, a field of dots in which 55% light up: the share of Chinese films whose English release title shares no literal word with the original.',
     zh: '一张片名字幕卡，把中文片名换成英文发行译名。《白日焰火》的直译 Fireworks in Broad Daylight 被划掉，换上 Black Coal, Thin Ice；《琅琊榜》换成 Nirvana in Fire，《万里江山入我怀》换成 Ruling Over All I See。背后是一片点阵，其中 55% 亮起，代表英文发行译名与原名没有一个字面重合的电影所占的比例。',
   },
   group: {
