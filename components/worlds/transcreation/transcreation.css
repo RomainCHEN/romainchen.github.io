@@ -22,14 +22,15 @@
   font-family: var(--w-ui);
 }
 
+/* Room under the sheet for the card's foot: the card starts below the ruled row. */
 .tc-layer {
-  padding-bottom: 6rem;
+  padding-bottom: 9rem;
 }
 
 /* The sheet, in a cream mount. */
 .tc-frame {
-  width: 88%;
-  margin: 0 0 0 auto;
+  width: 84%;
+  margin: 0;
   padding: 12px 12px 14px;
   border-radius: 6px;
   background: var(--tc-cream);
@@ -51,22 +52,28 @@
   background: #fff;
 }
 
-/* The image is laid out at the table's width; the view's transform pushes in. */
+/* The crop at full width; on a new row it settles in. */
 .tc-sheet img {
   display: block;
-  max-width: none;
+  width: 100%;
   height: auto;
-  transform-origin: 0 0;
-  transform: var(--view);
-  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
+  animation: tc-settle 800ms var(--ease-out) both;
 }
 
-/* The ruled row, in gold. */
+@keyframes tc-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+/* The ruled row, in gold, across the crop. */
 .tc-band {
   position: absolute;
+  left: 0;
+  right: 0;
   border: 2.5px solid var(--tc-gold);
-  background: color-mix(in srgb, var(--tc-gold) 12%, transparent);
-  box-shadow: 0 0 0 9999px rgb(74 19 17 / 0.22);
+  background: color-mix(in srgb, var(--tc-gold) 10%, transparent);
   opacity: 0;
   transition: opacity 420ms var(--ease-out);
 }
@@ -75,12 +82,13 @@
   opacity: 1;
 }
 
-/* The card with the row's three renderings, in front. */
+/* The card with the row's three renderings, in front, over the sheet's
+   lower right, so the ruled row's titles stay in view. */
 .tc-card {
   position: absolute;
-  left: 0;
+  right: 0;
   bottom: 0;
-  width: 56%;
+  width: 50%;
   padding: 20px 24px 22px;
   border-radius: 6px;
   background: var(--tc-red);
@@ -261,13 +269,8 @@
   }
 }
 
-/* Before the first run: the whole table, nothing ruled, the card's renderings
-   waiting. */
+/* Before the first run: nothing ruled, the card's renderings waiting. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .stage[data-run='0'] .tc-sheet img {
-    transform: var(--whole);
-  }
-
   .js .stage[data-run='0'] .tc-band,
   .js .stage[data-run='0'] .tc-rendering {
     opacity: 0;
