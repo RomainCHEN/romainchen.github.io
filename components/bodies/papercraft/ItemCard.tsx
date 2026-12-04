@@ -1,64 +1,76 @@
 'use client';
 
 import { useState } from 'react';
-import { PC_DRAFT } from '@/lib/worlds/papercraft';
 import { STR } from './strings';
 import type { Locale } from '@/content/types';
 
 /**
- * The A2 Key swim-club notice, rebuilt from the published 4 pm example
- * (content/projects/papercraft.ts: a 4 pm swim notice keyed to "bring your
- * swimsuit" where "in the afternoon" also holds). The reader picks an option;
- * the red pen then rings the option that also fits.
+ * The swimming-club notice, as the published presentation shows it: a Friday
+ * 4 pm meeting at the swim club, keyed to "bring your swimsuit" while "the
+ * meeting is in the afternoon" also holds (public/work/papercraft/final/
+ * presentation.html, slide 1). The reader picks one statement; the key and
+ * the rival answer are then marked.
  */
-export function ItemCard({ locale, verdict }: { locale: Locale; verdict: string }) {
-  const [picked, setPicked] = useState<string | null>(null);
+const OPTIONS = [
+  { letter: 'A', text: 'The swimming club meets every Friday.' },
+  { letter: 'B', text: 'You need a swimsuit for the meeting.', key: true },
+  { letter: 'C', text: 'The meeting is in the afternoon.', also: true },
+] as const;
 
-  const options = [
-    { letter: 'A', text: 'bring your swimsuit', key: true },
-    { letter: 'B', text: 'come by bus' },
-    { letter: 'C', text: 'in the afternoon', also: true },
-  ];
+export function ItemCard({ locale }: { locale: Locale }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const shown = picked !== null;
 
   return (
-    <div className="pcb-item" data-picked={picked ? 'true' : 'false'}>
-      <p className="pcb-item-kicker">{STR.tryIt[locale]}</p>
-      <div className="pcb-item-card">
-        <header className="pcb-item-head">
-          <span className="pcb-chip pcb-chip-blue">{PC_DRAFT.exam}</span>
-          <span className="pcb-chip pcb-chip-orange">Reading Part 4</span>
-          <span className="pcb-item-window">{PC_DRAFT.window}</span>
-        </header>
-        <p className="pcb-notice">
-          <b>Swim club</b>
-          <span>The swim club meets every Friday at 4 pm. Please (1) before you come.</span>
+    <div className="pcb-item" data-shown={shown ? 'true' : 'false'}>
+      <p className="pcb-prompt">{STR.instruction[locale]}</p>
+      <div className="pcb-notice">
+        <p className="pcb-notice-k" lang="en">
+          Swim club
         </p>
-        <ul className="pcb-choices">
-          {options.map((option) => {
-            const on = picked === option.letter;
-            return (
-              <li key={option.letter}>
-                <button
-                  type="button"
-                  className="pcb-choice"
-                  data-on={on ? 'true' : 'false'}
-                  data-key={option.key ? 'true' : 'false'}
-                  data-also={option.also ? 'true' : 'false'}
-                  aria-pressed={on}
-                  onClick={() => setPicked(option.letter)}
-                >
-                  <span className="pcb-choice-letter">{option.letter}</span>
-                  <span>{option.text}</span>
-                  {option.key && picked ? <span className="pcb-choice-mark pcb-choice-key">{STR.key[locale]}</span> : null}
-                  {option.also && picked ? <span className="pcb-choice-mark pcb-choice-also">{STR.also[locale]}</span> : null}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <p className="pcb-notice-text" lang="en">
+          Swimming club meeting on <b>Friday at 4 pm</b>. <span className="pcb-mark">Bring your swimsuit.</span>
+        </p>
       </div>
-      <p className="pcb-verdict" data-show={picked ? 'true' : 'false'}>
-        {verdict}
+      <ul className="pcb-choices" role="group" aria-label={STR.instruction[locale]}>
+        {OPTIONS.map((option) => {
+          const isPick = picked === option.letter;
+          return (
+            <li key={option.letter}>
+              <button
+                type="button"
+                className="pcb-choice"
+                data-key={'key' in option ? 'true' : 'false'}
+                data-also={'also' in option ? 'true' : 'false'}
+                data-pick={isPick ? 'true' : 'false'}
+                aria-pressed={isPick}
+                onClick={() => setPicked(option.letter)}
+              >
+                <span className="pcb-letter">{option.letter}</span>
+                <span className="pcb-choice-text" lang="en">
+                  {option.text}
+                </span>
+                {'key' in option ? (
+                  <span className="pcb-tag pcb-tag-key">{STR.key[locale]}</span>
+                ) : null}
+                {'also' in option ? (
+                  <span className="pcb-tag pcb-tag-also">
+                    <svg viewBox="0 0 220 56" aria-hidden="true" preserveAspectRatio="none">
+                      <ellipse cx="110" cy="28" rx="104" ry="22" pathLength="1" />
+                    </svg>
+                    <span>{STR.alsoTrue[locale]}</span>
+                  </span>
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="pcb-verdict" data-shown={shown ? 'true' : 'false'} aria-live="polite">
+        <span className="pcb-verdict-mark" aria-hidden="true">
+          ✓
+        </span>
+        {STR.verdict[locale]}
       </p>
     </div>
   );

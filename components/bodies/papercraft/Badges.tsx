@@ -4,31 +4,38 @@ import { useState } from 'react';
 import { inline } from '@/lib/inline';
 import type { Evidence } from '@/content/types';
 
-const MARK: Record<string, 'full' | 'half' | 'empty'> = {
+/**
+ * How much of the claim is actually behind each item, as three marks: a full
+ * tick where it is in use, a half tick where it was piloted or has data, and
+ * an empty ring where it is built or planned and nothing has been collected.
+ * The label of each state is printed too, so the mark never has to be read
+ * on its own.
+ */
+const MARK: Record<Evidence, 'full' | 'half' | 'empty'> = {
   shipped: 'full',
-  piloted: 'full',
-  instrumented: 'half',
+  piloted: 'half',
   collecting: 'half',
+  instrumented: 'empty',
   designed: 'empty',
   planned: 'empty',
 };
 
-/** One evidence line as a PaperCraft check badge. The detail opens on click. */
+/** One evidence line as a PaperCraft check badge. The detail opens in place. */
 export function Badges({
   items,
-  states,
+  label,
 }: {
   items: { label: string; state: Evidence; detail: string; stateWord: string }[];
-  states: string;
+  label: string;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <ul className="pcb-badges" aria-label={states}>
+    <ul className="pcb-badges" aria-label={label}>
       {items.map((item, i) => {
-        const mark = MARK[item.state] ?? 'empty';
+        const mark = MARK[item.state];
         const on = open === i;
         return (
-          <li key={item.label}>
+          <li key={item.label} data-open={on ? 'true' : 'false'}>
             <button
               type="button"
               className="pcb-badge"
