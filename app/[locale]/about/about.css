@@ -1,6 +1,8 @@
 /* The about page: a portrait and an opening line, the two degrees joined by a
    times sign, the body as passages with a pull line, then a timeline and a
-   row of cards. All sizes in rem, so the layout scales with the root size. */
+   row of cards. Every block spans the canvas, so the page sits centred with
+   equal margins at any width. All sizes in rem, so the layout scales with the
+   root size. */
 
 .about-hero {
   padding-block: 3.5rem 2rem;
@@ -19,20 +21,22 @@
   font-family: var(--font-display);
   font-weight: 300;
   font-variation-settings: 'opsz' 60;
-  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-size: clamp(2rem, 4.2vw, 4.5rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 18ch;
+  max-width: 26ch;
   text-wrap: balance;
 }
 
+/* Chinese breaks only at its commas, never inside a word such as 学位. */
 :lang(zh) .about-opening {
   font-family: var(--font-han);
   font-weight: 600;
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
   line-height: 1.3;
-  max-width: 16em;
+  max-width: 20em;
+  word-break: keep-all;
 }
 
 .about-chip {
@@ -46,15 +50,17 @@
     padding-block: 5rem 3rem;
   }
 
+  /* The portrait's column is as wide as the portrait; the opening takes the
+     rest of the canvas. */
   .about-hero-grid {
-    grid-template-columns: minmax(14rem, 4fr) minmax(0, 8fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: clamp(3rem, 5vw, 6rem);
     align-items: center;
   }
 
   .about-portrait > div {
-    width: 100%;
-    max-width: 26rem;
+    width: clamp(14rem, 18vw, 20rem);
+    max-width: none;
   }
 }
 
@@ -96,13 +102,46 @@
   }
 }
 
-.about-lede {
-  margin-inline: auto;
+/* Two halves across the canvas: what leads on the left, the reading text on
+   the right. The passages and the lede under the degrees share it, so the
+   reading column has one left edge down the page. */
+.about-split {
+  display: grid;
+  gap: 2rem;
 }
 
-/* Body passages: a number in the margin, the heading, a pull line, and the
-   rest of the passage in columns on a wide screen. */
+.about-rest > * + * {
+  margin-top: 1.1em;
+}
+
+/* The lede follows the opening line in the hero. */
+.about-lede {
+  max-width: 40rem;
+}
+
+:lang(zh) .about-lede {
+  max-width: 34em;
+}
+
+@media (min-width: 1024px) {
+  .about-split {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5rem;
+    align-items: start;
+  }
+
+  .about-rest {
+    padding-top: 0.4rem;
+  }
+}
+
+/* Body passages: a number, the heading and a pull line, then the rest. The
+   rule sits on the inner grid, so it ends where the content does. */
 .about-passage {
+  padding-block: 0;
+}
+
+.about-passage > .about-split {
   padding-block: 3.5rem;
   border-top: 1px solid var(--rule);
 }
@@ -132,21 +171,13 @@
     font-size: 1.375rem;
     line-height: 1.7;
   }
-
-  .about-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 3rem;
-    align-items: start;
-  }
-
-  .about-cols > * + * {
-    margin-top: 0;
-  }
 }
 
-/* Timeline: year and logo in the margin, a rule down the body. */
+/* Timeline: the year and logo, the role, then what it involved, in three
+   columns across the canvas on a wide screen. */
 .about-timeline > li {
+  display: grid;
+  gap: 1rem;
   padding-block: 2rem;
   border-top: 1px solid var(--rule);
 }
@@ -158,6 +189,12 @@
 }
 
 @media (min-width: 1024px) {
+  .about-timeline > li {
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr) minmax(0, 4fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+
   .about-timeline-when {
     flex-direction: column;
     align-items: flex-start;

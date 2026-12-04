@@ -37,25 +37,23 @@ function year(entry: CvEntry): string {
 }
 
 /**
- * One block of the body, set with a rhythm instead of as a run of equal
- * paragraphs: the opening paragraph is lifted to display size as the block's
- * pull line, and the rest follow at reading size in two columns on a wide
- * screen.
+ * One block of the body across the full canvas: the number, heading and pull
+ * line on the left half, the rest of the passage at reading size on the right.
  */
 function Passage({ block, locale, index }: { block: (typeof ABOUT_BODY)[number]; locale: Locale; index: number }) {
   const [first, ...rest] = block.body[locale];
   return (
-    <Reveal as="section" className="canvas field about-passage">
-      <div className="col-margin">
-        <p className="about-passage-n font-mono text-data text-muted tnum" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </p>
-      </div>
-      <div className="col-wide" data-edge="canvas">
-        <h2 className="font-display text-2xl leading-tight text-ink">{block.heading[locale]}</h2>
-        <p className="about-pull measure-display mt-6">{inline(first)}</p>
+    <Reveal as="section" className="canvas about-passage">
+      <div className="about-split" data-edge="canvas">
+        <div>
+          <p className="font-mono text-data text-muted tnum" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </p>
+          <h2 className="mt-3 font-display text-2xl leading-tight text-ink">{block.heading[locale]}</h2>
+          <p className="about-pull mt-6">{inline(first)}</p>
+        </div>
         {rest.length > 0 ? (
-          <div className="about-cols prose-body mt-8">
+          <div className="about-rest prose-body">
             {rest.map((paragraph, j) => (
               <p key={j}>{inline(paragraph)}</p>
             ))}
@@ -67,27 +65,23 @@ function Passage({ block, locale, index }: { block: (typeof ABOUT_BODY)[number];
 }
 
 /**
- * Experience and teaching as one timeline: the year and the institution's
- * logo in the margin, the role and what it involved in the body.
+ * Experience and teaching as one timeline across the canvas: the year and
+ * the institution's logo, then the role, then what it involved.
  */
 function Timeline({ heading, entries, locale }: { heading: string; entries: CvEntry[]; locale: Locale }) {
   return (
     <Reveal as="section" className="canvas about-band">
-      <div className="field">
-        <div className="col-body">
-          <h2 className="font-display text-2xl leading-tight text-ink">{heading}</h2>
-        </div>
-      </div>
+      <h2 className="font-display text-2xl leading-tight text-ink">{heading}</h2>
       <ol data-edge="canvas" className="about-timeline mt-8">
         {entries.map((entry) => {
           const logo = orgLogos(entry.org?.en)[0];
           return (
-            <li key={entry.title.en} className="field">
-              <div className="col-margin about-timeline-when">
+            <li key={entry.title.en}>
+              <div className="about-timeline-when">
                 <span className="font-display text-2xl text-ink tnum">{year(entry)}</span>
                 {logo ? <OrgLogo logo={logo} locale={locale} size={40} /> : null}
               </div>
-              <div className="col-body about-timeline-body">
+              <div>
                 <p className="font-mono text-data text-muted tnum">{entry.when[locale]}</p>
                 <h3 className="mt-1 font-display text-lg leading-snug text-ink text-pretty">
                   {entry.title[locale]}
@@ -98,14 +92,14 @@ function Timeline({ heading, entries, locale }: { heading: string; entries: CvEn
                     {entry.place ? ` · ${entry.place[locale]}` : ''}
                   </p>
                 ) : null}
-                {entry.points[locale].length > 0 ? (
-                  <ul className="prose-body measure mt-3 text-base">
-                    {entry.points[locale].map((point, i) => (
-                      <li key={i}>{inline(point)}</li>
-                    ))}
-                  </ul>
-                ) : null}
               </div>
+              {entry.points[locale].length > 0 ? (
+                <ul className="prose-body text-base">
+                  {entry.points[locale].map((point, i) => (
+                    <li key={i}>{inline(point)}</li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           );
         })}
@@ -114,17 +108,12 @@ function Timeline({ heading, entries, locale }: { heading: string; entries: CvEn
   );
 }
 
-/** Writing and media as a row of cards: platform mark, title, readership. */
+/** Writing and media as a row of cards across the canvas: platform mark, title, readership. */
 function Cards({ locale }: { locale: Locale }) {
   return (
     <Reveal as="section" className="canvas about-band">
-      <div className="field">
-        <div className="col-body">
-          <h2 className="font-display text-2xl leading-tight text-ink">{WRITING_MEDIA.heading[locale]}</h2>
-        </div>
-      </div>
-      <div className="field mt-8">
-        <ul className="col-wide about-cards" data-edge="canvas">
+      <h2 className="font-display text-2xl leading-tight text-ink">{WRITING_MEDIA.heading[locale]}</h2>
+      <ul className="about-cards mt-8" data-edge="canvas">
           {WRITING_MEDIA.entries.map((entry) => {
             const mark = platformMark(entry.title.en, entry.org?.en);
             return (
@@ -149,7 +138,6 @@ function Cards({ locale }: { locale: Locale }) {
             );
           })}
         </ul>
-      </div>
     </Reveal>
   );
 }
@@ -176,6 +164,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               <span className="sr-only">: {SITE.name}</span>
             </h1>
             <p className="about-opening mt-4">{inline(opening)}</p>
+            <div className="about-lede prose-body mt-6">
+              {lede.map((paragraph, i) => (
+                <p key={i}>{inline(paragraph)}</p>
+              ))}
+            </div>
             <h2 className="mt-10 text-aux text-muted">{UI.interests[locale]}</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {RESEARCH_INTERESTS.map((interest) => (
@@ -202,11 +195,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ×
           </span>
         </div>
-        <div className="about-lede prose-body measure mt-10">
-          {lede.map((paragraph, i) => (
-            <p key={i}>{inline(paragraph)}</p>
-          ))}
-        </div>
       </Reveal>
 
       {ABOUT_BODY.map((block, i) => (
@@ -220,8 +208,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       />
       <Cards locale={locale} />
 
-      <div className="canvas field pt-10">
-        <p className="col-body flex flex-wrap gap-x-8 gap-y-3">
+      <div className="canvas pt-10">
+        <p className="flex flex-wrap gap-x-8 gap-y-3">
           {sspai ? (
             <a href={sspai.href} target="_blank" rel="noopener noreferrer" className="link-draw text-aux text-ink">
               {locale === 'en' ? 'Read on sspai' : '在少数派阅读'} ↗
