@@ -1,0 +1,851 @@
+/* ---------------------------------------------------------------------------
+   Grounded Transcreation's body.
+
+   The night of 白日焰火: night #0d1620 (the world ground), ice #cfe3ea,
+   sodium-lamp orange #f29b38. Every plate sits on the case grid: prose in
+   .col-body, plates in .col-wide, and split sections on a nine-column grid
+   inside .col-wide, so no left edge moves off the body's. Type uses the case
+   scale only (h2, h3, body, small, and one --t-num per screen). Motion uses
+   one curve and runs only where the browser supports scroll timelines and
+   the reader has not asked for less motion.
+   --------------------------------------------------------------------------- */
+
+.gt-body {
+  --gt-ink: var(--w-ink, #eef5f7);
+  --gt-soft: var(--w-ink-soft, #cfe3ea);
+  --gt-ice: #cfe3ea;
+  --gt-sodium: #f29b38;
+  --gt-line: color-mix(in srgb, var(--gt-ink) 14%, transparent);
+  --gt-line-strong: color-mix(in srgb, var(--gt-ink) 30%, transparent);
+  --gt-muted: color-mix(in srgb, var(--gt-soft) 72%, transparent);
+  --gt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gt-gap: 1.5rem;
+  color: var(--gt-ink);
+}
+
+@media (min-width: 1024px) {
+  .gt-body {
+    --gt-gap: 2rem;
+  }
+}
+
+.gt-band {
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+
+.gt-band-refs {
+  padding-block: 2rem 0;
+}
+
+/* --------------------------------------------------------------- type */
+
+.gt-h {
+  margin-bottom: 1.25rem;
+  font-family: var(--w-display, var(--font-display));
+  font-weight: var(--w-display-weight, 400);
+  letter-spacing: var(--w-display-track, -0.015em);
+  font-size: var(--t-h2, 2.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.gt-h3 {
+  font-family: var(--w-display, var(--font-display));
+  font-size: var(--t-h3, 1.375rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.gt-prose {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.65;
+  color: var(--gt-soft);
+  text-wrap: pretty;
+}
+
+.gt-prose p + p {
+  margin-top: 0.9em;
+}
+
+.gt-caption {
+  max-width: 65ch;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.55;
+  color: var(--gt-muted);
+}
+
+.gt-prose .gt-caption {
+  margin-top: 1.25rem;
+}
+
+:lang(zh) .gt-prose,
+:lang(zh) .gt-caption {
+  max-width: 34em;
+}
+
+.gt-body em {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------- panels */
+
+.gt-panel {
+  border: 1px solid var(--gt-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gt-ink) 4%, transparent);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 14px 36px rgb(0 0 0 / 0.26);
+}
+
+/* Split sections: a nine-column grid inside .col-wide, plate on five
+   columns and text on four, mirrored by .gt-split-flip. */
+.gt-split > .gt-split-text,
+.gt-split > .gt-split-plate {
+  grid-column: 1 / -1;
+}
+
+.gt-split > .gt-split-plate {
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .gt-split {
+    align-items: center;
+  }
+
+  .gt-split > .gt-split-plate {
+    grid-column: 4 / 9;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .gt-split > .gt-split-text {
+    grid-column: 9 / -1;
+    grid-row: 1;
+  }
+
+  .gt-split-flip > .gt-split-text {
+    grid-column: 4 / 8;
+  }
+
+  .gt-split-flip > .gt-split-plate {
+    grid-column: 8 / -1;
+  }
+}
+
+/* -------------------------------------------------- 1. the gravity well */
+
+.gt-well-pin,
+.gt-well-steps {
+  grid-column: 1 / -1;
+}
+
+.gt-stage {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--gt-line);
+  border-radius: 14px;
+  background:
+    radial-gradient(70% 55% at 50% 88%, color-mix(in srgb, var(--gt-sodium) 16%, transparent), transparent 70%),
+    color-mix(in srgb, var(--gt-ink) 3%, transparent);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 14px 36px rgb(0 0 0 / 0.26);
+  text-align: center;
+}
+
+.gt-stage-released,
+.gt-stage-literal {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: var(--t-h3, 1.375rem);
+  line-height: 1.2;
+}
+
+.gt-stage-released {
+  color: var(--gt-sodium);
+}
+
+.gt-stage-source {
+  font-family: var(--font-noto-serif-sc), 'Noto Serif SC', 'Songti SC', serif;
+  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.gt-stage-literal {
+  color: var(--gt-ice);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--gt-sodium);
+  text-decoration-thickness: 2px;
+  opacity: 0.55;
+}
+
+.gt-stage-rings {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  overflow: visible;
+}
+
+.gt-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gt-ice) calc(48% - var(--r) * 5%), transparent);
+  stroke-width: 1;
+}
+
+.gt-mark {
+  fill: var(--gt-sodium);
+}
+
+.gt-mark-halo {
+  fill: none;
+  stroke: var(--gt-sodium);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+/* The well's states, one per step card. The mark (the title) starts above
+   the rings, sinks to the literal default at the bottom, flares when the
+   self-check fires, and climbs out to the right. Step 3, the finished state,
+   is what narrow screens and reduced motion show. */
+.gt-mark-g {
+  transform: translate(190px, -170px);
+}
+
+.gt-stage[data-step='0'] .gt-mark-g {
+  transform: translate(0, -210px);
+}
+
+.gt-stage[data-step='1'] .gt-mark-g,
+.gt-stage[data-step='2'] .gt-mark-g {
+  transform: translate(0, 0);
+}
+
+.gt-stage[data-step='0'] .gt-stage-released,
+.gt-stage[data-step='1'] .gt-stage-released,
+.gt-stage[data-step='2'] .gt-stage-released {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.gt-stage[data-step='0'] .gt-stage-literal {
+  opacity: 0.2;
+  text-decoration-color: transparent;
+}
+
+.gt-stage[data-step='1'] .gt-stage-literal {
+  opacity: 1;
+  text-decoration-color: transparent;
+}
+
+.gt-stage[data-step='2'] .gt-stage-literal {
+  opacity: 1;
+}
+
+.gt-stage[data-step='2'] .gt-mark-halo {
+  opacity: 1;
+}
+
+.gt-stage[data-step='2'] .gt-ring {
+  stroke: color-mix(in srgb, var(--gt-sodium) calc(70% - var(--r) * 8%), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gt-stage > *,
+  .gt-mark-g,
+  .gt-mark-halo,
+  .gt-ring {
+    transition:
+      opacity 0.6s var(--gt-ease),
+      transform 0.9s var(--gt-ease),
+      stroke 0.6s var(--gt-ease),
+      text-decoration-color 0.6s var(--gt-ease);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gt-well-pin {
+    grid-column: 4 / 9;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 12vh;
+  }
+
+  .gt-stage {
+    min-height: 76vh;
+    align-content: center;
+  }
+
+  .gt-well-steps {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    padding-block: 14vh 38vh;
+  }
+}
+
+.gt-well-steps {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .gt-well-steps {
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .gt-well-step {
+    display: grid;
+    align-content: center;
+    min-height: 36vh;
+    opacity: 0.38;
+    transition: opacity 0.5s var(--gt-ease);
+  }
+
+  .gt-well-step[data-on='true'] {
+    opacity: 1;
+  }
+}
+
+.gt-well-label {
+  margin-bottom: 0.5rem;
+  font-family: var(--w-display, var(--font-display));
+  font-size: var(--t-h3, 1.375rem);
+  line-height: 1.3;
+}
+
+.gt-well-text {
+  max-width: 65ch;
+  font-size: var(--t-body, 1.1875rem);
+  line-height: 1.6;
+  color: var(--gt-soft);
+}
+
+:lang(zh) .gt-well-text {
+  max-width: 34em;
+}
+
+/* ------------------------------------------------- 2. three corpus fields */
+
+.gt-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gt-gap);
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .gt-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gt-layer {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.gt-layer-name {
+  font-family: var(--w-display, var(--font-display));
+  font-size: var(--t-h3, 1.375rem);
+  line-height: 1.3;
+}
+
+.gt-layer-lead {
+  font-size: var(--t-small, 1rem);
+  line-height: 1.4;
+  color: var(--gt-soft);
+}
+
+.gt-layer-lead b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-sodium);
+}
+
+.gt-layer-empty {
+  color: var(--gt-muted);
+}
+
+.gt-waffle {
+  width: 100%;
+  height: auto;
+}
+
+.gt-waffle circle[data-tier='none'] {
+  fill: var(--gt-sodium);
+}
+
+.gt-waffle circle[data-tier='some'] {
+  fill: color-mix(in srgb, var(--gt-ice) 55%, transparent);
+}
+
+.gt-waffle circle[data-tier='all'] {
+  fill: var(--gt-ice);
+}
+
+.gt-waffle circle[data-tier='empty'] {
+  fill: none;
+  stroke: var(--gt-line-strong);
+  stroke-width: 0.8;
+}
+
+.gt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.25rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-soft);
+}
+
+.gt-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gt-legend li::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.gt-legend [data-tier='none']::before {
+  background: var(--gt-sodium);
+}
+
+.gt-legend [data-tier='some']::before {
+  background: color-mix(in srgb, var(--gt-ice) 55%, transparent);
+}
+
+.gt-legend [data-tier='all']::before {
+  background: var(--gt-ice);
+}
+
+/* ------------------------------------------------------- 3. recall probe */
+
+.gt-probe {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.gt-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+}
+
+.gt-bar-name {
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-soft);
+}
+
+.gt-bar-count {
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-muted);
+}
+
+.gt-bar-count b {
+  font-family: var(--w-display, var(--font-display));
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-ink);
+}
+
+.gt-bar-cells {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.gt-bar-cells i {
+  aspect-ratio: 1 / 2;
+  border-radius: 2px;
+  border: 1px solid var(--gt-line-strong);
+}
+
+.gt-bar-cells i[data-hit='true'] {
+  border-color: var(--gt-sodium);
+  background: var(--gt-sodium);
+}
+
+/* -------------------------------------------------------- 4. the harness */
+
+.gt-harness {
+  margin-top: 2.5rem;
+}
+
+.gt-harness > .gt-caption {
+  margin-top: 0.5rem;
+}
+
+.gt-chain {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.gt-chip {
+  justify-self: start;
+  padding: 0.35rem 0.85rem;
+  border: 1px dashed var(--gt-line-strong);
+  border-radius: 999px;
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-soft);
+}
+
+.gt-modules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .gt-modules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gt-module {
+  display: grid;
+}
+
+.gt-module-card {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.1rem;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    opacity 0.4s var(--gt-ease),
+    transform 0.4s var(--gt-ease),
+    border-color 0.4s var(--gt-ease);
+}
+
+.gt-module-card:disabled {
+  cursor: default;
+}
+
+.gt-module-card:not(:disabled):hover {
+  border-color: var(--gt-line-strong);
+}
+
+.gt-module-card:focus-visible {
+  outline: 2px solid var(--gt-sodium);
+  outline-offset: 3px;
+}
+
+.gt-module[data-out='true'] .gt-module-card {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.5;
+  transform: translateY(0.5rem);
+}
+
+.gt-module-name {
+  font-size: var(--t-small, 1rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--gt-ink);
+}
+
+.gt-module-role {
+  font-size: var(--t-small, 1rem);
+  line-height: 1.4;
+  color: var(--gt-muted);
+}
+
+.gt-module-act {
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-sodium);
+}
+
+.gt-module-card:disabled .gt-module-act {
+  color: var(--gt-muted);
+}
+
+.gt-output {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  border-color: color-mix(in srgb, var(--gt-sodium) 45%, transparent);
+}
+
+.gt-output-name {
+  font-size: var(--t-small, 1rem);
+  font-weight: 600;
+  color: var(--gt-sodium);
+}
+
+.gt-bases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-soft);
+}
+
+.gt-bases li {
+  transition:
+    opacity 0.4s var(--gt-ease),
+    text-decoration-color 0.4s var(--gt-ease);
+  text-decoration-line: line-through;
+  text-decoration-color: transparent;
+}
+
+.gt-bases li[data-out='true'] {
+  opacity: 0.45;
+  text-decoration-color: var(--gt-sodium);
+}
+
+.gt-readout {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-soft);
+}
+
+.gt-readout b {
+  font-weight: 600;
+  color: var(--gt-sodium);
+}
+
+/* -------------------------------------------------------- 5. the timeline */
+
+.gt-gantt {
+  --label: 0px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.gt-gantt-months {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--gt-line);
+  font-size: var(--t-small, 1rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-muted);
+}
+
+.gt-gantt-rows {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Milestones are labelled once under the months, and drawn as ticks on each
+   row's track, so no rule crosses a label. */
+.gt-gantt-miles {
+  position: relative;
+  height: 2.25rem;
+}
+
+.gt-gantt-mile {
+  position: absolute;
+  top: 0.6rem;
+  left: calc(var(--at) * 100%);
+  padding-left: 0.5rem;
+  border-left: 1px dashed var(--gt-sodium);
+  font-size: var(--t-small, 1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--gt-sodium);
+}
+
+.gt-gantt-mile[data-end='true'] {
+  padding-inline: 0 0.5rem;
+  border-left: 0;
+  border-right: 1px dashed var(--gt-sodium);
+  transform: translateX(-100%);
+}
+
+/* On a narrow plate the two labels would meet, so the defence drops a line. */
+@media (max-width: 639px) {
+  .gt-gantt-miles {
+    height: 3.75rem;
+  }
+
+  .gt-gantt-mile[data-end='true'] {
+    top: 2.1rem;
+  }
+}
+
+.gt-gantt-row summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding-block: 0.85rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gt-gantt-row .gt-gantt-track {
+  grid-row: 2;
+}
+
+.gt-gantt-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.gt-gantt-row summary:focus-visible {
+  outline: 2px solid var(--gt-sodium);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.gt-gantt-label {
+  font-size: var(--t-small, 1rem);
+  line-height: 1.4;
+  color: var(--gt-ink);
+}
+
+.gt-gantt-state {
+  font-size: var(--t-small, 1rem);
+  color: var(--gt-muted);
+  white-space: nowrap;
+}
+
+.gt-gantt-track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.9rem;
+  background:
+    linear-gradient(var(--gt-sodium), var(--gt-sodium)) calc(var(--m1) * 100%) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--gt-sodium), var(--gt-sodium)) calc(var(--m2) * 100%) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--gt-line), var(--gt-line)) 0 50% / 100% 1px no-repeat;
+}
+
+.gt-gantt-bar {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * 100%);
+  width: calc((var(--to) - var(--from)) * 100%);
+  border-radius: 999px;
+}
+
+.gt-gantt-row[data-state='piloted'] .gt-gantt-bar {
+  background: var(--gt-sodium);
+}
+
+.gt-gantt-row[data-state='designed'] .gt-gantt-bar {
+  background: var(--gt-ice);
+}
+
+.gt-gantt-row[data-state='planned'] .gt-gantt-bar {
+  border: 1px dashed var(--gt-ice);
+  background: transparent;
+}
+
+.gt-gantt-detail {
+  padding-bottom: 0.85rem;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.55;
+  color: var(--gt-soft);
+}
+
+/* ------------------------------------------------------- 6. references */
+
+.gt-refs {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 65ch;
+  padding-left: 1.25rem;
+  list-style: decimal;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.55;
+  color: var(--gt-soft);
+}
+
+.gt-refs li::marker {
+  color: var(--gt-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-refs a {
+  text-decoration: underline;
+  text-decoration-color: var(--gt-line-strong);
+  text-underline-offset: 3px;
+}
+
+.gt-refs a:hover {
+  text-decoration-color: var(--gt-sodium);
+}
+
+.gt-refs + .gt-caption {
+  margin-top: 1.25rem;
+}
+
+/* ------------------------------------------------------------- motion */
+
+/* Scroll timelines: the corpus dots light column by column, and the probe
+   cells grow bar by bar, as each plate crosses the screen. Without support,
+   or with reduced motion, the plates are drawn finished. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gt-layer {
+      view-timeline-name: --gt-layer;
+    }
+
+    .gt-waffle circle {
+      animation: gt-dot linear both;
+      animation-timeline: --gt-layer;
+      animation-range: entry calc(20% + var(--c) * 2%) entry calc(45% + var(--c) * 2.5%);
+    }
+
+    .gt-probe {
+      view-timeline-name: --gt-probe;
+    }
+
+    .gt-bar-cells i {
+      animation: gt-cell linear both;
+      animation-timeline: --gt-probe;
+      animation-range: entry calc(30% + var(--i) * 15% + var(--k) * 0.8%)
+        entry calc(40% + var(--i) * 15% + var(--k) * 0.8%);
+    }
+  }
+}
+
+@keyframes gt-dot {
+  from {
+    opacity: 0.08;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes gt-cell {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+.gt-waffle circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.gt-bar-cells i {
+  transform-origin: bottom;
+}
