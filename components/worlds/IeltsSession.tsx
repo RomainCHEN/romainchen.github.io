@@ -231,7 +231,9 @@ function Line({ item, typing, first, locale }: { item: Item; typing?: number; fi
             ⏺
           </span>
           <span className="ies-tool-n">{line.name}</span>
-          <span className="ies-tool-h">{line.head}</span>
+          <span className="ies-tool-h" data-truncate title={line.head}>
+            {line.head}
+          </span>
           <span className="ies-tool-ms">{seconds(line.ms)}</span>
         </summary>
         {line.input ? <pre className="ies-pre">{line.input}</pre> : null}

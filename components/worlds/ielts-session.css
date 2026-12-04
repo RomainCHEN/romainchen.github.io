@@ -115,8 +115,10 @@
   margin: 10px 0;
 }
 
+/* pre-line keeps the reply's line breaks; pre-wrap would also keep the
+   space at each soft wrap, hanging it past the right edge. */
 .ies-agent-t {
-  white-space: pre-wrap;
+  white-space: pre-line;
   min-width: 0;
 }
 

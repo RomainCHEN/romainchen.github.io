@@ -140,12 +140,15 @@ const AUDIT = async (HEIGHT) => {
     const slackY = size * 0.35;
 
     // An ellipsis on the line's own box: reported once, as truncated, and
-    // not again as outside or clipped.
+    // not again as outside, clipped or covered, since the line's glyphs run
+    // on past the visible box. An element marked `data-truncate` is cut to
+    // one line by design and carries its full text in `title`.
     const ellipsis = [...ancestors(el)].find(
       (n) => style(n).textOverflow === 'ellipsis' && n.scrollWidth > n.clientWidth + 1,
     );
     if (ellipsis) {
-      if (!truncated.has(ellipsis)) {
+      line.skip = true;
+      if (!truncated.has(ellipsis) && !ellipsis.hasAttribute('data-truncate')) {
         truncated.add(ellipsis);
         problems.add(`truncated with an ellipsis in ${label(ellipsis)}: "${snippet(ellipsis.textContent ?? '')}"`);
       }
@@ -239,7 +242,7 @@ const AUDIT = async (HEIGHT) => {
       .filter((r) => r.top <= 0 && r.height < HEIGHT / 3)
       .map((r) => r.bottom),
   );
-  const pending = lines.filter((l) => !l.scrolled && !isPinned(l.el) && style(l.el).pointerEvents !== 'none');
+  const pending = lines.filter((l) => !l.skip && !l.scrolled &&!isPinned(l.el) && style(l.el).pointerEvents !== 'none');
   const height = document.documentElement.scrollHeight;
   const step = HEIGHT - chrome - 20;
   for (let y = 0; y < height; y += step) {

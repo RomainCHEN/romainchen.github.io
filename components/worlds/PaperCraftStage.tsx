@@ -91,7 +91,9 @@ function Workspace({
             <i />
             <i />
             <i />
-            <span>{PC_DRAFT.window}</span>
+            <span data-truncate title={PC_DRAFT.window}>
+              {PC_DRAFT.window}
+            </span>
           </div>
           <div className="pc-body">
             <article className="pc-card pc-draft">
