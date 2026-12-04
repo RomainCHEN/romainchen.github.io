@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { inline } from '@/lib/inline';
 import type { Locale, Section } from '@/content/types';
 import { STRINGS } from './strings';
@@ -11,37 +11,17 @@ type Case = Extract<Section, { kind: 'schemas' }>['cases'][number];
  * Four schema operations as a staircase of cognitive load.
  *
  * Each step is the case's own: its operation, its source title, the human
- * title over the literal or default rendering underneath. As the staircase
- * comes into view the steps rise one after another, each to the height its
- * load gives it, and stay up; scrolling back past it lowers them again.
- * Choosing a step opens its reading in place, and the rest stay put.
+ * title over the literal or default rendering underneath. The steps rise to
+ * their loads on a scroll timeline as the staircase comes up the page, each
+ * on its own beat; with motion reduced they stand at full height. Choosing a
+ * step opens its reading in place, and the rest stay put.
  */
 export function Ladder({ cases, intro, locale }: { cases: Case[]; intro: string[]; locale: Locale }) {
   const steps = [...cases].sort((a, b) => a.load - b.load);
   const [chosen, setChosen] = useState(steps.length - 1);
-  const ref = useRef<HTMLDivElement>(null);
-
-  // The stairs start down, and rise once the ladder is in view. Stated on
-  // the node the stylesheet reads, so no render is caused by the observer.
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-    node.dataset.risen = 'false';
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        node.dataset.risen = 'true';
-        observer.disconnect();
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <div className="tcb-ladder" ref={ref} data-risen="true">
+    <div className="tcb-ladder">
       <p className="tcb-ladder-k">{STRINGS.ladder[locale]}</p>
       <div className="tcb-copy tcb-ladder-intro">
         {intro.map((paragraph, i) => (
@@ -67,13 +47,17 @@ export function Ladder({ cases, intro, locale }: { cases: Case[]; intro: string[
                   {step.source}
                 </span>
                 <span className="tcb-ladder-human" lang={han(step.human) ? 'zh-Hans' : 'en'}>
+                  <span className="sr-only">{STRINGS.human[locale]}: </span>
                   {step.human}
                 </span>
                 <span className="tcb-ladder-literal">
                   {step.human === step.machine ? (
                     STRINGS.same[locale]
                   ) : (
-                    <s lang={han(step.machine) ? 'zh-Hans' : 'en'}>{step.machine}</s>
+                    <>
+                      <span className="sr-only">{STRINGS.literal[locale]}: </span>
+                      <s lang={han(step.machine) ? 'zh-Hans' : 'en'}>{step.machine}</s>
+                    </>
                   )}
                 </span>
               </button>

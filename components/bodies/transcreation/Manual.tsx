@@ -24,7 +24,13 @@ export function Manual({ section, locale }: { section: Table; locale: Locale }) 
         {/* The cards under the top one show only their edges; their text is
             never painted, so nothing is read behind the card in front. */}
         {cards.slice(at + 1).map((row, i) => (
-          <div key={`edge-${row[0].en}`} className="tcb-deck-edge" data-i={i + 1} aria-hidden="true" />
+          <div
+            key={`edge-${row[0].en}`}
+            className="tcb-deck-edge"
+            data-i={i + 1}
+            style={{ '--edge': i + 1 } as React.CSSProperties}
+            aria-hidden="true"
+          />
         ))}
         {cards.map((row, i) => (
           <article key={row[0].en} className="tcb-deck-card" data-on={i === at ? 'true' : 'false'} hidden={i !== at}>

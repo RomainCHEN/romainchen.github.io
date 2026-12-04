@@ -7,13 +7,10 @@ import type { L } from '@/content/types';
  */
 export const STRINGS = {
   /** Overlap: the metric's view of one title. */
-  overlapHead: { en: 'Overlap with the literal reference', zh: '与字面参考的重合度' },
   reference: { en: 'Reference', zh: '参考译文' },
-  literalOutput: { en: 'Literal output', zh: '直译输出' },
   humanRendering: { en: 'Human rendering', zh: '人工译名' },
   charsShared: { en: 'characters shared', zh: '个字重合' },
   metricKicker: { en: 'What an overlap metric sees', zh: '重叠度指标看到的' },
-  humanKicker: { en: 'What the translator heard', zh: '译者听见的' },
 
   /** The three tiers. */
   tier: { en: 'Tier', zh: '第' },

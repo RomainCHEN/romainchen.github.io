@@ -163,7 +163,7 @@
 .tcb-diagram-out {
   font-family: var(--c-han);
   font-weight: 900;
-  font-size: var(--t-num, clamp(2.5rem, 3.4vw, 3.5rem));
+  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -297,9 +297,24 @@
 .tcb-tier-body {
   display: grid;
   gap: 1rem;
-  padding: 0 1.15rem 1.25rem;
+  padding: 1rem 1.15rem 1.25rem;
   border-top: 1px solid var(--c-rule-paper);
+}
+
+/* The next tier opens inside the one above it, set in a shade of the same
+   paper so the two levels stay distinct when both are open. */
+.tcb-tier-child {
+  margin-top: 0.35rem;
   padding-top: 1rem;
+  border-top: 1px dashed var(--c-rule-paper);
+}
+
+.tcb-tier-child details {
+  background: color-mix(in srgb, var(--c-gold) 8%, var(--c-cream));
+}
+
+.tcb-tier-child details[open] {
+  background: color-mix(in srgb, var(--c-gold) 14%, var(--c-cream));
 }
 
 .tcb-tier-example {
@@ -427,7 +442,8 @@
   text-decoration-thickness: 2px;
 }
 
-/* The riser: the load, as height. Each step rises on its own beat. */
+/* The riser: the load, as height. Each riser grows to its load on its own
+   beat as the staircase comes up the page; reduced motion shows it full. */
 .tcb-ladder-riser {
   display: block;
   height: calc(1.25rem + var(--load) * 1.5rem);
@@ -440,12 +456,31 @@
   border: 1px solid var(--c-rule);
   border-top: 0;
   transform-origin: bottom;
-  transition: transform 760ms var(--c-ease);
-  transition-delay: calc(var(--i) * 110ms);
 }
 
-.tcb-ladder[data-risen='false'] .tcb-ladder-riser {
-  transform: scaleY(0);
+@keyframes tcb-riser {
+  from {
+    transform: scaleY(0.06);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* One timeline for the staircase, so the four risers share a beat and
+       differ only by their place in it. */
+    .tcb-ladder {
+      view-timeline-name: --tcb-ladder;
+    }
+
+    .tcb-ladder-riser {
+      animation: tcb-riser linear both;
+      animation-timeline: --tcb-ladder;
+      animation-range: entry 10% entry calc(50% + var(--i) * 12%);
+    }
+  }
 }
 
 .tcb-ladder-step[data-on='true'] .tcb-ladder-riser {
@@ -503,6 +538,21 @@
 .tcb-deck-stack {
   display: grid;
   min-height: 17rem;
+}
+
+/* The card in front, and the edges of the cards behind it, share one cell;
+   the card paints last, with its own paper, so the edges read as a stack. */
+.tcb-deck-card {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border: 1px solid var(--c-rule-paper);
+  border-radius: 6px;
+  background: var(--c-cream);
+  color: var(--c-deep);
+  box-shadow:
+    0 1px 2px rgb(20 4 4 / 0.08),
+    0 24px 48px -26px rgb(20 4 4 / 0.6);
 }
 
 /* The edges of the cards under the top one: a ruled strip each. */
@@ -622,6 +672,10 @@
 }
 
 /* ------------------------------------------------------- the market table */
+.tcb-markets-k {
+  margin-bottom: 1.25rem;
+}
+
 .tcb-markets-wrap {
   display: grid;
   gap: 1rem;
@@ -678,7 +732,7 @@
 .tcb-markets td {
   font-family: var(--c-han);
   font-size: var(--t-h3, 1.375rem);
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.3;
 }
 
@@ -809,6 +863,7 @@
 .tcb-poster-dialog {
   width: min(94vw, 64rem);
   max-height: 92vh;
+  margin: auto;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -858,11 +913,23 @@
   border-bottom: 1px solid var(--c-rule);
 }
 
+.tcb-ledger-head {
+  grid-column: 1;
+  display: grid;
+  gap: 0.3rem;
+}
+
 .tcb-ledger-label {
   font-family: var(--font-display);
   font-size: var(--t-h3, 1.375rem);
   font-weight: 500;
   line-height: 1.3;
+}
+
+.tcb-ledger-state {
+  font-family: var(--c-ui);
+  font-size: var(--t-small, 1rem);
+  color: var(--c-gold);
 }
 
 :lang(zh) .tcb-ledger-label {

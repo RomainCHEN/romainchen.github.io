@@ -6,6 +6,7 @@ import { Poster } from './Poster';
 import { TierStack } from './TierStack';
 import { Markets } from './Markets';
 import { sectionId } from '@/components/SectionRenderer';
+import { UI } from '@/content/site';
 import { inline } from '@/lib/inline';
 import type { Locale, Project, Section } from '@/content/types';
 import { titleHan } from './fonts';
@@ -120,7 +121,8 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{STRINGS.marketsTitle[locale]}</h2>
+              <h2 className="tcb-h">{blackbox.heading![locale]}</h2>
+              <p className="tcb-ladder-k tcb-markets-k">{STRINGS.marketsTitle[locale]}</p>
               <Markets locale={locale} />
               <div className="tcb-copy tcb-note">
                 {blackbox.body[locale].map((paragraph, i) => (
@@ -148,7 +150,10 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
               <ol className="tcb-ledger">
                 {evidence.items.map((item) => (
                   <li key={item.label.en}>
-                    <p className="tcb-ledger-label">{item.label[locale]}</p>
+                    <div className="tcb-ledger-head">
+                      <p className="tcb-ledger-label">{item.label[locale]}</p>
+                      <p className="tcb-ledger-state">{UI.evidenceStates[item.state][locale]}</p>
+                    </div>
                     <Ticks state={item.state} />
                     <p className="tcb-ledger-detail">{inline(item.detail[locale])}</p>
                   </li>
