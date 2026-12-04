@@ -269,20 +269,12 @@
    together rather than overlap more. */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .chapter .ie-stage {
-    height: 520px;
-  }
-
-  .chapter .ie-form {
-    width: 270px;
+    height: 660px;
   }
 
   .chapter .ie-answer {
     left: 120px;
     width: 340px;
-  }
-
-  .chapter .ie-phone {
-    --pw: 230px;
   }
 }
 
@@ -314,8 +306,6 @@
   }
 
   .ie-phone {
-    --pw: 260px;
-    width: var(--pw);
     justify-self: end;
   }
 }
