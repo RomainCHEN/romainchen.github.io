@@ -27,7 +27,6 @@ export const STR = {
   stepTail: { en: 'of 6', zh: '步，共 6 步' } as L,
   session: { en: 'Session', zh: '第' } as L,
   sessionTail: { en: '', zh: '轮' } as L,
-  teacher: { en: 'Teacher', zh: '教师' } as L,
   enlarge: { en: 'Full size', zh: '查看原图' } as L,
   wall: { en: 'The workspace, as built', zh: '建成的样子' } as L,
   wallHint: { en: 'Scroll sideways for all three.', zh: '横向滑动可看全部三张。' } as L,

@@ -1,26 +1,6 @@
 import { inline } from '@/lib/inline';
 import type { L, Locale } from '@/content/types';
 
-/** A section's own heading, with the id the capsule navigation points at. */
-export function Heading({
-  id,
-  children,
-  size = 'h2',
-  className = '',
-}: {
-  id?: string;
-  children: React.ReactNode;
-  size?: 'h2' | 'h3';
-  className?: string;
-}) {
-  const Tag = size;
-  return (
-    <Tag id={id || undefined} className={`pcb-h pcb-${size} ${className}`.trim()}>
-      {children}
-    </Tag>
-  );
-}
-
 /** A run of prose paragraphs, in the case study's own words. */
 export function Paragraphs({ body, className = '' }: { body: string[]; className?: string }) {
   return (
