@@ -1,32 +1,26 @@
-import type { L, Locale, Project } from '@/content/types';
+import type { L, Locale } from '@/content/types';
 
 /**
  * The corpus study's stage data.
  *
  * The sheet is the study's real Chinese-to-English corpus sheet, page 1
- * (public/work/transcreation/corpus-dataset-full.webp, 5200 × 3677). The stage
- * shows a crop of it per row at the sheet's own pixels: the header row over
- * that row and the next, columns 中文原名 to 英文官方译名 (x 584 to 1976).
- * The rows below are read off that image, cell for cell, so the text the
- * stage sets over a row is the text in it. Titles are the artefact and are
- * not translated.
+ * (public/work/transcreation/corpus-dataset-full.webp, 5200 × 3677). The rows
+ * below are read off that image, cell for cell, so the text the stage sets
+ * over a row is the text in it. Titles are the artefact and are not
+ * translated.
  */
 export const SHEET = { src: '/work/transcreation/corpus-dataset-full.webp', w: 5200, h: 3677 } as const;
 
 /**
- * The table's frame on the sheet, in image pixels: its outer edges, the left
- * edge of the 中文原名 column and the right edge of the 英文官方译名 column,
- * measured from the ruling.
+ * The table's frame on the sheet, in image pixels: its outer edges, the
+ * left edge of the 中文原名 column and the right edge of the 英文官方译名
+ * column (measured from the ruling). Its nine rows are of equal height.
  */
 export const TABLE = { left: 113, top: 336, right: 5001, bottom: 3098, source: 586, released: 1973 } as const;
 
-export const CROP = {
-  w: 1392,
-  h: 691,
-  /** The picked row inside the crop, under the 95 px header row. */
-  rowTop: 95,
-  rowBottom: 392,
-} as const;
+/** The header row's foot, where row 1 starts. */
+const FIRST = 430;
+const ROW_H = (TABLE.bottom - FIRST) / 9;
 
 export interface Row {
   /** 序号 on the sheet. */
@@ -36,77 +30,86 @@ export interface Row {
   released: string;
   deepseek: string;
   gemini: string;
-  /** The crop of the sheet with this row under the header. */
-  crop: string;
 }
 
+/** The sheet's nine rows, in sheet order. */
 export const ROWS: Row[] = [
-  {
-    n: 7,
-    year: '1991',
-    source: '黄飞鸿之壮志凌云',
-    released: 'Once Upon a Time in China',
-    deepseek: 'Wong Fei-hung’s Soaring Ambition',
-    gemini: 'Wong Fei-hung: Soaring Ambition',
-    crop: '/work/transcreation/corpus-row-7.webp',
-  },
-  {
-    n: 1,
-    year: '1971',
-    source: '侠女',
-    released: 'A Touch of Zen',
-    deepseek: 'The Chivalrous Woman',
-    gemini: 'The Swordswoman',
-    crop: '/work/transcreation/corpus-row-1.webp',
-  },
-  {
-    n: 8,
-    year: '1991',
-    source: '大红灯笼高高挂',
-    released: 'Raise the Red Lantern',
-    deepseek: 'The Big Red Lanterns Hang High',
-    gemini: 'Raise the Great Red Lantern High',
-    crop: '/work/transcreation/corpus-row-8.webp',
-  },
+  { n: 1, year: '1971', source: '侠女', released: 'A Touch of Zen', deepseek: 'The Chivalrous Woman', gemini: 'The Swordswoman' },
+  { n: 2, year: '1973', source: '龙争虎斗', released: 'Enter the Dragon', deepseek: 'The Dragon Fights the Tiger', gemini: 'Dragon’s Fight, Tiger’s Struggle' },
+  { n: 3, year: '1982', source: '少林寺', released: 'Shaolin Temple', deepseek: 'The Shaolin Temple', gemini: 'Shaolin Temple' },
+  { n: 4, year: '1985', source: '警察故事', released: 'Police Story', deepseek: 'Police Story', gemini: 'Police Story' },
+  { n: 5, year: '1988', source: '红高粱', released: 'Red Sorghum', deepseek: 'Red Sorghum', gemini: 'Red Sorghum' },
+  { n: 6, year: '1989', source: '悲情城市', released: 'A City of Sadness', deepseek: 'The Sorrowful City', gemini: 'City of Sadness' },
+  { n: 7, year: '1991', source: '黄飞鸿之壮志凌云', released: 'Once Upon a Time in China', deepseek: 'Wong Fei-hung’s Soaring Ambition', gemini: 'Wong Fei-hung: Soaring Ambition' },
+  { n: 8, year: '1991', source: '大红灯笼高高挂', released: 'Raise the Red Lantern', deepseek: 'The Big Red Lanterns Hang High', gemini: 'Raise the Great Red Lantern High' },
+  { n: 9, year: '1992', source: '辣手神探', released: 'Hard Boiled', deepseek: 'The Tough Detective', gemini: 'The Ruthless Detective' },
 ];
 
-/** The four schema operations, from the case study's own `schemas` section, in load order. */
-export interface LadderCase {
-  operation: L;
-  load: 1 | 2 | 3 | 4;
-  source: string;
-  human: string;
-  machine: string;
+/** The row the chapter stage pushes in on: row 7. */
+export const FEATURED = ROWS[6];
+
+export function rowTop(row: Row): number {
+  return FIRST + (row.n - 1) * ROW_H;
 }
 
-export function ladder(project: Project): LadderCase[] {
-  const section = project.sections.find((s) => s.kind === 'schemas');
-  if (!section || section.kind !== 'schemas') throw new Error(`${project.slug} has no schemas section`);
-  return [...section.cases].sort((a, b) => a.load - b.load);
+export function rowBottom(row: Row): number {
+  return rowTop(row) + ROW_H;
+}
+
+/** The span a scan line crosses, top of row 1 to foot of row 9. */
+export const SCAN = { from: FIRST, to: TABLE.bottom } as const;
+
+/** The row under a point on the sheet. */
+export function rowAt(y: number): Row {
+  const i = Math.floor((y - FIRST) / ROW_H);
+  return ROWS[Math.min(ROWS.length - 1, Math.max(0, i))];
+}
+
+/** A view of the sheet: a rectangle in image pixels, at the table's aspect. */
+export interface View {
+  x: number;
+  y: number;
+  w: number;
+}
+
+const ASPECT = (TABLE.right - TABLE.left) / (TABLE.bottom - TABLE.top);
+
+/** The whole table. */
+export const WHOLE: View = { x: TABLE.left, y: TABLE.top, w: TABLE.right - TABLE.left };
+
+export function viewHeight(view: View): number {
+  return view.w / ASPECT;
+}
+
+/**
+ * Pushed in from the source-title column to the release-title column, with
+ * the point `y` at `at` of the view's height, held inside the table. The
+ * poster thumbnails on the right stay outside the view, at their own size.
+ */
+export function pushedIn(y: number, at: number): View {
+  const w = TABLE.released - TABLE.source;
+  const h = w / ASPECT;
+  const top = Math.min(Math.max(y - h * at, TABLE.top), TABLE.bottom - h);
+  return { x: TABLE.source, y: top, w };
 }
 
 export const COPY = {
   label: {
-    en: 'Two rows of the study’s Chinese-to-English corpus sheet, page 1, with their Chinese title, genre and English release title. Row 7 holds the 1991 film 黄飞鸿之壮志凌云 and is ruled, with its three renderings on a card beside it. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
-    zh: '这项研究的汉译英语料表第一页中的两行，列出中文原名、影片类型和英文官方译名。第 7 行《黄飞鸿之壮志凌云》（1991）用金框标出。旁边的卡片列出三种译法。官方译名是 Once Upon a Time in China。DeepSeek R1 译作 Wong Fei-hung’s Soaring Ambition。Gemini 2.5 Pro 译作 Wong Fei-hung: Soaring Ambition。',
+    en: 'The study’s Chinese-to-English corpus sheet, page 1. The view pushes in on row 7, the 1991 film 黄飞鸿之壮志凌云 with its three renderings set over the row. The official release title is Once Upon a Time in China, DeepSeek R1 gives Wong Fei-hung’s Soaring Ambition, and Gemini 2.5 Pro gives Wong Fei-hung: Soaring Ambition.',
+    zh: '这项研究的汉译英语料表第一页。画面推近到第 7 行《黄飞鸿之壮志凌云》（1991），在这一行上叠出三种译法：官方译名 Once Upon a Time in China，DeepSeek R1 的 Wong Fei-hung’s Soaring Ambition，以及 Gemini 2.5 Pro 的 Wong Fei-hung: Soaring Ambition。',
   },
   group: {
-    en: 'Rows of the corpus sheet with their three renderings, and the four schema operations by cognitive load',
-    zh: '语料表中的几行及其三种译法，以及按认知负荷排列的四种图式操作',
+    en: 'The corpus sheet, page 1, read row by row as the page scrolls, with each row’s official title and the renderings from DeepSeek R1 and Gemini 2.5 Pro',
+    zh: '语料表第一页，随页面滚动逐行扫过，每一行列出官方译名和 DeepSeek R1、Gemini 2.5 Pro 的译法',
   },
   sheet: { en: 'Corpus sheet · Chinese to English · page 1', zh: '语料表 · 汉译英 · 第 1 页' },
   row: { en: 'Row', zh: '第' },
   rowSuffix: { en: '', zh: '行' },
-  chooseRow: { en: 'Choose a row', zh: '选择一行' },
+  of: { en: 'of', zh: '/' },
   official: { en: 'Official release', zh: '官方译名' },
   deepseek: { en: 'DeepSeek R1', zh: 'DeepSeek R1' },
   gemini: { en: 'Gemini 2.5 Pro', zh: 'Gemini 2.5 Pro' },
-  ladder: { en: 'Four operations on a cultural schema, by cognitive load', zh: '对文化图式的四种操作，按认知负荷排列' },
-  chooseOperation: { en: 'Choose an operation', zh: '选择图式操作' },
-  load: { en: 'Load', zh: '负荷' },
-  literal: { en: 'literal or default rendering', zh: '直译或模型默认输出' },
-  struck: { en: 'struck out', zh: '已划掉' },
-  same: { en: 'the same either way', zh: '人和模型译法相同' },
+  scroll: { en: 'Scroll to read the sheet row by row', zh: '向下滚动，逐行查看语料表' },
 } satisfies Record<string, L>;
 
 export function rowName(row: Row, locale: Locale): string {

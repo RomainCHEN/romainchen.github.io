@@ -38,3 +38,6 @@ site-copy.md
 # local private configs and phone-bearing résumé — never commit
 scripts/*.local.*
 resume-zh-private.pdf
+
+# scratch
+.scratch/
