@@ -131,6 +131,56 @@
 }
 
 /* ---------------------------------------------------------------------------
+   A whole page in a world
+
+   A case study sits on its project's ground from the masthead down, and the
+   masthead takes the world of the page or chapter under it. Both rename the
+   shell's paper and inks to the world's, so everything inside that is drawn
+   in shell tokens (the lede, the facts, the ledger, the sections) is set in
+   the world without knowing it.
+
+   Long reading wants the soft ink at 7:1 or more on the ground; Spokely's
+   light ink is 6.5:1, so its page sets a darker one. The pen marks are tuned
+   for paper; on a dark ground they take lighter versions of the same hues.
+   --------------------------------------------------------------------------- */
+.case-page,
+.masthead[data-world] {
+  --ground: var(--w-ground);
+  --ink: var(--w-ink);
+  --ink-soft: var(--w-ink-soft);
+  --rule: var(--w-rule);
+  --rule-strong: color-mix(in oklab, var(--w-ink) 30%, var(--w-ground));
+  --raise: color-mix(in oklab, var(--w-ink) 4%, var(--w-ground));
+  --muted: color-mix(in oklab, var(--w-ink-soft) 82%, var(--w-ground));
+  --mark-ochre: #7a520c;
+}
+
+/* The page runs up under the masthead, so the bar's clear pane shows the
+   world's ground from the first frame, not the shell's paper. */
+.case-page {
+  background-color: var(--w-ground);
+  margin-top: calc(-1 * var(--masthead-h) - 1px);
+  padding-top: calc(var(--masthead-h) + 1px);
+}
+
+.case-page[data-world='spokely'] {
+  --ink-soft: #4d4438;
+}
+
+.dark .case-page[data-world='spokely'] {
+  --ink-soft: var(--w-ink-soft);
+}
+
+.case-page:is([data-world='grounded'], [data-world='transcreation']),
+.masthead:is([data-world='grounded'], [data-world='transcreation']),
+.dark .case-page,
+.dark .masthead[data-world] {
+  --mark-red: #ff9a85;
+  --mark-green: #8fd3bd;
+  --mark-ochre: #f0bf6a;
+}
+
+/* ---------------------------------------------------------------------------
    Chapters
    --------------------------------------------------------------------------- */
 @layer components {

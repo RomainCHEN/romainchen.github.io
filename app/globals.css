@@ -1310,8 +1310,24 @@
    place in the flow, so nothing under it shifts when it goes.
    --------------------------------------------------------------------------- */
 @layer components {
+  /* The bar is a pane of the page's own paper, slightly clear, so the ground
+     under it shows through blurred. It takes the world under it (see "A whole
+     page in a world" in worlds.css) and crosses to the next one in 240ms. */
   .masthead {
-    transition: transform 280ms var(--ease-flow);
+    background-color: color-mix(in oklab, var(--ground) 86%, transparent);
+    backdrop-filter: saturate(1.2) blur(10px);
+    transition:
+      transform 280ms var(--ease-flow),
+      background-color 240ms var(--ease-flow),
+      border-color 240ms var(--ease-flow),
+      color 240ms var(--ease-flow);
+  }
+
+  :where(.masthead *) {
+    transition:
+      color 240ms var(--ease-flow),
+      background-color 240ms var(--ease-flow),
+      border-color 240ms var(--ease-flow);
   }
 
   .masthead[data-tucked='true'] {
@@ -1319,7 +1335,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .masthead {
+    .masthead,
+    :where(.masthead *) {
       transition: none;
     }
   }

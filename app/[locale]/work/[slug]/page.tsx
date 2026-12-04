@@ -140,7 +140,7 @@ export default async function CaseStudy({
   }
 
   return (
-    <article className="pb-24">
+    <article data-world={worldOf(slug)} className="case-page pb-24">
       <PrintFolds />
 
       {/* ------------------------------------------------------------------

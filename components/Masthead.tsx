@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SITE, UI, otherLocale, path } from '@/content/site';
 import type { Locale } from '@/content/types';
+import { WORLD_OF } from '@/lib/worlds';
 import { ThemeToggle } from './ThemeToggle';
 
 /**
@@ -50,6 +51,55 @@ function useTucked(): boolean {
 }
 
 /**
+ * The world the masthead sits on, so the bar and the page under it read as
+ * one sheet. A case study is in its project's world from the top. On the home
+ * page it is the world of the chapter whose ground is under the bar: a thin
+ * observer line at the bar's lower edge, and of the chapters crossing it, the
+ * last in the document, since the stack lays each chapter over the one before.
+ */
+function useWorld(pathname: string): string | undefined {
+  const parts = pathname.split('/').filter(Boolean);
+  const caseWorld = parts[1] === 'work' && parts[2] ? WORLD_OF[parts[2]] : undefined;
+  const home = parts.length <= 1;
+  const [chapterWorld, setChapterWorld] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (!home) return;
+    const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
+    if (chapters.length === 0) return;
+    const crossing = new Set<HTMLElement>();
+    let observer: IntersectionObserver | undefined;
+
+    const watch = () => {
+      observer?.disconnect();
+      crossing.clear();
+      const bar = document.querySelector<HTMLElement>('.masthead')?.offsetHeight ?? 64;
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) crossing.add(entry.target as HTMLElement);
+            else crossing.delete(entry.target as HTMLElement);
+          }
+          const top = chapters.filter((c) => crossing.has(c)).at(-1);
+          setChapterWorld(top?.dataset.world);
+        },
+        { rootMargin: `-${bar - 1}px 0px -${window.innerHeight - bar}px 0px` },
+      );
+      chapters.forEach((c) => observer!.observe(c));
+    };
+
+    watch();
+    window.addEventListener('resize', watch);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', watch);
+    };
+  }, [home]);
+
+  return caseWorld ?? (home ? chapterWorld : undefined);
+}
+
+/**
  * One line across the top: the name, three destinations, the language, the
  * theme. Nothing else, and no eyebrow labels: the page titles say where you
  * are and the nav marks which one is current with a red pen rule.
@@ -58,6 +108,7 @@ export function Masthead({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? path(locale);
   const other = otherLocale(locale);
   const tucked = useTucked();
+  const world = useWorld(pathname);
   const [focused, setFocused] = useState(false);
 
   const items = [
@@ -78,7 +129,8 @@ export function Masthead({ locale }: { locale: Locale }) {
 
   return (
     <header
-      className="masthead sticky top-0 z-40 border-b border-rule bg-ground"
+      className="masthead sticky top-0 z-40 border-b border-rule"
+      data-world={world}
       data-tucked={tucked && !focused ? 'true' : 'false'}
       // Keyboard focus inside the bar always brings it back, whatever the
       // scroll direction was.
