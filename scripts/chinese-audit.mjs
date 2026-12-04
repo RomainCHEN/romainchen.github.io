@@ -182,6 +182,12 @@ const SEARCH_DIRS = ['app', 'components', 'content', 'lib'];
 const CODE_EXT = new Set(['.ts', '.tsx', '.md']);
 const hasCJKFile = new RegExp(`[${CJK}]`);
 
+/**
+ * 录制下来的 agent 会话原文。这些中文是 agent 当时的输出，按原样回放，
+ * 改写就不再是真实录制，所以不按站点文风来审。
+ */
+const RECORDINGS = new Set(['lib/worlds/ielts-session.ts']);
+
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -196,6 +202,7 @@ const SOURCES = SEARCH_DIRS.filter((d) => fs.existsSync(d))
   .filter((f) => !f.endsWith('.zh.md') && !f.endsWith('.en.md'))
   .filter((f) => hasCJKFile.test(fs.readFileSync(f, 'utf8')))
   .map((f) => path.relative(process.cwd(), f))
+  .filter((f) => !RECORDINGS.has(f))
   .sort();
 
 const STRINGS = [];
