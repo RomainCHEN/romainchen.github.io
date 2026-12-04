@@ -110,6 +110,19 @@ function planSections(sections: Section[], heroAfter?: string): Planned[] {
     // The hero figure (rendered by the page) follows its section.
     if (heroAfter && 'heading' in s && s.heading?.en === heroAfter) prev = 'figure';
   }
+
+  // Every page needs at least two things the reader can operate. If it has
+  // fewer, the last prose cast as cards that sits between two other forms
+  // becomes a stepped plate, whose steps are buttons.
+  const INTERACTIVE: Form[] = ['scrolly', 'compare', 'ledger', 'walkthrough'];
+  let count = plan.filter((p) => INTERACTIVE.includes(p.form)).length;
+  for (let i = plan.length - 1; i >= 0 && count < 2; i -= 1) {
+    const neighbours = [plan[i - 1]?.form, plan[i + 1]?.form];
+    if (plan[i].form === 'cards' && sections[i].kind === 'prose' && !neighbours.includes('scrolly') && i > 1) {
+      plan[i] = { form: 'scrolly' };
+      count += 1;
+    }
+  }
   return plan;
 }
 
