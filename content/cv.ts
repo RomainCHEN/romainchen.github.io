@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-02T13:45';
+export const CV_UPDATED = '2026-12-05T03:11';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-02T13:45';
+export const RESUME_UPDATED = '2026-12-05T03:11';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -96,7 +96,7 @@ export const RESEARCH: CvSection = {
       when: { en: 'May to Nov 2026', zh: '2026.05 至 2026.11' },
       title: {
         en: 'PaperCraft: a teacher-in-the-loop LLM authoring tool for Cambridge KET/PET',
-        zh: 'PaperCraft：剑桥 KET / PET 人工在环智能出题系统',
+        zh: 'PaperCraft：剑桥 KET / PET 教师在环智能出题系统',
       },
       org: {
         en: 'Final year project · sole developer and research design · completed',
@@ -150,7 +150,7 @@ export const RESEARCH: CvSection = {
           'Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.',
         ],
         zh: [
-          '初筛 3,240 部电影和 1,464 部剧集（约 55% 零字面重合）及 DramaBox 微短剧语料，并完成片名与剧情两级模型记忆探测（30 部微短剧零召回）。',
+          '初筛 3,240 部电影和 1,464 部剧集（约 55% 零实词重合）及 DramaBox 微短剧语料，并完成片名与剧情两级模型记忆探测（30 部微短剧零召回）。',
           '设计可消融四步大模型约束框架（先例检索、三级语料规则、简介自检与理据说明），拟以跨家族模型评审与中英双语最佳与最差量表盲评检验各模块贡献。',
         ],
       },
@@ -322,7 +322,7 @@ export const WRITING_MEDIA: CvSection = {
         ],
         zh: [
           '带领三人小组建立从策划到现场执行的标准化流程，在展会期间采访境外采购商，累计交付 20 余条宣传视频。',
-          '其中一条视频在广交会官方海外账号播放量破十万。另协助筹办颁奖典礼及两项传统文化体验活动。',
+          '其中一条视频在广交会官方海外账号播放量破 10 万。另协助筹办颁奖典礼及两项传统文化体验活动。',
         ],
       },
     },
