@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { StageFit } from './StageFit';
 import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
@@ -60,7 +61,7 @@ export function Chapter({
               <span className="sr-only">: {project.title}</span>
             </Link>
           </div>
-          <div className="chapter-stage">{stage}</div>
+          <StageFit>{stage}</StageFit>
         </div>
       </div>
     </section>

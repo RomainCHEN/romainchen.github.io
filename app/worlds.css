@@ -132,6 +132,11 @@
    Chapters
    --------------------------------------------------------------------------- */
 @layer components {
+  /* Each chapter fills its whole height with its own ground, and the next
+     one's ground starts at its edge: a hard cut between worlds. The chapter
+     is at least one screen tall and grows with its stage; its padding keeps
+     at least 160px around the stage, the room StageFit zooms a tall stage
+     down to (components/StageFit.tsx). */
   .chapter {
     position: relative;
     background-color: var(--w-ground);
@@ -142,8 +147,6 @@
     overflow-x: clip;
   }
 
-  /* Each chapter fills its whole height with its own ground, and the next
-     one's ground starts at its edge: a hard cut between worlds. */
   @media (max-width: 1023px) {
     .chapter {
       align-items: flex-start;
