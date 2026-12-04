@@ -120,10 +120,6 @@ function Studio({
               </button>
             ))}
           </div>
-
-          <p className="sp-note" aria-hidden={hidden}>
-            {STUDIO_COPY.preset[locale]}
-          </p>
         </div>
 
         {operable ? null : (

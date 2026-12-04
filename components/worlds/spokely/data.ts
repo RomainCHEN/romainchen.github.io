@@ -149,8 +149,6 @@ export const LAYER_COPY: Record<Layer, { glyph: string; label: L }> = {
 
 /** Studio chrome, quoted from src/lib/copy.ts. */
 export const STUDIO_COPY = {
-  /** landing.hero.cardPreset: the studio's own label for the demo script. */
-  preset: { en: 'Fictional example · Natural flow', zh: '虚构示例 · 自然语流' },
   /** `${words} words · ${groups} groups`, from studio.words and studio.groups. */
   meta: { en: '37 words · 6 groups', zh: '37 词 · 6 意群' },
   scoreTab: { en: 'Score', zh: '标注稿' },

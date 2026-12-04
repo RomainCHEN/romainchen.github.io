@@ -107,7 +107,6 @@ export function IeltsSiteTabs({ locale }: { locale: Locale }) {
           <IeltsSession locale={locale} />
         </div>
       )}
-      <p className="ie-site-note">{UI.ieFictionNote[locale]}</p>
     </div>
   );
 }

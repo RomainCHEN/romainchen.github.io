@@ -74,10 +74,6 @@ export const COPY = {
   literal: { en: 'DeepL, literal', zh: 'DeepL 直译' },
   struck: { en: 'struck out', zh: '已划掉' },
   released: { en: 'Release title', zh: '官方译名' },
-  legend: {
-    en: 'English release titles of Chinese films, by literal overlap with the original',
-    zh: '中国电影英文发行译名与原名的字面重合度',
-  },
   tiers: {
     none: { en: 'no word in common', zh: '零重合' },
     some: { en: 'some words', zh: '部分重合' },
