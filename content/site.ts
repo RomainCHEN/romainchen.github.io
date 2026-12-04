@@ -19,7 +19,7 @@ export const SITE = {
 
 export const ROLE_LINE: L = {
   en: 'Undergraduate, dual degree in Translation and Computer Science, Guangdong University of Foreign Studies & Macao Polytechnic University',
-  zh: '广东外语外贸大学（翻译学）× 澳门理工大学（计算机科学）双学位本科在读',
+  zh: '广东外语外贸大学（翻译学）与澳门理工大学（计算机科学）双学位本科在读',
 };
 
 export const RESEARCH_INTERESTS: L<string>[] = [
@@ -27,7 +27,7 @@ export const RESEARCH_INTERESTS: L<string>[] = [
   { en: 'Learning analytics', zh: '学习分析' },
   { en: 'Teacher-facing tools', zh: '教师端教学工具' },
   { en: 'Language assessment', zh: '语言测评' },
-  { en: 'Human-centered AI', zh: '以人为本的人工智能' },
+  { en: 'Human-centred AI', zh: '以人为本的人工智能' },
   { en: 'Agent design & evaluation', zh: 'Agent 设计与评估' },
   { en: 'Self-improving agent loops', zh: '自演进 Agent 闭环' },
 ];
@@ -57,7 +57,7 @@ export const UI = {
   selectedWork: { en: 'Selected work', zh: '精选作品' },
   allWork: { en: 'All work', zh: '全部作品' },
   interests: { en: 'Research interests', zh: '研究兴趣' },
-  currently: { en: 'Currently', zh: '当前进展' },
+  currently: { en: 'Currently', zh: '近期进展' },
   index: { en: 'Index', zh: '目录' },
   contents: { en: 'Contents', zh: '本页目录' },
   role: { en: 'Role', zh: '角色' },
@@ -72,9 +72,8 @@ export const UI = {
   notFoundTitle: { en: 'No such page', zh: '页面不存在' },
   /*
    * The 404 heading as a corrected draft: `draft` is the wrong wording, struck
-   * through in red, and `fix` is written in above it. The draft is deliberately
-   * a learner's error; the fix together with `lead` reads as `notFoundTitle`.
-   * Placeholders for the copy pass.
+   * through in red, and `fix` is written in above it. Together with `lead`,
+   * the correction reads as `notFoundTitle`.
    */
   notFoundDraft: {
     lead: { en: 'No', zh: '页面' },
@@ -82,8 +81,8 @@ export const UI = {
     fix: { en: 'such page', zh: '不存在' },
   },
   notFoundBody: {
-    en: 'The address is wrong, or something moved. The index below still works.',
-    zh: '链接有误或页面已迁移，可通过下方目录继续浏览。',
+    en: 'That address is wrong, or the page has moved. Everything else is in the index below.',
+    zh: '链接有误，或者页面已经移走。下方的目录仍可正常浏览。',
   },
   evidenceStates: {
     shipped: { en: 'In use', zh: '已投入使用' },
@@ -98,18 +97,14 @@ export const UI = {
   humanTitle: { en: 'Human translator', zh: '人工译者' },
   machineTitle: { en: 'Literal / LLM default', zh: '字面直译 / 模型默认输出' },
   fullSize: { en: 'Full sheet', zh: '查看完整原图' },
-  what: { en: 'What it does', zh: '功能说明' },
-  why: { en: 'Why it matters for the research', zh: '研究考量' },
-  /*
-   * Placeholders for the redesign, listed in its pull request for the copy
-   * pass to rewrite. Each is short because each sits on a control.
-   */
-  contactInvite: { en: 'Write to me', zh: '欢迎来信' },
-  copyEmail: { en: 'Copy address', zh: '复制邮箱' },
+  what: { en: 'What it does', zh: '具体做法' },
+  why: { en: 'Why it matters', zh: '研究考量' },
+  contactInvite: { en: 'Get in touch', zh: '联系我' },
+  copyEmail: { en: 'Copy email', zh: '复制邮箱' },
   copied: { en: 'Copied', zh: '已复制' },
-  playVideo: { en: 'Play the film', zh: '播放宣传片' },
-  runChecks: { en: 'Run the checks', zh: '运行检查' },
-  resetChecks: { en: 'Start again', zh: '重新开始' },
+  playVideo: { en: 'Watch film', zh: '播放短片' },
+  runChecks: { en: 'Run checks', zh: '运行检查' },
+  resetChecks: { en: 'Reset', zh: '重置' },
   showLayer: { en: 'Layers', zh: '标注层' },
   layerNames: {
     groups: { en: 'Thought groups', zh: '意群' },
@@ -119,37 +114,37 @@ export const UI = {
     link: { en: 'Linking', zh: '连读' },
   },
   currentSection: { en: 'On this page', zh: '本页位置' },
-  evidence: { en: 'Evidence so far', zh: '实证进度' },
-  glossGroup: { en: 'Words with a translation', zh: '带译文的词' },
-  readCase: { en: 'Read the case study', zh: '阅读案例' },
-  pcRunChecks: { en: 'Run the checks again', zh: '重新运行检查' },
+  evidence: { en: 'Evidence status', zh: '实证进度' },
+  glossGroup: { en: 'Glossed terms', zh: '带行间译文的词' },
+  readCase: { en: 'Read case study', zh: '阅读案例' },
+  pcRunChecks: { en: 'Run checks again', zh: '再检一次' },
   pcStage: {
-    en: 'The PaperCraft review workspace. An A2 Key Reading Part 4 draft passes four program checks, the teacher changes option C from “visit” to “drive”, and a rule learned from such edits arrives for the teacher to accept.',
-    zh: 'PaperCraft 的审阅工作台。一份 A2 Key 阅读第 4 部分的初稿通过四项程序检查，教师把选项 C 从 “visit” 改成 “drive”，系统据此学到的规则送到教师面前，由教师决定是否采用。',
+    en: 'PaperCraft review workspace: an A2 Key Reading Part 4 draft clears four program checks, the teacher changes option C from “visit” to “drive”, and a proposed rule arrives for approval.',
+    zh: 'PaperCraft 审阅工作台：一份 A2 Key 阅读第 4 部分初稿通过四项程序检查，教师把选项 C 从 “visit” 改成 “drive”，系统据此提炼出候选规则交由教师决定。',
   },
   pcStageOperable: {
-    en: 'The PaperCraft review workspace, operable. Run the checks, then decide on the proposed rule.',
-    zh: '可以操作的 PaperCraft 审阅工作台。运行检查之后，由你决定是否采用系统提出的规则。',
+    en: 'Interactive PaperCraft review workspace: run the program checks, then accept or refuse the proposed rule.',
+    zh: '可交互的 PaperCraft 审阅工作台：运行程序检查后，由你决定是否采纳候选规则。',
   },
   walkthroughSteps: { en: 'Steps of the teacher loop', zh: '教师闭环的步骤' },
   ieStage: {
-    en: 'IELTS Coach. A fictional demo learner’s interview form gives two memories, film photography and Hangzhou, which land in a Part 2 answer; its expression “it struck a chord with me” goes into the expression bank, and the study site’s coverage map lights the topics prepared.',
-    zh: 'IELTS Coach。虚构演示学习者的访谈表单里有两条个人素材，胶片摄影和杭州，它们进入一篇 Part 2 范文；范文里的表达 “it struck a chord with me” 收进表达库，备考站点的题库覆盖图点亮已准备的话题。',
+    en: 'IELTS Coach demo: two memories from a fictional learner’s form (film photography and Hangzhou) feed a Part 2 answer, an expression enters the bank, and the coverage map marks prepared topics.',
+    zh: 'IELTS Coach 演示：虚构学习者表单里的胶片摄影与杭州两条经历进入 Part 2 范文，文中表达收入表达库，覆盖图同步点亮已准备的话题。',
   },
   ieStageOperable: {
-    en: 'IELTS Coach, operable: the interview, the answer built from it, and the season’s coverage map, whose topics are named on hover or focus.',
-    zh: '可以操作的 IELTS Coach：访谈、据此写出的范文，以及本季题库覆盖图，悬停或聚焦格子会显示话题名。',
+    en: 'Interactive IELTS Coach demo: inspect the learner form, the drafted answer, and the seasonal topic coverage map.',
+    zh: '可交互的 IELTS Coach 演示：查看访谈表单、据此生成的范文，以及悬停可见话题名的本季覆盖图。',
   },
-  ieReplay: { en: 'Play it again', zh: '再演示一次' },
-  ieCoverage: { en: 'Speaking topics this season, by section', zh: '本季口语话题，按部分排列' },
-  ieCoverageHint: { en: 'Point at a square to see its topic.', zh: '指向一个格子，查看它对应的话题。' },
+  ieReplay: { en: 'Replay demo', zh: '重播演示' },
+  ieCoverage: { en: 'Speaking topics this season, by part', zh: '本季口语话题分布' },
+  ieCoverageHint: { en: 'Point at a square to inspect its topic.', zh: '指向任意方格查看对应话题。' },
   iePrepared: { en: 'prepared', zh: '已准备' },
-  ieNotPrepared: { en: 'not yet prepared', zh: '还没准备' },
+  ieNotPrepared: { en: 'not yet prepared', zh: '未准备' },
   ieSitePages: { en: 'Pages of the generated study site', zh: '生成站点的页面' },
-  ieShot: { en: 'Screenshot of the generated page; scrolls sideways on a narrow screen.', zh: '生成页面的截图，窄屏上可以左右滚动。' },
+  ieShot: { en: 'Generated page preview; scrolls horizontally on narrow screens.', zh: '生成页面预览，窄屏可左右滑动。' },
   ieFictionNote: {
-    en: 'Generated by ielts-coach for its fictional demo learner. Every profile detail is invented.',
-    zh: '由 ielts-coach 为虚构的演示学习者生成，个人信息全部是虚构的。',
+    en: 'Generated by ielts-coach for a fictional demo learner; all personal details are invented.',
+    zh: '由 ielts-coach 为虚构演示学习者生成，全部个人细节均为编造。',
   },
 } as const;
 
@@ -173,18 +168,20 @@ export function path(locale: Locale, ...segments: string[]): string {
  * `[word|gloss]` is a word that carries its reading in the other language,
  * shown above it and exchanged with it on hover or tap. `*text*` is italic.
  * `‖` opens a breath gap, where a breath bar is drawn. A non-breaking space
- * ( ) keeps two words on one line. lib/statement.ts parses this; the
+ * ( ) keeps two words on one line. lib/statement.ts parses this; the
  * components never hold a word of it.
- *
- * Placeholder copy for the copy pass (Website Runner, candidate two).
  */
 export const STATEMENT: L<string[]> = {
   en: [
     'I design [interfaces|界面]',
-    'for working and [learning|学习] with AI,',
+    'for working and [learning|学习] with\u00a0AI,',
     'keeping [judgement|判断] with the person.',
   ],
-  zh: ['我设计[界面|interfaces]，', '让人与 AI 一起工作、[学习|learning]，', '把[判断|judgement]留给人。'],
+  zh: [
+    '我设计[界面|interfaces]，',
+    '让人与 AI 一起工作、[学习|learning]，',
+    '把[判断|judgement]留给人。',
+  ],
 };
 
 /**
@@ -208,8 +205,8 @@ export const STATEMENT_MARKS: L<StatementMark[]> = {
   ],
 };
 
-/** The line under the statement: who is saying it. Placeholder copy for the copy pass. */
+/** The line under the statement: who is saying it. */
 export const IDENTITY_LINE: L = {
-  en: 'Dual-degree student at Guangdong University of Foreign Studies (Translation) & Macao Polytechnic University (CS), studying human-centred HCI and AI agents.',
-  zh: '广东外语外贸大学翻译学与澳门理工大学计算机科学双学位本科生，研究以人为本的人机交互，关注人机协作中的学习与判断。',
+  en: 'Dual-degree undergraduate at Guangdong University of Foreign Studies (Translation) and Macao Polytechnic University (Computer Science), researching human-centred HCI and AI agent collaboration.',
+  zh: '广东外语外贸大学（翻译学）与澳门理工大学（计算机科学）双学位本科生，研究以人为本的人机交互与 AI Agent 协作。',
 };
