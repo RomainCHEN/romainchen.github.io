@@ -188,6 +188,12 @@ const hasCJKFile = new RegExp(`[${CJK}]`);
  */
 const RECORDINGS = new Set(['lib/worlds/ielts-session.ts']);
 
+/**
+ * 语料表里的片名和舞台标签，按原表照录，包括 22世紀殺人網絡 这类数字紧贴
+ * 汉字的港译。改写成「22 世紀」就不是片名了，所以这份数据文件不按正文文风审。
+ */
+const VERBATIM_TITLES = new Set(['components/worlds/transcreation/data.ts']);
+
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -202,7 +208,7 @@ const SOURCES = SEARCH_DIRS.filter((d) => fs.existsSync(d))
   .filter((f) => !f.endsWith('.zh.md') && !f.endsWith('.en.md'))
   .filter((f) => hasCJKFile.test(fs.readFileSync(f, 'utf8')))
   .map((f) => path.relative(process.cwd(), f))
-  .filter((f) => !RECORDINGS.has(f))
+  .filter((f) => !RECORDINGS.has(f) && !VERBATIM_TITLES.has(f))
   .sort();
 
 const STRINGS = [];

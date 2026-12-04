@@ -4,7 +4,24 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Stage, playing, useSteps } from '@/components/Stage';
 import type { Locale, Project } from '@/content/types';
-import { COPY, FEATURED, SCAN, SHEET, TABLE, WHOLE, pushedIn, rowAt, rowBottom, rowName, rowTop, viewHeight, type Row, type View } from './data';
+import {
+  COPY,
+  FEATURED,
+  ROWS,
+  SCAN,
+  SHEET,
+  TABLE,
+  WHOLE,
+  pushedIn,
+  rowAt,
+  rowBottom,
+  rowName,
+  rowTop,
+  scanView,
+  viewHeight,
+  type Row,
+  type View,
+} from './data';
 import './transcreation.css';
 
 /**
@@ -16,20 +33,20 @@ import './transcreation.css';
  * R1 and Gemini 2.5 Pro.
  *
  * In the case head the page's scroll drives it. The view pushes in from the
- * whole table, then a gold scan line runs down the sheet row by row, the view
- * following it, and the card shows the row the line is crossing. Scrolling
- * back runs the line back up. With motion reduced it is the chapter's
- * finished state.
+ * whole table, then a gold line runs down the sheet row by row, the row
+ * under it ruled, and the card on the right shows that row's three
+ * renderings. Scrolling back runs the line back up. With motion reduced it
+ * is the chapter's finished state.
  *
  * Only one image is ever rendered, the sheet, and the sheet keeps the
- * table's ratio, so its height never moves.
+ * table's ratio, so the frame never changes height.
  */
 const DELAYS = [700, 1300, 520, 460, 460] as const;
 
 /** Share of the scroll spent pushing in before the line starts down. */
 const PUSH = 0.14;
-/** Where the line sits in the view, as a share of its height: above the card. */
-const LINE_AT = 0.27;
+/** Where the line sits in the frame, as a share of its height. */
+const LINE_AT = 0.22;
 
 function transformOf(view: View): string {
   const s = WHOLE.w / view.w;
@@ -104,22 +121,26 @@ function Scan({ locale, still }: { locale: Locale; still: boolean }) {
   // Before the first measure, and with motion reduced: row 7, finished.
   const scanning = progress !== null && !still;
   let view: View;
-  let y: number;
   let row: Row;
+  let line: number | null = null;
   if (!scanning) {
     row = FEATURED;
-    y = (rowTop(row) + rowBottom(row)) / 2;
-    view = pushedIn(y, LINE_AT);
+    view = pushedIn((rowTop(row) + rowBottom(row)) / 2, LINE_AT);
+  } else if (progress < PUSH) {
+    // Push in from the whole table to the head of row 1.
+    row = ROWS[0];
+    view = mix(WHOLE, scanView(SCAN.from, LINE_AT), progress / PUSH);
   } else {
-    const p = progress;
-    const along = Math.max(0, (p - PUSH) / (1 - PUSH));
-    y = SCAN.from + along * (SCAN.to - SCAN.from - 1);
-    row = rowAt(y);
-    view = p < PUSH ? mix(WHOLE, pushedIn(SCAN.from, LINE_AT), p / PUSH) : pushedIn(y, LINE_AT);
+    // The line crosses the table; the frame holds it at LINE_AT and the
+    // sheet runs under it, so the card is always the row under the line.
+    const along = (progress - PUSH) / (1 - PUSH);
+    line = SCAN.from + along * (SCAN.to - SCAN.from);
+    row = rowAt(line);
+    view = scanView(line, LINE_AT);
   }
 
   return (
-    <div ref={track} className="tc-track" data-scanning={scanning ? 'true' : 'false'}>
+    <div ref={track} className="tc-track">
       <div className="tc-stage tc-pinned" data-operable="true">
         <div className="stage-layer tc-layer">
           <Sheet
@@ -127,7 +148,7 @@ function Scan({ locale, still }: { locale: Locale; still: boolean }) {
             view={view}
             step={DELAYS.length}
             band={row}
-            line={scanning && progress >= PUSH ? y : null}
+            line={line}
             hint={COPY.scroll[locale]}
           />
           <Card locale={locale} row={row} shown={3} live />
@@ -153,14 +174,17 @@ function Sheet({
   band: Row | null;
   /** The scan line's height on the sheet, in image pixels, if it is running. */
   line: number | null;
-  /** Ease between views (the chapter's timed run); the scan follows the scroll directly. */
+  /** Ease between views (the chapter's timed run); the scan follows the scroll. */
   glide?: boolean;
   hint?: string;
 }) {
   const height = viewHeight(view);
+  // The ruled span stops at the view's right edge, where the scan is
+  // narrower than the table.
+  const right = Math.min(TABLE.released, view.x + view.w);
   const across = {
     left: `${((TABLE.source - view.x) / view.w) * 100}%`,
-    width: `${((TABLE.released - TABLE.source) / view.w) * 100}%`,
+    width: `${((right - TABLE.source) / view.w) * 100}%`,
   };
   return (
     <figure className="tc-frame" data-depth style={{ '--depth': 6 } as React.CSSProperties} aria-hidden="true">
@@ -209,8 +233,13 @@ function Sheet({
 
 function Card({ locale, row, shown, live = false }: { locale: Locale; row: Row; shown: number; live?: boolean }) {
   return (
-    <div className="tc-card" data-depth style={{ '--depth': 14 } as React.CSSProperties}>
-      <div key={row.n} className="tc-card-pane" aria-live={live ? 'polite' : undefined} aria-hidden={live ? undefined : true}>
+    <div
+      className="tc-card"
+      data-depth
+      style={{ '--depth': 14 } as React.CSSProperties}
+      aria-live={live ? 'polite' : undefined}
+    >
+      <div key={row.n} className="tc-card-pane" aria-hidden={live ? undefined : true}>
         <p className="tc-row">
           <span className="tc-row-n">{rowName(row, locale)}</span>
           <span lang="zh-Hans" className="tc-row-source">

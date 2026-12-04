@@ -23,12 +23,14 @@
 
 /* Room under the sheet for the card's foot. */
 .tc-layer {
-  padding-bottom: 6rem;
+  position: relative;
+  padding-bottom: 2.5rem;
 }
 
 /* The sheet, in a cream mount. */
 .tc-frame {
   width: 88%;
+  min-height: 0;
   margin: 0 0 0 auto;
   padding: 12px 12px 14px;
   border-radius: 6px;
@@ -48,8 +50,13 @@
   color: var(--tc-ink-soft);
 }
 
+.tc-sheet[data-glide='true'] img {
+  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
 .tc-sheet {
   position: relative;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--tc-rule);
   background: #fff;
@@ -62,11 +69,6 @@
   height: auto;
   transform-origin: 0 0;
   transform: var(--view);
-}
-
-/* The chapter's timed run eases between views; the scan follows the scroll. */
-.tc-sheet[data-glide='true'] img {
-  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
 }
 
 /* The ruled row, in gold, with the rest of the sheet dimmed a little. */
@@ -97,8 +99,8 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 56%;
-  padding: 20px 24px 22px;
+  width: 48%;
+  padding: 18px 20px 20px;
   border-radius: 6px;
   background: var(--tc-red);
   color: var(--tc-paper);
@@ -153,7 +155,7 @@
 
 .tc-rendering {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: baseline;
   gap: 12px;
   transition:
@@ -189,12 +191,31 @@
 .tc-pinned {
   position: sticky;
   top: calc(var(--masthead-h) + 1.5rem);
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--masthead-h) - 1.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .js .tc-track {
-    height: 260vh;
+    height: 280vh;
   }
+}
+
+/* The case head: the sheet flush left, the card on the right, over the
+   columns the scan has narrowed away. */
+.tc-stage[data-operable='true'] .tc-frame {
+  width: 88%;
+  margin: 0;
+}
+
+.tc-stage[data-operable='true'] .tc-card {
+  left: auto;
+  right: 0;
+}
+
+.tc-hint {
+  color: #8a5a12;
 }
 
 @media (max-width: 1023px) {
