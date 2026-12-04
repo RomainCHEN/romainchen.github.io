@@ -11,18 +11,19 @@ export const transcreation: Project = {
   slug: 'transcreation',
   index: '04',
   title: 'Transcreation in the Age of Generative AI',
+  titleZh: '生成式 AI 时代的片名译创',
   subtitle: {
-    en: 'Evaluating generative AI on film title transcreation, and where its ability ends',
-    zh: '评估生成式 AI 在电影片名译创中的表现与能力边界',
+    en: 'Human translators versus large language models in film-title translation',
+    zh: '电影片名翻译中的人工译者与大语言模型，及其文化图式能力边界',
   },
   blurb: {
-    en: 'A three-person corpus study of 100 bidirectional English–Chinese film titles. A three-tier cognitive framework sorts translator decisions into four cultural-schema operations and compares release titles against DeepSeek R1 and Gemini 2.5 Pro.',
-    zh: '三人小组合作的中英双向 100 对电影片名语料研究。我们用三层认知框架把译法归为四类文化图式操作，再对照官方译名和 DeepSeek R1、Gemini 2.5 Pro 的输出。',
+    en: 'A three-person study of 100 bidirectional English–Chinese film titles. A three-tier cognitive framework sorts each rendering into four cultural-schema operations beside DeepSeek R1 and Gemini 2.5 Pro.',
+    zh: '三人课题组合作的中英双向 100 对电影片名研究。我们用三层认知框架把译法归入四类文化图式操作，对照官方译名和 DeepSeek R1、Gemini 2.5 Pro 的输出。',
   },
   period: { en: 'Oct 2025 to present', zh: '2025 年 10 月至今' },
   role: {
-    en: 'Co-author in a three-person, faculty-advised team (three-tier framework, coding manual, literature synthesis)',
-    zh: '合著者，三人小组导师指导，负责三层认知分析框架、编码手册与文献综述',
+    en: 'Co-author, framework and coding',
+    zh: '合著者（框架与编码）',
   },
   discipline: {
     en: 'Translation studies · Cognitive linguistics · LLM evaluation',
@@ -43,7 +44,7 @@ export const transcreation: Project = {
     full: '/work/transcreation/corpus-dataset-full.webp',
     alt: {
       en: 'The first page of the Chinese-to-English corpus sheet: nine films, each with its source title, year, genre, official English release title, the renderings from DeepSeek R1 and Gemini 2.5 Pro, a selection rationale, and poster art for both markets.',
-      zh: '汉译英语料表首页，含九部影片，依次列出原片名、年份、类型、官方英文译名、DeepSeek R1 与 Gemini 2.5 Pro 译法、入选理由及两地海报。',
+      zh: '汉译英语料表第一页，共九部影片，依次列出原片名、年份、类型、官方英文译名、DeepSeek R1 与 Gemini 2.5 Pro 译法、入选理由和两地海报。',
     },
   },
   links: [],
@@ -57,22 +58,22 @@ export const transcreation: Project = {
   facts: [
     {
       label: { en: 'Corpus', zh: '语料规模' },
-      value: { en: '100 title pairs, both directions', zh: '100 对片名，涵盖汉译英与英译汉' },
+      value: { en: '100 bidirectional EN–ZH title pairs', zh: '100 对中英双向片名' },
     },
     {
-      label: { en: 'Systems compared', zh: '对比对象' },
+      label: { en: 'Compared', zh: '对比对象' },
       value: {
-        en: 'Official release titles vs DeepSeek R1 & Gemini 2.5 Pro',
-        zh: '官方人工译名对照 DeepSeek R1 与 Gemini 2.5 Pro',
+        en: 'Release titles vs DeepSeek R1 & Gemini 2.5 Pro',
+        zh: '官方译名对照 DeepSeek R1 与 Gemini 2.5 Pro',
       },
     },
     {
-      label: { en: 'Analytical model', zh: '分析模型' },
-      value: { en: 'Three tiers: strategy, cognition, schema', zh: '三层：策略、认知操作、文化图式' },
+      label: { en: 'Framework', zh: '分析框架' },
+      value: { en: '3 tiers: strategy, cognition, schema', zh: '三层：策略、认知操作、文化图式' },
     },
     {
-      label: { en: 'Status', zh: '当前状态' },
-      value: { en: 'Corpus and LLM outputs ready; coding in progress', zh: '语料与模型输出已收齐，编码进行中' },
+      label: { en: 'Status', zh: '当前进度' },
+      value: { en: 'Outputs collected; coding in progress', zh: '语料与输出已齐，编码中' },
     },
   ],
   featured: true,
@@ -81,40 +82,40 @@ export const transcreation: Project = {
       kind: 'lede',
       body: {
         en: [
-          'A film title packs three competing jobs into a few words: signal the story, land in another culture and sell tickets.',
-          'That tension turns titles into a sharp test of whether abandoning literal wording is expertise, and whether a model that never lived inside a culture can match it.',
+          'A film title packs three competing jobs into a handful of words: hint at the story, land in another culture and sell tickets.',
+          'That pull turns titles into a clean test of whether leaving literal wording behind is expertise, and how far a model that never lived inside a culture can follow.',
         ],
         zh: [
-          '电影片名只有寥寥数语，却要同时交代故事、打动另一种文化的观众并拉动票房。',
-          '这种拉扯让片名成了极好的检验场：译者跳出字面算不算专业判断？从未生活在该文化里的模型又能做到哪一步？',
+          '电影片名只有寥寥几个字，却要同时交代故事、打动另一种文化的观众并拉动票房。',
+          '这种拉扯让片名成了现成的试金石：跳出字面算不算专业判断？从未在那种文化里生活过的模型，又能跟到哪一步？',
         ],
       },
     },
     {
       kind: 'prose',
-      heading: { en: 'Overlap metrics penalise the divergence that makes a title work', zh: '重合度指标惩罚的，恰恰是好片名需要的改写' },
+      heading: { en: 'Overlap metrics penalise the divergence that makes a title work', zh: '字面重合指标惩罚的，恰恰是好片名需要的改写' },
       body: {
         en: [
-          'BLEU and ROUGE score surface overlap, so they punish the exact leap that makes a title land. *Ghost* became 人鬼情未了 in Chinese: awful against any literal reference, yet completely right for the market.',
-          'Instead of word overlap, this study classifies the **operation** a rendering performs and asks whether it fits the cultural gap in front of it.',
+          'BLEU and ROUGE reward surface overlap, so they punish the very leap that makes a title work. *Ghost* became 人鬼情未了 in Chinese: awful against a literal reference, yet right for the audience.',
+          'Instead of counting shared words, this study classifies the **operation** each rendering performs and asks whether it fits the cultural gap in front of it.',
         ],
         zh: [
-          'BLEU 和 ROUGE 只看译文与参考文本的字面重合，反而惩罚好片名必需的改写。《Ghost》译作《人鬼情未了》，拿任何直译参考打分都很低，在市场里却站得很稳。',
-          '因此这项研究不再量字面重合，而是给译法背后的**操作**分类，看它是否对得上眼前的文化落差。',
+          'BLEU 和 ROUGE 只看译文和参考句重合了几个词，反而惩罚好片名必需的改写。《Ghost》译作《人鬼情未了》，按字面参考打分极低，在市场里却立得很稳。',
+          '因此我们不再数词面重合，而是给每条译法背后的**操作**分类，看它有没有接住眼前的文化落差。',
         ],
       },
     },
     {
       kind: 'prose',
-      heading: { en: 'Strategy only works as a means to handle a cultural schema', zh: '策略只是手段，真正决定成败的是文化图式' },
+      heading: { en: 'Strategy only works as a means to handle a cultural schema', zh: '策略只是手段，决定成败的是文化图式' },
       body: {
         en: [
-          'Our model links three directed tiers. Tier 1 records surface strategy (literal, domestication, transcreation); Tier 2 traces cognitive operations such as metaphor mapping and conceptual blending; Tier 3 identifies the cultural schema that decides whether a blend survives.',
-          'Most studies stop at Tier 1 and catalogue surfaces. Reading Tier 1 as a *means* for Tier 2 aimed at Tier 3 explains why one rendering works and another collapses.',
+          'Our model connects three directed tiers. Tier 1 logs surface strategy (literal, domestication, transcreation); Tier 2 traces cognitive moves such as metaphor mapping and conceptual blending; Tier 3 names the cultural schema that decides whether the blend holds.',
+          'Most papers stop at Tier 1 and catalogue surfaces. Reading Tier 1 as a *means* for Tier 2 aimed at Tier 3 explains why one title lands and another collapses.',
         ],
         zh: [
-          '我们搭起有方向的三层框架。第一层记表面策略（直译、归化、译创），第二层看隐喻映射与概念整合等认知操作，第三层落到决定译法能否成立的文化图式。',
-          '多数研究止步于第一层，只停在表面贴标签。把策略看成服务于认知操作、最终处理文化图式的手段，才能讲清为何有的译名立得住、有的会垮掉。',
+          '我们搭起有方向的三层模型。第一层记表面策略，如直译、归化和译创；第二层看隐喻映射与概念整合等认知动作；第三层落到决定译法能否成立的文化图式。',
+          '多数研究停在第一层贴标签。把策略看成服务于认知动作、最终处理文化图式的手段，才讲得清为何有的译名立得住、有的会垮掉。',
         ],
       },
     },
@@ -122,8 +123,8 @@ export const transcreation: Project = {
       kind: 'schemas',
       heading: { en: 'Four schema operations separate easy matches from cultural invention', zh: '四类图式操作拉开常规映射与文化再造的差距' },
       intro: {
-        en: ['Select any operation below to compare the source title, human release title, default machine output and cognitive load.'],
-        zh: ['点选下方任意操作，对照原片名、官方人工译名、模型默认输出以及所需的认知负荷。'],
+        en: ['Select an operation to compare source title, human release title, machine default and cognitive load.'],
+        zh: ['点选任意操作，对照原片名、官方译名、模型默认输出与认知负荷。'],
       },
       cases: [
         {
@@ -133,8 +134,8 @@ export const transcreation: Project = {
           human: '狮子王',
           machine: '狮子王',
           reading: {
-            en: 'Both cultures treat the lion as sovereign, so direct mapping suffices. Human and model agree, which is why benchmarks built on matched schemas overstate model skill.',
-            zh: '两种文化都把狮子视作王权象征，直接映射即可。人机在此趋同，只测这类样本会高估模型能力。',
+            en: 'Both cultures treat the lion as sovereign, so direct mapping holds. Human and model agree here, which is why benchmarks heavy on matched schemas overstate model skill.',
+            zh: '两种文化都把狮子看作王权象征，直接对应即可。人机在此一致，偏重这类样本的评测容易高估模型。',
           },
         },
         {
@@ -144,8 +145,8 @@ export const transcreation: Project = {
           human: '人鬼情未了',
           machine: '鬼',
           reading: {
-            en: 'English evokes a tender revenant while Chinese 鬼 cues horror. The human suppressed horror and blended human, ghost and unfinished love; literal output mislabels the genre.',
-            zh: '英文指向深情亡灵，中文「鬼」却偏恐怖。译者压下恐怖联想，整合出人、鬼与未了情；直译连类型都标错了。',
+            en: 'English evokes a tender revenant while Chinese 鬼 cues horror. The human suppressed horror and blended love, loss and spirit; literal output gets the genre wrong.',
+            zh: '英文指向深情亡灵，中文「鬼」却偏恐怖。译者压住恐怖感，揉出人、鬼与未了情；直译连片种都标错了。',
           },
         },
         {
@@ -155,8 +156,8 @@ export const transcreation: Project = {
           human: 'Ash Is Purest White',
           machine: 'Rivers and Lakes',
           reading: {
-            en: 'English has no 江湖 code of loyalty and violence. The translator abandoned literal words to invent a thematic image, whereas *Rivers and Lakes* empties the sign. Pilot coding shows the widest human–model gap here.',
-            zh: '英语没有「江湖」对应的义气与暴力法则。译者跳出字面另造主题意象，直译则退成地理名词。试编码中人机差距在此最明显。',
+            en: 'English has no 江湖 code of loyalty and violence. The translator left literal words behind to forge a thematic image, while *Rivers and Lakes* empties the sign. Pilot coding shows the widest gap here.',
+            zh: '英语没有「江湖」承载的义气与暴力法则。译者舍弃字面另造主题意象，直译则退成地理名词。试编码里，人机差距在此最明显。',
           },
         },
         {
@@ -166,18 +167,18 @@ export const transcreation: Project = {
           human: '一树梨花压海棠',
           machine: '洛丽塔',
           reading: {
-            en: 'Borrowing classical Chinese poetry carries a taboo subject with the indirection target norms demand. Acting as a cultural gatekeeper is hardest for an ungrounded model.',
-            zh: '借用中国古诗含蓄承载禁忌题材，译者在这里充当文化守门人。脱离规范语境的模型最难胜任这一步。',
+            en: 'Borrowing classical poetry carries a taboo subject with the indirection target norms expect. Acting as a cultural gatekeeper is where ungrounded models struggle most.',
+            zh: '借用古诗含蓄承载禁忌题材，译者在这里充当文化守门人。脱离规范语境的模型最难跨过这一步。',
           },
         },
       ],
     },
     {
       kind: 'table',
-      heading: { en: 'Coding manual: strategy codes anchored to cultural schemas', zh: '编码手册：锚定文化图式的策略代码表' },
+      heading: { en: 'Coding manual: strategy codes anchored to cultural schemas', zh: '编码手册：锚定文化图式的策略代码' },
       head: [
         { en: 'Schema operation (Tier 3)', zh: '图式操作（第三层）' },
-        { en: 'Cognitive demand', zh: '认知需求' },
+        { en: 'Cognitive demand', zh: '认知负荷' },
         { en: 'Strategy codes (Tier 1)', zh: '策略代码（第一层）' },
       ],
       rows: [
@@ -185,7 +186,7 @@ export const transcreation: Project = {
           { en: 'I. Matching', zh: 'I. 图式匹配' },
           {
             en: 'Lowest. Shared source and target schemas allow formal equivalence.',
-            zh: '最低。源语与目标语图式一致，只需形式对应。',
+            zh: '最低。源语与目标语图式一致，形式对应即可。',
           },
           {
             en: '`LT` literal · `T` transliteration · `BOR` borrowing',
@@ -195,8 +196,8 @@ export const transcreation: Project = {
         [
           { en: 'II. Adjustment', zh: 'II. 图式调适' },
           {
-            en: 'Moderate. Partial overlap requires suppressing a conflicting reading.',
-            zh: '中等。图式部分重叠，须压下冲突联想、强化目标读法。',
+            en: 'Moderate. Partial overlap requires muting a conflicting reading.',
+            zh: '中等。图式部分重叠，须压低冲突联想、突出目标读法。',
           },
           {
             en: '`T/S` transliteration + sense · `DYN` dynamic-static shift · `PUN` pun reconstruction · `E/PARA` explicitation',
@@ -207,7 +208,7 @@ export const transcreation: Project = {
           { en: 'III. Creation', zh: 'III. 图式创建' },
           {
             en: 'Highest. No target schema exists, so a new thematic image must be built.',
-            zh: '最高。目标文化无对应图式，必须另造新意象承载主题。',
+            zh: '最高。目标文化缺对应图式，须另建意象承载主题。',
           },
           {
             en: '`TR` transcreation · `IDIO` idiomatic adaptation · `EMO` affective reconstruction · `P/NAR` poetic-to-narrative',
@@ -217,8 +218,8 @@ export const transcreation: Project = {
         [
           { en: 'IV. Reconstruction or avoidance', zh: 'IV. 图式重构或规避' },
           {
-            en: 'High. Source schema clashes with target norms, requiring frame replacement.',
-            zh: '高。源语图式与目标规范冲突，须整体更换框架。',
+            en: 'High. Source schema clashes with target norms, requiring a new frame.',
+            zh: '高。源语图式与目标规范冲突，须整套更换框架。',
           },
           {
             en: '`MRK` market reshaping · `ADD` added context · `Cultural Substitution` · `Domestication`',
@@ -226,10 +227,6 @@ export const transcreation: Project = {
           },
         ],
       ],
-      caption: {
-        en: 'Anchoring each code to schema relation keeps coding consistent across coders and both translation directions.',
-        zh: '所有代码按图式关系定义，换编码者或换翻译方向后口径依然一致。',
-      },
     },
     {
       kind: 'figure',
@@ -239,64 +236,64 @@ export const transcreation: Project = {
       full: '/work/transcreation/course-poster-full.webp',
       alt: {
         en: 'The original course poster on Chinese-English film title translation, laid out as a scrapbook: ten numbered strategy categories, each with its strategy, theoretical basis, examples, and a comparison with machine translation.',
-        zh: '最初那张课程海报《电影标题的中英翻译》，以剪贴簿版式列出十类策略、理论依据、示例及机器翻译对照。',
+        zh: '最初那张课程海报《电影标题的中英翻译》，以剪贴簿版式列出十类策略、理论依据、片例与机器翻译对照。',
       },
       caption: {
-        en: 'Origin: a class poster sorting titles into ten case-by-case categories beside MT outputs. Turning those ten labels into a predictive mechanism became the three-tier model.',
-        zh: '研究起点：课程海报按十类案例对照机器翻译，但缺统一机制。将其整理成可解释模型，就是后来的三层框架。',
+        en: 'Original course poster: ten title categories beside MT outputs.',
+        zh: '早期课程海报，按十类标签对照机器翻译。',
       },
     },
     {
       kind: 'prose',
-      heading: { en: 'Transcreation replaces the black box of free translation', zh: '用译创机制拆开「意译」黑箱' },
+      heading: { en: 'Transcreation opens up the black box of free translation', zh: '用译创机制拆开「意译」的黑箱' },
       body: {
         en: [
-          'Traditional *free translation* bundles light paraphrase with total reinvention, explaining nothing about what happened inside.',
-          '**Transcreation** breaks the work into three checkable steps: diagnose how the source builds meaning, test whether that schema survives crossing, and recompose it. Unguided models typically skip the diagnostic step and apply a default mapping.',
+          'Traditional *free translation* lumps light paraphrase and total reinvention together without explaining what changed.',
+          '**Transcreation** splits the move into three checkable steps: diagnose how the source builds meaning, test whether that schema survives crossing, and recompose it. Unguided models routinely skip diagnosis and apply a default map.',
         ],
         zh: [
-          '传统说法把轻度改写到彻底再造统统塞进意译，成了一个说不清过程的黑箱。',
-          '改用译创概念后，这一过程可拆成三步可检动作：诊断原名如何建构意义、判断原图式能否跨文化成立，再重新组合。未经引导的模型常跳过诊断，直接套默认映射。',
+          '传统分类把轻度改写到彻底另起炉灶全都塞进意译，中间发生了什么一概看不清。',
+          '换用译创视角后，这一步拆成三个可核查动作：诊断原名如何立意、判断原图式能否跨文化成立，再重新组合。没有引导的模型常跳过诊断，直接套默认映射。',
         ],
       },
     },
     {
       kind: 'evidence',
-      heading: { en: 'Corpus and model outputs are complete; full coding is underway', zh: '语料与模型输出已收齐，全量编码进行中' },
+      heading: { en: 'Corpus and model outputs are complete; full coding is underway', zh: '语料与模型输出已收齐，全量编码推进中' },
       intro: {
-        en: ['Three-person manuscript in preparation: framework, literature, 100-pair corpus and outputs from both models are ready; full coding and distribution comparison come next.'],
-        zh: ['三人合作论文推进中：框架、文献、100 对语料及两模型输出已就绪，正开展全量编码与分布对比。'],
+        en: ['Three-person manuscript in preparation: framework, literature, 100-pair corpus and both models’ outputs are ready; full coding and distribution tests follow next.'],
+        zh: ['三人合著论文推进中，框架、文献、100 对语料和两款模型输出已齐备，正开展全量编码与分布对比。'],
       },
       items: [
         {
           label: { en: 'Theoretical framework and research questions', zh: '理论框架与研究问题' },
           state: 'shipped',
           detail: {
-            en: 'Three-tier model, four schema operations and transcreation construct are settled.',
-            zh: '三层模型、四类图式操作与译创核心概念均已定稿。',
+            en: 'Three-tier model, four schema operations and transcreation construct settled.',
+            zh: '三层模型、四类图式操作和译创定义均已定稿。',
           },
         },
         {
           label: { en: 'Literature synthesis', zh: '文献综述' },
           state: 'shipped',
           detail: {
-            en: 'Covers functionalist title translation, Greater China regional norms, LLM translation shifts and documented cultural bias.',
-            zh: '涵盖功能主义片名翻译、两岸三地规范差异、大模型翻译转向与文化偏见研究。',
+            en: 'Covers functionalist title translation, Greater China norms, LLM shifts and cultural bias.',
+            zh: '涵盖功能主义片名翻译、两岸三地规范差异、大模型转向与文化偏见。',
           },
         },
         {
           label: { en: 'Corpus construction', zh: '语料构建' },
           state: 'shipped',
           detail: {
-            en: '100 bidirectional title pairs sampled across all four schema operations with year, genre, release title and dual-market posters.',
-            zh: '双向 100 对片名覆盖全部四类操作，附年份、类型、官方译名与两地海报。',
+            en: '100 bidirectional pairs across all four operations, with year, genre, release title and posters.',
+            zh: '双向 100 对片名覆盖四类操作，附年份、类型、官方译名与两地海报。',
           },
         },
         {
           label: { en: 'LLM output collection', zh: '模型输出采集' },
           state: 'shipped',
           detail: {
-            en: 'DeepSeek R1 and Gemini 2.5 Pro ran across all 100 pairs side by side with human release titles.',
+            en: 'DeepSeek R1 and Gemini 2.5 Pro run across all 100 pairs beside release titles.',
             zh: 'DeepSeek R1 与 Gemini 2.5 Pro 已跑完全部 100 对，与人工译名同表并列。',
           },
         },
@@ -304,31 +301,31 @@ export const transcreation: Project = {
           label: { en: 'Coding manual and reliability check', zh: '编码手册与信度检验' },
           state: 'instrumented',
           detail: {
-            en: 'Named strategy codes are written and stress-tested on hard cases; full inter-coder reliability check is pending.',
-            zh: '具名策略代码已完成并在难例上试编，完整编码者间信度检验待完成。',
+            en: 'Strategy codes written and stress-tested on hard cases; full inter-coder check pending.',
+            zh: '策略代码已定稿并在难例上试编，完整编码者间信度检验待完成。',
           },
         },
         {
           label: { en: 'Human-machine comparison and findings', zh: '人机对比与结论' },
           state: 'planned',
           detail: {
-            en: 'Full-corpus coding and statistical comparison of human vs model operation distributions follow next.',
-            zh: '下一步完成全量编码，统计并对比人工与模型在四类操作上的分布。',
+            en: 'Full-corpus coding and statistical comparison of human vs model distributions come next.',
+            zh: '下一步完成全量编码，对比人工与模型在四类操作上的分布差异。',
           },
         },
       ],
     },
     {
       kind: 'prose',
-      heading: { en: 'This descriptive framework led directly to my 2026 thesis harness', zh: '这套描述框架直接长成了 2026 年的毕设约束系统' },
+      heading: { en: 'This descriptive framework led directly to my 2026 thesis harness', zh: '这套描述框架直接长出了 2026 年的毕设约束系统' },
       body: {
         en: [
-          'PaperCraft measures irreplaceable teacher judgement through edit logs; this team study measures irreplaceable cultural judgement through schema operations. Both put human judgement on the dependent-variable side instead of asserting it.',
-          'Building this descriptive lens in 2025 led directly to my individual 2026 thesis (*Grounded Transcreation*), turning the schema rules into an ablatable LLM harness for unseen works.',
+          'PaperCraft measures irreplaceable teacher judgement in edit logs; this study measures irreplaceable cultural judgement in schema operations. Both put human judgement on the dependent-variable side instead of taking it on faith.',
+          'Building this descriptive lens in 2025 led straight into my 2026 B.A. thesis (*Grounded Transcreation*), turning schema rules into an ablatable harness on unseen works.',
         ],
         zh: [
-          'PaperCraft 用批改日志测教师不可替代的判断，这项研究用图式操作测译者的文化判断，两者都把人的判断放进可观测的因变量一侧。',
-          '2025 年搭起的描述框架，直接延伸成了我 2026 年的本科毕设（*Grounded Transcreation*）。我把图式规律写成可消融的 harness，在未知新作上逐项检验。',
+          'PaperCraft 用批改日志测教师的不可替代判断，这项研究用图式操作测译者的文化判断，两者都把人的判断放进了可观测的因变量一侧。',
+          '2025 年搭起的描述框架，直接长成了我 2026 年的本科毕业论文《有据可依的影视剧片名译创》。我把图式规律写成可消融的约束框架，放到零记忆新作上逐项检验。',
         ],
       },
     },
@@ -365,8 +362,8 @@ export const transcreation: Project = {
         },
       ],
       note: {
-        en: 'Core theoretical and empirical references from our three-person manuscript on English–Chinese film title transcreation (GDUFS, 2025–2026).',
-        zh: '三人课题组中英电影片名译创研究论文稿（广东外语外贸大学，2025–2026）的核心理论与实证文献。',
+        en: 'From our co-authored manuscript *Transcreation in the Age of Generative AI: Human Translators versus Large Language Models in Film Title Translation* (GDUFS, 2025–2026).',
+        zh: '节选自三人课题组合著论文稿《生成式 AI 时代的译创：电影片名翻译中的人工译者与大语言模型》（广外，2025–2026）。',
       },
     },
   ],
