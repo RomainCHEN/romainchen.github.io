@@ -213,15 +213,6 @@
   padding: 16px;
 }
 
-/* The one place the site says the learner is invented: a sentence of body
-   text under the study site, not a caption. */
-.ie-site-note {
-  margin-top: 1.25rem;
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--w-ink-soft);
-}
-
 .ie-replay {
   display: flex;
   justify-content: flex-end;

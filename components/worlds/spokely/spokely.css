@@ -180,12 +180,6 @@
   outline-offset: 2px;
 }
 
-.sp-note {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--sp-muted);
-}
-
 /* The rehearsal stage behind the card. Its right edge stops at the card's,
    so only its foot shows: 3.5rem of its 12.5rem, its line and its label. */
 .sp-rehearsal {

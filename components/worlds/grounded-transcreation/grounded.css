@@ -112,13 +112,6 @@
   r: 2.4px;
 }
 
-.gt-caption {
-  margin-bottom: 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--gt-soft);
-}
-
 /* The title card, in front: the subject of the stage. It starts below the
    legend and a band of the field, and holds its height through a run, so
    nothing under it moves. */

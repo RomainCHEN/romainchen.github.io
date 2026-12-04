@@ -79,7 +79,6 @@ function Card({ locale, run, still, operable }: { locale: Locale; run: number; s
         style={(operable ? {} : { '--ry': '-6deg', '--rx': '3deg' }) as React.CSSProperties}
       >
         <figure className="gt-screen" data-depth style={{ '--depth': 5 } as React.CSSProperties} aria-hidden="true">
-          <p className="gt-caption">{COPY.legend[locale]}</p>
           <figcaption className="gt-legend">
             <span className="gt-share">
               <b>{Math.round(OVERLAP.none * 100)}%</b> {COPY.tiers.none[locale]}
