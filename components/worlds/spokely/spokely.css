@@ -48,8 +48,9 @@
   --sp-rise-fall: #a9cde8;
 }
 
+/* Room for the rehearsal stage's foot, under the card. */
 .sp-stage .stage-layer {
-  padding-bottom: 9.5rem;
+  padding-bottom: 3.5rem;
 }
 
 .sp-stage[data-operable='true'] .stage-layer {
@@ -59,8 +60,8 @@
 .sp-card {
   position: relative;
   z-index: 2;
-  width: 88%;
-  padding: 20px 26px 18px;
+  width: 94%;
+  padding: 18px 24px 16px;
   border: 1px solid var(--sp-rule);
   border-radius: 22px;
   background: var(--sp-raise);
@@ -185,30 +186,31 @@
   color: var(--sp-muted);
 }
 
-/* The rehearsal stage behind the card, its lines in the part left showing. */
+/* The rehearsal stage behind the card. Its right edge stops at the card's,
+   so only its foot shows: 3.5rem of its 12.5rem, its line and its label. */
 .sp-rehearsal {
   position: absolute;
   z-index: 1;
-  right: 0;
+  right: 6%;
   bottom: 0;
-  width: 58%;
-  height: 14.5rem;
+  width: 62%;
+  height: 12.5rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 24px 54px;
+  padding: 0 24px 12px;
   border-radius: 18px;
   background: #0f0d0a;
   color: var(--sp-ink-soft);
-  transform: rotate(2.2deg);
+  transform: rotate(1.4deg);
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
 }
 
-/* Under the lines: the card covers the stage's top. */
+/* Beside the line, at the right. */
 .sp-rehearsal-label {
   position: absolute;
-  bottom: 18px;
-  left: 24px;
+  bottom: 20px;
+  right: 24px;
   font-size: 14px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -227,16 +229,18 @@
 
   .sp-rehearsal {
     position: relative;
+    right: auto;
     width: 86%;
     height: auto;
     margin: -12px 0 0 auto;
-    padding: 30px 20px 50px;
+    padding: 26px 20px 46px;
     transform: rotate(1.2deg);
   }
 
   .sp-rehearsal-label {
     bottom: 16px;
     left: 20px;
+    right: auto;
   }
 }
 

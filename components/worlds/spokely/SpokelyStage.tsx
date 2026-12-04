@@ -15,7 +15,8 @@ import './spokely.css';
  * then one line per thought group, then weak forms shrink, the nuclei turn
  * bold, their tone contours are drawn, and the declared links and chunk ties
  * join the words. The layer switches under the score follow along. Behind the
- * card, two of the lines sit on the dark rehearsal stage.
+ * card, one of the lines sits on the dark rehearsal stage, which shows only
+ * along the card's foot.
  *
  * Operable (the case-study head), the switches, the Score / Plain tabs and
  * Rehearse are the reader's. The score still builds once on entry; the first
@@ -35,8 +36,8 @@ function layersAt(step: number): Record<Layer, boolean> {
   };
 }
 
-/** The two rehearsal lines behind the card: "The hard part…", "We're not here…". */
-const REHEARSAL = [SCORE[1].slice(1, 3)];
+/** The rehearsal line behind the card: "The hard part is the delivery." */
+const REHEARSAL = [SCORE[1].slice(1, 2)];
 
 export function SpokelyStage({ locale, operable = false }: { locale: Locale; operable?: boolean }) {
   return (
