@@ -66,11 +66,11 @@ export const IE_SESSION_CARD = {
     "I'd like to talk about my roommate Kai, who is probably the most dedicated photographer I know. He studies architecture, and you will almost never see him without an old film camera around his neck. It's a second-hand Minolta that he bought online.",
     'We met in the first week of my first year, in our dorm. One night I found him in the empty corridor, taking photos of it in the dark, and I honestly thought it was a bit odd. But when he showed me the prints, I was blown away by how good they looked. That was when I realised he saw things differently from most people.',
     'He mostly shoots around West Lake early in the morning, before the tourists show up, and in the old streets near Hefang Street. The occasion I remember best was a trip to the tea fields in Longjing village. The fog was so thick that you could hardly see the hills, yet Kai waited almost an hour for the light to break through. Most people would have given up long before that, but he just stayed calm and waited.',
-    'What I admire most about him is his patience. A roll of film only gives him 36 shots, so he thinks carefully before pressing the shutter. Last spring he lent me his camera, and that is how I got into film photography myself. So in a way, Kai has changed how I look at the world.',
+    'What I admire most about him is his patience. A roll of film only gives him 36 shots, so he thinks carefully before pressing the shutter. Last spring he lent me his camera, and that is how I got into film photography myself. So in a way, Kai has changed how I look at the world',
   ],
-  /** The last sentence before and after the revision. */
-  before: "and I'm really grateful to him for that.",
-  after: "I probably wouldn't be shooting film today if it weren't for him.",
+  /** How the last sentence ends before and after the revision. */
+  before: ", and I'm really grateful to him for that.",
+  after: ". I probably wouldn't be shooting film today if it weren't for him.",
   highlights: [
     { exp: 'dedicated', meaning: '投入的，专注的' },
     { exp: 'I was blown away by', meaning: '我被……震撼到了' },
@@ -82,7 +82,34 @@ export const IE_SESSION_CARD = {
   ],
 } as const;
 
-export const IE_SESSION_TURNS: SessionTurn[] = [
+/** Interface text around the replay. */
+export const IE_SESSION_UI = {
+  tab: { en: 'Session', zh: '会话' },
+  log: { en: 'Recorded session with the agent', zh: '与 agent 的录制会话' },
+  side: { en: 'What the agent is working on', zh: 'agent 正在处理的文件' },
+  steps: { en: 'Moments in the session', zh: '会话中的几个时刻' },
+  replay: { en: 'Replay', zh: '重播' },
+  next: { en: 'Next step', zh: '跳到下一步' },
+  formShot: { en: 'Topic discovery form, scrolls vertically', zh: '话题访谈表单，可上下滚动' },
+  formCaption: {
+    en: 'The form topic_form_server.py served, filled in as the demo learner.',
+    zh: 'topic_form_server.py 打开的表单，按演示学习者的设定填写。',
+  },
+  /** user_profile.json of the demo learner, as the agent read it. */
+  profile: [
+    { k: 'exam_date', v: '2026-12-12' },
+    { k: 'target', v: 'Speaking 7.0 · Writing 6.5' },
+    { k: 'education', v: 'Year 3, Environmental Engineering' },
+    { k: 'hometown', v: 'Hangzhou' },
+    { k: 'hobbies', v: 'badminton, film photography' },
+  ],
+  progress: {
+    en: '3 days done, 5 topics; bank season 2026-05-08, current bank 2026-09-12.',
+    zh: '已练 3 天、5 个话题；记录的题库季度为 2026-05-08，当前题库为 2026-09-12。',
+  },
+} as const;
+
+export const IE_SESSION_TURNS: SessionTurn[] =[
   {
     "moment": "open",
     "durationMs": 63812,
