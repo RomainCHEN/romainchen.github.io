@@ -358,9 +358,9 @@ export function SectionRenderer({
         body: (
           <dl className="scrolly-dl">
             <dt>{UI.what[locale]}</dt>
-            <dd>{stage.what[locale]}</dd>
+            <dd>{inline(stage.what[locale])}</dd>
             <dt>{UI.why[locale]}</dt>
-            <dd>{stage.why[locale]}</dd>
+            <dd>{inline(stage.why[locale])}</dd>
           </dl>
         ),
       }));

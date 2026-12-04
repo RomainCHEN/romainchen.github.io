@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react';
 import { UI } from '@/content/site';
+import { inline } from '@/lib/inline';
 import type { Evidence, L, Locale } from '@/content/types';
 
 /** How far along each state is, as a share of the axis. */
@@ -77,7 +78,7 @@ export function LedgerAxis({
       <div id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${open}`} className="ledger-detail w-panel" key={open}>
         <p className="ledger-detail-state">{UI.evidenceStates[current.state][locale]}</p>
         <h3 className="ledger-detail-label">{current.label[locale]}</h3>
-        <p className="ledger-detail-body">{current.detail[locale]}</p>
+        <p className="ledger-detail-body">{inline(current.detail[locale])}</p>
       </div>
       <ul className="ledger-legend" aria-hidden="true">
         {(['shipped', 'piloted', 'designed', 'planned'] as Evidence[]).map((s) => (
@@ -91,7 +92,7 @@ export function LedgerAxis({
       <ul className="ledger-print" aria-hidden="true">
         {items.map((item) => (
           <li key={item.label.en}>
-            <strong>{item.label[locale]}</strong> · {UI.evidenceStates[item.state][locale]}. {item.detail[locale]}
+            <strong>{item.label[locale]}</strong> · {UI.evidenceStates[item.state][locale]}. {inline(item.detail[locale])}
           </li>
         ))}
       </ul>

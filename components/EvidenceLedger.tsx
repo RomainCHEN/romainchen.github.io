@@ -1,4 +1,5 @@
 import { UI } from '@/content/site';
+import { inline } from '@/lib/inline';
 import type { Evidence, L, Locale } from '@/content/types';
 
 const FILL: Record<Evidence, number> = {
@@ -88,7 +89,7 @@ export function EvidenceLedger({
             <h3 className="font-display text-lg leading-snug text-ink">{item.label[locale]}</h3>
             <EvidenceMark state={item.state} label={UI.evidenceStates[item.state][locale]} />
           </div>
-          <p className="prose-body measure mt-2 text-base text-pretty">{item.detail[locale]}</p>
+          <p className="prose-body measure mt-2 text-base text-pretty">{inline(item.detail[locale])}</p>
         </li>
       ))}
     </ul>
