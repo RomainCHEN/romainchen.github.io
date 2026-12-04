@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Reveal } from '@/components/Reveal';
-import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
+import { BrandGlyph } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
+import { Entry } from '@/components/cv/Entry';
+import { LogoTile } from '@/components/cv/LogoTile';
+import '@/components/cv/cv.css';
 import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, SKILLS } from '@/content/cv';
 import { ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
-import { orgLogos, skillGlyphs } from '@/lib/brand';
+import { skillGlyphs } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
 
@@ -31,184 +35,173 @@ export async function generateMetadata({
 /**
  * The CV.
  *
+ * On screen it reads as a table of contents: section names stick in the
+ * margin, each entry is one row (logo, role, dates and what it was) and opens
+ * in place to its points. Only education starts open.
+ *
  * This page is also the source of the PDF: scripts/build-cv.mjs prints it, and
- * the print rules in globals.css collapse it to two A4 pages. So two sets of
- * hooks live side by side here. Screen classes follow the site; `data-print`
- * and `data-print-label` are read only by the print rules, which restore the
- * printed CV's small capitals and hide what paper does not need. Change the
- * structure here and the PDF changes with it.
+ * the print rules in globals.css collapse it to A4. On paper every entry is
+ * open, the toggles, logos and portrait are hidden, and the date returns to
+ * the right of the title (cv.css). `data-print` and `data-print-label` are
+ * read only by the print rules. Change the structure here and the PDF changes
+ * with it.
  */
 export default async function CvPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
+  const details = locale === 'en' ? 'Details' : '详情';
 
   return (
-    <>
+    <div className="cv-page">
       {/* pt-16 is also a print hook: the compaction rules key off it. */}
-      <header className="canvas pt-16 pb-10 sm:pt-24">
-        <div className="field">
-          <div className="col-body">
-            <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">
-              {SITE.name}
-            </h1>
-            <p className="mt-2 font-display text-xl text-muted">{SITE.nameZh}</p>
-            <p className="measure mt-5 text-base leading-relaxed text-ink-soft text-pretty">
-              {ROLE_LINE[locale]}
-            </p>
+      <header className="canvas field pt-16 pb-10 sm:pt-24">
+        <div className="col-margin cv-avatar-col" data-print="hide">
+          <div className="cv-avatar">
+            <Image
+              src="/portrait.jpg"
+              alt=""
+              fill
+              priority
+              sizes="6rem"
+              className="object-cover object-[center_18%]"
+            />
+          </div>
+        </div>
+        <div className="col-body cv-body">
+          <h1 className="font-display text-3xl leading-tight text-ink sm:text-title">{SITE.name}</h1>
+          <p className="mt-2 font-display text-xl text-muted">{SITE.nameZh}</p>
+          <p className="measure mt-5 text-base leading-relaxed text-ink-soft text-pretty">
+            {ROLE_LINE[locale]}
+          </p>
 
-            <div
-              data-print-muted
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-data text-ink-soft"
-            >
-              <a href={`mailto:${SITE.email}`} className="link-draw tint hover:text-ink">
-                {SITE.email}
-              </a>
-              {/* Printed as the visible URL: a PDF that says only "LinkedIn" is
-                  useless on paper. */}
-              {SOCIAL.map((s) => (
-                <a
-                  key={s.href}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  /* On paper, keep the two links an admissions reader may
-                     actually open. sspai and Instagram are on /about. */
-                  data-print={s.label === 'sspai' || s.label === 'Instagram' ? 'hide' : undefined}
-                  className="link-draw tint hover:text-ink"
-                >
-                  {s.href.replace('https://', '').replace('www.', '')}
-                </a>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
-              <a href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`} className="btn-ink press">
-                {UI.downloadCv[locale]}
-                <span aria-hidden="true">↓</span>
-              </a>
+          <div
+            data-print-muted
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-data text-ink-soft"
+          >
+            <a href={`mailto:${SITE.email}`} className="link-draw tint hover:text-ink">
+              {SITE.email}
+            </a>
+            {/* Printed as the visible URL: a PDF that says only "LinkedIn" is
+                useless on paper. */}
+            {SOCIAL.map((s) => (
               <a
-                href={`/resume-zh.pdf?v=${RESUME_UPDATED}`}
-                className="link-draw tint text-aux text-ink-soft hover:text-ink"
+                key={s.href}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                /* On paper, keep the two links an admissions reader may
+                   actually open. sspai and Instagram are on /about. */
+                data-print={s.label === 'sspai' || s.label === 'Instagram' ? 'hide' : undefined}
+                className="link-draw tint hover:text-ink"
               >
-                {UI.downloadCvZh[locale]}
+                {s.href.replace('https://', '').replace('www.', '')}
               </a>
-              <span className="text-aux text-muted">
-                {UI.lastUpdated[locale]} <span className="font-mono text-data tnum">{CV_UPDATED_ON}</span>
-              </span>
-            </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3" data-print="hide">
+            <a href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`} className="btn-ink press">
+              {UI.downloadCv[locale]}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href={`/resume-zh.pdf?v=${RESUME_UPDATED}`} className="cv-btn-line press">
+              {UI.downloadCvZh[locale]}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <span className="ml-2 text-aux text-muted">
+              {UI.lastUpdated[locale]} <span className="font-mono text-data tnum">{CV_UPDATED_ON}</span>
+            </span>
           </div>
         </div>
       </header>
 
-      <div className="relative">
-      {/* The section index, sticky in the margin from lg up and screen only.
-          It is an overlay on the page grid, so the sections below keep the
-          markup the print rules expect; on a wide screen their headings move
-          into the body column (brand.css) to leave it the margin. */}
-      <div className="cv-rail canvas field" data-print="hide">
-        <nav aria-label={UI.contents[locale]} className="col-margin">
-          <ol className="cv-index">
-            {[...CV_SECTIONS, { id: 'skills', heading: SKILLS.heading }].map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="tint text-base text-ink-soft hover:text-ink">
-                  {s.heading[locale]}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </div>
-
       {CV_SECTIONS.map((section, i) => (
         <Reveal as="section" key={section.id} className="canvas field py-8" delay={i * 30}>
-          <div className="cv-head col-margin mb-3 lg:mb-0">
-            <h2
-              id={section.id}
-              data-print-label
-              className="font-display text-xl leading-tight text-ink lg:pt-5"
-            >
+          <div className="col-margin">
+            <h2 id={section.id} data-print-label className="sticky cv-label">
               {section.heading[locale]}
             </h2>
           </div>
-          <div className="col-body border-t border-rule">
-            {section.entries.map((entry) => (
-              <div key={entry.title.en} className="cv-entry border-b border-rule py-6">
-                {orgLogos(entry.org?.en).length > 0 ? (
-                  <div className="cv-logos" data-print="hide">
-                    {orgLogos(entry.org?.en).map((logo) => (
-                      <OrgLogo key={logo.src} logo={logo} locale={locale} size={section.id === 'education' ? 56 : 40} />
-                    ))}
-                  </div>
-                ) : null}
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
-                    {entry.title[locale]}
-                  </h3>
-                  <p
-                    data-print-label
-                    className="whitespace-nowrap font-mono text-data text-muted tnum"
-                  >
-                    {entry.when[locale]}
-                  </p>
-                </div>
-
-                {entry.org ? (
-                  <p data-print-muted className="measure mt-1.5 text-aux text-ink-soft text-pretty">
-                    {entry.org[locale]}
-                    {entry.place ? ` · ${entry.place[locale]}` : ''}
-                  </p>
-                ) : null}
-
-                {/* Set in the interface face, as the printed CV always has
-                    been: a CV is scanned in lists, not read as prose. */}
-                {entry.points[locale].length > 0 ? (
-                  <ul className="measure mt-3 space-y-1.5">
-                    {entry.points[locale].map((point, j) => (
-                      <li key={j} className="flex gap-3 text-base leading-relaxed text-ink-soft">
-                        <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-rule-strong" />
-                        <span className="text-pretty">{inline(point)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ))}
+          <div className="col-body cv-body border-t border-rule">
+            {section.entries.map((entry) => {
+              const points = entry.points[locale];
+              return (
+                <Entry
+                  key={entry.title.en}
+                  className="cv-entry border-b border-rule py-6"
+                  defaultOpen={section.id === 'education'}
+                  label={`${details}: ${entry.title[locale]}`}
+                  lead={<LogoTile orgEn={entry.org?.en} title={entry.title.en} locale={locale} />}
+                  head={
+                    <>
+                      <div className="cv-titlerow flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                        <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
+                          {entry.title[locale]}
+                        </h3>
+                        <p data-print-label className="cv-when whitespace-nowrap font-mono text-data text-muted tnum">
+                          {entry.when[locale]}
+                        </p>
+                      </div>
+                      {entry.org ? (
+                        <p data-print-muted className="cv-org measure mt-1.5 text-aux text-ink-soft text-pretty">
+                          {entry.org[locale]}
+                          {entry.place ? ` · ${entry.place[locale]}` : ''}
+                        </p>
+                      ) : null}
+                    </>
+                  }
+                  panel={
+                    points.length > 0 ? (
+                      /* Set in the interface face, as the printed CV always
+                         has been: a CV is scanned in lists, not read as prose. */
+                      <ul className="cv-points measure mt-3 space-y-1.5">
+                        {points.map((point, j) => (
+                          <li key={j} className="flex gap-3 text-base leading-relaxed text-ink-soft">
+                            <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-rule-strong" />
+                            <span className="text-pretty">{inline(point)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : undefined
+                  }
+                />
+              );
+            })}
           </div>
         </Reveal>
       ))}
 
       <Reveal as="section" className="canvas field py-8">
-        <div className="cv-head col-margin mb-3 lg:mb-0">
-          <h2
-            id="skills"
-            data-print-label
-            className="font-display text-xl leading-tight text-ink lg:pt-5"
-          >
+        <div className="col-margin">
+          <h2 id="skills" data-print-label className="sticky cv-label">
             {SKILLS.heading[locale]}
           </h2>
         </div>
-        <div className="col-body border-t border-rule pt-6">
-          {/* On screen each group is a grid of named marks; on paper the
-              cells run inline and brand.css restores the " · " joins. */}
-          <dl data-skills className="grid gap-y-8">
+        <div className="col-body cv-body border-t border-rule pt-6">
+          {/* On screen each group is a grid of marks, each with its name; on
+              paper the cells run inline and brand.css restores the " · "
+              joins. */}
+          <dl data-skills className="cv-skills">
             {SKILLS.groups.map((group) => (
-              <div key={group.label.en}>
-                <dt data-print-label className="text-aux text-muted">
+              <div key={group.label.en} className="cv-skill-group">
+                <dt data-print-label className="cv-label">
                   {group.label[locale]}
                 </dt>
-                <dd className="mt-3 text-base leading-relaxed text-ink-soft">
+                <dd className="text-base leading-relaxed text-ink-soft">
                   <ul className="skill-grid">
                     {group.items[locale].map((item) => {
                       const glyphs = skillGlyphs(item);
                       return (
                         <li key={item} className="skill-cell brand-item">
-                          {glyphs.length ? (
-                            <span className="skill-marks">
-                              {glyphs.map((g) => (
-                                <BrandGlyph key={g.title} glyph={g} />
-                              ))}
-                            </span>
-                          ) : null}
-                          <span>{item}</span>
+                          <span className="skill-marks" data-count={glyphs.length || undefined}>
+                            {glyphs.length ? (
+                              glyphs.map((g) => <BrandGlyph key={g.title} glyph={g} />)
+                            ) : (
+                              <span className="skill-letter" aria-hidden="true">
+                                {Array.from(item)[0]}
+                              </span>
+                            )}
+                          </span>
+                          <span className="skill-name">{item}</span>
                         </li>
                       );
                     })}
@@ -219,7 +212,6 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           </dl>
         </div>
       </Reveal>
-      </div>
-    </>
+    </div>
   );
 }
