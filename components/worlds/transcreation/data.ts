@@ -11,6 +11,15 @@ import type { L, Locale, Project } from '@/content/types';
  * stage sets over a row is the text in it. Titles are the artefact and are
  * not translated.
  */
+export const SHEET = { src: '/work/transcreation/corpus-dataset-full.webp', w: 5200, h: 3677 } as const;
+
+/**
+ * The table's frame on the sheet, in image pixels: its outer edges, the left
+ * edge of the 中文原名 column and the right edge of the 英文官方译名 column,
+ * measured from the ruling.
+ */
+export const TABLE = { left: 113, top: 336, right: 5001, bottom: 3098, source: 586, released: 1973 } as const;
+
 export const CROP = {
   w: 1392,
   h: 691,
