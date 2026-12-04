@@ -306,7 +306,8 @@
   .case-band .stack-card {
     grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr);
     column-gap: 2rem;
-    min-height: 15rem;
+    align-items: start;
+    min-height: 0;
     position: sticky;
     top: calc(var(--masthead-h) + 2rem + var(--n, 0) * 18px);
   }
@@ -514,10 +515,14 @@
   }
 
   .scrolly-step {
-    min-height: 42vh;
-    margin-bottom: 1.25rem;
-    opacity: 0.5;
+    min-height: 0;
+    margin-bottom: 30vh;
+    opacity: 0.72;
     box-shadow: none;
+  }
+
+  .scrolly-step:last-child {
+    margin-bottom: 0;
   }
 
   .scrolly-step[aria-current='step'] {
@@ -594,6 +599,7 @@
   position: relative;
   max-width: var(--box);
   overflow: hidden;
+  border-color: var(--c-line-strong);
   border-radius: 12px;
 }
 
@@ -631,13 +637,47 @@
   border-radius: 10px;
 }
 
+/* On a phone the four operations stack as a 2 × 2 grid instead of a strip
+   that clips. */
+@media (max-width: 639px) {
+  .case-compare [role='tablist'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: visible;
+  }
+
+  .case-compare [role='tab'] {
+    min-width: 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+}
+
 .case-compare s {
   text-decoration-color: var(--c-fill);
 }
 
 /* ------------------------------------------------------------- diagram */
 .case-diagram {
-  padding: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  overflow: hidden;
+}
+
+/* The diagram has a fixed width and scrolls sideways in its own region when
+   the panel is narrower; the fade on the right says there is more. */
+.case-diagram > [role='region'] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+@media (min-width: 1280px) {
+  .case-diagram > [role='region'] {
+    mask-image: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-band[data-form='diagram'] > .case-diagram {
+    grid-column: 2 / -1;
+  }
 }
 
 /* --------------------------------------------------------- walkthrough */
@@ -665,9 +705,9 @@
 .ledger-node {
   position: relative;
   display: grid;
-  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.25rem 0.85rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--c-line);
   border-radius: 12px;
@@ -698,10 +738,11 @@
 }
 
 .ledger-state {
+  grid-column: 2;
   font-family: var(--font-mono);
   font-size: 0.875rem;
+  line-height: 1.35;
   color: var(--c-muted);
-  white-space: nowrap;
 }
 
 .ledger-dot {
@@ -780,22 +821,29 @@
 
 @media (min-width: 900px) {
   /* The axis: nodes spread along a line, the dot on the line and the label
-     under it. */
+     under it. Each node is at least 9rem wide; with more nodes than fit, the
+     axis scrolls sideways in its own region. */
   .ledger-axis {
-    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    grid-auto-flow: column;
+    grid-template-columns: repeat(var(--nodes), minmax(9rem, 1fr));
     gap: var(--axis-gap);
     padding-top: 1.75rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
 
   .ledger-line {
     display: block;
     position: absolute;
     left: 0.5rem;
-    right: 0.5rem;
+    width: calc(100% - 1rem);
+    min-width: calc(var(--nodes) * 9.5rem);
     top: calc(1.75rem + 1.6rem);
     height: 2px;
     background: var(--c-line-strong);
+  }
+
+  .ledger-state {
+    grid-column: auto;
   }
 
   .ledger-node {
