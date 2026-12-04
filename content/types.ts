@@ -179,6 +179,8 @@ export interface Project {
   /** Two-digit index used as a typographic device in listings. */
   index: string;
   title: string;
+  /** Chinese display title for Chinese pages; keeps product names as-is and translates thesis/paper titles. */
+  titleZh?: string;
   subtitle: L;
   /** One line, shown in the index list. */
   blurb: L;
