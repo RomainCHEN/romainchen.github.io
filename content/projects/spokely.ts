@@ -42,6 +42,7 @@ export const spokely: Project = {
     src: '/work/spokely/cover.webp',
     w: 2400,
     h: 1800,
+    after: 'Visual prosody, not accent scoring',
     thumb: { src: '/work/spokely/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'The Spokely studio on a warm-paper canvas: the 37-word English script and four delivery presets labelled by evidence tier on the left, and the six-group prosody score with layer toggles, playback speed control, rehearsal and export buttons, and notation legend on the right.',

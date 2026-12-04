@@ -70,7 +70,7 @@ export const BASE_METADATA: Metadata = {
  *
  * It also marks the document as scripted. Everything that starts hidden and is
  * then animated in keys off `.js`, so with scripting off the page renders in
- * its final state rather than blank: a poster is uncovered, a mark is drawn,
+ * its final state rather than blank: a stage is finished, a mark is drawn,
  * the statement is up. The class is set here rather than in an effect because
  * an effect runs after first paint, which is exactly the frame that matters.
  */
@@ -134,8 +134,7 @@ export function Document({
         <noscript>
           <style>
             {'.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}' +
-              '.mark-draw{stroke-dashoffset:0!important}' +
-              '[data-poster-anim]{opacity:1!important;transform:none!important}'}
+              '.mark-draw{stroke-dashoffset:0!important}'}
           </style>
         </noscript>
         {SITE.analytics.plausibleDomain ? (

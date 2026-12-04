@@ -4,7 +4,6 @@ import { CV_SECTIONS, SKILLS, WRITING_MEDIA } from '@/content/cv';
 import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '@/content/about';
 import { IDENTITY_LINE, RESEARCH_INTERESTS, ROLE_LINE, STATEMENT, UI } from '@/content/site';
 import { LOCALES, type Locale } from '@/content/types';
-import { POSTER_ALT } from '@/lib/poster';
 
 /**
  * House style.
@@ -49,7 +48,6 @@ const SOURCES: [string, unknown][] = [
   ['site.role', ROLE_LINE],
   ['site.interests', RESEARCH_INTERESTS],
   ['site.ui', UI],
-  ['posters.alt', POSTER_ALT],
 ];
 
 const ALL = SOURCES.flatMap(([name, value]) => walk(value, name));

@@ -1,0 +1,183 @@
+/* The case study's sections, in a capsule at the foot of the window
+   (ref/estelle NOTES.md, item 8). Paper and ink: it belongs to the shell,
+   not to any one project's world. */
+
+.case-nav {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: min(calc(100vw - 32px), 56rem);
+  translate: -50% 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--raise) 94%, transparent);
+  backdrop-filter: saturate(1.2) blur(10px);
+  box-shadow:
+    0 1px 2px rgb(23 21 15 / 0.05),
+    0 10px 28px rgb(23 21 15 / 0.08);
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+}
+
+.case-nav[data-visible='false'] {
+  transform: translateY(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.case-nav-list {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* More sections than fit: the ends fade, and the current one is scrolled
+     to the middle (CaseNav.tsx). */
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+.case-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.case-nav-list li {
+  flex: none;
+}
+
+.case-nav-list a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: var(--text-aux);
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: color 240ms;
+}
+
+.case-nav-list a:hover {
+  color: var(--ink);
+}
+
+.case-nav-list a[aria-current='location'] {
+  color: var(--ground);
+}
+
+.case-nav-list a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The plate under the current entry: one element moved by transform. */
+.case-nav-plate {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    transform 420ms var(--ease-out),
+    width 420ms var(--ease-out);
+}
+
+.case-nav-toggle {
+  display: none;
+}
+
+/* Long contents and narrow windows: the capsule names the current section
+   and opens into the full list above it. */
+@media (max-width: 1023px) {
+  .case-nav {
+    width: calc(100vw - 32px);
+    border-radius: 24px;
+  }
+
+  .case-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-aux);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .case-nav-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .case-nav-toggle svg {
+    flex: none;
+    transition: rotate 300ms var(--ease-out);
+  }
+
+  .case-nav[data-open='true'] .case-nav-toggle svg {
+    rotate: 180deg;
+  }
+
+  .case-nav-list {
+    display: none;
+    flex-direction: column;
+    max-height: 60svh;
+    overflow-y: auto;
+    padding: 0 8px 8px;
+    mask-image: none;
+  }
+
+  .case-nav[data-open='true'] .case-nav-list {
+    display: flex;
+    order: -1;
+    padding-top: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .case-nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .case-nav-list a {
+    white-space: normal;
+    border-radius: 12px;
+  }
+
+  .case-nav-list a[aria-current='location'] {
+    background: var(--ink);
+  }
+
+  .case-nav-plate {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-nav,
+  .case-nav-plate {
+    transition: none;
+  }
+}
+
+@media print {
+  .case-nav {
+    display: none;
+  }
+}

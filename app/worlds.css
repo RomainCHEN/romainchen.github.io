@@ -488,16 +488,93 @@
   }
 }
 
-/* The stage at the head of a case study, on its world's ground. */
+/* The head of a case study, in its world: the name in the project's own
+   face, the line, and the stage, all on its ground. */
 @layer components {
-  .case-stage {
+  .case-head {
     background-color: var(--w-ground);
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
     overflow-x: clip;
+  }
+
+  .case-title {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1;
+    color: var(--w-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .case-subtitle {
+    margin-top: 1rem;
+    font-family: var(--w-ui);
+    font-size: var(--text-lg);
+    line-height: 1.45;
+    color: var(--w-ink-soft);
+    text-wrap: pretty;
+  }
+
+  .case-stage {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4.5rem);
   }
 
   .case-stage-inner {
     max-width: 68rem;
     margin-inline: auto;
+  }
+
+  /* The previous and next case studies, each on its own ground. */
+  .neighbour {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 16px;
+    background-color: var(--w-ground);
+    color: var(--w-ink);
+    transition: translate 360ms var(--ease-out);
+  }
+
+  .neighbour:hover {
+    translate: 0 -3px;
+  }
+
+  .neighbour:last-child {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .neighbour-label {
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    color: var(--w-ink-soft);
+  }
+
+  .neighbour-name {
+    margin-top: auto;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+
+  .neighbour-line {
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 639px) {
+    .neighbour:last-child {
+      text-align: left;
+      align-items: flex-start;
+    }
   }
 }

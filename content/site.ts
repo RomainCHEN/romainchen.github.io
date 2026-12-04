@@ -65,6 +65,7 @@ export const UI = {
   facts: { en: 'At a glance', zh: '概览' },
   nextProject: { en: 'Next', zh: '下一篇' },
   prevProject: { en: 'Previous', zh: '上一篇' },
+  adjacent: { en: 'Adjacent case studies', zh: '相邻作品' },
   downloadCv: { en: 'Download CV (PDF)', zh: '下载简历（PDF）' },
   downloadCvZh: { en: 'Chinese résumé (PDF)', zh: '中文简历（PDF）' },
   lastUpdated: { en: 'Last updated', zh: '最近更新' },

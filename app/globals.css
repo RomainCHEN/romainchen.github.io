@@ -791,106 +791,6 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Project posters
-
-   Each poster is a plate hung on the wall with its own palette, declared as
-   --poster-* on the frame and used only inside it. The shell's ink-and-paper
-   tokens are untouched, so a poster can be as coloured as its project is
-   without leaking into the page.
-   --------------------------------------------------------------------------- */
-@layer components {
-  .poster {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    background-color: var(--poster-ground);
-    color: var(--poster-ink);
-    isolation: isolate;
-  }
-
-  /* A hairline frame inset over the art, so a poster with a pale ground and
-     one with a dark ground read as mounted the same way. */
-  .poster::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--poster-ink) 18%, transparent);
-  }
-
-  .poster-art {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* The poster's own type: name and one line, nothing else. */
-  .poster-name {
-    font-family: var(--font-display);
-    font-weight: 300;
-    font-variation-settings: 'opsz' 32;
-    letter-spacing: -0.018em;
-    color: var(--poster-ink);
-  }
-
-  /* Project names are English on both pages; the split stack keeps them in
-     the display face and catches any Han in the Han face. */
-  :lang(zh) .poster-name {
-    font-family: var(--font-display-han);
-    letter-spacing: -0.018em;
-  }
-
-  /* Reveal: the plate is uncovered from the bottom up and its art settles from
-     1.06, so it reads as a sheet being laid down rather than fading in. The
-     wipe is a clip-path, which composites, and the plate starts covered only
-     where the boot script has marked the page as scripted. */
-  .poster-wipe {
-    clip-path: inset(0 0 0 0);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .js .poster-wipe {
-      transition: clip-path 760ms var(--ease-flow);
-    }
-
-    .js .poster-wipe[data-shown='false'] {
-      clip-path: inset(100% 0 0 0);
-    }
-
-    .js .poster-wipe .poster-figure {
-      transform: none;
-      transition: transform 900ms var(--ease-flow);
-    }
-
-    .js .poster-wipe[data-shown='false'] .poster-figure {
-      transform: scale(1.06);
-    }
-  }
-
-  /* Pointing at a poster replays its artwork's action; the plate itself only
-     lifts 3px on a small overshoot. It never scales, so the grid around it does
-     not move and the art is never resampled soft. */
-  .poster-lift {
-    transition: transform 320ms var(--ease-spring);
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .poster-link:hover .poster-lift,
-    .poster-link:focus-visible .poster-lift {
-      transform: translateY(-3px);
-    }
-  }
-
-  .poster-link:focus-visible {
-    outline: none;
-  }
-
-  .poster-link:focus-visible .poster {
-    outline: 2px solid var(--mark-red);
-    outline-offset: 4px;
-  }
-}
 
 @layer utilities {
   /* Line length in characters, not pixels: a fixed pixel width holds a
@@ -946,7 +846,7 @@
   }
 
   /* Section entrance: an 8px settle, once. Deliberately small; the marks and
-     the posters carry the motion on this site. */
+     the stages carry the motion on this site. */
   .reveal {
     opacity: 0;
     transform: translateY(8px);
@@ -1012,8 +912,8 @@
   }
 
   /* Soften bright light-paper screenshots in dark mode so they do not glare
-     against the dark ground. Posters draw their own palette and opt out. */
-  .dark main figure img:not(.poster-art),
+     against the dark ground. */
+  .dark main figure img,
   .dark main video {
     filter: brightness(0.92) contrast(1.02);
   }
@@ -1397,287 +1297,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Poster artwork
-
-   Every moving part of a poster has two states: its "before" and the finished
-   composition. Elements are grouped under a `data-on` flag, and one custom
-   property, `--b`, says whether a group is held in its before state (1) or
-   finished (0). Each part then writes its properties as a function of `--b`,
-   using only opacity, transform and stroke-dashoffset.
-
-   Where `--b` is never set, it is 0 and the poster is finished. That is the
-   state with scripting off, in print, and under reduced motion on the home
-   page, where a poster is a still composition and never plays. The interactive
-   case-study heroes (`data-stepped='true'`) hold groups back at every motion
-   setting, because there a reader asked to see a step, and only the
-   transitions are dropped for reduced motion.
-   --------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .poster-figure [data-on='false'] {
-    --b: 1;
-  }
-
-  /* A replay has to start from the beginning, so a played poster snaps back
-     to its before state and then runs forward with its own delays, and so
-     does a hero whose control plays a sequence. A stepped hero otherwise
-     transitions both ways, because a layer turned off should leave the way it
-     came. */
-  .js .poster-figure[data-stepped='false'] [data-on='false'],
-  .js .poster-figure[data-stepped='false'] [data-on='false'] *,
-  .js .poster-figure[data-choreo='true'] [data-on='false'],
-  .js .poster-figure[data-choreo='true'] [data-on='false'] * {
-    transition: none !important;
-  }
-}
-
-.js .poster-figure[data-stepped='true'] [data-on='false'] {
-  --b: 1;
-}
-
-/* PaperCraft --------------------------------------------------------------- */
-.pc-stamp {
-  opacity: calc(1 - var(--b, 0));
-  transform: translateX(calc(var(--b, 0) * 14px));
-}
-
-.pc-circle,
-.pc-strike {
-  stroke-dasharray: 2400 2600;
-  stroke-dashoffset: calc(var(--b, 0) * 2410);
-}
-
-.pc-key-old {
-  opacity: calc(0.42 + 0.58 * var(--b, 0));
-}
-
-.pc-key-new {
-  opacity: calc(1 - var(--b, 0));
-  transform: translateY(calc(var(--b, 0) * -18px));
-}
-
-/* Spokely ------------------------------------------------------------------ */
-.sp-rule {
-  transform-box: view-box;
-  transform-origin: 170px 602px;
-  transform: scaleX(calc(1 - var(--b, 0)));
-}
-
-.sp-word {
-  fill: var(--poster-ink);
-  font-weight: 400;
-}
-
-/* A weak form is smaller and lighter, scaled about its own left edge so its
-   neighbours stay where they are. The fill switches rather than animates. */
-.sp-word[data-role='weak'] {
-  transform-box: view-box;
-  transform: scale(calc(0.86 + 0.14 * var(--b, 0)));
-  fill: var(--poster-ink-soft);
-}
-
-/* Held before, behind the same gate as `--b`, so with no script the sentence
-   is always shown fully annotated. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .poster-figure .sp-word[data-role='weak'][data-on='false'] {
-    fill: var(--poster-ink);
-  }
-
-  .js .poster-figure .sp-word[data-role='nucleus'][data-on='false'] {
-    font-weight: 400;
-  }
-}
-
-.js .poster-figure[data-stepped='true'] .sp-word[data-role='weak'][data-on='false'] {
-  fill: var(--poster-ink);
-}
-
-.js .poster-figure[data-stepped='true'] .sp-word[data-role='nucleus'][data-on='false'] {
-  font-weight: 400;
-}
-
-/* The nucleus takes weight 660. Weight is not animated: a heavier glyph is a
-   different glyph, and interpolating it reflows the line. */
-.sp-word[data-role='nucleus'] {
-  font-weight: 660;
-}
-
-.sp-contour,
-.sp-link {
-  stroke-dasharray: 900 1000;
-  stroke-dashoffset: calc(var(--b, 0) * 910);
-}
-
-/* Grounded Transcreation ---------------------------------------------------- */
-.gt-dot {
-  opacity: calc(1 - 0.86 * var(--b, 0));
-}
-
-.gt-strike {
-  stroke-dasharray: 900 1000;
-  stroke-dashoffset: calc(var(--b, 0) * 910);
-}
-
-.gt-settle {
-  opacity: calc(1 - var(--b, 0));
-  transform: translateY(calc(var(--b, 0) * 16px));
-}
-
-/* Transcreation ------------------------------------------------------------- */
-.tc-step {
-  opacity: calc((1 - var(--b, 0)) * var(--dim, 1));
-  transform: translateY(calc(var(--b, 0) * 28px + var(--lift, 0px)));
-}
-
-.tc-step[data-chosen='true'] {
-  --lift: -14px;
-}
-
-.tc-step[data-quiet='true'] {
-  --dim: 0.5;
-}
-
-.tc-strike {
-  stroke-dasharray: 700 800;
-}
-
-/* IELTS Coach --------------------------------------------------------------- */
-.ic-cell {
-  opacity: calc(1 - var(--b, 0));
-}
-
-/* The moves, where motion is welcome ---------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .pc-stamp {
-    transition:
-      opacity 200ms var(--ease-spring),
-      transform 340ms var(--ease-spring);
-    transition-delay: calc(var(--i) * 130ms);
-  }
-
-  .pc-circle {
-    transition: stroke-dashoffset 640ms var(--ease-flow) 760ms;
-  }
-
-  .pc-strike {
-    transition: stroke-dashoffset 520ms var(--ease-flow) 1180ms;
-  }
-
-  .pc-key-old {
-    transition: opacity 300ms var(--ease-flow) 1380ms;
-  }
-
-  .pc-key-new {
-    transition:
-      opacity 260ms var(--ease-spring) 1420ms,
-      transform 400ms var(--ease-spring) 1420ms;
-  }
-
-  .sp-rule {
-    transition: transform 460ms var(--ease-flow);
-  }
-
-  .sp-word[data-role='weak'] {
-    transition: transform 420ms var(--ease-flow) 380ms;
-  }
-
-  .sp-contour {
-    transition: stroke-dashoffset 460ms var(--ease-flow) 820ms;
-  }
-
-  .sp-link {
-    transition: stroke-dashoffset 420ms var(--ease-flow) 1080ms;
-  }
-
-  .gt-dot {
-    transition: opacity 280ms var(--ease-flow);
-    transition-delay: calc(var(--i) * 24ms);
-  }
-
-  .gt-strike {
-    transition: stroke-dashoffset 560ms var(--ease-flow) 620ms;
-  }
-
-  .gt-settle {
-    transition:
-      opacity 300ms var(--ease-spring) 1060ms,
-      transform 440ms var(--ease-spring) 1060ms;
-  }
-
-  .tc-step {
-    transition:
-      opacity 260ms var(--ease-flow),
-      transform 500ms var(--ease-flow);
-    transition-delay: calc(var(--i) * 120ms);
-  }
-
-  .tc-literal {
-    animation: tc-fade 220ms var(--ease-flow) both;
-  }
-
-  .tc-strike {
-    animation: tc-draw 420ms var(--ease-flow) 180ms both;
-  }
-
-  .ic-cell {
-    transition: opacity 220ms var(--ease-flow);
-    transition-delay: calc(var(--i) * 8ms);
-  }
-
-  /* A hero answers the reader at once: the choreography's delays are for a
-     poster playing to itself. The grid keeps a short sweep, which is what
-     "filling the map" looks like, and a hero whose one control runs a
-     sequence keeps the sequence. */
-  .poster-figure[data-stepped='true']:not([data-choreo='true']) * {
-    transition-delay: 0ms !important;
-  }
-
-  .poster-figure[data-stepped='true'] .ic-cell {
-    transition-delay: calc(var(--i) * 4ms) !important;
-  }
-
-  /* Switching titles remounts the title group, so its strike and its settle
-     run as keyframes from the moment it mounts. */
-  .poster-figure[data-stepped='true'] .gt-strike {
-    animation: gt-draw 520ms var(--ease-flow) 160ms both;
-  }
-
-  .poster-figure[data-stepped='true'] .gt-settle {
-    animation: gt-settle 420ms var(--ease-spring) 420ms both;
-  }
-}
-
-@keyframes gt-draw {
-  from {
-    stroke-dashoffset: 910;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes gt-settle {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes tc-draw {
-  from {
-    stroke-dashoffset: 710;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes tc-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    Masthead
 
    Steps aside while the reader reads down and returns as soon as they scroll
@@ -1785,69 +1404,7 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Case-study hero controls
-
-   Chips in a strip under the artwork, in the poster's own palette so they read
-   as part of the object, and at least 40px tall for a thumb.
-   --------------------------------------------------------------------------- */
 @layer components {
-  .hero-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
-    padding: 0.4rem 0.95rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--poster-ink) 32%, transparent);
-    background-color: var(--poster-ground);
-    color: var(--poster-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-aux);
-    line-height: 1.2;
-    cursor: pointer;
-    transition:
-      color 160ms var(--ease-flow),
-      background-color 160ms var(--ease-flow),
-      transform 160ms var(--ease-spring);
-  }
-
-  .hero-chip:hover {
-    background-color: color-mix(in oklab, var(--poster-ink) 10%, var(--poster-ground));
-  }
-
-  .hero-chip[aria-pressed='true'] {
-    background-color: var(--poster-ink);
-    color: var(--poster-ground);
-  }
-
-  .hero-chip:focus-visible {
-    outline: 2px solid var(--poster-accent);
-    outline-offset: 2px;
-  }
-}
-
-@layer components {
-  /* The contents rule slides to the current section: one element, transform
-     only. Its height switches with the entry, which is the size of a word. */
-  .contents-rule {
-    transition:
-      transform 320ms var(--ease-flow),
-      opacity 200ms var(--ease-flow);
-  }
-
-  /* The narrow-screen contents bar rises in once the reader is in the body. */
-  .contents-bar {
-    transition:
-      transform 280ms var(--ease-flow),
-      opacity 200ms var(--ease-flow);
-  }
-
-  .contents-bar[data-on='false'] {
-    transform: translateY(100%);
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .film-play {
     transition: transform 200ms var(--ease-spring);
   }
@@ -1857,20 +1414,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .contents-rule,
-    .contents-bar,
     .film-play {
       transition: none;
     }
 
     .group:hover .film-play {
       transform: none;
-    }
-  }
-
-  @media print {
-    .contents-bar {
-      display: none;
     }
   }
 }

@@ -36,7 +36,18 @@ export type Evidence =
   | 'planned';
 
 export type Section =
-  | { kind: 'prose'; heading?: L; body: Paragraphs; note?: L }
+  | {
+      kind: 'prose';
+      heading?: L;
+      body: Paragraphs;
+      note?: L;
+      /**
+       * Each paragraph is one card in a stack that piles up as the reader
+       * scrolls. Use it where every paragraph is one item of a list the
+       * heading names ("Three design choices").
+       */
+      stack?: boolean;
+    }
   | { kind: 'lede'; body: Paragraphs }
   | {
       kind: 'figure';
@@ -187,6 +198,12 @@ export interface Project {
     w?: number;
     h?: number;
     full?: string;
+    /**
+     * The section, by its English heading, that the hero figure follows in
+     * the case study. The head of the page is the project's stage, so the
+     * figure sits with the section it illustrates.
+     */
+    after?: string;
     /**
      * Optional image for the index hover and thumbnail. When the case-study
      * hero is a wide diagram that reads badly in a small cropped box, this

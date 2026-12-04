@@ -13,7 +13,7 @@ interface SchemaCase {
   reading: L;
 }
 
-/** Cognitive load as a step height, the same ladder the poster draws. */
+/** Cognitive load as a step height. */
 function LoadSteps({ load, label }: { load: number; label: string }) {
   return (
     <span className="flex shrink-0 items-end gap-[3px]" title={`${label}: ${load}/4`}>

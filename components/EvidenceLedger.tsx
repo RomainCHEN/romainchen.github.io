@@ -34,6 +34,45 @@ function EvidenceMark({ state, label }: { state: Evidence; label: string }) {
   );
 }
 
+/**
+ * The ledger in brief, under the case study's facts: each component's label
+ * and its state, one line each, at reading size (I3). The full ledger, with
+ * what each state means here, stays in its own section, which the heading
+ * links to.
+ */
+export function EvidenceSummary({
+  items,
+  heading,
+  href,
+  locale,
+}: {
+  items: { label: L; state: Evidence }[];
+  heading: string;
+  href: string;
+  locale: Locale;
+}) {
+  return (
+    <section aria-labelledby="evidence-summary" className="mt-8">
+      <h2 id="evidence-summary" className="text-base text-ink-soft">
+        <a href={href} className="link-draw">
+          {heading}
+        </a>
+      </h2>
+      <ul className="mt-3 border-t border-rule">
+        {items.map((item) => (
+          <li
+            key={item.label.en}
+            className="flex flex-col gap-1 border-b border-rule py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+          >
+            <span className="text-base leading-snug text-ink text-pretty">{item.label[locale]}</span>
+            <EvidenceMark state={item.state} label={UI.evidenceStates[item.state][locale]} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function EvidenceLedger({
   items,
   locale,

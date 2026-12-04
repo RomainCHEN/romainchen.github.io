@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CaseContents, CaseContentsBar } from '@/components/CaseContents';
-import { CaseStage } from '@/components/CaseStage';
-import { PosterArt } from '@/components/Poster';
+import { CaseNav } from '@/components/CaseNav';
+import { CaseStage, OWN_STAGE } from '@/components/CaseStage';
+import { EvidenceSummary } from '@/components/EvidenceLedger';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
 import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
@@ -12,9 +12,10 @@ import { getProject, projectNeighbours, projectSlugs } from '@/content/projects'
 import { UI, path } from '@/content/site';
 import { LOCALES, type Locale, type Project } from '@/content/types';
 import { figureBox } from '@/lib/figure';
+import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
 import { asLocale } from '@/lib/locale';
-import { HAS_POSTER, posterStyle } from '@/lib/poster';
+import { worldOf } from '@/lib/worlds';
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) => projectSlugs().map((slug) => ({ locale, slug })));
@@ -58,42 +59,59 @@ function FactBar({ project, locale }: { project: Project; locale: Locale }) {
       {facts.map((fact) => (
         <div key={fact.label}>
           <dt className="text-aux text-muted">{fact.label}</dt>
-          <dd className="mt-1 text-base leading-snug text-ink text-pretty">{fact.value}</dd>
+          <dd className="mt-1 text-base leading-snug text-ink text-pretty">{inline(fact.value)}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** A neighbour, shown as a small still poster with its name. */
-function Neighbour({
-  project,
-  locale,
-  label,
-  align = 'left',
-}: {
-  project: Project;
-  locale: Locale;
-  label: string;
-  align?: 'left' | 'right';
-}) {
+/**
+ * The previous or next case study, on its own ground and in its own face:
+ * its name and one line, at reading size (I6). Crossing to it is crossing
+ * into its world, so the link already shows which one.
+ */
+function Neighbour({ project, locale, label }: { project: Project; locale: Locale; label: string }) {
   return (
     <Link
       href={path(locale, 'work', project.slug)}
-      className={`poster-link group block ${align === 'right' ? 'sm:text-right' : ''}`}
+      data-world={worldOf(project.slug)}
+      className={`neighbour ${WORLD_FONTS[project.slug] ?? ''}`.trim()}
     >
-      <span className="block text-aux text-muted">{label}</span>
-      {HAS_POSTER.has(project.slug) ? (
-        <span className="poster-lift mt-3 block">
-          <span className="poster block aspect-16/9" style={posterStyle(project.slug)}>
-            <PosterArt project={project} playing />
-          </span>
-        </span>
-      ) : null}
-      <span className="poster-name mt-3 block text-xl">
+      <span className="neighbour-label">{label}</span>
+      <span className="neighbour-name">
         <span className="link-draw">{project.title}</span>
       </span>
+      <span className="neighbour-line">{inline(project.subtitle[locale])}</span>
     </Link>
+  );
+}
+
+/** The project's own artefact figure: an architecture diagram, a screenshot, a corpus sheet. */
+function HeroFigure({ hero, locale }: { hero: NonNullable<Project['hero']>; locale: Locale }) {
+  const box = figureBox(hero.w, hero.h);
+  return (
+    <section className="canvas field py-10">
+      <figure className="col-body">
+        <div className="relative overflow-hidden border border-rule bg-raise" style={{ maxWidth: `${box.width}px` }}>
+          <Image
+            src={hero.src}
+            alt={hero.alt[locale]}
+            width={hero.w ?? 2400}
+            height={hero.h ?? 1500}
+            sizes={box.sizes}
+            className="h-auto w-full"
+          />
+        </div>
+        {hero.full ? (
+          <figcaption className="mt-3 text-aux">
+            <a href={hero.full} target="_blank" rel="noopener noreferrer" className="link-draw text-ink">
+              {UI.fullSize[locale]} ↗
+            </a>
+          </figcaption>
+        ) : null}
+      </figure>
+    </section>
   );
 }
 
@@ -109,39 +127,46 @@ export default async function CaseStudy({
 
   const neighbours = projectNeighbours(slug);
   const lede = project.sections.find((s) => s.kind === 'lede');
-  const contents = project.sections
-    .map((section, i) => ({ section, id: sectionId(section, i) }))
-    .filter((entry) => 'heading' in entry.section && entry.section.heading)
-    .map((entry) => ({
-      id: entry.id,
-      label: (entry.section as { heading: Record<string, string> }).heading[locale],
-    }));
+  const sections = project.sections.map((section, i) => ({ section, id: sectionId(section, i) }));
+  const contents = sections.flatMap(({ section, id }) =>
+    'heading' in section && section.heading && id ? [{ id, label: section.heading[locale] }] : [],
+  );
+  const ledger = sections.find(({ section }) => section.kind === 'evidence');
+
+  // The hero figure follows the section it illustrates. With a stage of its
+  // own at the head, a project shows the figure once, in the body; with the
+  // cover stage, the head already shows it.
+  const hero = project.hero && OWN_STAGE.has(slug) ? project.hero : null;
+  const heroAt = hero
+    ? sections.findIndex(({ section }) => 'heading' in section && section.heading?.en === hero.after)
+    : -1;
+  if (hero && heroAt === -1) {
+    throw new Error(`${slug}: hero.after "${hero.after}" names no section heading`);
+  }
 
   return (
-    <article>
+    <article className="pb-24">
       <PrintFolds />
 
       {/* ------------------------------------------------------------------
-          Head: the title, the poster made operable, the one line that says
-          what the project is, and the facts, once.
+          Head, in the project's world: its name in its own face, the one
+          line, and its stage, larger and operable. Then the lede, the facts
+          once, and the evidence in brief.
          ------------------------------------------------------------------ */}
-      <header className="canvas pt-12 sm:pt-16">
-        <div className="field">
-          <div className="col-wide">
-            <h1 className="font-display text-3xl leading-tight text-ink text-balance sm:text-title">
-              {project.title}
-            </h1>
-            <p className="measure-display mt-4 font-display text-xl font-light leading-snug text-ink-soft text-pretty sm:text-2xl">
-              {project.subtitle[locale]}
-            </p>
+      <header>
+        <div data-case-head data-world={worldOf(slug)} className={`case-head ${WORLD_FONTS[slug] ?? ''}`.trim()}>
+          <div className="canvas pt-12 sm:pt-16">
+            <div className="field">
+              <div className="col-wide">
+                <h1 className="case-title">{project.title}</h1>
+                <p className="case-subtitle measure-display">{inline(project.subtitle[locale])}</p>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div className="mt-10 sm:mt-12">
           <CaseStage project={project} locale={locale} />
         </div>
 
-        <div className="field mt-10">
+        <div className="canvas field mt-12">
           <div className="col-body">
             {lede && lede.kind === 'lede' ? (
               <p className="measure font-display text-lg font-light leading-relaxed text-ink text-pretty sm:text-xl sm:leading-[1.42]">
@@ -153,15 +178,24 @@ export default async function CaseStudy({
               <FactBar project={project} locale={locale} />
             </div>
 
+            {ledger && ledger.section.kind === 'evidence' && ledger.id ? (
+              <EvidenceSummary
+                items={ledger.section.items}
+                heading={UI.evidence[locale]}
+                href={`#${ledger.id}`}
+                locale={locale}
+              />
+            ) : null}
+
             {project.links.length > 0 ? (
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
                 {project.links.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={link.primary ? 'btn-ink press' : 'tint text-aux text-ink-soft hover:text-ink'}
+                    className={link.primary ? 'btn-ink press' : 'tint text-base text-ink-soft hover:text-ink'}
                   >
                     <span className={link.primary ? '' : 'link-draw'}>{link.label[locale]}</span>
                     <span aria-hidden="true"> ↗</span>
@@ -173,59 +207,12 @@ export default async function CaseStudy({
         </div>
       </header>
 
-      {/* ------------------------------------------------------------------
-          The body, with its contents in the margin on a wide screen and in a
-          bar at the foot of the window on a narrow one.
-         ------------------------------------------------------------------ */}
-      <div className="relative mt-10">
-        {contents.length > 2 ? (
-          <div className="canvas pointer-events-none absolute inset-x-0 top-0 bottom-0 hidden py-10 lg:block">
-            <div className="field h-full">
-              <div className="col-margin pointer-events-auto h-full">
-                <CaseContents entries={contents} label={UI.contents[locale]} />
-              </div>
-            </div>
+      <div className="mt-10">
+        {sections.map(({ section }, i) => (
+          <div key={i} className="contents">
+            <SectionRenderer section={section} index={i} locale={locale} project={slug} />
+            {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
           </div>
-        ) : null}
-
-        {/* The project's own artefact, the image that used to head the page:
-            an architecture figure, a screenshot, a corpus sheet. The poster
-            above is a drawing of the idea; this is the evidence, so it opens
-            the body, sized by the same figure rule as every other image. */}
-        {project.hero ? (
-          <section className="canvas field pb-6">
-            <figure className="col-body">
-              <div
-                className="relative overflow-hidden border border-rule bg-raise"
-                style={{ maxWidth: `${figureBox(project.hero.w, project.hero.h).width}px` }}
-              >
-                <Image
-                  src={project.hero.src}
-                  alt={project.hero.alt[locale]}
-                  width={project.hero.w ?? 2400}
-                  height={project.hero.h ?? 1500}
-                  sizes={figureBox(project.hero.w, project.hero.h).sizes}
-                  className="h-auto w-full"
-                />
-              </div>
-              {project.hero.full ? (
-                <figcaption className="mt-3 text-aux">
-                  <a
-                    href={project.hero.full}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-draw text-ink"
-                  >
-                    {UI.fullSize[locale]} ↗
-                  </a>
-                </figcaption>
-              ) : null}
-            </figure>
-          </section>
-        ) : null}
-
-        {project.sections.map((section, i) => (
-          <SectionRenderer key={i} section={section} index={i} locale={locale} project={project.slug} />
         ))}
         {project.film ? (
           <section className="canvas field py-10" data-print="hide">
@@ -242,27 +229,13 @@ export default async function CaseStudy({
         ) : null}
       </div>
 
-      {contents.length > 2 ? (
-        <CaseContentsBar entries={contents} label={UI.contents[locale]} locale={locale} />
-      ) : null}
+      {contents.length > 2 ? <CaseNav entries={contents} locale={locale} /> : null}
 
-      {/* ------------------------------------------------------------------
-          Neighbours
-         ------------------------------------------------------------------ */}
       {neighbours ? (
-        <nav
-          aria-label={locale === 'zh' ? '相邻作品导航' : 'Adjacent case studies'}
-          className="canvas mt-20 border-t border-rule pt-12"
-          data-print="hide"
-        >
-          <div className="grid gap-10 sm:grid-cols-2 lg:gap-16">
+        <nav aria-label={UI.adjacent[locale]} className="canvas mt-20" data-print="hide">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Neighbour project={neighbours.prev} locale={locale} label={`← ${UI.prevProject[locale]}`} />
-            <Neighbour
-              project={neighbours.next}
-              locale={locale}
-              label={`${UI.nextProject[locale]} →`}
-              align="right"
-            />
+            <Neighbour project={neighbours.next} locale={locale} label={`${UI.nextProject[locale]} →`} />
           </div>
         </nav>
       ) : null}

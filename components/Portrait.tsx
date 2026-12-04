@@ -1,7 +1,28 @@
 'use client';
 
 import Image from 'next/image';
-import { useFirstView } from './Poster';
+import { useEffect, useRef, useState } from 'react';
+
+/** True once the element has first been seen, then never false again. */
+function useSeen<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, seen };
+}
 
 /**
  * The portrait, mounted like a photograph pasted into a marked-up page: two
@@ -14,7 +35,7 @@ import { useFirstView } from './Poster';
  * here it is a margin plate beside the text rather than a hero.
  */
 export function Portrait({ alt, priority = true }: { alt: string; priority?: boolean }) {
-  const { ref, playing } = useFirstView<HTMLDivElement>();
+  const { ref, seen: playing } = useSeen<HTMLDivElement>();
 
   return (
     <div ref={ref} className="relative w-40 sm:w-48 lg:w-full lg:max-w-[13rem]">

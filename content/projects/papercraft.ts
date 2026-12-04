@@ -51,6 +51,7 @@ export const papercraft: Project = {
     src: '/work/papercraft/system-loop.webp',
     w: 2400,
     h: 1152,
+    after: 'One loop, two halves',
     thumb: { src: '/work/papercraft/workspace-generate.webp', w: 2880, h: 1800 },
     alt: {
       en: 'PaperCraft in three parts. Authoring, while the teacher works: the teacher chooses exam, part, topic and grammar; prompt assembly adds accepted rules and a recent-work summary; the model drafts one candidate; program checks test schema, handbook counts, vocabulary, answer-key spread and the key against the passage, and a model reads cloze gaps with the key withheld; a failure is described back, up to three tries; the teacher edits, approves or rejects with a reason. Classroom: approved exercises go to the bank, papers and exports, and class results. Distillation, offline and on a schedule: the edit log feeds a program that counts the same change in three or more drafts; one model words a rule and a second votes three times; refused rules are kept with their reason; the teacher accepts, rewords or rejects, and only accepted rules reach a prompt.',

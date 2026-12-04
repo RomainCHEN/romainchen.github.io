@@ -35,6 +35,7 @@ export const ieltsCoach: Project = {
     src: '/work/ielts-coach/cover.webp',
     w: 2400,
     h: 880,
+    after: 'The design claim',
     thumb: { src: '/work/ielts-coach/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'Architectural diagram of IELTS Coach across three inverted stages: a structured multi-step learner interview capturing personal memories and Task 1 charts in local JSON, rubric calibration to the four public IELTS criteria with an explicit anti-AI tell checklist and MCP vision proxy, and a printable study and sprint summary site.',
@@ -129,6 +130,7 @@ export const ieltsCoach: Project = {
     {
       kind: 'prose',
       heading: { en: 'Three design choices', zh: '三个关键设计' },
+      stack: true,
       body: {
         en: [
           'The skill screens its own output for common AI tells: dashes used as interruptions, scare quotes, mechanical linkers, and openings like "this essay will discuss". Enforcing an explicit anti-pattern list at generation time works better than asking a model to "write naturally", because the list can be checked and the instruction cannot.',

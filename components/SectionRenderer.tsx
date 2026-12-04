@@ -8,6 +8,7 @@ import { Pipeline } from './Pipeline';
 import { Reveal } from './Reveal';
 import { SchemaCases } from './SchemaCases';
 import { PaperCraftWalkthrough } from './worlds/PaperCraftWalkthrough';
+import './stack.css';
 import { UI } from '@/content/site';
 import { figureBox } from '@/lib/figure';
 import { WORLD_FONTS } from '@/lib/fonts';
@@ -126,6 +127,31 @@ export function SectionRenderer({
 
     /* ------------------------------------------------------------------ */
     case 'prose':
+      if (section.stack) {
+        // Stacked cards: each paragraph a card that sticks a little lower
+        // than the last, so they pile up as the reader scrolls; the heading
+        // stays with them. Not wrapped in Reveal, whose transform would break
+        // the sticky positioning; the cards enter on their own (stack.css).
+        return (
+          <section className="canvas field py-10">
+            <div className="col-body">
+              <div className="stack-head">
+                {section.heading ? <Heading text={section.heading[locale]} id={id} /> : null}
+              </div>
+              <ol className="stack">
+                {section.body[locale].map((paragraph, i) => (
+                  <li key={i} className="stack-card" style={{ '--n': i } as React.CSSProperties}>
+                    <span className="stack-n tnum" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p className="prose-body">{inline(paragraph)}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        );
+      }
       return (
         <Reveal as="section" className="canvas field py-10">
           <div className="col-body">
@@ -419,7 +445,7 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
   return (
     <div className="flex flex-col border-t border-rule pt-4">
       <dt className="order-3 mt-3 text-base leading-snug text-ink-soft text-pretty">
-        {item.label[locale]}
+        {inline(item.label[locale])}
       </dt>
       <dd className="order-1 font-display text-3xl font-light text-ink tnum">
         {s?.from !== undefined ? (
@@ -427,8 +453,14 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
         ) : (
           <span className="whitespace-nowrap">{item.value}</span>
         )}
+        {/* A Chinese unit ("/ 40") reads as part of the number, so it takes
+            the number's size and ink; an English one ("of 40") is a gloss. */}
         {item.unit ? (
-          <span className="ml-2 whitespace-nowrap text-aux text-muted">{item.unit[locale]}</span>
+          <span
+            className={`ml-2 whitespace-nowrap ${locale === 'zh' ? 'text-ink' : 'text-aux text-muted'}`}
+          >
+            {item.unit[locale]}
+          </span>
         ) : null}
       </dd>
       {s ? (
@@ -451,7 +483,7 @@ function Metric({ item, locale }: { item: MetricItem; locale: Locale }) {
         </dd>
       ) : null}
       {item.note ? (
-        <dd className="order-4 mt-1.5 text-aux leading-relaxed text-muted">{item.note[locale]}</dd>
+        <dd className="order-4 mt-1.5 text-aux leading-relaxed text-muted">{inline(item.note[locale])}</dd>
       ) : null}
     </div>
   );

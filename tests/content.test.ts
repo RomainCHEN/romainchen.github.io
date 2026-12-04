@@ -7,7 +7,7 @@ import { ABOUT_BODY, ABOUT_LEDE, CURRENTLY } from '@/content/about';
 import { IDENTITY_LINE, RESEARCH_INTERESTS, SOCIAL, STATEMENT, STATEMENT_MARKS, UI } from '@/content/site';
 import { parseStatement } from '@/lib/statement';
 import { LOCALES } from '@/content/types';
-import { HAS_POSTER, POSTER_ALT, POSTER_PALETTES } from '@/lib/poster';
+import { worldOf } from '@/lib/worlds';
 
 const PUBLIC = path.join(process.cwd(), 'public');
 
@@ -59,7 +59,6 @@ describe('bilingual parity', () => {
     ['site.identity', IDENTITY_LINE],
     ['site.interests', RESEARCH_INTERESTS],
     ['site.ui', UI],
-    ['posters.alt', POSTER_ALT],
   ];
 
   for (const [name, value] of sources) {
@@ -273,11 +272,11 @@ describe('opening statement', () => {
 });
 
 /**
- * Posters are drawn in code, so they carry their own description and palette.
- * Every poster needs both, and every palette has to be legible on its own
- * ground: the poster's text at 4.5:1, its marks at 3:1.
+ * Every project has a world, and each world's inks are legible on its own
+ * ground in both themes: text at 4.5:1, the accent's ink at 4.5:1. Read from
+ * app/worlds.css, where the tokens are declared and nowhere else.
  */
-describe('posters', () => {
+describe('worlds', () => {
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
@@ -290,28 +289,38 @@ describe('posters', () => {
     const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
+  const css = fs.readFileSync(path.join(process.cwd(), 'app/worlds.css'), 'utf8');
+  /** The declarations of the first rule whose selector is exactly `selector`. */
+  const block = (selector: string): Record<string, string> => {
+    const at = css.indexOf(`${selector} {`);
+    if (at === -1) return {};
+    const body = css.slice(css.indexOf('{', at) + 1, css.indexOf('}', at));
+    return Object.fromEntries(
+      [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
+    );
+  };
 
-  it('exist for every project, with a description and a palette', () => {
+  it('exist for every project', () => {
     for (const slug of projectSlugs()) {
-      expect(HAS_POSTER.has(slug), slug).toBe(true);
-      expect(POSTER_ALT[slug]?.en.length, slug).toBeGreaterThan(80);
-      expect(POSTER_PALETTES[slug], slug).toBeDefined();
+      expect(Object.keys(block(`[data-world='${worldOf(slug)}']`)).length, slug).toBeGreaterThan(5);
     }
   });
 
-  it('keep their own text and marks legible on their own ground', () => {
+  it('keep their text legible on their own ground, light and dark', () => {
     const low: string[] = [];
-    for (const [slug, p] of Object.entries(POSTER_PALETTES)) {
-      for (const [role, floor] of [
-        ['ink', 4.5],
-        ['inkSoft', 4.5],
-        ['accent', 3],
-        ['accentAlt', 3],
-      ] as const) {
-        const colour = p[role];
-        if (!colour) continue;
-        const r = ratio(colour, p.ground);
-        if (r < floor) low.push(`${slug}.${role} ${r.toFixed(2)}:1 < ${floor}`);
+    for (const theme of ['light', 'dark'] as const) {
+      const grounds = theme === 'light' ? block(':root') : { ...block(':root'), ...block('.dark') };
+      for (const slug of projectSlugs()) {
+        const world = worldOf(slug);
+        const base = block(`[data-world='${world}']`);
+        const tokens = theme === 'light' ? base : { ...base, ...block(`.dark [data-world='${world}']`) };
+        const ground = grounds[`--g-${world}`];
+        for (const role of ['--w-ink', '--w-ink-soft', '--w-accent-ink']) {
+          const colour = tokens[role];
+          if (!colour?.startsWith('#') || !ground) continue;
+          const r = ratio(colour, ground);
+          if (r < 4.5) low.push(`${theme} ${world} ${role} ${r.toFixed(2)}:1`);
+        }
       }
     }
     expect(low).toEqual([]);

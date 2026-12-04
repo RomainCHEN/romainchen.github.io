@@ -232,7 +232,7 @@ const STILL_PAGES = PAGES.filter((p) => /\/(en|zh)\/$|\/work\/$|papercraft|spoke
 const HIDDEN = () => {
   const problems = [];
   const seen = new Set();
-  for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main svg[role="img"], main .poster')) {
+  for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main svg[role="img"], main .stage')) {
     if (el.closest('.sr-only, [aria-hidden="true"], details:not([open])')) continue;
     const rect = el.getBoundingClientRect();
     if (rect.width < 4 || rect.height < 4) continue;
