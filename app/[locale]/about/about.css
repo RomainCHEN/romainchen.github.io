@@ -1,11 +1,10 @@
-/* The about page: a portrait and an opening line, the two degrees joined by a
-   times sign, the body as passages with a pull line, then a timeline and a
-   row of cards. Every block spans the canvas, so the page sits centred with
-   equal margins at any width. All sizes in rem, so the layout scales with the
-   root size. */
+/* The about page in four blocks: the opening, the two degrees, what I work
+   on, and experience beside writing. Rows and disclosures share the CV's
+   motion (components/cv/entry.css). */
 
+/* ---- 1. Opening ------------------------------------------------------- */
 .about-hero {
-  padding-block: 3.5rem 2rem;
+  padding-block: 3rem 2.5rem;
 }
 
 .about-hero-grid {
@@ -13,221 +12,500 @@
   gap: 2.5rem;
 }
 
-.about-portrait > div {
-  width: min(100%, 18rem);
+.about-portrait {
+  position: relative;
+  width: min(100%, 17rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--raise);
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 0 0 7px var(--raise),
+    0 0 0 8px var(--rule),
+    0 30px 60px -30px rgb(23 21 15 / 0.45);
 }
 
 .about-opening {
   font-family: var(--font-display);
   font-weight: 300;
   font-variation-settings: 'opsz' 60;
-  font-size: clamp(2rem, 4.2vw, 4.5rem);
-  line-height: 1.08;
+  font-size: clamp(2.25rem, 3.2vw, 3rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 26ch;
+  max-width: 20ch;
   text-wrap: balance;
 }
 
-/* Chinese breaks only at its commas, never inside a word such as 学位. */
 :lang(zh) .about-opening {
   font-family: var(--font-han);
   font-weight: 600;
-  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
-  line-height: 1.3;
-  max-width: 20em;
-  word-break: keep-all;
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  max-width: 14em;
+}
+
+.about-role {
+  max-width: 34rem;
+}
+
+/* Research interests: the page's only chips. */
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 44rem;
 }
 
 .about-chip {
-  padding: 0.3rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.65rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
+  background: var(--raise);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  transition: border-color 160ms var(--ease-flow);
+}
+
+.about-chip:hover {
+  border-color: var(--rule-strong);
+}
+
+.about-chip-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
 }
 
 @media (min-width: 900px) {
   .about-hero {
-    padding-block: 5rem 3rem;
+    padding-block: 4.5rem 3.5rem;
   }
 
-  /* The portrait's column is as wide as the portrait; the opening takes the
-     rest of the canvas. */
   .about-hero-grid {
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: clamp(3rem, 5vw, 6rem);
+    /* The same two columns and gap as the degree cards below, so the text
+       starts on the second card's edge. */
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
     align-items: center;
   }
 
-  .about-portrait > div {
-    width: clamp(14rem, 18vw, 20rem);
-    max-width: none;
+  .about-portrait {
+    width: 100%;
+    max-width: 24rem;
+    justify-self: end;
   }
 }
 
+/* ---- Shared ----------------------------------------------------------- */
 .about-band {
-  padding-block: 4rem;
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--rule);
 }
 
-/* The two degrees, side by side from md up, with the × between them. */
+/* The hero sits in the same box as the blocks below, so the portrait's left
+   edge lines up with the cards'. */
+@media (min-width: 900px) {
+  .about-portrait {
+    justify-self: start;
+  }
+}
+
+.about-label {
+  margin-bottom: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-aux);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+:lang(zh) .about-label {
+  font-family: var(--font-sans);
+}
+
+/* "Read more", "Courses": a quiet text button with the CV's +. */
+.about-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: var(--text-aux);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease-flow),
+    background-color 160ms var(--ease-flow);
+}
+
+.about-more:hover,
+.about-more:focus-visible {
+  border-color: var(--ink);
+  background: var(--raise);
+}
+
+.about-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.xp[data-open='true'] > .about-more .xp-plus {
+  transform: rotate(135deg);
+}
+
+/* ---- 2. Degrees ------------------------------------------------------- */
 .about-degrees {
   position: relative;
   display: grid;
-  gap: 3rem;
+  gap: 1.5rem;
 }
 
 .about-degree {
   padding: 1.75rem;
   border: 1px solid var(--rule);
+  border-radius: 18px;
   background: var(--raise);
+  box-shadow: 0 24px 48px -36px rgb(23 21 15 / 0.35);
 }
 
-.about-times {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--mark-red);
-}
-
-@media (min-width: 768px) {
-  .about-degrees {
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-  }
-
-  .about-times {
-    font-size: 3.5rem;
-  }
-}
-
-/* Two halves across the canvas: what leads on the left, the reading text on
-   the right. The passages and the lede under the degrees share it, so the
-   reading column has one left edge down the page. */
-.about-split {
+.about-degree-mark {
   display: grid;
-  gap: 2rem;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 14px;
+  background: #fbf8f2;
+  box-shadow: 0 0 0 1px var(--rule);
 }
 
-.about-rest > * + * {
-  margin-top: 1.1em;
+.dark .about-degree-mark {
+  background: #efe8db;
 }
 
-/* The lede follows the opening line in the hero. */
-.about-lede {
-  max-width: 40rem;
+.dark .about-degree-mark .brand-logo {
+  padding: 0;
+  background: none;
 }
 
-:lang(zh) .about-lede {
-  max-width: 34em;
-}
-
-@media (min-width: 1024px) {
-  .about-split {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 5rem;
-    align-items: start;
-  }
-
-  .about-rest {
-    padding-top: 0.4rem;
-  }
-}
-
-/* Body passages: a number, the heading and a pull line, then the rest. The
-   rule sits on the inner grid, so it ends where the content does. */
-.about-passage {
-  padding-block: 0;
-}
-
-.about-passage > .about-split {
-  padding-block: 3.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-.about-pull {
+.about-lesson {
   font-family: var(--font-display);
-  font-variation-settings: 'opsz' 36;
   font-size: var(--text-lg);
   line-height: 1.45;
   color: var(--ink);
   text-wrap: pretty;
 }
 
-:lang(zh) .about-pull {
+:lang(zh) .about-lesson {
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.75;
 }
 
-@media (min-width: 1280px) {
-  .about-pull {
-    font-size: var(--text-xl);
-    line-height: 1.4;
-  }
-
-  :lang(zh) .about-pull {
-    font-size: 1.375rem;
-    line-height: 1.7;
-  }
-}
-
-/* Timeline: the year and logo, the role, then what it involved, in three
-   columns across the canvas on a wide screen. */
-.about-timeline > li {
+.about-times {
+  justify-self: center;
   display: grid;
-  gap: 1rem;
-  padding-block: 2rem;
-  border-top: 1px solid var(--rule);
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--ground);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--mark-red);
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  order: 1;
 }
 
-.about-timeline-when {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.about-degrees:hover .about-times {
+  transform: rotate(90deg);
 }
 
-@media (min-width: 1024px) {
-  .about-timeline > li {
-    grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr) minmax(0, 4fr);
-    column-gap: 2.5rem;
+.about-degree:last-of-type {
+  order: 2;
+}
+
+.about-frame {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .about-degrees {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
     align-items: start;
   }
 
-  .about-timeline-when {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+  .about-times {
+    position: absolute;
+    left: 50%;
+    top: 3rem;
+    translate: -50% 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 3rem;
+    z-index: 1;
+  }
+
+  .about-degrees:hover .about-times {
+    transform: rotate(90deg);
   }
 }
 
-/* Cards: one per platform. */
+@media (min-width: 1024px) {
+  .about-degree {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+/* ---- 3. What I work on ------------------------------------------------ */
+.about-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-base);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-flow),
+    border-color 160ms var(--ease-flow);
+}
+
+.about-tab-n {
+  font-size: var(--text-data);
+}
+
+.about-tab:hover {
+  color: var(--ink);
+}
+
+.about-tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.about-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.about-panels {
+  display: grid;
+  padding-top: 2.25rem;
+}
+
+.about-panel {
+  grid-area: 1 / 1;
+  transition:
+    opacity 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-panel[data-active='false'] {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 48;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 46ch;
+  text-wrap: balance;
+}
+
+:lang(zh) .about-quote {
+  font-family: var(--font-han);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.2vw, 2rem);
+  line-height: 1.45;
+  letter-spacing: 0;
+  max-width: 30em;
+}
+
+@media (min-width: 1280px) {
+  .about-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    align-items: start;
+    padding-top: 1.5rem;
+  }
+
+  .about-cols > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 1279px) {
+  .about-cols {
+    padding-top: 1.25rem;
+    max-width: 42rem;
+  }
+}
+
+/* ---- 4. Experience and writing ---------------------------------------- */
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+}
+
+@media (min-width: 1280px) {
+  .about-split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 4rem;
+  }
+}
+
+.about-timeline {
+  border-top: 1px solid var(--rule);
+}
+
+.about-tl-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-tl-year {
+  padding-top: 0.45rem;
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.about-tl-entry .xp-panel-inner {
+  padding-left: calc(2.75rem + 1.25rem);
+}
+
+@media (max-width: 639px) {
+  .about-tl-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .about-tl-entry .xp-panel-inner {
+    padding-left: 0;
+  }
+}
+
+/* Writing: a horizontal strip that scrolls, cards snapping into place. */
 .about-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 17rem);
+  align-items: start;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  /* The strip fades at its right edge, so a cut card reads as "more". */
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+.about-cards:hover,
+.about-cards:focus-within {
+  mask-image: none;
+}
+
+.about-cards:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .about-card {
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
   padding: 1.5rem;
   border: 1px solid var(--rule);
+  border-radius: 16px;
   background: var(--raise);
+  transition:
+    border-color 160ms var(--ease-flow),
+    translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .about-card:hover {
   border-color: var(--rule-strong);
+  translate: 0 -2px;
 }
 
 .about-card-mark {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
 }
 
 .about-card-mark .brand-glyph {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.about-reads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.about-reads > * {
+  white-space: nowrap;
+}
+
+.about-reads > :first-child {
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.about-card-more {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.about-card-more .about-more {
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-times,
+  .about-panel,
+  .about-card {
+    transition: none;
+  }
 }
