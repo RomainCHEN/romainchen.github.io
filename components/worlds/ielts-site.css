@@ -39,13 +39,6 @@
   background: var(--teal);
 }
 
-.ie-grid-k {
-  padding: 10px 0 16px;
-  font-size: 14px;
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
 /* The full map, as the coverage review lists it: a card per section. */
 .ie-cov-sec {
   background: #fff;
@@ -220,9 +213,12 @@
   padding: 16px;
 }
 
+/* The one place the site says the learner is invented: a sentence of body
+   text under the study site, not a caption. */
 .ie-site-note {
-  margin-top: 12px;
-  font-size: 15px;
+  margin-top: 1.25rem;
+  font-size: var(--text-body);
+  line-height: 1.6;
   color: var(--w-ink-soft);
 }
 

@@ -16,8 +16,8 @@ import bank from './ielts-bank.json';
  *   ielts-bank.json by .scratch/wp5/bank.py.
  *
  * The answer sentence is the site's illustration of how a memory lands in an
- * answer, written around the demo learner's own profile entries; the stage
- * labels the learner as fictional.
+ * answer, written around the demo learner's own profile entries; the case
+ * study says once, in its text, that the learner is fictional.
  */
 export const IE_FORM = {
   head: 'Topic discovery · about you',
@@ -26,7 +26,6 @@ export const IE_FORM = {
     { label: 'Hobbies', value: 'badminton, film photography', chip: 'film photography' },
     { label: 'Plans', value: 'Master’s in sustainability abroad' },
   ],
-  fiction: 'Fictional demo learner',
 } as const;
 
 export const IE_ANSWER = {
@@ -53,7 +52,6 @@ export const IE_HUB = {
     { n: '3', label: '练习天数' },
     { n: '3', label: '亮点表达' },
   ],
-  grid: 'Season bank · 88 topics for mainland candidates',
 } as const;
 
 /** The bank's sections in the order the coverage review lists them. */

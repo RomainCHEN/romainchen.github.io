@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { Stage, playing, useSteps } from '../Stage';
 import { IeltsCoverage } from './IeltsCoverage';
+import { Device } from '../Device';
 import { UI } from '@/content/site';
 import { IE_ANSWER, IE_FORM, IE_HUB } from '@/lib/worlds/ielts';
 import type { Locale } from '@/content/types';
@@ -105,7 +106,6 @@ function Composition({
               </span>
             </div>
           ))}
-          <p className="ie-fiction">{IE_FORM.fiction}</p>
         </div>
 
         <div className="ie-answer" data-depth style={{ '--depth': -6 } as React.CSSProperties} aria-hidden="true">
@@ -132,22 +132,24 @@ function Composition({
           </div>
         </div>
 
-        <div className="ie-phone frame-phone" data-depth style={{ '--depth': 4 } as React.CSSProperties}>
-          <div className="frame-screen">
-            <div className="ie-phone-top" aria-hidden="true">
-              <p className="ie-phone-t">{IE_HUB.title}</p>
-              <p className="ie-phone-s">{IE_HUB.sub}</p>
+        <div className="ie-phone" data-depth style={{ '--depth': 4 } as React.CSSProperties}>
+          <Device kind="iphone" width={262} tone="light">
+            <div className="ie-phone-screen">
+              <div className="ie-phone-top" aria-hidden="true">
+                <p className="ie-phone-t">{IE_HUB.title}</p>
+                <p className="ie-phone-s">{IE_HUB.sub}</p>
+              </div>
+              <div className="ie-stats" aria-hidden="true">
+                {IE_HUB.stats.map((s) => (
+                  <div key={s.label}>
+                    <b>{s.n}</b>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+              <IeltsCoverage lit={Math.max(0, step - 3)} operable={false} locale={locale} />
             </div>
-            <div className="ie-stats" aria-hidden="true">
-              {IE_HUB.stats.map((s) => (
-                <div key={s.label}>
-                  <b>{s.n}</b>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
-            <IeltsCoverage lit={Math.max(0, step - 3)} operable={false} locale={locale} />
-          </div>
+          </Device>
         </div>
 
         {IE_FORM.fields.flatMap((field) =>
