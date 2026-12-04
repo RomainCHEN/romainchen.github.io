@@ -319,6 +319,11 @@
         animation-fill-mode: both;
       }
 
+      /* The veil spans the whole covering, so it has no start to jump at. */
+      .page-slot::after {
+        animation-range: entry 0% entry 100%;
+      }
+
       .page-slot {
         animation-name: page-under;
       }
@@ -340,6 +345,12 @@
   }
 
   @keyframes page-veil {
+    /* Ease in, so the veil starts from nothing as the covering begins and
+       deepens with it, with no visible first step. */
+    from {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.6);
+    }
     to {
       opacity: 0.22;
     }

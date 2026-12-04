@@ -1312,22 +1312,23 @@
 @layer components {
   /* The bar is a pane of the page's own paper, slightly clear, so the ground
      under it shows through blurred. It takes the world under it (see "A whole
-     page in a world" in worlds.css) and crosses to the next one in 240ms. */
+     page in a world" in worlds.css) and follows the chapter's ground 120ms
+     late, over 240ms, so the two never cut over in the same frame. */
   .masthead {
     background-color: color-mix(in oklab, var(--ground) 86%, transparent);
     backdrop-filter: saturate(1.2) blur(10px);
     transition:
       transform 280ms var(--ease-flow),
-      background-color 240ms var(--ease-flow),
-      border-color 240ms var(--ease-flow),
-      color 240ms var(--ease-flow);
+      background-color 240ms var(--ease-flow) 120ms,
+      border-color 240ms var(--ease-flow) 120ms,
+      color 240ms var(--ease-flow) 120ms;
   }
 
   :where(.masthead *) {
     transition:
-      color 240ms var(--ease-flow),
-      background-color 240ms var(--ease-flow),
-      border-color 240ms var(--ease-flow);
+      color 240ms var(--ease-flow) 120ms,
+      background-color 240ms var(--ease-flow) 120ms,
+      border-color 240ms var(--ease-flow) 120ms;
   }
 
   .masthead[data-tucked='true'] {
