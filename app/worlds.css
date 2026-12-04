@@ -181,6 +181,54 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Panels on a world's ground
+
+   Anything that sits on a world's ground as its own surface, a stage's
+   cards, windows and sheets, a figure, an exhibit, a table of facts, the
+   stacked list, a neighbour link, gets one edge and one lift, so a dark
+   card never sinks into a dark ground. The edge is the world's ink at 14%;
+   an image inside a panel gets a 1px inner rim of the same, drawn over it.
+   Unlayered, so it wins over each world's own panel shadows.
+   --------------------------------------------------------------------------- */
+[data-world] {
+  --panel-edge: color-mix(in oklab, var(--w-ink) 14%, transparent);
+  --panel-lift: 0 1px 2px rgb(0 0 0 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.35);
+}
+
+:where([data-world]) :is(
+    .frame-browser,
+    .ie-form,
+    .ie-answer,
+    .pc-card,
+    .sp-card,
+    .gt-screen,
+    .gt-card,
+    .tc-frame,
+    .tc-card,
+    .stack
+  ),
+.case-page :is(figure > .border-rule, figure.border-rule, dl.border-rule),
+.neighbour {
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--panel-lift);
+}
+
+.frame-phone {
+  box-shadow:
+    0 0 0 1px var(--panel-edge, rgb(0 0 0 / 0.14)),
+    var(--panel-lift, 0 12px 32px -12px rgb(0 0 0 / 0.35));
+}
+
+.case-page figure > .border-rule:has(> img)::after,
+.tc-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--panel-edge);
+}
+
+/* ---------------------------------------------------------------------------
    Chapters
    --------------------------------------------------------------------------- */
 @layer components {
