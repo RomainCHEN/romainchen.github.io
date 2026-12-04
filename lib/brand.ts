@@ -171,3 +171,23 @@ export function orgLogos(orgEn: string | undefined): Logo[] {
   const hit = ORG_LOGOS.find(([needle]) => orgEn.includes(needle));
   return hit ? hit[1].map((id) => LOGOS[id]) : [];
 }
+
+/**
+ * Writing and media entries that name their platform in the title rather
+ * than in an org line, by a substring of the English title.
+ */
+const TITLE_MARKS: [string, { logo?: LogoId; glyph?: GlyphId }][] = [
+  ['sspai', { logo: 'sspai' }],
+  ['(WeChat)', { glyph: 'wechat' }],
+];
+
+export function platformMark(titleEn: string, orgEn: string | undefined): { logo?: Logo; glyph?: Glyph } {
+  const org = orgLogos(orgEn)[0];
+  if (org) return { logo: org };
+  const hit = TITLE_MARKS.find(([needle]) => titleEn.includes(needle))?.[1];
+  if (!hit) return {};
+  return {
+    logo: hit.logo ? LOGOS[hit.logo] : undefined,
+    glyph: hit.glyph ? GLYPHS[hit.glyph] : undefined,
+  };
+}

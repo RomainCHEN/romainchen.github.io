@@ -1,0 +1,196 @@
+/* The about page: a portrait and an opening line, the two degrees joined by a
+   times sign, the body as passages with a pull line, then a timeline and a
+   row of cards. All sizes in rem, so the layout scales with the root size. */
+
+.about-hero {
+  padding-block: 3.5rem 2rem;
+}
+
+.about-hero-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about-portrait > div {
+  width: min(100%, 18rem);
+}
+
+.about-opening {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 60;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+:lang(zh) .about-opening {
+  font-family: var(--font-han);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.3;
+  max-width: 16em;
+}
+
+.about-chip {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+
+@media (min-width: 900px) {
+  .about-hero {
+    padding-block: 5rem 3rem;
+  }
+
+  .about-hero-grid {
+    grid-template-columns: minmax(14rem, 4fr) minmax(0, 8fr);
+    gap: clamp(3rem, 5vw, 6rem);
+    align-items: center;
+  }
+
+  .about-portrait > div {
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
+.about-band {
+  padding-block: 4rem;
+}
+
+/* The two degrees, side by side from md up, with the × between them. */
+.about-degrees {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+}
+
+.about-degree {
+  padding: 1.75rem;
+  border: 1px solid var(--rule);
+  background: var(--raise);
+}
+
+.about-times {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--mark-red);
+}
+
+@media (min-width: 768px) {
+  .about-degrees {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .about-times {
+    font-size: 3.5rem;
+  }
+}
+
+.about-lede {
+  margin-inline: auto;
+}
+
+/* Body passages: a number in the margin, the heading, a pull line, and the
+   rest of the passage in columns on a wide screen. */
+.about-passage {
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.about-pull {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 36;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+:lang(zh) .about-pull {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 1280px) {
+  .about-pull {
+    font-size: var(--text-xl);
+    line-height: 1.4;
+  }
+
+  :lang(zh) .about-pull {
+    font-size: 1.375rem;
+    line-height: 1.7;
+  }
+
+  .about-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .about-cols > * + * {
+    margin-top: 0;
+  }
+}
+
+/* Timeline: year and logo in the margin, a rule down the body. */
+.about-timeline > li {
+  padding-block: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.about-timeline-when {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .about-timeline-when {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* Cards: one per platform. */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.about-card {
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  background: var(--raise);
+}
+
+.about-card:hover {
+  border-color: var(--rule-strong);
+}
+
+.about-card-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+}
+
+.about-card-mark .brand-glyph {
+  width: 2.5rem;
+  height: 2.5rem;
+}

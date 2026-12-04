@@ -20,8 +20,13 @@ export function BrandGlyph({ glyph }: { glyph: Glyph }) {
   );
 }
 
-/** An institution's logo in its own colours, at a fixed height. */
+/**
+ * An institution's logo in its own colours, at a fixed height. A raster logo
+ * is never drawn taller than half its pixel height, so it stays sharp on a
+ * high-density screen, as lib/figure.ts holds every other image.
+ */
 export function OrgLogo({ logo, locale, size = 48 }: { logo: Logo; locale: Locale; size?: number }) {
+  const height = logo.src.endsWith('.svg') ? size : Math.min(size, Math.floor(logo.h / 2));
   return (
     // A plain img: the files are small SVGs and fixed-height marks, which
     // next/image's responsive sizing adds nothing to.
@@ -29,8 +34,8 @@ export function OrgLogo({ logo, locale, size = 48 }: { logo: Logo; locale: Local
     <img
       src={logo.src}
       alt={logo.alt[locale]}
-      width={Math.round((logo.w / logo.h) * size)}
-      height={size}
+      width={Math.round((logo.w / logo.h) * height)}
+      height={height}
       className="brand-logo"
       data-print="hide"
     />
