@@ -215,23 +215,10 @@
   outline-offset: 2px;
 }
 
-/* Case head: sheet and card side by side, the ladder under them. */
+/* Case head: the same composition, with room under the sheet for the
+   row picks at the card's foot, and the ladder under both. */
 .tc-stage[data-operable='true'] .tc-layer {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 20px;
-  align-items: start;
-  padding-bottom: 0;
-}
-
-.tc-stage[data-operable='true'] .tc-frame {
-  width: auto;
-  margin: 0;
-}
-
-.tc-stage[data-operable='true'] .tc-card {
-  position: relative;
-  width: auto;
+  padding-bottom: 13rem;
 }
 
 @media (max-width: 1023px) {

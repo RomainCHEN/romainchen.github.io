@@ -1,0 +1,46 @@
+/* The case-study head, the same for every world: the name in the world's
+   display face at 72 to 88px, the subtitle at 20px, one line with the role
+   and the period at body size, and the stage, operable, 1.15 times the size
+   of the stage in the project's chapter on the home page. */
+
+.case-title,
+.case-title[data-long='true'] {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 1.02;
+}
+
+@media (min-width: 1024px) {
+  .case-title,
+  .case-title[data-long='true'] {
+    font-size: clamp(4.5rem, 6vw, 5.5rem);
+  }
+}
+
+.case-subtitle {
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.case-meta {
+  margin-top: 1.25rem;
+  font-family: var(--w-ui);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--w-ink-soft);
+  text-wrap: pretty;
+}
+
+/* The chapter's stage is the 7 of 12 columns after the copy (app/worlds.css,
+   .chapter-grid) inside the canvas (app/globals.css, .canvas); the head's
+   stage is 1.15 times that width, centred. */
+@media (min-width: 1024px) {
+  .case-stage-inner {
+    max-width: calc((min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+  }
+}
+
+@media (min-width: 1280px) {
+  .case-stage-inner {
+    max-width: calc((min(100vw, 84rem) - 8rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+  }
+}

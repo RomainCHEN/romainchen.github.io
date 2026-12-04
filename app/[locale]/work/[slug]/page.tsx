@@ -43,17 +43,13 @@ export async function generateMetadata({
 }
 
 /**
- * The fact bar: the one place on the site a project's period, role and
- * discipline appear, with its own headline facts after them. Set as a
- * definition list, so each fact is a term and a value, and the terms are
- * ordinary text rather than small capitals.
+ * The fact bar: a project's headline facts. Its role and period are the one
+ * line in the case head (CaseStage). Set as a definition list, so each fact
+ * is a term and a value, and the terms are ordinary text rather than small
+ * capitals.
  */
 function FactBar({ project, locale }: { project: Project; locale: Locale }) {
-  const facts = [
-    { label: UI.period[locale], value: project.period[locale] },
-    { label: UI.role[locale], value: project.role[locale] },
-    ...project.facts.map((f) => ({ label: f.label[locale], value: f.value[locale] })),
-  ];
+  const facts = project.facts.map((f) => ({ label: f.label[locale], value: f.value[locale] }));
   return (
     <dl className="grid gap-x-10 gap-y-5 border-y border-rule py-6 sm:grid-cols-2 xl:grid-cols-3">
       {facts.map((fact) => (
