@@ -43,14 +43,14 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
     },
   },
   {
-    heading: { en: 'What I want to keep studying', zh: '接下来想深挖的方向' },
+    heading: { en: 'What I want to keep working on', zh: '想继续深入的方向' },
     body: {
       en: [
         'The thread running through my work is human-centred human–AI interaction. I design interfaces and harnesses for working and learning with AI and agents, and I look closely at how people adapt when a model enters their craft. What the model outputs matters; what the person decides, verifies and learns matters just as much.',
         'Good work in this area needs software that holds up in practice and studies that test it cleanly. Building PaperCraft, Spokely and the title-translation harnesses taught me how to turn a research question into a running tool. Next I want to go deeper into measurement, experimental design and analysing learning data at scale.',
       ],
       zh: [
-        '把这些项目串起来的主线，是以人为本的人机交互。我设计让人与 AI、Agent 一起工作和学习的界面与约束框架，也观察模型介入后人的工作习惯会怎么变。模型能产出什么固然重要，人在过程里决定了什么、核查了什么、学到了什么，同样重要。',
+        '把这些项目串起来的主线，是以人为本的人机交互。我设计让人与 AI、agent 一起工作和学习的界面与约束框架，也观察模型介入后人的工作习惯会怎么变。模型能产出什么固然重要，人在过程里决定了什么、核查了什么、学到了什么，同样重要。',
         '这个方向需要两只脚走路，一边是能真正用起来的软件，一边是经得起推敲的实验。做完 PaperCraft、Spokely 和片名译创框架后，我已经习惯把研究问题落成可运行的工具。接下来我想在测量方法、实验设计和大规模学习数据分析上扎得更深。',
       ],
     },

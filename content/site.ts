@@ -207,6 +207,6 @@ export const STATEMENT_MARKS: L<StatementMark[]> = {
 
 /** The line under the statement: who is saying it. */
 export const IDENTITY_LINE: L = {
-  en: 'Dual-degree undergraduate at Guangdong University of Foreign Studies (Translation) and Macao Polytechnic University (Computer Science), researching human-centred HCI and AI agent collaboration.',
-  zh: '广东外语外贸大学（翻译学）与澳门理工大学（计算机科学）双学位本科生，研究以人为本的人机交互与 AI Agent 协作。',
+  en: 'Dual-degree undergraduate in Translation Studies (Guangdong University of Foreign Studies) and Computer Science (Macao Polytechnic University); my work focuses on human-centred HCI with AI and agents.',
+  zh: '广东外语外贸大学（翻译学）与澳门理工大学（计算机科学）双学位本科生，关注以人为本的人机交互，平时在做让人与 AI、agent 协作的工具。',
 };
