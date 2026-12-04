@@ -7,6 +7,7 @@ import { CaseStage } from '@/components/CaseStage';
 import { EvidenceSummary } from '@/components/EvidenceLedger';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
+import { BODIES, BODY_ORDER } from '@/components/bodies';
 import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { getProject, projectNeighbours, projectSlugs } from '@/content/projects';
 import { UI, path } from '@/content/site';
@@ -126,10 +127,22 @@ export default async function CaseStudy({
   const title = projectTitle(project, locale);
   const lede = project.sections.find((s) => s.kind === 'lede');
   const sections = project.sections.map((section, i) => ({ section, id: sectionId(section, i) }));
-  const contents = sections.flatMap(({ section, id }) =>
-    'heading' in section && section.heading && id ? [{ id, label: section.heading[locale] }] : [],
-  );
+  // A body may run its sections in an order of its own; the capsule lists
+  // them in the order the page actually reads, so the current one is right.
+  const order = BODY_ORDER[slug];
+  const contents = sections
+    .flatMap(({ section, id }) =>
+      'heading' in section && section.heading && id
+        ? [{ id, label: section.heading[locale], en: section.heading.en }]
+        : [],
+    )
+    .sort((a, b) =>
+      order ? order.indexOf(a.en) - order.indexOf(b.en) : 0,
+    )
+    .map(({ id, label }) => ({ id, label }));
   const ledger = sections.find(({ section }) => section.kind === 'evidence');
+  /** A project with a body of its own renders it instead of the shared sections. */
+  const Body = BODIES[slug];
 
   // The hero figure follows the section it illustrates: the head of the page
   // is the project's stage, so the figure belongs with its section.
@@ -207,12 +220,16 @@ export default async function CaseStudy({
       </header>
 
       <div className="mt-10">
-        {sections.map(({ section }, i) => (
-          <div key={i} className="contents">
-            <SectionRenderer section={section} index={i} locale={locale} project={slug} />
-            {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
-          </div>
-        ))}
+        {Body ? (
+          <Body project={project} locale={locale} />
+        ) : (
+          sections.map(({ section }, i) => (
+            <div key={i} className="contents">
+              <SectionRenderer section={section} index={i} locale={locale} project={slug} />
+              {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
+            </div>
+          ))
+        )}
         {project.film ? (
           <section className="canvas field py-10" data-print="hide">
             <div className="col-body">
