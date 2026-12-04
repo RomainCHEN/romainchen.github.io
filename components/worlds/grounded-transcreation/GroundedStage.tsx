@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Stage, playing, useSteps } from '@/components/Stage';
+import { Stage, useSteps } from '@/components/Stage';
 import type { Locale } from '@/content/types';
 import { COLS, COPY, OVERLAP, ROWS, TITLES, field } from './data';
 import './grounded.css';
