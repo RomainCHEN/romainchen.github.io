@@ -128,6 +128,7 @@ export const UI = {
   currentSection: { en: 'On this page', zh: '本页位置' },
   evidence: { en: 'Evidence so far', zh: '实证进度' },
   glossGroup: { en: 'Words with a translation', zh: '带译文的词' },
+  readCase: { en: 'Read the case study', zh: '阅读案例' },
 } as const;
 
 export function t(dict: L, locale: Locale): string {

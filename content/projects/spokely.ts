@@ -72,6 +72,13 @@ export const spokely: Project = {
       href: 'https://spokely.z-chen.dev/research',
     },
   ],
+  chapter: {
+    figure: '6 / 6',
+    fact: {
+      en: 'real-model runs gave back the script word for word',
+      zh: '轮实模核验全部一字不差地还原原稿',
+    },
+  },
   facts: [
     {
       label: { en: 'Core invariant', zh: '核心不变量' },

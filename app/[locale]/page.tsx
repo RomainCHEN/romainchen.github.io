@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Chapter } from '@/components/Chapter';
+import { ChapterStage } from '@/components/ChapterStage';
+import { EnterObserver } from '@/components/EnterObserver';
 import { HeroScene } from '@/components/HeroScene';
-import { Poster } from '@/components/Poster';
 import { Reveal } from '@/components/Reveal';
+import { WorkIndex } from '@/components/WorkIndex';
 import { inline } from '@/lib/inline';
 import { PROJECTS } from '@/content/projects';
 import { ABOUT_LEDE, CURRENTLY } from '@/content/about';
@@ -35,47 +38,47 @@ export async function generateMetadata({
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
-  const [lead, ...rest] = PROJECTS;
 
   return (
     <>
       {/* ------------------------------------------------------------------
-          The opening. The statement, the one fact that qualifies it, and the
-          top of the first poster showing below the fold. No buttons, no
-          portrait, no scroll hint: the sentence is the page.
+          The opening. The statement and the line that says who is saying
+          it. No buttons, no portrait, no scroll hint: the sentence is the
+          page, and the first chapter's ground rises under it.
          ------------------------------------------------------------------ */}
       <HeroScene
         locale={locale}
         note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
-      >
-        {/* The work starts here, with the first poster, so its heading does
-            too: the wall's posters sit under it in the outline. It names the
-            region for assistive technology and is not drawn: the posters say
-            what they are. */}
-        <h2 id="work-heading" className="sr-only">
-          {UI.selectedWork[locale]}
-        </h2>
-        <Poster project={lead} locale={locale} wipe={false} />
-      </HeroScene>
+      />
 
       {/* ------------------------------------------------------------------
-          The rest of the wall, two to a row.
+          The work, one chapter a project, each in its own world.
          ------------------------------------------------------------------ */}
-      <section className="canvas pt-20 sm:pt-28" aria-labelledby="work-heading">
-        {/* Two to a row only from lg: on a tablet a pair of 16:9 plates is
-            too small for the artwork to read and too narrow for its line. */}
-        <div data-edge="canvas" className="grid gap-x-8 gap-y-20 lg:grid-cols-2 lg:gap-y-24">
-          {rest.map((project, i) => (
-            <Reveal key={project.slug} delay={i % 2 === 0 ? 0 : 80}>
-              <Poster project={project} locale={locale} />
-            </Reveal>
-          ))}
+      <h2 id="work-heading" className="sr-only">
+        {UI.selectedWork[locale]}
+      </h2>
+      <EnterObserver />
+      {PROJECTS.map((project) => (
+        <Chapter key={project.slug} project={project} locale={locale} as="h3" stage={<ChapterStage project={project} locale={locale} />} />
+      ))}
+
+      {/* ------------------------------------------------------------------
+          The index: every project, by year, once more and plainly.
+         ------------------------------------------------------------------ */}
+      <section className="canvas field pt-24 sm:pt-28" aria-labelledby="index-heading">
+        <div className="col-body">
+          <h2 id="index-heading" className="font-display text-xl text-ink sm:text-2xl">
+            {UI.index[locale]}
+          </h2>
+          <div className="mt-8">
+            <WorkIndex locale={locale} headingId="index-heading" />
+          </div>
+          <p className="mt-10">
+            <Link href={path(locale, 'work')} className="link-draw text-base text-ink">
+              {UI.allWork[locale]} →
+            </Link>
+          </p>
         </div>
-        <p className="mt-16">
-          <Link href={path(locale, 'work')} className="link-draw text-aux text-ink">
-            {UI.allWork[locale]} →
-          </Link>
-        </p>
       </section>
 
       {/* ------------------------------------------------------------------
@@ -132,10 +135,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               ))}
             </div>
             <p className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-              <Link href={path(locale, 'about')} className="link-draw text-aux text-ink">
+              <Link href={path(locale, 'about')} className="link-draw text-base text-ink">
                 {UI.nav.about[locale]} →
               </Link>
-              <Link href={path(locale, 'cv')} className="link-draw text-aux text-ink">
+              <Link href={path(locale, 'cv')} className="link-draw text-base text-ink">
                 {UI.nav.cv[locale]} →
               </Link>
             </p>

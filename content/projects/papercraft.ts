@@ -71,6 +71,13 @@ export const papercraft: Project = {
     { label: { en: 'Poster (PDF)', zh: '结题海报（PDF）' }, href: '/work/papercraft/final/poster.pdf' },
     { label: { en: 'Design narrative', zh: '设计阐述' }, href: 'https://fyp.z-chen.dev/research' },
   ],
+  chapter: {
+    figure: '7 → 36',
+    fact: {
+      en: "of 40 drafts follow a teacher's accepted rule, off and on",
+      zh: '份初稿遵循教师采纳的规则（共 40 份，规则关闭 → 开启）',
+    },
+  },
   facts: [
     {
       label: { en: 'Exam parts encoded', zh: '涵盖题型' },

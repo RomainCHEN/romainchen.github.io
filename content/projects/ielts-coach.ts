@@ -52,6 +52,13 @@ export const ieltsCoach: Project = {
       href: 'https://ielts-sprint-puce.vercel.app',
     },
   ],
+  chapter: {
+    figure: '88 / 100',
+    fact: {
+      en: "speaking topics in this season's bank apply to mainland candidates",
+      zh: '个本季口语话题适用于内地考生',
+    },
+  },
   facts: [
     {
       label: { en: 'Topic coverage', zh: '话题覆盖' },

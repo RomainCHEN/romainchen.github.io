@@ -46,6 +46,13 @@ export const transcreation: Project = {
     },
   },
   links: [],
+  chapter: {
+    figure: '100',
+    fact: {
+      en: 'title pairs, each set against DeepSeek R1 and Gemini 2.5 Pro',
+      zh: '对片名，逐一对照 DeepSeek R1 和 Gemini 2.5 Pro 的译法',
+    },
+  },
   facts: [
     {
       label: { en: 'Corpus', zh: '语料规模' },

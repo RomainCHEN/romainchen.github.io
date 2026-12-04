@@ -191,6 +191,12 @@ export interface Project {
   };
   /** Headline facts, shown as a spec block at the top of the case study. */
   facts: { label: L; value: L }[];
+  /**
+   * The project's chapter on the home page: its one strongest piece of
+   * evidence, as a figure and the words that follow it. Taken from a number
+   * the case study already reports, never a new one.
+   */
+  chapter: { figure: string; fact: L };
   sections: Section[];
   /** Listed on the index page in reading order. */
   featured: boolean;

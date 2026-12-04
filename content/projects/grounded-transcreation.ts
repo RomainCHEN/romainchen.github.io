@@ -56,6 +56,13 @@ export const groundedTranscreation: Project = {
     },
   },
   links: [],
+  chapter: {
+    figure: '~55%',
+    fact: {
+      en: 'of screened films and series share no literal word with their English title',
+      zh: '的初筛电影和剧集，英文片名与原名零字面重合',
+    },
+  },
   facts: [
     {
       label: { en: 'Three-layer corpus', zh: '三层语料规模' },

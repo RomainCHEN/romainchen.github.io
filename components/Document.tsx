@@ -3,6 +3,7 @@ import { Newsreader, Instrument_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { SITE } from '@/content/site';
 import { statementText } from '@/lib/statement';
 import '@/app/globals.css';
+import '@/app/worlds.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],

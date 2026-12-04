@@ -11,21 +11,18 @@ const LIFT = 0.14;
 /**
  * The opening scene, driven by scroll position rather than by time.
  *
- * The stage holds the statement and, under it, the top edge of the first
- * poster, which is the only hint on the first screen that there is work further
- * down. The whole stage pins, and over roughly 120vh of scrolling on a desktop
- * (80vh on a phone) the scene plays frame by frame:
+ * The stage holds the statement and the line under it. It pins, and over
+ * roughly 120vh of scrolling on a desktop (80vh on a phone) the scene plays
+ * frame by frame:
  *
  *   first half   nothing moves and the remaining marks are drawn, because a
  *                mark drawn on a sliding line is illegible;
- *   second half  the statement recedes to 0.8 and lifts, at full ink, and the
- *                poster rises into the space it frees, keeping the same gap
- *                below the statement.
+ *   second half  the statement recedes to 0.8 and lifts, at full ink.
  *
  * Every value is a function of scroll position, so scrolling back up runs it
- * backwards exactly. When the pin releases, the poster is already where it
- * stays: the stage's own bottom margin gives back the height the poster rose
- * by, so the section after it follows on with no gap and no jump.
+ * backwards exactly. When the pin releases, the first chapter follows with no
+ * gap: the scene's own bottom margin gives back the height the statement
+ * freed by receding.
  *
  * The scene writes `--scene-p` onto the stage; the scrubbed marks read it in
  * CSS, so drawing them costs no render per frame.
@@ -39,17 +36,13 @@ export function HeroScene({
   locale,
   /** The line under the statement, which stays with it while it is pinned. */
   note,
-  children,
 }: {
   locale: Locale;
   note: React.ReactNode;
-  /** The first poster, which the scene hands over to. */
-  children: React.ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const statement = useRef<HTMLDivElement>(null);
-  const handoff = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const host = root.current;
@@ -110,8 +103,7 @@ export function HeroScene({
                 duration: 0.55,
               },
               0.45,
-            )
-            .to(handoff.current, { y: () => -freed(), ease: 'none', duration: 0.55 }, 0.45);
+            );
 
           const trigger = ScrollTrigger.create({
             trigger: pinned,
@@ -126,9 +118,9 @@ export function HeroScene({
             // The masthead stays put while the scene plays: the scene is long,
             // and the home page is where a reader most often wants the nav.
             onToggle: (self) => document.documentElement.toggleAttribute('data-scene', self.isActive),
-            // The poster ends the scene raised by `freed`; the section after
-            // the scene has to come up by the same amount, or a gap that size
-            // opens under the poster the moment the pin releases.
+            // The statement ends the scene raised by `freed`; the chapter after
+            // the scene comes up by the same amount, or a gap that size opens
+            // under the statement the moment the pin releases.
             onRefresh: () => {
               host.style.marginBottom = `${-freed()}px`;
             },
@@ -143,7 +135,7 @@ export function HeroScene({
             timeline.kill();
             document.documentElement.removeAttribute('data-scene');
             host.style.marginBottom = '';
-            gsap.set([words, handoff.current], { clearProps: 'all' });
+            gsap.set(words, { clearProps: 'all' });
           };
         },
       );
@@ -163,16 +155,12 @@ export function HeroScene({
   return (
     <div ref={root}>
       <div ref={stage}>
-        {/* The first screen: the statement and the one line that qualifies
-            it, sized so the poster's top edge shows below it. */}
-        <div className="canvas flex min-h-[calc(84svh-var(--masthead-h))] flex-col justify-center pt-8 pb-10">
+        {/* The first screen: the statement and the line under it. */}
+        <div className="canvas flex min-h-[calc(84svh-var(--masthead-h))] flex-col justify-center pt-8 pb-16">
           <div ref={statement} data-edge="canvas" className="will-change-transform">
             <Statement locale={locale} />
             <div className="mt-8 sm:mt-10">{note}</div>
           </div>
-        </div>
-        <div ref={handoff} data-edge="canvas" className="canvas will-change-transform">
-          {children}
         </div>
       </div>
     </div>
