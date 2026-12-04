@@ -1,51 +1,50 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
-import type { Locale } from '@/content/types';
+import { useRef } from 'react';
+import type { Locale, Section } from '@/content/types';
 import { STRINGS } from './strings';
 
-/** The course poster as an object. A click opens the full sheet over the page. */
-export function Poster({
-  src,
-  full,
-  alt,
-  w,
-  h,
-  locale,
-}: {
-  src: string;
-  full: string;
-  alt: string;
-  w: number;
-  h: number;
-  locale: Locale;
-}) {
-  const [open, setOpen] = useState(false);
+type Figure = Extract<Section, { kind: 'figure' }>;
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
+/**
+ * The course poster as an object on the page: the whole sheet, upright, at
+ * the size the print can carry, with its caption underneath. Pressing it
+ * opens the full-resolution scan over the page.
+ */
+export function Poster({ section, locale }: { section: Figure; locale: Locale }) {
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <>
-      <button type="button" className="tb-plate tb-poster" onClick={() => setOpen(true)} aria-label={STRINGS.poster[locale]}>
-        <Image src={src} alt={alt} width={w} height={h} sizes="(min-width: 1024px) 34rem, 100vw" />
+    <figure className="tcb-poster">
+      <button
+        type="button"
+        className="tcb-poster-open"
+        onClick={() => dialog.current?.showModal()}
+        aria-label={STRINGS.openPoster[locale]}
+      >
+        <Image
+          src={section.src}
+          alt={section.alt[locale]}
+          width={section.w ?? 1200}
+          height={section.h ?? 1697}
+          sizes="(min-width: 1024px) 34rem, 100vw"
+        />
       </button>
-      {open ? (
-        <div className="tb-lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(false)}>
-          <button type="button" onClick={() => setOpen(false)}>
+      <figcaption className="tcb-copy tcb-poster-cap">
+        <span>{section.caption[locale]}</span>
+        <button type="button" onClick={() => dialog.current?.showModal()} className="tcb-poster-link">
+          {STRINGS.openPoster[locale]}
+        </button>
+      </figcaption>
+      <dialog ref={dialog} className="tcb-poster-dialog" aria-label={section.alt[locale]}>
+        <form method="dialog">
+          <button type="submit" className="tcb-poster-close">
             {STRINGS.close[locale]}
           </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={full} alt="" />
-        </div>
-      ) : null}
-    </>
+        </form>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={section.full ?? section.src} alt="" />
+      </dialog>
+    </figure>
   );
 }
