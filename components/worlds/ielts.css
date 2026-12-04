@@ -10,7 +10,7 @@
   --navy: #1a237e;
   --navy-2: #3949ab;
   --gold: #ffc107;
-  --coral: #e91e63;
+  --coral: #c2185b;
   --teal: #00897b;
   --bg: #f4f5fa;
   --bd: #e3e5f0;
@@ -178,6 +178,10 @@
   top: 0;
   rotate: 4deg;
   filter: drop-shadow(0 30px 34px rgb(10 14 40 / 0.45)) drop-shadow(0 8px 14px rgb(10 14 40 / 0.18));
+}
+
+.ie-phone .device-screen {
+  background: var(--navy);
 }
 
 .ie-phone-screen {

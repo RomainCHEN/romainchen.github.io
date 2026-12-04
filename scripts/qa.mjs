@@ -105,12 +105,18 @@ const AUDIT = () => {
     }
   }
 
-  // Contrast
+  // Contrast. Computed colours come back in whatever space they were written
+  // in (rgb(), oklab() from color-mix(), color(srgb …)), so each one is drawn
+  // to a 1px canvas and read back as sRGB bytes.
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const parse = (value) => {
-    const m = value.match(/rgba?\(([^)]+)\)/);
-    if (!m) return null;
-    const parts = m[1].split(',').map((n) => parseFloat(n));
-    return { r: parts[0], g: parts[1], b: parts[2], a: parts[3] ?? 1 };
+    if (!value || value === 'transparent') return null;
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = '#000';
+    probe.fillStyle = value;
+    probe.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data;
+    return { r, g, b, a: a / 255 };
   };
   const lum = ({ r, g, b }) => {
     const f = (c) => {
@@ -235,7 +241,7 @@ const HIDDEN = () => {
   const problems = [];
   const seen = new Set();
   for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main svg[role="img"], main .stage')) {
-    if (el.closest('.sr-only, [aria-hidden="true"], details:not([open]), [data-chrome]')) continue;
+    if (el.closest('.sr-only, [aria-hidden="true"], [inert], details:not([open]), [data-chrome]')) continue;
     const rect = el.getBoundingClientRect();
     if (rect.width < 4 || rect.height < 4) continue;
     let node = el;
@@ -297,6 +303,12 @@ async function settleStages(page) {
   await page
     .waitForFunction(() => !document.querySelector('[data-playing]'), { timeout: 15000, polling: 200 })
     .catch(() => {});
+  // A run's last step drops [data-playing] in the same render that starts its
+  // last fade, so wait for the CSS transitions in flight to land as well. A
+  // transition that is cancelled rejects `finished`; it has landed too.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)),
+  );
 }
 
 const VIEWPORTS = [

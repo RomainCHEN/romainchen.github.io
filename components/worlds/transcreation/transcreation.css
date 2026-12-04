@@ -11,7 +11,8 @@
   --tc-cream: #efe3cf;
   --tc-paper: #f8efe0;
   --tc-gold: #c9a25a;
-  --tc-gold-ink: #8a5a12;
+  /* Gold ink on the unpressed step's tinted cream: 5:1. */
+  --tc-gold-ink: #7a520c;
   /* Soft ink on cream: 5.8:1. */
   --tc-ink-soft: #7a4a3c;
   --tc-rule: #d5c3a6;

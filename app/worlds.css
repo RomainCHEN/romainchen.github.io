@@ -70,7 +70,7 @@
 [data-world='spokely'] {
   --w-ground: var(--g-spokely);
   --w-ink: #191510;
-  --w-ink-soft: #554c3f;
+  --w-ink-soft: #4d4438;
   --w-accent: #d8462a;
   --w-accent-ink: #a63a22;
   --w-rule: #d9cdb9;
@@ -139,8 +139,8 @@
    in shell tokens (the lede, the facts, the ledger, the sections) is set in
    the world without knowing it.
 
-   Long reading wants the soft ink at 7:1 or more on the ground; Spokely's
-   light ink is 6.5:1, so its page sets a darker one. The pen marks are tuned
+   Long reading wants the soft ink at 7:1 or more on the ground, and every
+   world's soft ink is set to clear it. The pen marks are tuned
    for paper; on a dark ground they take lighter versions of the same hues.
    --------------------------------------------------------------------------- */
 .case-page,
@@ -161,14 +161,6 @@
   background-color: var(--w-ground);
   margin-top: calc(-1 * var(--masthead-h) - 1px);
   padding-top: calc(var(--masthead-h) + 1px);
-}
-
-.case-page[data-world='spokely'] {
-  --ink-soft: #4d4438;
-}
-
-.dark .case-page[data-world='spokely'] {
-  --ink-soft: var(--w-ink-soft);
 }
 
 .case-page:is([data-world='grounded'], [data-world='transcreation']),
