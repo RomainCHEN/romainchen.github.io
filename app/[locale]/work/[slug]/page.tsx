@@ -7,8 +7,8 @@ import { CaseStage } from '@/components/CaseStage';
 import { EvidenceSummary } from '@/components/EvidenceLedger';
 import { PrintFolds } from '@/components/PrintFolds';
 import { PromoFilm } from '@/components/PromoFilm';
-import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { BODIES } from '@/components/bodies';
+import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { getProject, projectNeighbours, projectSlugs } from '@/content/projects';
 import { UI, path } from '@/content/site';
 import { LOCALES, type Locale, type Project } from '@/content/types';
@@ -113,18 +113,6 @@ function HeroFigure({ hero, locale }: { hero: NonNullable<Project['hero']>; loca
   );
 }
 
-function OwnBody({
-  Body,
-  project,
-  locale,
-}: {
-  Body: NonNullable<(typeof BODIES)[string]>;
-  project: NonNullable<ReturnType<typeof getProject>>;
-  locale: ReturnType<typeof asLocale>;
-}) {
-  return <Body project={project} locale={locale} />;
-}
-
 export default async function CaseStudy({
   params,
 }: {
@@ -220,16 +208,19 @@ export default async function CaseStudy({
       </header>
 
       <div className="mt-10">
-        {BODIES[slug] ? (
-          <OwnBody Body={BODIES[slug]} project={project} locale={locale} />
-        ) : (
-          sections.map(({ section }, i) => (
-            <div key={i} className="contents">
-              <SectionRenderer section={section} index={i} locale={locale} project={slug} />
-              {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
-            </div>
-          ))
-        )}
+        {(() => {
+          const Body = BODIES[slug];
+          return Body ? (
+            <Body project={project} locale={locale} />
+          ) : (
+            sections.map(({ section }, i) => (
+              <div key={i} className="contents">
+                <SectionRenderer section={section} index={i} locale={locale} project={slug} />
+                {hero && i === heroAt ? <HeroFigure hero={hero} locale={locale} /> : null}
+              </div>
+            ))
+          );
+        })()}
         {project.film ? (
           <section className="canvas field py-10" data-print="hide">
             <div className="col-body">

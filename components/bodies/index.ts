@@ -3,8 +3,8 @@ import type { Locale, Project } from '@/content/types';
 import { Body as GroundedTranscreation } from './grounded-transcreation/Body';
 
 /**
- * Case studies whose body is drawn by its own component rather than by
- * SectionRenderer. A slug with no entry here keeps the shared rendering.
+ * A case study's own body. A slug with no entry keeps the shared
+ * SectionRenderer; one with an entry renders its body instead.
  */
 export const BODIES: Partial<Record<string, ComponentType<{ project: Project; locale: Locale }>>> = {
   'grounded-transcreation': GroundedTranscreation,
