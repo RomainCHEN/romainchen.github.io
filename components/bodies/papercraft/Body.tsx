@@ -174,7 +174,8 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
         <div className="field">
           <div className="pcb-label">
             <h2 className="pcb-h pcb-h2">{setLevel.heading![locale]}</h2>
-            <Paragraphs body={setLevel.body[locale]} />
+            <p className="pcb-lede">{inline(setLevel.body[locale][0])}</p>
+            <Paragraphs body={setLevel.body[locale].slice(1)} />
           </div>
         </div>
       </section>
