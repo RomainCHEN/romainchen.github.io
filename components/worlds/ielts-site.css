@@ -187,7 +187,8 @@
 
 .ie-review-hero {
   padding: 22px 16px 18px;
-  background: var(--hero);
+  background-color: var(--navy);
+  background-image: var(--hero);
   color: #fff;
   text-align: center;
 }

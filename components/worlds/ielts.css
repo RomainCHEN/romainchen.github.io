@@ -103,7 +103,8 @@
   font-size: 14px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  background-color: var(--navy);
+  background-image: linear-gradient(135deg, var(--navy), var(--navy-2));
   border-radius: 99px;
   padding: 4px 12px;
 }
@@ -199,7 +200,8 @@
 
 .ie-phone-top {
   padding: 28px 16px 18px;
-  background: var(--hero);
+  background-color: var(--navy);
+  background-image: var(--hero);
   color: #fff;
   text-align: center;
 }
