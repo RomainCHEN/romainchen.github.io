@@ -149,6 +149,7 @@ export function CaseNav({ entries, locale }: { entries: Entry[]; locale: Locale 
       data-visible={visible ? 'true' : 'false'}
       data-open={open ? 'true' : 'false'}
       data-print="hide"
+      data-chrome
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Stage, useSteps } from '@/components/Stage';
+import { Stage, playing, useSteps } from '@/components/Stage';
 import { WORLD_FONTS } from '@/lib/fonts';
 import type { Locale } from '@/content/types';
 import { LAYERS, LAYER_COPY, SCORE, STAGE_COPY, STUDIO_COPY, type Layer } from './data';
@@ -71,7 +71,7 @@ function Studio({
   const focusable = operable ? undefined : -1;
 
   return (
-    <div className={`sp-stage ${WORLD_FONTS.spokely}`} data-operable={operable ? 'true' : 'false'}>
+    <div className={`sp-stage ${WORLD_FONTS.spokely}`} data-operable={operable ? 'true' : 'false'} {...playing(step, DELAYS)}>
       <div
         className="stage-layer"
         style={(operable ? {} : { '--ry': '-5deg', '--rx': '3deg', '--rz': '-0.6deg' }) as React.CSSProperties}

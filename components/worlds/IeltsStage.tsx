@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Stage, useSteps } from '../Stage';
+import { Stage, playing, useSteps } from '../Stage';
 import { IeltsCoverage } from './IeltsCoverage';
 import { UI } from '@/content/site';
 import { IE_ANSWER, IE_FORM, IE_HUB } from '@/lib/worlds/ielts';
@@ -89,6 +89,7 @@ function Composition({
       <div
         ref={root}
         className="ie-stage"
+        {...playing(step, DELAYS)}
         data-step={step}
         data-landed={step >= 2 ? 'true' : 'false'}
         data-banked={step >= 3 ? 'true' : 'false'}

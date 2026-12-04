@@ -123,3 +123,12 @@ export function useSteps(run: number, still: boolean, delays: readonly number[])
   if (run === 0 || still) return delays.length;
   return state.run === run ? state.step : 0;
 }
+
+/**
+ * Marks a stage's root with whether its run is still playing, for audits that
+ * must not read a stage mid-run as content left hidden. Spread the result on
+ * the element that carries `data-step`.
+ */
+export function playing(step: number, delays: readonly number[]): { 'data-playing'?: 'true' } {
+  return step < delays.length ? { 'data-playing': 'true' } : {};
+}

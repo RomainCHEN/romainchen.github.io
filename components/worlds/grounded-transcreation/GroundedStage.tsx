@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Stage, useSteps } from '@/components/Stage';
+import { Stage, playing, useSteps } from '@/components/Stage';
 import type { Locale } from '@/content/types';
 import { COLS, COPY, OVERLAP, ROWS, TITLES, field } from './data';
 import './grounded.css';
@@ -67,7 +67,11 @@ function Card({ locale, run, still, operable }: { locale: Locale; run: number; s
   const hidden = operable ? undefined : true;
 
   return (
-    <div className="gt-stage" data-operable={operable ? 'true' : 'false'}>
+    <div
+      className="gt-stage"
+      data-operable={operable ? 'true' : 'false'}
+      {...(step < DELAYS.length || pickStep < PICK.length ? { 'data-playing': 'true' } : {})}
+    >
       <div
         className="stage-layer"
         style={(operable ? {} : { '--ry': '-6deg', '--rx': '3deg' }) as React.CSSProperties}

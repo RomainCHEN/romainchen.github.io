@@ -228,12 +228,14 @@ const STILL_PAGES = PAGES.filter((p) => /\/(en|zh)\/$|\/work\/$|papercraft|spoke
 /**
  * Nothing that carries content may be left invisible once the page has settled.
  * Run after the page has been scrolled through, so every observer has fired.
+ * Window chrome that hides by design while the reader scrolls ([data-chrome],
+ * the case study's contents capsule) is not content and is skipped.
  */
 const HIDDEN = () => {
   const problems = [];
   const seen = new Set();
   for (const el of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main svg[role="img"], main .stage')) {
-    if (el.closest('.sr-only, [aria-hidden="true"], details:not([open])')) continue;
+    if (el.closest('.sr-only, [aria-hidden="true"], details:not([open]), [data-chrome]')) continue;
     const rect = el.getBoundingClientRect();
     if (rect.width < 4 || rect.height < 4) continue;
     let node = el;
@@ -285,6 +287,17 @@ const ENTERED = async () => {
   window.scrollTo({ top: 0, behavior: 'instant' });
   return problems.slice(0, 6);
 };
+
+/**
+ * Stages that are mid-run mark themselves [data-playing]; their start state
+ * hides parts on purpose. Wait for every run the scroll-through started to
+ * finish, up to a bound, so a stage that never finishes still fails HIDDEN.
+ */
+async function settleStages(page) {
+  await page
+    .waitForFunction(() => !document.querySelector('[data-playing]'), { timeout: 15000, polling: 200 })
+    .catch(() => {});
+}
 
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 1000, dpr: 2 },
@@ -349,6 +362,7 @@ for (const theme of ['light', 'dark']) {
       await new Promise((r) => setTimeout(r, 450));
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await new Promise((r) => setTimeout(r, 250));
+      await settleStages(page);
 
       const problems = [
         ...(await page.evaluate(AUDIT)),
@@ -403,6 +417,7 @@ for (const mode of ['reduced-motion', 'no-js']) {
         await new Promise((r) => setTimeout(r, 40));
       }
       await new Promise((r) => setTimeout(r, 400));
+      if (mode !== 'no-js') await settleStages(page);
 
       const problems = [...(await page.evaluate(HIDDEN))];
       if (mode === 'reduced-motion') problems.push(...(await page.evaluate(ENTERED)));

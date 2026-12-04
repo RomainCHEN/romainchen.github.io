@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Stage, useSteps } from '../Stage';
+import { Stage, playing, useSteps } from '../Stage';
 import { PcBadges, PcOptions, PcPassage, PcTick } from './PaperCraftParts';
 import { UI } from '@/content/site';
 import { PC_CHECKS, PC_DRAFT, PC_RULE, PC_TRACE } from '@/lib/worlds/papercraft';
@@ -57,7 +57,8 @@ function Workspace({
   operable: boolean;
   locale: Locale;
 }) {
-  const step = useSteps(run, still, operable ? OPERABLE : HOME);
+  const delays = operable ? OPERABLE : HOME;
+  const step = useSteps(run, still, delays);
   // The reader's own decision on the operable stage, kept with the run it was
   // made in, so a new run starts undecided.
   const [decision, setDecision] = useState<{ run: number; accept: boolean } | null>(null);
@@ -71,6 +72,7 @@ function Workspace({
   return (
     <div
       className="pc-stage"
+      {...playing(step, delays)}
       data-step={step}
       data-edited={step >= 5 ? 'true' : 'false'}
       data-proposed={step >= 6 ? 'true' : 'false'}

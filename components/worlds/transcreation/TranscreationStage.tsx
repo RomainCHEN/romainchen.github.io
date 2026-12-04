@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { Stage, useSteps } from '@/components/Stage';
+import { Stage, playing, useSteps } from '@/components/Stage';
 import type { Locale, Project } from '@/content/types';
 import { COPY, ROWS, SHEET, TABLE, WHOLE, ladder, rowName, rowView, viewHeight, type Row, type View } from './data';
 import { Ladder } from './Ladder';
@@ -75,7 +75,7 @@ function Sheet({
   };
 
   return (
-    <div className="tc-stage" data-operable={operable ? 'true' : 'false'}>
+    <div className="tc-stage" data-operable={operable ? 'true' : 'false'} {...playing(step, DELAYS)}>
       <div
         className="stage-layer tc-layer"
         style={(operable ? {} : { '--ry': '-6deg', '--rx': '3deg' }) as React.CSSProperties}
