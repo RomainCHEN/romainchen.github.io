@@ -21,6 +21,10 @@ import './spokely.css';
  * Operable (the case-study head), the switches, the Score / Plain tabs and
  * Rehearse are the reader's. The score still builds once on entry; the first
  * press takes over from it.
+ *
+ * Flush, the stage is drawn for a window that frames it already (the case
+ * study's hero): the card keeps its paper and its controls and drops its own
+ * edge and shadow, so the window is the only frame.
  */
 const DELAYS = [420, 560, 560, 560, 820] as const;
 
@@ -39,10 +43,19 @@ function layersAt(step: number): Record<Layer, boolean> {
 /** The rehearsal line behind the card: "The hard part is the delivery." */
 const REHEARSAL = [SCORE[1].slice(1, 2)];
 
-export function SpokelyStage({ locale, operable = false }: { locale: Locale; operable?: boolean }) {
+export function SpokelyStage({
+  locale,
+  operable = false,
+  flush = false,
+}: {
+  locale: Locale;
+  operable?: boolean;
+  /** The stage sits in a window frame of its own, so the card draws no edge or shadow. */
+  flush?: boolean;
+}) {
   return (
     <Stage label={(operable ? STAGE_COPY.group : STAGE_COPY.label)[locale]} operable={operable}>
-      {({ run, still }) => <Studio locale={locale} run={run} still={still} operable={operable} />}
+      {({ run, still }) => <Studio locale={locale} run={run} still={still} operable={operable} flush={flush} />}
     </Stage>
   );
 }
@@ -58,11 +71,13 @@ function Studio({
   run,
   still,
   operable,
+  flush,
 }: {
   locale: Locale;
   run: number;
   still: boolean;
   operable: boolean;
+  flush: boolean;
 }) {
   const step = useSteps(run, still, DELAYS);
   const [own, setOwn] = useState<Own | null>(null);
@@ -72,7 +87,11 @@ function Studio({
   const focusable = operable ? undefined : -1;
 
   return (
-    <div className={`sp-stage ${WORLD_FONTS.spokely}`} data-operable={operable ? 'true' : 'false'} {...playing(step, DELAYS)}>
+    <div
+      className={`sp-stage ${WORLD_FONTS.spokely}${flush ? ' sp-stage-flush' : ''}`}
+      data-operable={operable ? 'true' : 'false'}
+      {...playing(step, DELAYS)}
+    >
       <div className="stage-layer">
         <div className="sp-card" data-rehearse={shown.rehearse ? 'true' : undefined}>
           <div className="sp-card-top" aria-hidden={hidden}>

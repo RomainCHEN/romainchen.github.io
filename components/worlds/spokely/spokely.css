@@ -79,6 +79,24 @@
   padding: 24px clamp(20px, 3vw, 40px) 22px;
 }
 
+/* Flush: the stage is drawn for a window that frames it already (the case
+   study's hero), so the card keeps its paper and drops its own edge, radius
+   and shadow. The window is then the only frame. */
+.sp-stage.sp-stage-flush .sp-card {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* In that window, and on a touch screen's width, every control is a 40px target. */
+@media (max-width: 1023px) {
+  .sp-stage.sp-stage-flush .sp-tabs button,
+  .sp-stage.sp-stage-flush .sp-layers button,
+  .sp-stage.sp-stage-flush .sp-rehearse {
+    min-height: 40px;
+  }
+}
+
 .sp-card-top {
   display: flex;
   flex-wrap: wrap;
