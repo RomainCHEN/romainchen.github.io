@@ -131,31 +131,45 @@
   --ec-t3: #7fd9b4;
 }
 
+/* Each project keeps its own hues in the dark theme: the fills (--ec-c*) as
+   they are in the light theme, the text versions (--ec-t*) lightened. */
 .dark .ec[data-ec='spokely'] {
   --ec-tint: #2b241a;
+  --ec-c1: #e8694a;
   --ec-t1: #f2a08c;
+  --ec-c2: #c79a5b;
   --ec-t2: #dcb784;
+  --ec-c3: #6f9a8a;
   --ec-t3: #9cc7b8;
 }
 
 .dark .ec[data-ec='grounded-transcreation'] {
   --ec-tint: #1b222b;
+  --ec-c1: #5b9be6;
   --ec-t1: #9cc4f2;
+  --ec-c2: #8a93a6;
   --ec-t2: #b4bccb;
+  --ec-c3: #58b0a0;
   --ec-t3: #8fd0c3;
 }
 
 .dark .ec[data-ec='transcreation'] {
   --ec-tint: #2b1f22;
+  --ec-c1: #e58aa0;
   --ec-t1: #f0a9b8;
+  --ec-c2: #c79a8a;
   --ec-t2: #d9b3a5;
+  --ec-c3: #8f8fc4;
   --ec-t3: #b4b4dc;
 }
 
 .dark .ec[data-ec='ielts-coach'] {
   --ec-tint: #221f2e;
+  --ec-c1: #9a82e0;
   --ec-t1: #bcaaf0;
+  --ec-c2: #6fa8dc;
   --ec-t2: #9cc4ea;
+  --ec-c3: #d98fb0;
   --ec-t3: #eaaec8;
 }
 
@@ -1574,6 +1588,69 @@
     color: var(--ec-muted);
     font-size: 13px;
     line-height: 1.5;
+  }
+
+  /* A comparison of sentences has nothing to gain from a handle that cuts
+     them in half. On a narrow screen the two states stand one above the
+     other, each under its own label, with no handle and no slider. */
+  .ec-ba[data-lines='true'] {
+    display: grid;
+    grid-template-areas:
+      'label-before'
+      'before'
+      'label-after'
+      'after';
+    gap: 8px;
+    padding: 16px;
+    aspect-ratio: auto;
+    user-select: auto;
+    touch-action: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-layer {
+    position: static;
+    grid-area: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-before {
+    grid-area: before;
+    clip-path: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-after {
+    grid-area: after;
+  }
+
+  /* Both labels stay: the rules that hide the smaller side's label are
+     written for the slider, and these outrank them. */
+  .ec-ba[data-lines='true'] .ec-ba-label.l,
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    position: static;
+    justify-self: start;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.l {
+    grid-area: label-before;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    grid-area: label-after;
+    margin-top: 8px;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-handle,
+  .ec-ba[data-lines='true'] .ec-ba-range {
+    display: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines {
+    padding: 0;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines[data-side='r'] li {
+    text-align: left;
   }
 
   .ec-ba-handle::after {

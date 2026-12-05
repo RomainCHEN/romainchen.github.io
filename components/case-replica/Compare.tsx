@@ -47,7 +47,9 @@ function BoardLayer({ board, side }: { board: Board; side: 'l' | 'r' }) {
  * Before / after, as a slider. The two states are stacked, the first clipped
  * to the handle, and a range input over the whole frame takes the drag, the
  * touch and the keyboard. Only the side that fills more of the frame keeps
- * its label.
+ * its label. A narrow screen shows a comparison of text rows as two stacked
+ * lists instead, with no handle; that is the stylesheet's doing, keyed on
+ * `data-lines`.
  */
 export function Compare({
   label,
@@ -66,7 +68,9 @@ export function Compare({
   const [held, setHeld] = useState(false);
   // The label of the side that fills less of the frame hides.
   const show = pos < 50 ? 'after' : pos > 50 ? 'before' : undefined;
-  const lines = before.lines || after.lines ? 'true' : undefined;
+  // Written only when both states are text rows, which is what a narrow
+  // screen lays out one above the other instead of behind a handle.
+  const lines = before.lines && after.lines ? 'true' : undefined;
 
   return (
     <div
