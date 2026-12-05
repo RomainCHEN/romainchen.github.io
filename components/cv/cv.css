@@ -78,7 +78,9 @@
   background: var(--raise);
 }
 
-/* A row: tile, title and dates, the organisation below in grey. */
+/* A row: title and dates, the organisation below in grey. Every row's text
+   starts where the education row's text starts, beside its two emblems, so
+   the column has one left edge. */
 .cv-entry > .xp-head {
   align-items: flex-start;
   gap: 1.25rem;
@@ -88,31 +90,28 @@
   margin-top: 0.1rem;
 }
 
-.cv-entry .xp-panel-inner {
-  padding-left: calc(2.75rem + 1.25rem);
+.cv-body .cv-entry:not(:has(.cv-tile)) .xp-sum {
+  padding-left: calc(4.25rem + 1.25rem);
 }
 
+/* The points hang their dash in the gutter, so their words start on the
+   title's left edge. */
+.cv-body .cv-entry .xp-panel-inner {
+  padding-left: calc(4.25rem + 1.25rem - 1.5rem);
+}
+
+/* The education row's two emblems. */
 .cv-tile {
   flex: none;
   display: grid;
+  grid-auto-flow: column;
   place-items: center;
-  width: 2.75rem;
+  gap: 1px;
+  width: 4.25rem;
   height: 2.75rem;
   border-radius: 10px;
   background: #fbf8f2;
   box-shadow: 0 0 0 1px var(--rule);
-}
-
-.cv-tile[data-count='2'] {
-  grid-auto-flow: column;
-  gap: 1px;
-  width: 4.25rem;
-}
-
-.cv-tile .brand-logo {
-  max-width: 1.75rem;
-  height: auto;
-  max-height: 1.65rem;
 }
 
 /* The tile is the plate already. */
@@ -123,30 +122,6 @@
 
 .dark .cv-tile {
   background: #efe8db;
-}
-
-.cv-tile-letter {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1;
-  color: #6b6458;
-}
-
-.cv-tile-letter:lang(zh) {
-  font-family: var(--font-han);
-  font-size: 1.125rem;
-}
-
-/* Two schools share one row: pad the panel to the wider tile. */
-.cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
-  padding-left: calc(4.25rem + 1.25rem);
-}
-
-@media (max-width: 639px) {
-  .cv-entry .xp-panel-inner,
-  .cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
-    padding-left: 0;
-  }
 }
 
 .cv-entry .xp-head:hover h3 {
@@ -247,8 +222,9 @@
     color: var(--accent) !important;
   }
 
-  .cv-entry .xp-panel-inner,
-  .cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
+  /* No emblems on paper: every row starts on its title. */
+  .cv-entry .xp-sum,
+  .cv-entry .xp-panel-inner {
     padding-left: 0 !important;
   }
 
