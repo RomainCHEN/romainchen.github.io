@@ -499,6 +499,12 @@
   gap: 0.5rem;
 }
 
+/* The card being read has a filled tag and the others an outlined one. Both
+   are the same size, so a card does not change height as the reader moves. */
+.ie-steps .ie-tag[data-tone='gold'] {
+  border: 1px solid transparent;
+}
+
 .ie-step-time {
   font-size: var(--t-small, 1rem);
   font-variant-numeric: tabular-nums;
