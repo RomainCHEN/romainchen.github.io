@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PaperCraftLoopDevice, type LoopView } from '@/components/worlds/PaperCraftLoopDevice';
 import { inline } from '@/lib/inline';
-import { STR } from './strings';
 import type { L, Locale } from '@/content/types';
 import '@/components/worlds/papercraft.css';
 
@@ -89,9 +88,6 @@ export function Loop({ steps, locale }: { steps: Step[]; locale: Locale }) {
               </div>
             ))}
           </div>
-          <p className="pcb-loop-count tnum">
-            {STR.step[locale]} {current + 1} {STR.stepTail[locale]}
-          </p>
         </div>
       </div>
     </div>

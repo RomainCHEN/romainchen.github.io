@@ -167,13 +167,6 @@
     opacity: 1;
     transform: none;
   }
-
-  .pcb-loop-count {
-    margin: 1rem 0 0;
-    font-size: var(--t-small, 1rem);
-    text-align: end;
-    color: color-mix(in srgb, var(--pc-soft) 76%, var(--pc-ink));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -67,9 +67,9 @@ export const PC_RULE = {
 
 /** The three exercises whose edits the offline distiller groups into one shape. */
 export const PC_EVIDENCE = [
-  'exercise 1 · question n option C',
-  'exercise 2 · question n option B',
-  'exercise 3 · question n option A',
+  'exercise 1 · question 1 option C',
+  'exercise 2 · option B',
+  'exercise 3 · option A',
 ] as const;
 
 export const PC_EVIDENCE_NOTE = 'grouped as one field shape · same exam part · 3 distinct exercises';
@@ -79,7 +79,6 @@ export const PC_AUDIT = { head: 'Second model, three votes', result: 'majority �
 export const PC_NEXT = {
   head: 'Your rules used',
   rule: 'Vary the tested word classes across the six gaps',
-  result: 'Offline, 40 paired topics: drafts following it rose from 27 to 39',
 } as const;
 
 /**

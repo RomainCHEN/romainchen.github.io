@@ -111,7 +111,6 @@ function Panel({ view }: { view: LoopView }) {
         <div className="pc-note pc-note-green">
           <p className="pc-note-k">{PC_NEXT.head}</p>
           <p className="pc-next-rule">{PC_NEXT.rule}</p>
-          <p>{PC_NEXT.result}</p>
         </div>
       );
   }

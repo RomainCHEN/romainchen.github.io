@@ -142,16 +142,6 @@
   color: color-mix(in srgb, var(--pc-soft) 86%, var(--pc-ink));
 }
 
-.pcb-kicker {
-  display: inline-block;
-  margin-bottom: 0.9rem;
-  font-size: var(--t-small, 1rem);
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  color: var(--pc-accent, var(--w-accent-ink, var(--mark-red)));
-}
-
 /* --------------------------------------------------------------- grid */
 
 /* The body reads in one column centred on the page. A section's heading and

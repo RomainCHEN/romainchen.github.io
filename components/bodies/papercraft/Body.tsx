@@ -68,7 +68,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(bugs.heading!.en)} className="pcb-band canvas" data-band="problem">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">01</span>
             <h2 className="pcb-h pcb-h2">{bugs.heading![locale]}</h2>
           </div>
           <div className="pcb-problem">
@@ -86,7 +85,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(walk.heading.en)} className="pcb-band pcb-band-steps canvas" data-band="steps">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">02</span>
             <h2 className="pcb-h pcb-h2">{walk.heading[locale]}</h2>
             <p className="pcb-intro">{inline(walk.intro[locale][0])}</p>
           </div>
@@ -99,7 +97,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(code.heading!.en)} className="pcb-band canvas" data-band="code">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">03</span>
             <h2 className="pcb-h pcb-h2">{code.heading![locale]}</h2>
             <Paragraphs body={code.body[locale]} />
           </div>
@@ -139,7 +136,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(metrics.heading!.en)} className="pcb-band pcb-band-board canvas" data-band="board">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">04</span>
             <h2 className="pcb-h pcb-h2">{metrics.heading![locale]}</h2>
           </div>
           <div>
@@ -184,7 +180,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(teachers.heading!.en)} className="pcb-band canvas" data-band="pilot">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">05</span>
             <h2 className="pcb-h pcb-h2">{teachers.heading![locale]}</h2>
             <Paragraphs body={teachers.body[locale]} />
           </div>
@@ -198,7 +193,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(evidence.heading.en)} className="pcb-band canvas" data-band="evidence">
         <div className="field">
           <div className="pcb-label">
-            <span className="pcb-kicker">06</span>
             <h2 className="pcb-h pcb-h2">{evidence.heading[locale]}</h2>
             <p className="pcb-intro">{inline(evidence.intro[locale][0])}</p>
           </div>

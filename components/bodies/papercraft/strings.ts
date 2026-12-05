@@ -23,8 +23,6 @@ export const STR = {
   promptBar: { en: 'Rule in the prompt', zh: '规则写进 prompt' } as L,
   codeBar: { en: 'Rule in a code check', zh: '规则改由程序校验' } as L,
   of84: { en: 'Out of 84 items', zh: '共 84 道题' } as L,
-  step: { en: 'Step', zh: '第' } as L,
-  stepTail: { en: 'of 6', zh: '步，共 6 步' } as L,
   session: { en: 'Session', zh: '第' } as L,
   sessionTail: { en: '', zh: ' 轮' } as L,
   enlarge: { en: 'Full size', zh: '查看原图' } as L,
