@@ -260,7 +260,11 @@
 @media (min-width: 1024px) {
   .spb-pipe-plate {
     position: sticky;
-    top: calc(var(--masthead-h, 4rem) + 1.5rem);
+    /* Held at the middle of the viewport while the stages scroll past. The
+       component measures the plate and passes the height in, so the top edge
+       is exact; a viewport too short to hold the plate leaves it under the
+       masthead instead. */
+    top: max(calc(var(--masthead-h, 4rem) + 1.5rem), calc(50vh - var(--plate-h, 30rem) / 2));
     padding: 1.1rem 1.2rem;
   }
 }

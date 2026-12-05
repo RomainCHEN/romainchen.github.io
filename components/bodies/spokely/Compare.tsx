@@ -18,14 +18,17 @@ import { STRINGS } from './strings';
  * The divider starts at the left edge, on the full score, and dragging it
  * right uncovers the script. It is a range input over the whole plate:
  * dragging, clicking and the arrow keys all move it, and it carries the
- * label a screen reader reads.
+ * label a screen reader reads. Its thumb is the size of the handle drawn on
+ * the divider, so the line stands where the thumb's centre is: the
+ * stylesheet turns the value into that position, and the line stays under
+ * the pointer at both ends.
  */
 export function Compare({ locale }: { locale: Locale }) {
   const [at, setAt] = useState(0);
   const id = useId();
 
   return (
-    <figure className="spb-compare" style={{ '--at': `${at}%` } as React.CSSProperties}>
+    <figure className="spb-compare" style={{ '--v': at / 100 } as React.CSSProperties}>
       <div className="spb-compare-stage w-panel">
         <div className="spb-compare-layer spb-compare-paper" lang="en">
           <span className="spb-compare-tag" aria-hidden="true">

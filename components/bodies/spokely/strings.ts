@@ -10,8 +10,8 @@ export const STRINGS = {
   ledeLayers: { en: 'Layers drawn on this paragraph', zh: '这段话标出的图层' },
 
   /** The paper / spoken comparison. */
-  paper: { en: 'On paper', zh: '书面' },
-  spoken: { en: 'Spoken', zh: '口语' },
+  paper: { en: 'On paper', zh: '纸上' },
+  spoken: { en: 'Spoken', zh: '连贯读法' },
   compareLabel: { en: 'Divider between the written script and its score', zh: '原稿与韵律谱之间的分隔线' },
   compareHint: { en: 'Drag the divider', zh: '拖动分隔线' },
 
@@ -28,6 +28,9 @@ export const STRINGS = {
     en: 'The score did not reconstruct the script exactly. Please score again.',
     zh: '标注结果没能逐字还原原稿，请重新标注。',
   },
+
+  /** Titles beside the figures that a band shows on their own. */
+  studio: { en: 'The studio', zh: '工作台' },
 
   /** The rehearsal stage. */
   rehearsal: { en: 'Rehearsal', zh: '排练' },

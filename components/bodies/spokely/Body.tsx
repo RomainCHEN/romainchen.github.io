@@ -11,6 +11,7 @@ import { Meters } from './Meters';
 import { Pipeline } from './Pipeline';
 import { Rehearsal } from './Rehearsal';
 import { Staff } from './Staff';
+import { STRINGS } from './strings';
 import './body.css';
 import './parts.css';
 import './stage.css';
@@ -129,7 +130,7 @@ export function SpokelyBody({ project, locale }: { project: Project; locale: Loc
       </Band>
 
       <Band id={null} form="figure">
-        <Figure figure={project.hero} locale={locale} />
+        <Figure figure={{ ...project.hero, title: STRINGS.studio, caption: project.subtitle }} locale={locale} />
       </Band>
 
       <Band id={id(4)} form="marks">

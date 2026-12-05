@@ -18,6 +18,10 @@ interface View {
  * the case styles' own figure animation (components/case-type.css), so every
  * figure on the site enters the same way.
  *
+ * The title and the caption are one figcaption, so a band that holds nothing
+ * but a figure can set them beside it (body.css) and the picture never
+ * arrives with nothing to read.
+ *
  * A view shows part of the source at the frame's width instead of the whole
  * of it, for the one detail a figure's caption talks about.
  */
@@ -28,7 +32,14 @@ export function Figure({
   view,
   decorative = false,
 }: {
-  figure: { src: string; w?: number; h?: number; alt: { en: string; zh: string }; caption?: { en: string; zh: string } };
+  figure: {
+    src: string;
+    w?: number;
+    h?: number;
+    alt: { en: string; zh: string };
+    title?: { en: string; zh: string };
+    caption?: { en: string; zh: string };
+  };
   locale: Locale;
   className?: string;
   view?: View;
@@ -54,7 +65,12 @@ export function Figure({
           className="case-figure-img"
         />
       </div>
-      {figure.caption && !decorative ? <figcaption className="case-caption">{inline(figure.caption[locale])}</figcaption> : null}
+      {figure.title || (figure.caption && !decorative) ? (
+        <figcaption className="case-caption spb-figure-text">
+          {figure.title ? <h3 className="spb-figure-title">{figure.title[locale]}</h3> : null}
+          {figure.caption && !decorative ? <p className="spb-figure-note">{inline(figure.caption[locale])}</p> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
