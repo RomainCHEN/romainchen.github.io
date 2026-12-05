@@ -42,9 +42,15 @@
   color: var(--cb-ink);
 }
 
-.dark .case-page {
+/* Two worlds are dark in both themes, so they take the dark surfaces in
+   both. Every other world follows the site theme. */
+.dark .case-page,
+.case-page[data-world='grounded-transcreation'],
+.case-page[data-world='transcreation'] {
   --cb-ground: #11100d;
-  --cb-band: var(--w-ground);
+  /* The band is a tint of the world's ground in the neutral one, so a
+     saturated world (deep red) tints the page without painting it. */
+  --cb-band: color-mix(in oklab, #11100d 78%, var(--w-ground));
 
   /* Clearly lighter than both grounds, so nothing blends into the page. */
   --cb-surface: color-mix(in oklab, var(--w-ground) 82%, var(--w-ink));
