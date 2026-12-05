@@ -73,7 +73,7 @@ export function Staff({
             </div>
             <div className="spb-staff-text">
               <b>{item.label[locale]}</b>
-              <small>{UI.evidenceStates[item.state][locale]}</small>
+              <small className="cb-pill" data-quiet="true">{UI.evidenceStates[item.state][locale]}</small>
               <span>{item.detail[locale]}</span>
             </div>
           </li>

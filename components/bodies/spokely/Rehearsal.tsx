@@ -88,7 +88,7 @@ export function Rehearsal({ locale }: { locale: Locale }) {
   return (
     <div
       ref={ref}
-      className="spb-stage"
+      className="spb-stage cb-card"
       data-line={line}
       role="group"
       aria-label={STRINGS.rehearsalLabel[locale]}

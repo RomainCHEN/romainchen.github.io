@@ -39,11 +39,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
   return (
     <div className={`tcb ${titleHan.variable}`}>
       {lede && lede.kind === 'lede' ? (
-        <section id={id(lede)} className="tcb-band tcb-open">
+        <section id={id(lede)} className="tcb-band cb-band">
           <div className="canvas">
             <div className="field">
               <div className="col-wide">
-                <p className="tcb-lede">{inline(lede.body[locale][1])}</p>
+                <p className="tcb-lede cb-lead">{inline(lede.body[locale][1])}</p>
               </div>
             </div>
           </div>
@@ -51,14 +51,14 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       ) : null}
 
       {/* 1. The measurement problem: the metric's view beside the human's. */}
-      <section id={id(overlap)} className="tcb-band">
+      <section id={id(overlap)} className="tcb-band cb-band" data-tone="tint">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{overlap.heading![locale]}</h2>
+              <h2 className="tcb-h cb-h2">{overlap.heading![locale]}</h2>
               <div className="tcb-split">
                 <Diagram locale={locale} />
-                <div className="tcb-copy">
+                <div className="cb-prose">
                   {overlap.body[locale].map((paragraph, i) => (
                     <p key={i}>{inline(paragraph)}</p>
                   ))}
@@ -70,11 +70,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 2. Three tiers: opening one shows the next. */}
-      <section id={id(tiers)} className="tcb-band">
+      <section id={id(tiers)} className="tcb-band cb-band">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{tiers.heading![locale]}</h2>
+              <h2 className="tcb-h cb-h2">{tiers.heading![locale]}</h2>
               <TierStack body={tiers.body[locale]} locale={locale} />
             </div>
           </div>
@@ -82,11 +82,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 3. Four operations: the ladder rises step by step as scroll passes. */}
-      <section id={id(schemas)} className="tcb-band">
+      <section id={id(schemas)} className="tcb-band cb-band" data-tone="tint">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{schemas.heading[locale]}</h2>
+              <h2 className="tcb-h cb-h2">{schemas.heading[locale]}</h2>
               <Ladder cases={schemas.cases} intro={schemas.intro[locale]} locale={locale} />
             </div>
           </div>
@@ -94,11 +94,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 4. The coding manual, as a deck you can turn over. */}
-      <section id={id(manual)} className="tcb-band">
+      <section id={id(manual)} className="tcb-band cb-band">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{manual.heading![locale]}</h2>
+              <h2 className="tcb-h cb-h2">{manual.heading![locale]}</h2>
               <Manual section={manual} locale={locale} />
             </div>
           </div>
@@ -106,7 +106,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 5. The course poster, at the size of the thing. */}
-      <section id={id(poster)} className="tcb-band tcb-poster-band">
+      <section id={id(poster)} className="tcb-band cb-band" data-tone="tint">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
@@ -117,14 +117,14 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 6. One title, three markets, and what the models do with it. */}
-      <section id={id(blackbox)} className="tcb-band">
+      <section id={id(blackbox)} className="tcb-band cb-band">
         <div className="canvas">
           <div className="field">
             <div className="col-wide">
-              <h2 className="tcb-h">{blackbox.heading![locale]}</h2>
-              <p className="tcb-ladder-k tcb-markets-k">{STRINGS.marketsTitle[locale]}</p>
+              <h2 className="tcb-h cb-h2">{blackbox.heading![locale]}</h2>
+              <p className="tcb-markets-k cb-kicker">{STRINGS.marketsTitle[locale]}</p>
               <Markets locale={locale} />
-              <div className="tcb-copy tcb-note">
+              <div className="cb-prose tcb-note">
                 {blackbox.body[locale].map((paragraph, i) => (
                   <p key={i}>{inline(paragraph)}</p>
                 ))}
@@ -135,13 +135,13 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 7. The ledger, as the study itself states it. */}
-      <section id={id(evidence)} className="tcb-band">
+      <section id={id(evidence)} className="tcb-band cb-band" data-tone="tint">
         <div className="canvas">
           <div className="field">
             <div className="col-body">
-              <h2 className="tcb-h tcb-h-small">{evidence.heading[locale]}</h2>
+              <h2 className="tcb-h cb-h2">{evidence.heading[locale]}</h2>
               {evidence.intro ? (
-                <div className="tcb-copy tcb-lead">
+                <div className="cb-prose tcb-lead">
                   {evidence.intro[locale].map((paragraph, i) => (
                     <p key={i}>{inline(paragraph)}</p>
                   ))}
@@ -149,13 +149,13 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
               ) : null}
               <ol className="tcb-ledger">
                 {evidence.items.map((item) => (
-                  <li key={item.label.en}>
+                  <li key={item.label.en} className="cb-card">
                     <div className="tcb-ledger-head">
                       <p className="tcb-ledger-label">{item.label[locale]}</p>
-                      <p className="tcb-ledger-state">{UI.evidenceStates[item.state][locale]}</p>
+                      <p className="tcb-ledger-state cb-pill">{UI.evidenceStates[item.state][locale]}</p>
                     </div>
                     <Ticks state={item.state} />
-                    <p className="tcb-ledger-detail">{inline(item.detail[locale])}</p>
+                    <p className="tcb-ledger-detail cb-prose">{inline(item.detail[locale])}</p>
                   </li>
                 ))}
               </ol>
@@ -165,12 +165,12 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 8. The thesis this frame grew into. */}
-      <section id={id(thesis)} className="tcb-band">
+      <section id={id(thesis)} className="tcb-band cb-band">
         <div className="canvas">
           <div className="field">
             <div className="col-body">
-              <h2 className="tcb-h tcb-h-small">{thesis.heading![locale]}</h2>
-              <div className="tcb-copy">
+              <h2 className="tcb-h cb-h2">{thesis.heading![locale]}</h2>
+              <div className="cb-prose">
                 {thesis.body[locale].map((paragraph, i) => (
                   <p key={i}>{inline(paragraph)}</p>
                 ))}
@@ -181,12 +181,12 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       </section>
 
       {/* 9. References. */}
-      <section id={id(refs)} className="tcb-band">
+      <section id={id(refs)} className="tcb-band cb-band" data-tone="tint">
         <div className="canvas">
           <div className="field">
             <div className="col-body">
-              <h2 className="tcb-h tcb-h-small">{refs.heading[locale]}</h2>
-              <ol className="tcb-refs">
+              <h2 className="tcb-h cb-h2">{refs.heading[locale]}</h2>
+              <ol className="tcb-refs cb-small">
                 {refs.items.map((item, i) => (
                   <li key={i}>
                     <span className="tcb-refs-n">{i + 1}</span>
@@ -194,7 +194,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
                   </li>
                 ))}
               </ol>
-              {refs.note ? <p className="tcb-refs-note">{inline(refs.note[locale])}</p> : null}
+              {refs.note ? <p className="tcb-refs-note cb-small">{inline(refs.note[locale])}</p> : null}
             </div>
           </div>
         </div>

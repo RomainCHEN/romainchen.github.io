@@ -13,9 +13,9 @@ import { STRINGS } from './strings';
  * The page head sets the first paragraph of the lede; this draws the second
  * one the way Spokely draws a script. The sentence sits in its own plate on
  * the world's display face; the five layers are a column of switches beside
- * it. Each one starts off, and pressing it draws that layer's marks in place:
- * a contour is stroked, an arc is drawn, the pause spacing opens. The count
- * above the plate is the progress through the five.
+ * it. Each one starts on, so the paragraph arrives scored, and pressing a
+ * switch takes that layer's marks away: a contour goes, an arc goes, the
+ * pause spacing closes. The count above the plate says how many are on.
  *
  * The score is drawn from the same data as the studio's, so the marks are the
  * studio's own and none is a decoration. A reader who asks for less motion
@@ -45,7 +45,7 @@ function toLayers(on: Row[]): Record<Layer, boolean> {
 }
 
 export function LedeScore({ locale }: { locale: Locale }) {
-  const [on, setOn] = useState<Row[]>([]);
+  const [on, setOn] = useState<Row[]>(ROWS.map((row) => row.key));
   const layers = toLayers(on);
   const toggle = (row: Row) =>
     setOn((current) => (current.includes(row) ? current.filter((key) => key !== row) : [...current, row]));
@@ -53,7 +53,7 @@ export function LedeScore({ locale }: { locale: Locale }) {
   return (
     <div className="spb-lede">
       <div className="spb-lede-head">
-        <p className="spb-lede-label">{STRINGS.ledeLayers[locale]}</p>
+        <p className="spb-lede-label cb-kicker">{STRINGS.ledeLayers[locale]}</p>
         <p className="spb-lede-count tnum" aria-live="polite">
           {on.length} / {ROWS.length}
         </p>
@@ -61,30 +61,28 @@ export function LedeScore({ locale }: { locale: Locale }) {
       <span className="spb-lede-progress" aria-hidden="true">
         <i style={{ '--drawn': `${(on.length / ROWS.length) * 100}%` } as React.CSSProperties} />
       </span>
-      <div className="spb-lede-grid">
-        <div className="spb-lede-score w-panel">
-          <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
-        </div>
-        <ol className="spb-lede-legend">
-          {ROWS.map((row, i) => {
-            const pressed = on.includes(row.key);
-            return (
-              <li key={row.key} data-on={pressed ? 'true' : undefined}>
-                <button
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => toggle(row.key)}
-                  className="spb-lede-switch"
-                >
-                  <span className="spb-lede-n tnum">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{row.label[locale]}</span>
-                  <span className="spb-lede-mark" aria-hidden="true" />
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+      <div className="spb-lede-score cb-card">
+        <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
       </div>
+      <ol className="spb-lede-legend">
+        {ROWS.map((row, i) => {
+          const pressed = on.includes(row.key);
+          return (
+            <li key={row.key} data-on={pressed ? 'true' : undefined}>
+              <button
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => toggle(row.key)}
+                className="spb-lede-switch"
+              >
+                <span className="spb-lede-n tnum">{String(i + 1).padStart(2, '0')}</span>
+                <span>{row.label[locale]}</span>
+                <span className="spb-lede-mark" aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

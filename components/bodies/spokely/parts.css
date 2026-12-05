@@ -11,7 +11,7 @@
 /* ------------------------------------------------------------- meters */
 /* Four measured checks, four cards of one shape. Each states a number, its
    unit and a single scope line; no bar or cell grid pretends to a scale the
-   case does not state. */
+   case does not state. The card is the case body's .cb-card. */
 .spb-meters {
   display: grid;
   gap: 1rem;
@@ -24,107 +24,86 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .spb-meters {
-    grid-column: 4 / -1;
-  }
-}
-
 .spb-meter {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   min-height: 10rem;
   padding: clamp(1.25rem, 2vw, 1.75rem);
-  border: 1px solid var(--spb-line);
-  border-radius: 12px;
-  background: var(--spb-panel);
-  box-shadow: var(--spb-shadow);
 }
 
+/* Size is .cb-num's; the display face has one weight, so it stays at 400. */
 .spb-meter-value {
   display: flex;
   align-items: baseline;
   gap: 0.35rem;
   font-family: var(--font-display);
-  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
-  line-height: 1;
+  font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--spb-ink);
-  font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
 }
 
 .spb-meter-value small {
   font-family: var(--font-sans);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
+  font-weight: 400;
   letter-spacing: 0;
   color: var(--spb-muted);
 }
 
 .spb-meter-note {
   margin-top: auto;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--spb-soft);
   text-wrap: pretty;
 }
 
 /* ------------------------------------------------------ paper / spoken */
-/* One sentence, twice, in the same place: the two layers share every
-   typographic value, so each word sits under itself across the divider. */
+/* The whole script, twice, in the same place. Both layers are the same
+   markup, and each word's two forms share one box, so every word has the
+   same position on both sides of the divider. */
 .spb-compare {
   /* The handle, and the range input's thumb with it. The thumb's centre, not
      the raw percentage, is where the divider stands, so the line stays under
      the pointer from one end of the plate to the other. */
   --thumb: 2.75rem;
-  /* Where the sentence starts and ends inside the plate. */
+  /* Where the script starts and ends inside the plate. */
   --inset: clamp(1.1rem, 3vw, 2rem);
   --at: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--v));
   margin: 0;
 }
 
 .spb-compare-stage {
-  container-type: inline-size;
   position: relative;
-  min-height: clamp(11rem, 20vw, 14rem);
-  border: 1px solid var(--spb-line);
-  border-radius: 14px;
-  background: var(--spb-panel);
-  box-shadow: var(--spb-shadow);
+  display: grid;
   overflow: hidden;
 }
 
-/* The sentence is drawn to fit its plate on one line, so no word ever lands
-   on a second line on one side and not the other. */
 .spb-compare-layer {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  translate: 0 -50%;
-  /* The box is the whole plate, so a percentage here and on the divider
-     below mean the same width; the inset is padding, not an offset. */
-  padding-inline: var(--inset);
-  margin: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 4rem var(--inset) clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: 1.62;
+  letter-spacing: -0.012em;
 }
 
-.spb-compare-layer,
-.spb-compare-layer .sp-score {
-  font-family: var(--font-sans);
-  font-size: min(1.5rem, calc((100cqw - 4.5rem) / 17));
-  line-height: 1.5;
-  letter-spacing: 0;
-  white-space: nowrap;
+@media (min-width: 1024px) {
+  .spb-compare-layer {
+    font-size: var(--t-lede);
+  }
 }
 
 .spb-compare-layer .sp-score {
   padding-top: 0;
+  font-size: inherit;
 }
 
 .spb-compare-paper {
   z-index: 1;
-  color: var(--spb-soft);
   /* Neither layer takes the pointer: the range input above owns the plate,
      and the two layers are read through the divider. */
   pointer-events: none;
@@ -138,19 +117,47 @@
   pointer-events: none;
 }
 
-/* Weak forms keep their size here: the layers must stay word for word. */
-.spb-compare-spoken .sp-score[data-weak] .sp-t[data-weak] {
-  font-size: 1em;
-  font-weight: 420;
+/* A word's two forms: the plain one and the studio's. The box takes the
+   wider of the two and both start at its left edge. The line's hanging
+   indent stops here: a block that inherits it would measure its words one
+   indent narrower than they are drawn. */
+.spb-compare-pair {
+  display: inline-grid;
+  text-indent: 0;
 }
 
-.spb-compare-tags {
+.spb-compare-pair > * {
+  grid-area: 1 / 1;
+}
+
+.spb-compare-plain {
+  font-weight: 440;
+}
+
+.spb-compare-paper .spb-compare-mark,
+.spb-compare-paper .sp-join,
+.spb-compare-paper .sp-link {
+  visibility: hidden;
+}
+
+.spb-compare-spoken .spb-compare-plain {
+  visibility: hidden;
+}
+
+/* Each tag is a quiet pill against its own side of the divider, level with
+   the handle and clear of it, so the tag for a side shows exactly when that
+   side has room. */
+.spb-compare-tag {
   position: absolute;
-  inset: 0.9rem 1rem auto;
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--t-small, 1rem);
-  color: var(--spb-muted);
+  top: 0.5rem;
+}
+
+.spb-compare-paper .spb-compare-tag {
+  right: calc(100% - var(--at) + 2rem);
+}
+
+.spb-compare-spoken .spb-compare-tag {
+  left: calc(var(--at) + 2rem);
 }
 
 .spb-compare-line {
@@ -163,10 +170,11 @@
   background: var(--spb-line-strong);
 }
 
-/* The handle: a round grip on the divider, at the height of the sentence. */
+/* The handle: a round grip on the divider, in the row of the two tags, so it
+   never sits on a word of the script. */
 .spb-compare-knob {
   position: absolute;
-  top: 50%;
+  top: 1.875rem;
   left: 50%;
   width: var(--thumb);
   height: var(--thumb);
@@ -300,7 +308,7 @@
 }
 
 .spb-mark-sample .sp-score {
-  font-size: 0.9375rem;
+  font-size: var(--t-small);
   line-height: 1.4;
   padding-top: 0;
   white-space: nowrap;

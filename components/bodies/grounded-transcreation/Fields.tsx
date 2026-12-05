@@ -28,29 +28,30 @@ export function Fields({
   ];
 
   return (
-    <section className="gt-band">
+    <section className="cb-band" data-tone="tint">
       <div className="canvas field">
         <div className="col-body">
           <Reading heading={section.heading?.[locale]} id={id} paragraphs={section.body[locale]} />
         </div>
         <div className="col-wide gt-fields" role="img" aria-label={STRINGS.field.aria[locale]}>
           {layers.map((layer) => (
-            <figure key={layer.name} className="gt-panel gt-layer">
-              <figcaption className="gt-layer-name">{layer.name}</figcaption>
+            <figure key={layer.name} className="cb-card gt-layer" data-accent="top">
+              <figcaption className="cb-lead gt-layer-name">{layer.name}</figcaption>
               <Waffle shares={layer.shares} />
               {layer.shares ? (
-                <p className="gt-layer-lead">
+                <p className="cb-small gt-layer-lead">
                   <b>{percent(layer.shares.none)}</b> {STRINGS.field.none[locale]}
                 </p>
               ) : (
-                <p className="gt-layer-lead gt-layer-empty">{STRINGS.field.unscreened[locale]}</p>
+                <p className="cb-small gt-layer-lead gt-layer-empty">{STRINGS.field.unscreened[locale]}</p>
               )}
             </figure>
           ))}
         </div>
-        <ul className="col-wide gt-legend" aria-hidden="true">
+        <ul className="col-wide gt-tiers" aria-hidden="true">
           {TIERS.map((tier) => (
-            <li key={tier} data-tier={tier}>
+            <li key={tier} className="cb-pill" data-quiet="true" data-tier={tier}>
+              <span className="cb-pill-dot" />
               <span>{inline(STRINGS.field[tier][locale])}</span>
             </li>
           ))}

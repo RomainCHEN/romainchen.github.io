@@ -9,7 +9,9 @@ import { STRINGS } from './strings';
  * the one that follows, split at the semicolons rather than rewritten. Each
  * tier opens in place to its clause, a title that shows the move, and the
  * next tier's bar: strategy opens onto the cognitive operation, which opens
- * onto the cultural schema. The examples are the study's own cases.
+ * onto the cultural schema. All three stand open, so the whole frame is
+ * there to read; each bar folds its tier away. The examples are the study's
+ * own cases.
  */
 const TIERS = [
   { name: STRINGS.strategy, example: { source: 'The Lion King', human: '狮子王' } },
@@ -32,16 +34,16 @@ export function TierStack({ body, locale }: { body: string[]; locale: Locale }) 
 
   const tier = (i: number) => (
     <div className="tcb-tier" data-tier={i + 1}>
-      <details open={i === 0}>
+      <details className="cb-card" open>
         <summary className="tcb-tier-bar">
-          <span className="tcb-tier-n">
+          <span className="tcb-tier-n cb-pill" data-quiet="true">
             {locale === 'zh' ? `${STRINGS.tier.zh} ${i + 1} ${STRINGS.tierSuffix.zh}` : `${STRINGS.tier.en} ${i + 1}`}
           </span>
           <span className="tcb-tier-name">{TIERS[i].name[locale]}</span>
         </summary>
         <div className="tcb-tier-body">
-          <p className="tcb-copy">{inline(tierText[i])}</p>
-          <p className="tcb-tier-example">
+          <p className="cb-prose">{inline(tierText[i])}</p>
+          <p className="tcb-tier-example cb-small">
             <span lang={han(TIERS[i].example.source) ? 'zh-Hans' : 'en'}>{TIERS[i].example.source}</span>
             <span aria-hidden="true">→</span>
             <b lang={han(TIERS[i].example.human) ? 'zh-Hans' : 'en'}>{TIERS[i].example.human}</b>
@@ -54,9 +56,9 @@ export function TierStack({ body, locale }: { body: string[]; locale: Locale }) 
 
   return (
     <div className="tcb-tiers">
-      <p className="tcb-copy tcb-tiers-lead">{inline(opening)}</p>
+      <p className="cb-prose tcb-tiers-lead">{inline(opening)}</p>
       <div className="tcb-tier-list">{tier(0)}</div>
-      <p className="tcb-copy tcb-tiers-foot">{inline(body[1])}</p>
+      <p className="cb-prose tcb-tiers-foot">{inline(body[1])}</p>
     </div>
   );
 }

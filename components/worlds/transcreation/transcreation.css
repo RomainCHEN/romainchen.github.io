@@ -184,16 +184,14 @@
   font-style: italic;
 }
 
-/* Case head: the stage pins under the masthead while its track scrolls by,
-   long enough for the push-in and nine rows. With motion reduced, or
-   without script, the track is the stage's own height and the stage shows
-   row 7. */
+/* Case head: the stage sits where the head leaves it, then pins while its
+   track scrolls by, long enough for the nine rows and the pull-back, held
+   near the middle of the viewport. With motion reduced, or without script,
+   the track is the stage's own height and the stage shows row 7. */
 .tc-pinned {
   position: sticky;
-  top: calc(var(--masthead-h) + 1.5rem);
+  top: clamp(calc(var(--masthead-h) + 1.5rem), 30vh, calc(100vh - 36rem));
   display: grid;
-  align-content: center;
-  min-height: calc(100vh - var(--masthead-h) - 1.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -202,20 +200,36 @@
   }
 }
 
-/* The case head: the sheet flush left, the card on the right, over the
-   columns the scan has narrowed away. */
-.tc-stage[data-operable='true'] .tc-frame {
-  width: 88%;
-  margin: 0;
+/* The case head: the sheet on the left and the card beside it, so the row
+   and its three renderings are one comparison from the first screen. */
+@media (min-width: 1024px) {
+  .tc-stage[data-operable='true'] .tc-layer {
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .tc-stage[data-operable='true'] .tc-frame {
+    width: 100%;
+    margin: 0;
+  }
+
+  .tc-stage[data-operable='true'] .tc-card {
+    position: relative;
+    width: 100%;
+    align-self: start;
+  }
 }
 
-.tc-stage[data-operable='true'] .tc-card {
-  left: auto;
-  right: 0;
-}
-
-.tc-hint {
+.tc-hint,
+.tc-full {
   color: #8a5a12;
+}
+
+.tc-full {
+  display: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (max-width: 1023px) {
@@ -227,6 +241,16 @@
 
   .tc-frame {
     width: 100%;
+  }
+
+  /* On a phone the sheet is a row at a time, so the link to the whole sheet
+     takes the scroll hint's place. */
+  .tc-hint {
+    display: none;
+  }
+
+  .tc-full {
+    display: inline;
   }
 
   .tc-card {
