@@ -53,7 +53,7 @@ function titleCompare(locale: Locale): Block {
   const sources = PAIRS.map((pair) => pair.source).join(locale === 'zh' ? '、' : ', ');
   return {
     kind: 'compare',
-    label: `${LITERAL[locale]} / ${OFFICIAL[locale]}: ${sources}`,
+    label: `${LITERAL[locale]} / ${OFFICIAL[locale]}${locale === 'zh' ? '：' : ': '}${sources}`,
     title: `${LITERAL[locale]} / ${OFFICIAL[locale]}`,
     note: '',
     beforeLabel: LITERAL[locale],

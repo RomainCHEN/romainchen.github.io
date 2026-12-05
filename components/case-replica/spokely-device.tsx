@@ -141,6 +141,7 @@ const COPY = {
   check: STRINGS.pipeCheck,
   pass: STRINGS.pipePass,
   repaired: { en: 'repaired', zh: '已修复' },
+  passage: { en: 'talk', zh: '讲稿' },
   chunk: { en: 'chunk', zh: '文本块' },
   token: { en: 'tokens', zh: '词元' },
 } satisfies Record<string, L>;
@@ -218,7 +219,7 @@ export function SpokelyPipeline({ stages, locale }: { stages: PipelineStage[]; l
           <span className="spokely-device-n">{stage.id}</span>
           <h3>{stage.title}</h3>
           <span className="spokely-device-passage">
-            {`talk · ${COPY.chunk[locale]} ${CHUNK + 1}/${CHUNK_SIZES.length} · ${TOKENS.length} ${COPY.token[locale]}`}
+            {`${COPY.passage[locale]} · ${COPY.chunk[locale]} ${CHUNK + 1}/${CHUNK_SIZES.length} · ${TOKENS.length} ${COPY.token[locale]}`}
           </span>
         </header>
 
@@ -232,7 +233,7 @@ export function SpokelyPipeline({ stages, locale }: { stages: PipelineStage[]; l
             {at === 0 ? <Tokenise locale={locale} /> : null}
             {at === 1 ? <ModelReply locale={locale} /> : null}
             {at === 2 ? <Normalised locale={locale} /> : null}
-            {at === 3 ? <Audited /> : null}
+            {at === 3 ? <Audited locale={locale} /> : null}
             {at === 4 ? <Checked locale={locale} /> : null}
           </div>
         </div>
@@ -303,8 +304,8 @@ function Normalised({ locale }: { locale: Locale }) {
 }
 
 /** Station 4: the same groups, with the audit's findings under the groups they name. */
-function Audited() {
-  return <Groups locale="en" audit />;
+function Audited({ locale }: { locale: Locale }) {
+  return <Groups locale={locale} audit />;
 }
 
 /** Station 5: the flattened tokens against the fresh tokenisation, one by one. */
@@ -353,8 +354,9 @@ function Groups({ locale, audit = false }: { locale: Locale; audit?: boolean }) 
                 </Fragment>
               ))}
             </p>
-            <span className="spokely-device-meta" lang="en">
-              {[group.tone, group.pause, group.confidence].filter((value) => value !== undefined).join(' · ')}
+            <span className="spokely-device-meta">
+              {/* The product's own strings are English; the tag beside them is the reader's language. */}
+              <span lang="en">{[group.tone, group.pause, group.confidence].filter((value) => value !== undefined).join(' · ')}</span>
               {repaired ? <em className="spokely-device-tag">{COPY.repaired[locale]}</em> : null}
             </span>
             {issue ? (
