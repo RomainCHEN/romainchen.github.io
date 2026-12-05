@@ -178,7 +178,10 @@
   }
 }
 
-.ie-stage {
+/* The pinned phone column. Its classes are its own: the head's stage is also
+   an .ie-stage with an .ie-phone in it, so every rule here is scoped to the
+   journey. */
+.ie-journey .ie-stage {
   display: flex;
   width: 100%;
   flex-direction: column;
@@ -187,20 +190,20 @@
 }
 
 @media (max-width: 1023px) {
-  .ie-stage {
+  .ie-journey .ie-stage {
     display: none;
   }
 }
 
 @media (min-width: 1024px) {
-  .ie-stage {
+  .ie-journey .ie-stage {
     position: sticky;
     /* Clear the 65px masthead when the stage sticks. */
     top: 5.5rem;
   }
 }
 
-.ie-path {
+.ie-journey .ie-path {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -211,8 +214,8 @@
   list-style: none;
 }
 
-.ie-path::before,
-.ie-path-fill {
+.ie-journey .ie-path::before,
+.ie-journey .ie-path-fill {
   content: '';
   position: absolute;
   top: 50%;
@@ -222,28 +225,24 @@
   border-radius: 2px;
 }
 
-.ie-path::before {
+.ie-journey .ie-path::before {
   right: 12.5%;
-  background: var(--ie-line-strong);
-}
-
-.ie-path::before {
   background: color-mix(in srgb, var(--ie-ink) 18%, transparent);
 }
 
-.ie-path-fill {
+.ie-journey .ie-path-fill {
   width: calc(var(--at) * 25%);
   background: var(--ie-gold);
   transition: width 0.5s var(--ie-ease);
 }
 
-.ie-path li {
+.ie-journey .ie-path li {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.ie-node {
+.ie-journey .ie-node {
   position: relative;
   z-index: 1;
   display: grid;
@@ -260,40 +259,40 @@
   transition: background 0.4s var(--ie-ease), border-color 0.4s var(--ie-ease), color 0.4s var(--ie-ease);
 }
 
-.ie-path li[data-on='true'] .ie-node {
+.ie-journey .ie-path li[data-on='true'] .ie-node {
   border-color: var(--ie-gold);
   background: var(--ie-gold);
   color: var(--ie-navy);
 }
 
-.ie-node-name {
+.ie-journey .ie-node-name {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ie-path-fill,
-  .ie-node,
+  .ie-journey .ie-path-fill,
+  .ie-journey .ie-node,
   .ie-steps > li {
     transition: none;
   }
 }
 
-.ie-path li .ie-node-name {
+.ie-journey .ie-path li .ie-node-name {
   color: var(--ie-idle);
 }
 
-.ie-path li[data-on='true'] .ie-node-name {
+.ie-journey .ie-path li[data-on='true'] .ie-node-name {
   color: var(--ie-ink);
 }
 
-.ie-phone {
+.ie-journey .ie-phone {
   margin-top: 1.75rem;
   height: calc(var(--phone) * 2760 / 1350);
   width: var(--phone);
   margin-inline: auto;
 }
 
-.device-screen .ie-screen {
+.ie-journey .device-screen .ie-screen {
   position: absolute;
   inset: 0;
   overflow-y: auto;

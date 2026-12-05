@@ -152,97 +152,9 @@
   color: #fff;
 }
 
-.ie-site-tab:focus-visible,
-.ie-replay-btn:focus-visible,
-.ie-site-shot:focus-visible {
+.ie-site-tab:focus-visible {
   outline: 2px solid var(--w-accent-ink);
   outline-offset: 2px;
-}
-
-.ie-site-frame {
-  --frame-ground: var(--bg);
-  --frame-rule: var(--bd);
-  --frame-chrome: #fff;
-  --frame-muted: var(--ink-2);
-}
-
-.ie-site-panel {
-  height: min(70svh, 680px);
-  overflow: hidden;
-}
-
-.ie-site-shot {
-  height: 100%;
-  overflow: auto;
-}
-
-.ie-site-img {
-  display: block;
-  width: 100%;
-  min-width: 760px;
-  height: auto;
-}
-
-.ie-review {
-  height: 100%;
-  overflow: auto;
-}
-
-.ie-review-hero {
-  padding: 22px 16px 18px;
-  background-color: var(--navy);
-  background-image: var(--hero);
-  color: #fff;
-  text-align: center;
-}
-
-.ie-review-t {
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.ie-review-s {
-  margin-top: 4px;
-  font-size: 14px;
-  opacity: 0.92;
-}
-
-.ie-review-body {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px;
-}
-
-.ie-replay {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 16px;
-}
-
-.ie-replay-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 99px;
-  border: 1px solid var(--w-rule);
-  background: transparent;
-  color: var(--w-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ie-replay-btn::before {
-  content: '';
-  border-block: 5px solid transparent;
-  border-inline-start: 8px solid currentColor;
-}
-
-.ie-replay-btn:hover {
-  border-color: var(--w-ink);
 }
 
 /* Before the first run, with scripting on: nothing has landed yet. */

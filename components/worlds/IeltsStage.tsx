@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import { Stage, playing, useSteps } from '../Stage';
 import { IeltsCoverage } from './IeltsCoverage';
 import { Device } from '../Device';
-import { UI } from '@/content/site';
 import { IE_ANSWER, IE_FORM, IE_HUB } from '@/lib/worlds/ielts';
 import type { Locale } from '@/content/types';
 import './ielts.css';
@@ -19,36 +18,22 @@ import './ielts.css';
  * highlighted and drops into the expression bank, and the topics the demo
  * learner has prepared light up in the season's coverage map.
  *
- * At the head of the case study the stage is operable: the coverage map
- * names each topic on hover or focus, and "Play it again" replays the run.
+ * The stage holds no controls: it is one image, so it plays once when it
+ * reaches the viewport and pointing at it plays the run again.
  */
 
 /** ms before each step: 1 chips fly, 2 they land, 3 the expression is banked, 4-6 three topics light. */
 const DELAYS = [420, 1150, 520, 260, 200, 200] as const;
 
-export function IeltsStage({ label, locale, operable = false }: { label: string; locale: Locale; operable?: boolean }) {
+export function IeltsStage({ label, locale }: { label: string; locale: Locale; operable?: boolean }) {
   return (
-    <Stage label={label} operable={operable} className="ie-stage-wrap">
-      {({ run, still, replay }) => (
-        <Composition run={run} still={still} replay={replay} operable={operable} locale={locale} />
-      )}
+    <Stage label={label} className="ie-stage-wrap">
+      {({ run, still }) => <Composition run={run} still={still} locale={locale} />}
     </Stage>
   );
 }
 
-function Composition({
-  run,
-  still,
-  replay,
-  operable,
-  locale,
-}: {
-  run: number;
-  still: boolean;
-  replay: () => void;
-  operable: boolean;
-  locale: Locale;
-}) {
+function Composition({ run, still, locale }: { run: number; still: boolean; locale: Locale }) {
   const step = useSteps(run, still, DELAYS);
   const root = useRef<HTMLDivElement>(null);
 
@@ -83,8 +68,6 @@ function Composition({
     return () => flights.forEach((f) => f.cancel());
   }, [step]);
 
-  const hidden = operable ? {} : ({ 'aria-hidden': true } as const);
-
   return (
     <div className="ie-stage-outer">
       <div
@@ -94,7 +77,6 @@ function Composition({
         data-step={step}
         data-landed={step >= 2 ? 'true' : 'false'}
         data-banked={step >= 3 ? 'true' : 'false'}
-        {...hidden}
       >
         <div className="ie-form" aria-hidden="true">
           <p className="ie-form-h">{IE_FORM.head}</p>
@@ -162,13 +144,6 @@ function Composition({
           ),
         )}
       </div>
-      {operable ? (
-        <div className="ie-replay">
-          <button type="button" className="ie-replay-btn" onClick={replay}>
-            {UI.ieReplay[locale]}
-          </button>
-        </div>
-      ) : null}
     </div>
   );
 }
