@@ -150,7 +150,7 @@ export function Masthead({ locale }: { locale: Locale }) {
             <span className="font-display text-lg font-light tracking-tight text-ink">
               Zeming Chen
             </span>
-            <span className="font-han text-aux text-muted" aria-hidden="true">
+            <span className="font-han text-aux text-ink-soft" aria-hidden="true">
               {SITE.nameZh}
             </span>
           </Link>
@@ -216,7 +216,7 @@ function LocaleSwitch({
       href={href}
       hrefLang={other}
       aria-label={`${UI.switchLang[locale]} · ${UI.switchLangLabel[locale]}`}
-      className="tint group relative px-2 py-1.5 text-aux text-muted hover:text-ink"
+      className="tint group relative px-2 py-1.5 text-aux text-ink-soft hover:text-ink"
     >
       <span className="link-draw">{UI.switchLang[locale]}</span>
     </Link>
