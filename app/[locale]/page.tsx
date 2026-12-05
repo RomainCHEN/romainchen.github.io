@@ -101,7 +101,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             stage={<ChapterStage project={project} locale={locale} />}
           />
         ))}
-        <ProjectShelf locale={locale} collapse />
+        <ProjectShelf locale={locale} />
       </PageStack>
 
       {/* ------------------------------------------------------------------

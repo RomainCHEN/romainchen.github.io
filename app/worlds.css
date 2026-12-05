@@ -347,9 +347,8 @@
       }
 
       /* The shelf is the last page, and it gathers the chapter before it:
-         that chapter neither settles back nor dims, because its copy lifts
-         off onto the shelf's fifth card while the shelf covers the rest. The
-         copy under it lets go at once, so there is never a second copy. */
+         that chapter neither settles back nor dims. Its copy lets go as the
+         shelf starts to cover it, and the fifth card takes its place. */
       .page-slot:has(+ .page-slot > .shelf),
       .page-slot:has(+ .page-slot > .shelf)::after {
         animation-name: none;
@@ -361,26 +360,24 @@
         animation-range: entry 0% entry 12%;
       }
 
-      .pages .shelf-ghost {
-        animation: shelf-gather forwards;
-        animation-timeline: var(--self);
-        animation-range: entry 0% entry 100%;
-      }
-
-      /* The first four cards start behind the fifth and slide out to their
-         places one after another, the nearest first. */
-      .pages .shelf-item .shelf-card {
-        animation: shelf-slide both;
-        animation-timeline: var(--self);
-        animation-range: entry calc(74% - var(--i) * 8%) entry calc(102% - var(--i) * 8%);
+      /* In a row, the first four cards start behind the fifth and slide out
+         to their places one after another, the nearest first. The distance is
+         the card's own width and the gap, so nothing has to measure it. */
+      @media (min-width: 1024px) {
+        .pages .shelf-item .shelf-card {
+          animation: shelf-slide both;
+          animation-timeline: var(--self);
+          animation-range: entry calc(74% - var(--i) * 8%) entry calc(102% - var(--i) * 8%);
+        }
       }
 
       .pages .shelf-item:nth-child(5) .shelf-card {
-        animation-name: shelf-fade;
+        animation: shelf-fade both;
+        animation-timeline: var(--self);
         animation-range: entry 42% entry 70%;
       }
 
-      /* The heading waits for the copy to land. */
+      /* The heading arrives with the cards. */
       .pages .shelf-title {
         animation: shelf-fade both;
         animation-timeline: var(--self);
@@ -413,34 +410,9 @@
     }
   }
 
-  /* The last chapter's copy, from where it stood to the fifth card's text,
-     at the card's scale; it has arrived by 70% and fades as the card does
-     the same. The start and end are measured by the shelf. */
-  @keyframes shelf-gather {
-    from {
-      transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px)) scale(1);
-      opacity: 1;
-      animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
-    }
-    /* On the fifth card before the shelf's own heading and cards arrive, so
-       the copy never crosses them. */
-    38% {
-      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
-      opacity: 1;
-    }
-    55% {
-      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
-      opacity: 0;
-    }
-    to {
-      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
-      opacity: 0;
-    }
-  }
-
   @keyframes shelf-slide {
     from {
-      transform: translateX(calc((5 - var(--i)) * var(--card-step, 0px)));
+      transform: translateX(calc((5 - var(--i)) * (100% + 1.5rem)));
       opacity: 0;
       animation-timing-function: var(--ease-out);
     }
@@ -847,25 +819,6 @@
     }
   }
 
-  /* The last chapter's copy on its way to the fifth card (see "Pages"). It
-     sits where the copy was, invisible, until the shelf starts to cover the
-     chapter. */
-  .shelf-ghost {
-    position: absolute;
-    left: 0;
-    top: 0;
-    /* Above the shelf, which it crosses on its way to the fifth card. */
-    z-index: 2;
-    transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px));
-    transform-origin: 0 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .shelf-ghost .chapter-copy {
-    width: var(--ghost-w, auto);
-    max-width: none;
-  }
 }
 
 /* ---------------------------------------------------------------------------
