@@ -113,26 +113,30 @@ function BlockView({ block }: { block: Block }) {
         <div className="ec-block" data-reveal>
           {block.title ? <h3 className="ec-h3">{inline(block.title)}</h3> : null}
           <div className="ec-table-wrap" tabIndex={0} role="region" aria-label={block.label}>
-            <table className="ec-table">
-              <thead>
-                <tr>
+            {/* The roles are written out because a narrow screen lays the
+                table out as blocks, which would otherwise drop its semantics. */}
+            <table className="ec-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
                   {block.head.map((cell) => (
-                    <th key={cell} scope="col">
+                    <th key={cell} scope="col" role="columnheader">
                       {cell}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {block.rows.map((row, r) => (
-                  <tr key={r}>
+                  <tr key={r} role="row">
                     {row.map((cell, c) =>
                       c === 0 ? (
-                        <th key={c} scope="row">
+                        <th key={c} scope="row" role="rowheader">
                           {inline(cell)}
                         </th>
                       ) : (
-                        <td key={c}>{inline(cell)}</td>
+                        <td key={c} role="cell" data-label={block.head[c]}>
+                          {inline(cell)}
+                        </td>
                       ),
                     )}
                   </tr>
@@ -272,6 +276,21 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
           ) : null}
         </div>
       </header>
+
+      {data.did ? (
+        <section className="ec-did" aria-labelledby="ec-did-label">
+          <div className="ec-wrap" data-reveal>
+            <p className="ec-label" id="ec-did-label">
+              {data.did.label}
+            </p>
+            <ul className="ec-did-items">
+              {data.did.items.map((item) => (
+                <li key={item}>{inline(item)}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {data.sections.map((section) => (
         <SectionView key={section.id} section={section} />

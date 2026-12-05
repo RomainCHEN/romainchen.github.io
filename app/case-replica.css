@@ -287,6 +287,38 @@
 }
 
 /* ---------------------------------------------------------------------------
+   What I did: a note on the page between the hero and the first section. It
+   belongs to no chapter, so it takes no tone of its own; its ground is the
+   one the hero fades to, and a hairline sets it off from the hero above.
+   --------------------------------------------------------------------------- */
+.ec-did {
+  padding-bottom: clamp(40px, 5vw, 64px);
+  background: var(--ec-paper);
+}
+
+.ec-did .ec-wrap {
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-did-items {
+  display: grid;
+  gap: 16px;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .ec-did-items {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 32px;
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Chapters: one row of links, fixed at the foot of the window once the reader
    is past the hero. The current chapter takes the chip colour.
    --------------------------------------------------------------------------- */
@@ -813,6 +845,12 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+
+/* An image step sits centred in the frame, whatever the tallest step's height. */
+.ec-steps-frame[data-figure='true'] {
+  display: grid;
+  align-content: center;
 }
 
 .ec-steps-frame > * {
@@ -1346,10 +1384,68 @@
 }
 
 @media (max-width: 640px) {
-  .ec-table th,
+  /* A table too narrow for its columns: each row becomes a small block. The
+     row's first cell is the block's title, and every other cell is labelled
+     with its column name, so nothing has to scroll sideways. */
+  .ec-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .ec-table,
+  .ec-table tbody {
+    display: block;
+  }
+
+  /* The column names move into the cells; the header stays for assistive
+     technology only. */
+  .ec-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ec-table tbody tr {
+    display: block;
+    padding: 18px 0;
+  }
+
+  .ec-table tbody tr + tr {
+    border-top: 1px solid var(--ec-line);
+  }
+
+  .ec-table tbody th,
   .ec-table td {
-    padding: 12px 14px;
-    font-size: 15px;
+    display: block;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .ec-table tbody th {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .ec-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 4px 0;
+    font-size: 16px;
+  }
+
+  .ec-table td::before {
+    content: attr(data-label);
+    color: var(--ec-muted);
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .ec-ba-handle::after {

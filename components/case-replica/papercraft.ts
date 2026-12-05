@@ -303,6 +303,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       h: 1800,
     },
     back: { href: path(locale, 'work'), label: `← ${UI.allWork[locale]}` },
+    did: { label: UI.whatIDid[locale], items: project.did[locale] },
     sections,
     chapters: chaptersOf(sections, EC.chapters, locale),
     links: project.links.map((link) => ({

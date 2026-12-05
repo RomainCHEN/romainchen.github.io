@@ -220,6 +220,7 @@ export function genericCase(project: Project, locale: Locale): ReplicaCase {
       ? { src: hero.src, alt: hero.alt[locale], w: hero.w ?? 2400, h: hero.h ?? 1500 }
       : undefined,
     back: { href: path(locale, 'work'), label: `← ${UI.allWork[locale]}` },
+    did: { label: UI.whatIDid[locale], items: project.did[locale] },
     sections,
     // No short chapter names exist for these projects yet, so the pill stays
     // off; each page gets its own when its adapter is written.

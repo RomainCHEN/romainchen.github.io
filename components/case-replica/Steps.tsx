@@ -1,8 +1,25 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { Step } from './types';
 import { StepFigure } from './views';
+
+/** What a step shows: its own image in a window frame, or the device its `view` names. */
+function StepPicture({ step }: { step: Step }) {
+  if (!step.figure) return <StepFigure view={step.view} />;
+  return (
+    <div className="ec-window">
+      <Image
+        src={step.figure.src}
+        alt={step.figure.alt}
+        width={step.figure.w}
+        height={step.figure.h}
+        sizes="(min-width: 861px) 640px, 100vw"
+      />
+    </div>
+  );
+}
 
 /**
  * One fixed figure and the steps that scroll past it. The step whose middle is
@@ -68,7 +85,7 @@ export function Steps({ steps, label }: { steps: Step[]; label: string }) {
             <h3>{step.title}</h3>
             <p>{step.body}</p>
             <div className="ec-step-figure pc-stage">
-              <StepFigure view={step.view} />
+              <StepPicture step={step} />
             </div>
           </li>
         ))}
@@ -76,8 +93,13 @@ export function Steps({ steps, label }: { steps: Step[]; label: string }) {
       <div className="ec-steps-stage pc-stage" aria-hidden="true">
         <div className="ec-steps-stack">
           {steps.map((step, i) => (
-            <div key={step.title} className="ec-steps-frame" data-on={i === current ? 'true' : 'false'}>
-              <StepFigure view={step.view} />
+            <div
+              key={step.title}
+              className="ec-steps-frame"
+              data-on={i === current ? 'true' : 'false'}
+              data-figure={step.figure ? 'true' : undefined}
+            >
+              <StepPicture step={step} />
             </div>
           ))}
         </div>

@@ -45,6 +45,8 @@ export interface Step {
   body: string;
   /** Names the figure the fixed frame shows while this step is current. */
   view?: string;
+  /** An image of the step's own, shown in place of a `view`. */
+  figure?: Figure;
 }
 
 export interface Note {
@@ -121,6 +123,11 @@ export interface ReplicaCase {
   lede: string;
   chips: string[];
   hero?: Figure;
+  /**
+   * What I did on the project, as a note between the hero and the first
+   * section. It belongs to no chapter and takes no tone of its own.
+   */
+  did?: { label: string; items: string[] };
   back: { href: string; label: string };
   sections: Section[];
   /** The pill's entries, in reading order. Empty where a project has no short chapter names yet. */
