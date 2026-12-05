@@ -161,17 +161,23 @@
 }
 
 @media (min-width: 1024px) {
+  /* The grid and its table take the first seven columns; the heading and
+     the copy take the last four, 24rem at 1440, and stay in view while the
+     grid scrolls. */
   .ie-bank-split {
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: 3rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
   }
 
   .ie-bank-split > :first-child {
-    grid-column: 1 / 4;
+    grid-column: 9 / 13;
+    position: sticky;
+    top: 12vh;
+    align-self: start;
   }
 
   .ie-bank-split > .ie-bank {
-    grid-column: 4 / 10;
+    grid-column: 1 / 8;
   }
 }
 

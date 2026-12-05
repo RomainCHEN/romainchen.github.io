@@ -34,14 +34,21 @@
   padding-block: clamp(4rem, 8vw, 6.5rem);
 }
 
-/* One screen: the heading above, the page's single subject below. The .ie-in
-   element also carries .col-wide, so its left edge is the body column's. */
+/* One screen: the heading above, the page's single subject below. The body
+   starts at the canvas's left edge, the same line as the home page's cards
+   and the work page, and text runs to 40rem at most. */
 .ie-in {
   min-width: 0;
 }
 
+@media (min-width: 1024px) {
+  .ie-body .col-wide {
+    grid-column: 1 / -1;
+  }
+}
+
 .ie-h {
-  max-width: 20em;
+  max-width: 40rem;
   font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
   font-size: var(--t-h2, 2.25rem);
   font-weight: 800;
@@ -57,14 +64,14 @@
 }
 
 .ie-prose {
-  max-width: 65ch;
+  max-width: 40rem;
   font-size: var(--t-body, 1.1875rem);
   line-height: 1.7;
   color: var(--ie-soft);
 }
 
 :lang(zh) .ie-prose {
-  max-width: 34em;
+  max-width: min(40rem, 34em);
   line-height: 1.85;
 }
 
