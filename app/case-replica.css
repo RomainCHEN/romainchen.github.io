@@ -1472,3 +1472,19 @@
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   The end of a case page
+
+   The links and the next project's card close the page. The room under the
+   card belongs to the page's own ground: as a margin it would fall outside
+   the page and be painted in the site's paper, so the card would read as
+   sitting on the footer.
+   --------------------------------------------------------------------------- */
+.ec > .ec-wrap:last-child {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+
+.ec > .ec-wrap:last-child .ec-next {
+  margin-bottom: 0;
+}
