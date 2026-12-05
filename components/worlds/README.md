@@ -82,9 +82,6 @@ Inside a stage, declare the artefact's own tokens on the stage's root class
 
 ## Layout pieces
 
-- `.stage-layer` tilts with `--rx`, `--ry`, `--rz`; flat below 1024px.
-- `[data-depth]` with `style={{ '--depth': n }}` drifts ±n px with the
-  scroll (CSS only).
 - `.frame-browser` + `.frame-chrome` (`<i/><i/><i/><span>title</span>`).
   Override `--frame-ground`, `--frame-rule`, `--frame-chrome`,
   `--frame-muted` per world.

@@ -73,11 +73,8 @@ function Studio({
 
   return (
     <div className={`sp-stage ${WORLD_FONTS.spokely}`} data-operable={operable ? 'true' : 'false'} {...playing(step, DELAYS)}>
-      <div
-        className="stage-layer"
-        style={(operable ? {} : { '--ry': '-5deg', '--rx': '3deg', '--rz': '-0.6deg' }) as React.CSSProperties}
-      >
-        <div className="sp-card" data-depth style={{ '--depth': 8 } as React.CSSProperties} data-rehearse={shown.rehearse ? 'true' : undefined}>
+      <div className="stage-layer">
+        <div className="sp-card" data-rehearse={shown.rehearse ? 'true' : undefined}>
           <div className="sp-card-top" aria-hidden={hidden}>
             <div className="sp-tabs" role={operable ? 'group' : undefined} aria-label={operable ? STUDIO_COPY.scoreTab[locale] : undefined}>
               <button type="button" tabIndex={focusable} aria-pressed={!shown.plain} onClick={() => take({ plain: false })}>
@@ -123,7 +120,7 @@ function Studio({
         </div>
 
         {operable ? null : (
-          <div className="sp-rehearsal" data-depth style={{ '--depth': -6 } as React.CSSProperties} aria-hidden="true">
+          <div className="sp-rehearsal" aria-hidden="true">
             <span className="sp-rehearsal-label">{STUDIO_COPY.rehearsal[locale]}</span>
             <ScoreView paragraphs={REHEARSAL} layers={shown.layers} plain={shown.plain} className="sp-score-stage" />
           </div>

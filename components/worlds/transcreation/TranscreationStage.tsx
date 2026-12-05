@@ -82,7 +82,7 @@ function Played({ locale, run, still }: { locale: Locale; run: number; still: bo
   const view = step >= 1 ? pushedIn((rowTop(row) + rowBottom(row)) / 2, LINE_AT) : WHOLE;
   return (
     <div className="tc-stage" {...playing(step, DELAYS)}>
-      <div className="stage-layer tc-layer" style={{ '--ry': '-6deg', '--rx': '3deg' } as React.CSSProperties}>
+      <div className="stage-layer tc-layer">
         <Sheet locale={locale} view={view} step={step} band={step >= 2 ? row : null} line={null} glide />
         <Card locale={locale} row={row} shown={step - 2} />
       </div>
@@ -187,7 +187,7 @@ function Sheet({
     width: `${((right - TABLE.source) / view.w) * 100}%`,
   };
   return (
-    <figure className="tc-frame" data-depth style={{ '--depth': 6 } as React.CSSProperties} aria-hidden="true">
+    <figure className="tc-frame" aria-hidden="true">
       <figcaption className="tc-tab">
         <span>{COPY.sheet[locale]}</span>
         {hint ? <span className="tc-hint">{hint}</span> : null}
@@ -233,12 +233,7 @@ function Sheet({
 
 function Card({ locale, row, shown, live = false }: { locale: Locale; row: Row; shown: number; live?: boolean }) {
   return (
-    <div
-      className="tc-card"
-      data-depth
-      style={{ '--depth': 14 } as React.CSSProperties}
-      aria-live={live ? 'polite' : undefined}
-    >
+    <div className="tc-card" aria-live={live ? 'polite' : undefined}>
       <div key={row.n} className="tc-card-pane" aria-hidden={live ? undefined : true}>
         <p className="tc-row">
           <span className="tc-row-n">{rowName(row, locale)}</span>

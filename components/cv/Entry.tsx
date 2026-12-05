@@ -49,7 +49,12 @@ export function Entry({
           >
             <span className="xp-plus" aria-hidden="true" />
           </button>
-        ) : null}
+        ) : (
+          /* A row with nothing to open keeps the width of the button, so what
+             sits at the right of its summary ends on the same line as the
+             rows that have one. */
+          <span className="xp-toggle-gap" aria-hidden="true" data-print="hide" />
+        )}
       </div>
       {panel ? (
         <div id={panelId} className="xp-panel" inert={!open}>

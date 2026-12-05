@@ -95,12 +95,8 @@ function Workspace({
       data-operable={operable ? 'true' : 'false'}
       {...hidden}
     >
-      {/* The operable stage tilts less: it is a tool to use, not a view. */}
-      <div
-        className="stage-layer"
-        style={(operable ? { '--rx': '1.5deg', '--ry': '-2.5deg' } : { '--rx': '3deg', '--ry': '-6deg' }) as React.CSSProperties}
-      >
-        <div className="pc-window frame-browser" data-depth style={{ '--depth': 8 } as React.CSSProperties}>
+      <div className="stage-layer">
+        <div className="pc-window frame-browser">
           <div className="frame-chrome" aria-hidden="true">
             <i />
             <i />
@@ -132,7 +128,7 @@ function Workspace({
               </ul>
             </aside>
           </div>
-          <div className="pc-rule" data-depth style={{ '--depth': -6 } as React.CSSProperties}>
+          <div className="pc-rule">
             <p className="pc-rule-h" aria-live={operable ? 'polite' : undefined}>
               {PC_RULE.lead} · {title}
             </p>
