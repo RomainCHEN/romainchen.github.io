@@ -6,7 +6,7 @@ import type { L } from '@/content/types';
  */
 export const STRINGS = {
   well: {
-    heading: { en: 'The well', zh: '井' },
+    heading: { en: 'The literal well', zh: '直译深井' },
     aria: {
       en: 'The title 白日焰火 falls towards the literal rendering Fireworks in Broad Daylight, monitoring flags the mismatch, and it climbs out to the release title Black Coal, Thin Ice.',
       zh: '片名《白日焰火》先落向直译 Fireworks in Broad Daylight，监控发现偏差后跳出直译，最终定为官方译名 Black Coal, Thin Ice。',

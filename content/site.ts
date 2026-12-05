@@ -56,7 +56,7 @@ export const UI = {
   menu: { en: 'Menu', zh: '菜单' },
   selectedWork: { en: 'Selected work', zh: '精选作品' },
   allWork: { en: 'All work', zh: '全部作品' },
-  shelf: { en: 'Five projects, one line.', zh: '五个项目，一条线。' },
+  shelf: { en: 'Five projects, one line.', zh: '五个项目，同一条主线。' },
   interests: { en: 'Research interests', zh: '研究方向' },
   currently: { en: 'Currently', zh: '近况' },
   index: { en: 'Index', zh: '项目目录' },

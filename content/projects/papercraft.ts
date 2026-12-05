@@ -318,7 +318,7 @@ export const papercraft: Project = {
           title: { en: 'Apply', zh: '作用新稿' },
           body: {
             en: 'The accepted rule goes into the next draft.',
-            zh: '规则被接受后进入下一稿。',
+            zh: '教师采纳后，规则进入下一稿。',
           },
         },
       ],
