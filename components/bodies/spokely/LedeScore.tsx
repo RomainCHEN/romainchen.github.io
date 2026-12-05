@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ScoreView } from '@/components/worlds/spokely/ScoreView';
 import type { Layer } from '@/components/worlds/spokely/data';
 import type { Locale } from '@/content/types';
@@ -11,90 +11,78 @@ import { STRINGS } from './strings';
  * The lede's second paragraph, set on the studio's own score.
  *
  * The page head sets the first paragraph of the lede; this draws the second
- * one the way Spokely draws a script, then turns its marks on the way the
- * studio turns its layers on: line breaks and pause spacing, weak forms, the
- * nucleus and anchor, tone contours, links. The section is tall and the score
- * is pinned inside it, so the marks are drawn by scroll, and scrolling back
- * up takes them off again.
+ * one the way Spokely draws a script. The sentence sits in its own plate on
+ * the world's display face; the five layers are a column of switches beside
+ * it. Each one starts off, and pressing it draws that layer's marks in place:
+ * a contour is stroked, an arc is drawn, the pause spacing opens. The count
+ * above the plate is the progress through the five.
  *
- * The server renders the finished score, so print, no scripting and reduced
- * motion all show every mark. Below `lg` the section is not tall and the
- * score is complete: two screens of scrolling to draw five marks on a phone
- * is a tax, not a pleasure.
+ * The score is drawn from the same data as the studio's, so the marks are the
+ * studio's own and none is a decoration. A reader who asks for less motion
+ * still gets the drawn state; only the transition is skipped.
  */
-const ALL: Record<Layer, boolean> = { focus: true, weak: true, chunks: true, links: true, tones: true, pauses: true };
-const NONE: Record<Layer, boolean> = { focus: false, weak: false, chunks: false, links: false, tones: false, pauses: false };
+type Row = 'pauses' | 'weak' | 'focus' | 'tones' | 'links';
 
-/** What turns on at each step of the scroll, in the studio's order. */
-const STEPS: Layer[][] = [
-  ['pauses'],
-  ['pauses', 'weak'],
-  ['pauses', 'weak', 'focus'],
-  ['pauses', 'weak', 'focus', 'tones'],
-  ['pauses', 'weak', 'focus', 'tones', 'links'],
+const ROWS: { key: Row; label: { en: string; zh: string } }[] = [
+  { key: 'pauses', label: { en: 'Line break and pause', zh: '换行与停顿' } },
+  { key: 'weak', label: { en: 'Weak form', zh: '弱读' } },
+  { key: 'focus', label: { en: 'Nucleus and anchor', zh: '调核与次峰' } },
+  { key: 'tones', label: { en: 'Tone contour', zh: '语调线' } },
+  { key: 'links', label: { en: 'Link', zh: '连读' } },
 ];
 
-const LABELS: { en: string; zh: string }[] = [
-  { en: 'Line break and pause', zh: '换行与停顿' },
-  { en: 'Weak form', zh: '弱读' },
-  { en: 'Nucleus and anchor', zh: '调核与次峰' },
-  { en: 'Tone contour', zh: '语调线' },
-  { en: 'Link', zh: '连读' },
-];
+/** The link switch also draws the clitic joins, which share its arc. */
+function toLayers(on: Row[]): Record<Layer, boolean> {
+  const has = (row: Row) => on.includes(row);
+  return {
+    focus: has('focus'),
+    weak: has('weak'),
+    chunks: has('links'),
+    links: has('links'),
+    tones: has('tones'),
+    pauses: has('pauses'),
+  };
+}
 
 export function LedeScore({ locale }: { locale: Locale }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(STEPS.length);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const wide = window.matchMedia('(min-width: 1024px)');
-    if (still.matches || !wide.matches) return;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const box = node.getBoundingClientRect();
-      const span = box.height - window.innerHeight;
-      const progress = span > 0 ? Math.min(1, Math.max(0, -box.top / span)) : 1;
-      setStep(Math.ceil(progress * STEPS.length));
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    // The first measurement waits a frame so it is a scroll-time update, not
-    // a render-time one; the server's finished score therefore never flashes.
-    frame = window.requestAnimationFrame(update);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  // The server and a reader without scripting get every mark: the finished
-  // score is the state at rest, and the scroll takes marks off, not on.
-  const on = step >= STEPS.length ? Object.keys(ALL) : STEPS[Math.max(0, step - 1)] ?? STEPS[0]!;
-  const layers = on === Object.keys(ALL) ? ALL : { ...NONE, ...Object.fromEntries(on.map((key) => [key, true])) };
+  const [on, setOn] = useState<Row[]>([]);
+  const layers = toLayers(on);
+  const toggle = (row: Row) =>
+    setOn((current) => (current.includes(row) ? current.filter((key) => key !== row) : [...current, row]));
 
   return (
-    <div ref={ref} className="spb-lede" data-step={step}>
-      <div className="spb-lede-pin">
+    <div className="spb-lede">
+      <div className="spb-lede-head">
         <p className="spb-lede-label">{STRINGS.ledeLayers[locale]}</p>
+        <p className="spb-lede-count tnum" aria-live="polite">
+          {on.length} / {ROWS.length}
+        </p>
+      </div>
+      <span className="spb-lede-progress" aria-hidden="true">
+        <i style={{ '--drawn': `${(on.length / ROWS.length) * 100}%` } as React.CSSProperties} />
+      </span>
+      <div className="spb-lede-grid">
         <div className="spb-lede-score w-panel">
-          <ScoreView paragraphs={[LEDE[locale]]} layers={layers as Record<Layer, boolean>} />
+          <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
         </div>
-        <ol className="spb-lede-legend" aria-hidden="true">
-          {LABELS.map((label, i) => (
-            <li key={label.en} data-on={i < on.length ? 'true' : undefined}>
-              <span className="tnum">{String(i + 1).padStart(2, '0')}</span>
-              {label[locale]}
-            </li>
-          ))}
+        <ol className="spb-lede-legend">
+          {ROWS.map((row, i) => {
+            const pressed = on.includes(row.key);
+            return (
+              <li key={row.key} data-on={pressed ? 'true' : undefined}>
+                <button
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => toggle(row.key)}
+                  className="spb-lede-switch"
+                >
+                  <span className="spb-lede-n tnum">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{row.label[locale]}</span>
+                  <span className="spb-lede-mark" aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </div>
