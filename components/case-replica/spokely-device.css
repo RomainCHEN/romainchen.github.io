@@ -233,7 +233,8 @@
   padding: 6px 10px;
   border-radius: 8px;
   background: color-mix(in srgb, var(--ec-ink) 7%, var(--ec-surface));
-  color: var(--ec-muted);
+  /* The muted ink on this tinted cell is 4.41:1; a little of the ink clears 4.5. */
+  color: color-mix(in srgb, var(--ec-muted) 78%, var(--ec-ink));
   font-family: var(--ec-f-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
