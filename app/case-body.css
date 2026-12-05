@@ -42,7 +42,11 @@
   color: var(--cb-ink);
 }
 
-.dark .case-page {
+/* Two worlds are dark in both themes, so they take the dark surfaces in
+   both. Every other world follows the site theme. */
+.dark .case-page,
+.case-page[data-world='grounded-transcreation'],
+.case-page[data-world='transcreation'] {
   --cb-ground: #11100d;
   --cb-band: var(--w-ground);
 
