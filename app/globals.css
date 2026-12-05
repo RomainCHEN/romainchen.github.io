@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './case-body.css';
 
 /* Dark mode is class-driven so the user's explicit choice can beat the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
