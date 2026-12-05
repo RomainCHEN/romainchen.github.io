@@ -230,12 +230,13 @@ export interface Project {
   /** Headline facts, shown as a spec block at the top of the case study. */
   facts: { label: L; value: L }[];
   /**
-   * The project's chapter on the home page: its one strongest piece of
-   * evidence, as a figure and the words that follow it, taken from a number
-   * the case study already reports, never a new one; and what its stage
-   * shows, for assistive technology (the cover's alt text if absent).
+   * The project's chapter on the home page: a one-line statement of where the
+   * human–AI line sits; its one strongest piece of evidence, as a figure and
+   * the words that follow it, taken from a number the case study already
+   * reports, never a new one; and what its stage shows, for assistive
+   * technology (the cover's alt text if absent).
    */
-  chapter: { figure: string; fact: L; stage?: L };
+  chapter: { line: L; figure: string; fact: L; stage?: L };
   sections: Section[];
   /** Listed on the index page in reading order. */
   featured: boolean;

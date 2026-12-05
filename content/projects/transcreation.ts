@@ -49,6 +49,10 @@ export const transcreation: Project = {
   },
   links: [],
   chapter: {
+    line: {
+      en: 'Set beside model outputs, three-tier coding makes the translator’s cultural judgement observable.',
+      zh: '与模型同题对照，三层编码让译者的文化判断变得可观察。',
+    },
     figure: '100',
     fact: {
       en: 'bidirectional English–Chinese film-title pairs set beside DeepSeek R1 and Gemini 2.5 Pro renderings',

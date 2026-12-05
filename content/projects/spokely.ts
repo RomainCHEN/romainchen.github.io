@@ -74,6 +74,10 @@ export const spokely: Project = {
     },
   ],
   chapter: {
+    line: {
+      en: 'The model marks prosody without changing a word. Delivery stays with the speaker.',
+      zh: '模型只标韵律，不改一字；用词与开口表达都留给讲者。',
+    },
     figure: '6 / 6',
     fact: {
       en: 'live-model runs across three scripts and two presets returned the script word for word',

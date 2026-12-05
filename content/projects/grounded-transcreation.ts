@@ -57,6 +57,10 @@ export const groundedTranscreation: Project = {
   },
   links: [],
   chapter: {
+    line: {
+      en: 'The base model stays fixed. Official precedents and co-text constrain drafts; readers judge them.',
+      zh: '不换模型，靠官方先例与伴随文本约束，由受众盲评把关。',
+    },
     figure: '~55%',
     fact: {
       en: 'of 3,240 films and 1,464 series on English Wikipedia share zero literal content words with their Chinese title',

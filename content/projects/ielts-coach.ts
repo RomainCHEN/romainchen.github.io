@@ -55,6 +55,10 @@ export const ieltsCoach: Project = {
     },
   ],
   chapter: {
+    line: {
+      en: 'The learner supplies the memories and arguments first; the model only drafts and calibrates.',
+      zh: '学习者先给出真实经历和观点，模型只据此起草与校准。',
+    },
     figure: '88 / 100',
     fact: {
       en: 'speaking topics in the Sep–Dec 2026 bank apply to mainland candidates (cut-off 24 Sep; 48 carried over)',

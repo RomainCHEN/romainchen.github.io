@@ -66,6 +66,10 @@ export const papercraft: Project = {
     { label: { en: 'Design narrative', zh: '设计阐述' }, href: 'https://fyp.z-chen.dev/research' },
   ],
   chapter: {
+    line: {
+      en: 'The model drafts the exercise. The teacher decides which edits become rules.',
+      zh: '模型出初稿，教师决定哪些修改成为规则。',
+    },
     figure: '360 / 373',
     fact: {
       en: 'drafts passed specification checks first time (as of 16 October, across 14 text-based item types)',
