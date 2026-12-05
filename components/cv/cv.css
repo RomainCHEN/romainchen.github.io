@@ -125,18 +125,6 @@
   background: #efe8db;
 }
 
-.cv-tile-letter {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1;
-  color: #6b6458;
-}
-
-.cv-tile-letter:lang(zh) {
-  font-family: var(--font-han);
-  font-size: 1.125rem;
-}
-
 /* Two schools share one row: pad the panel to the wider tile. */
 .cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
   padding-left: calc(4.25rem + 1.25rem);
@@ -206,18 +194,19 @@
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 
+/* The marks box is the plate already. */
+.cv-skills .skill-marks .brand-logo {
+  padding: 0;
+  background: none;
+  width: auto;
+  max-height: 1.4rem;
+}
+
 .cv-skills .skill-marks .brand-glyph {
   width: 1.2rem;
   height: 1.2rem;
   min-width: 0;
   min-height: 0;
-}
-
-.skill-letter {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  line-height: 1;
-  color: var(--ink-soft);
 }
 
 .skill-name {

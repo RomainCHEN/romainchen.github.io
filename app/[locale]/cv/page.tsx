@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Reveal } from '@/components/Reveal';
-import { BrandGlyph } from '@/components/brand/Brand';
+import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
 import { Entry } from '@/components/cv/Entry';
 import { LogoTile } from '@/components/cv/LogoTile';
 import '@/components/cv/cv.css';
 import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, SKILLS } from '@/content/cv';
 import { ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
-import { skillGlyphs } from '@/lib/brand';
+import { skillMarks } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
 
@@ -132,7 +132,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                   defaultOpen={false}
                   label={`${details}: ${entry.title[locale]}`}
                   lead={
-                    entry.org ? <LogoTile org={entry.org} locale={locale} /> : undefined
+                    entry.org ? <LogoTile org={entry.org} title={entry.title} locale={locale} /> : undefined
                   }
                   head={
                     <>
@@ -192,18 +192,20 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                 <dd className="text-base leading-relaxed text-ink-soft">
                   <ul className="skill-grid">
                     {group.items[locale].map((item) => {
-                      const glyphs = skillGlyphs(item);
+                      const marks = skillMarks(item);
+                      const count = marks.glyphs.length + marks.logos.length;
                       return (
                         <li key={item} className="skill-cell brand-item">
-                          <span className="skill-marks" data-count={glyphs.length || undefined}>
-                            {glyphs.length ? (
-                              glyphs.map((g) => <BrandGlyph key={g.title} glyph={g} />)
-                            ) : (
-                              <span className="skill-letter" aria-hidden="true">
-                                {Array.from(item)[0]}
-                              </span>
-                            )}
-                          </span>
+                          {count ? (
+                            <span className="skill-marks" data-count={count}>
+                              {marks.logos.map((logo) => (
+                                <OrgLogo key={logo.src} logo={logo} locale={locale} size={26} />
+                              ))}
+                              {marks.glyphs.map((g) => (
+                                <BrandGlyph key={g.title} glyph={g} />
+                              ))}
+                            </span>
+                          ) : null}
                           <span className="skill-name">{item}</span>
                         </li>
                       );

@@ -8,8 +8,9 @@ import { orgLogos } from '@/lib/brand';
  * for a logo reads as a logo that failed to load. Decoration only; the row
  * names the institution in text.
  */
-export function LogoTile({ org, locale }: { org?: L<string>; title?: L<string>; locale: Locale }) {
-  const logos = orgLogos(org?.en);
+export function LogoTile({ org, title, locale }: { org?: L<string>; title?: L<string>; locale: Locale }) {
+  // An award names its body in the title and has no org line.
+  const logos = orgLogos(org?.en ?? title?.en);
   if (!logos.length) return null;
   return (
     <span className="cv-tile" data-count={logos.length || undefined} data-print="hide" aria-hidden="true">

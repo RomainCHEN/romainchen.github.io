@@ -13,6 +13,13 @@ Logos identify the institutions and tools named on the site. None is modified.
 | `dowstone.png` | Dowstone Technology logo, the company's own site, dowstone.com.cn/public/static/home/images/logo2.png | Trademark of Guangdong Dowstone Technology Co., Ltd., used to identify the employer. |
 | `sspai.svg` | sspai mark, the circular path from the inline SVG logo in the header of sspai.com; colour #D7171C from the site's favicon | Trademark of sspai, used to identify the publication. |
 
+| `ciuti.png` | CIUTI (Conférence Internationale Permanente d'Instituts Universitaires de Traducteurs et Interprètes) logo, supplied by the site owner | Trademark of CIUTI, used to identify the body named in the award. |
+| `world-media-summit.png` | World Media Summit logo, supplied by the site owner | Trademark of the World Media Summit, used to identify the event named in the award. |
+| `bela-education.png` | BELA Education (Guangzhou Bella Education Technology Co., Ltd.) logo, supplied by the site owner | Trademark of BELA Education, used to identify the employer. |
+| `trados.png` | Trados logo, supplied by the site owner | Trademark of RWS, used to identify the tool. |
+| `deja-vu.png` | Déjà Vu logo, supplied by the site owner (Atril's mark) | Trademark of Atril Solutions, used to identify the tool. |
+| `linux.svg` | Linux mark, from the npm package `simple-icons` 16.38.0 (`icons/linux.svg`) | CC0 1.0 (simple-icons). Trademark of The Linux Foundation, used to identify the subject of the certificate. |
+
 ## Technology marks (`lib/brand.ts`, inlined at build time)
 
 From the npm package `simple-icons` 16.38.0 (published 2026-11-15). The SVG
@@ -22,14 +29,3 @@ in the package's data file:
 TypeScript, React, Next.js, Python, OpenJDK (for Java), PostgreSQL, Supabase,
 R, Ollama, Vitest, Model Context Protocol, IEEE, Xiaomi (for MiMo), WeChat.
 
-## Lettermarks drawn for this site
-
-No official single-colour vector could be found for these, so each is a plain
-lettermark drawn to the simple-icons conventions (24×24 viewBox, one colour,
-one path). They are not copies of the products' logos.
-
-| Name | Mark | Colour |
-| --- | --- | --- |
-| Trados | A "T" | #8353FD, from rws.com's favicon |
-| Déjà Vu | A "D" | #1E5AA8 |
-| SQL | A database cylinder | #336791 |

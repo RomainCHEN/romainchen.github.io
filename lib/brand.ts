@@ -46,29 +46,6 @@ const glyph = (icon: { title: string; hex: string; path: string }): Glyph => ({
   path: icon.path,
 });
 
-/**
- * Marks drawn to the simple-icons conventions (24×24, one colour, one path)
- * where no official vector exists. They are plain lettermarks, not imitations
- * of a logo.
- */
-const LETTERMARK = {
-  trados: {
-    title: 'Trados',
-    hex: '#8353FD',
-    path: 'M3 3h18v4.5h-6.75V21h-4.5V7.5H3z',
-  },
-  dejavu: {
-    title: 'Déjà Vu',
-    hex: '#1E5AA8',
-    path: 'M4 3h7a9 9 0 0 1 0 18H4zm4.5 4.5v9H11a4.5 4.5 0 0 0 0-9z',
-  },
-  sql: {
-    title: 'SQL',
-    hex: '#336791',
-    path: 'M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2.5c3.9 0 6.5 1.2 6.5 1.5S15.9 7.5 12 7.5 5.5 6.3 5.5 6 8.1 4.5 12 4.5zM5.5 9.1C7.2 9.7 9.5 10 12 10s4.8-.3 6.5-.9V12c0 .3-2.6 1.5-6.5 1.5S5.5 12.3 5.5 12zm0 6C7.2 15.7 9.5 16 12 16s4.8-.3 6.5-.9V18c0 .3-2.6 1.5-6.5 1.5S5.5 18.3 5.5 18z',
-  },
-} satisfies Record<string, Glyph>;
-
 export const GLYPHS = {
   typescript: glyph(siTypescript),
   react: glyph(siReact),
@@ -84,7 +61,6 @@ export const GLYPHS = {
   ieee: glyph(siIeee),
   mimo: glyph(siXiaomi),
   wechat: glyph(siWechat),
-  ...LETTERMARK,
 } satisfies Record<string, Glyph>;
 
 export type GlyphId = keyof typeof GLYPHS;
@@ -126,6 +102,42 @@ export const LOGOS = {
     h: 36,
     alt: { en: 'sspai logo', zh: '少数派标志' },
   },
+  ciuti: {
+    src: '/brand/ciuti.png',
+    w: 455,
+    h: 168,
+    alt: { en: 'CIUTI logo', zh: 'CIUTI（国际大学翻译学院联合会）标志' },
+  },
+  worldMediaSummit: {
+    src: '/brand/world-media-summit.png',
+    w: 265,
+    h: 235,
+    alt: { en: 'World Media Summit logo', zh: '世界媒体峰会标志' },
+  },
+  bela: {
+    src: '/brand/bela-education.png',
+    w: 119,
+    h: 93,
+    alt: { en: 'BELA Education logo', zh: '贝拉教育标志' },
+  },
+  trados: {
+    src: '/brand/trados.png',
+    w: 158,
+    h: 155,
+    alt: { en: 'Trados logo', zh: 'Trados 标志' },
+  },
+  dejaVu: {
+    src: '/brand/deja-vu.png',
+    w: 112,
+    h: 112,
+    alt: { en: 'Déjà Vu logo', zh: 'Déjà Vu 标志' },
+  },
+  linux: {
+    src: '/brand/linux.svg',
+    w: 24,
+    h: 24,
+    alt: { en: 'Linux mark', zh: 'Linux 标志' },
+  },
 } satisfies Record<string, Logo>;
 
 export type LogoId = keyof typeof LOGOS;
@@ -134,22 +146,26 @@ export type LogoId = keyof typeof LOGOS;
  * Skill items, by their text in content/cv.ts (both languages), to the marks
  * drawn beside them. An item with no entry is set as text alone.
  */
-const SKILL_GLYPHS: Record<string, GlyphId[]> = {
-  TypeScript: ['typescript'],
-  'React / Next.js': ['react', 'nextjs'],
-  Python: ['python'],
-  Java: ['java'],
-  'PostgreSQL / Supabase': ['postgresql', 'supabase'],
-  'LLM pipelines, RAG and agents': ['mcp'],
-  '大模型应用开发（RAG、Agent）': ['mcp'],
-  SQL: ['sql'],
-  R: ['r'],
-  'CAT tools: Trados, Déjà Vu': ['trados', 'dejavu'],
-  '计算机辅助翻译（CAT）：Trados、Déjà Vu': ['trados', 'dejavu'],
+const SKILL_MARKS: Record<string, { glyphs?: GlyphId[]; logos?: LogoId[] }> = {
+  TypeScript: { glyphs: ['typescript'] },
+  'React / Next.js': { glyphs: ['react', 'nextjs'] },
+  Python: { glyphs: ['python'] },
+  Java: { glyphs: ['java'] },
+  'PostgreSQL / Supabase': { glyphs: ['postgresql', 'supabase'] },
+  'LLM pipelines, RAG and agents': { glyphs: ['mcp'] },
+  '大模型应用开发（RAG、Agent）': { glyphs: ['mcp'] },
+  R: { glyphs: ['r'] },
+  'CAT tools: Trados, Déjà Vu': { logos: ['trados', 'dejaVu'] },
+  '计算机辅助翻译（CAT）：Trados、Déjà Vu': { logos: ['trados', 'dejaVu'] },
 };
 
-export function skillGlyphs(item: string): Glyph[] {
-  return (SKILL_GLYPHS[item] ?? []).map((id) => GLYPHS[id]);
+/** The marks set beside a skill item: single-colour glyphs and real logos. */
+export function skillMarks(item: string): { glyphs: Glyph[]; logos: Logo[] } {
+  const marks = SKILL_MARKS[item];
+  return {
+    glyphs: (marks?.glyphs ?? []).map((id) => GLYPHS[id]),
+    logos: (marks?.logos ?? []).map((id) => LOGOS[id]),
+  };
 }
 
 /**
@@ -164,6 +180,10 @@ const ORG_LOGOS: [string, LogoId[]][] = [
   ['China Foreign Trade Centre', ['cantonFair']],
   ['GDUFS Alumni Affairs Office', ['gdufs']],
   ['Translation Studies, GDUFS', ['gdufs']],
+  ['Guangzhou Bella Education', ['bela']],
+  ['CIUTI', ['ciuti']],
+  ['World Media Summit', ['worldMediaSummit']],
+  ['Linux', ['linux']],
 ];
 
 export function orgLogos(orgEn: string | undefined): Logo[] {
