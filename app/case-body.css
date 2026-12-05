@@ -1,0 +1,158 @@
+/* ---------------------------------------------------------------------------
+   Case bodies: one system for the five project pages.
+
+   The structure is measured from estellecai.com/growmind with the lsf skill
+   (.scratch/ref/estelle-lsf/growmind/1440/tokens.json): two grounds that
+   alternate band by band, one raised surface for every container, hairline
+   borders, soft shadows, four type sizes, two weights, pills for labels.
+   The palette is ours: each world's own ground and accent, per theme.
+
+   The rule that matters: a container never wears the colour of the ground it
+   stands on. It is either a .cb-card or it is not a container at all.
+   --------------------------------------------------------------------------- */
+
+.case-page {
+  /* Grounds. Neutral page ground, world tint for alternating bands. */
+  --cb-ground: #f7f7f5;
+  --cb-band: var(--w-ground);
+
+  /* The one surface every container uses. */
+  --cb-surface: #ffffff;
+  --cb-line: color-mix(in oklab, var(--w-ink) 12%, transparent);
+  --cb-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 28px rgb(0 0 0 / 0.05);
+  --cb-radius: 18px;
+
+  --cb-ink: var(--w-ink);
+  --cb-muted: var(--w-ink-soft);
+  --cb-accent: var(--w-accent);
+  --cb-pill: #1d1d1f;
+  --cb-pill-ink: #ffffff;
+
+  /* Four type sizes and two weights. Numbers are the only fifth size. */
+  --cb-h2: clamp(2.75rem, 4vw, 3.625rem);
+  --cb-lead: 1.25rem;
+  --cb-body: 1.0625rem;
+  --cb-small: 0.875rem;
+  --cb-num: clamp(3.5rem, 6vw, 5.5rem);
+
+  /* Rhythm: a section is about a screen, with room to breathe. */
+  --cb-pad: clamp(5rem, 9vw, 8rem);
+  --cb-gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  color: var(--cb-ink);
+}
+
+.dark .case-page {
+  --cb-ground: #11100d;
+  --cb-band: var(--w-ground);
+
+  /* Clearly lighter than both grounds, so nothing blends into the page. */
+  --cb-surface: color-mix(in oklab, var(--w-ground) 82%, var(--w-ink));
+  --cb-line: color-mix(in oklab, var(--w-ink) 16%, transparent);
+  --cb-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 36px -14px rgb(0 0 0 / 0.6);
+
+  --cb-muted: color-mix(in oklab, var(--w-ink-soft) 78%, var(--w-ink));
+  --cb-pill: var(--w-ink);
+  --cb-pill-ink: var(--w-ground);
+}
+
+/* Bands ------------------------------------------------------------------- */
+
+.cb-band {
+  padding-block: var(--cb-pad);
+  background: var(--cb-ground);
+}
+
+.cb-band[data-tone='tint'] {
+  background: var(--cb-band);
+}
+
+/* Containers -------------------------------------------------------------- */
+
+.cb-card {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow);
+}
+
+/* A category card: the accent runs along its top edge. */
+.cb-card[data-accent='top'] {
+  border-top: 3px solid var(--cb-accent);
+}
+
+/* Type -------------------------------------------------------------------- */
+
+.cb-h2 {
+  font-size: var(--cb-h2);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cb-lead {
+  font-size: var(--cb-lead);
+  line-height: 1.5;
+  color: var(--cb-muted);
+  text-wrap: pretty;
+}
+
+.cb-prose {
+  font-size: var(--cb-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cb-small {
+  font-size: var(--cb-small);
+  line-height: 1.5;
+  color: var(--cb-muted);
+}
+
+.cb-num {
+  font-size: var(--cb-num);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Labels ------------------------------------------------------------------ */
+
+.cb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cb-pill);
+  color: var(--cb-pill-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cb-pill[data-quiet='true'] {
+  background: transparent;
+  color: var(--cb-ink);
+  border-color: var(--cb-line);
+}
+
+.cb-pill-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--cb-accent);
+  flex: none;
+}
+
+/* A section's small label, above its heading. */
+.cb-kicker {
+  font-size: var(--cb-small);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cb-accent);
+}
