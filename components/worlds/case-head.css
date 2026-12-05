@@ -2,15 +2,31 @@
    display face at 56 to 72px, the subtitle at 22px, one line with the role
    and the period, the project's one number, and the stage, operable and
    1.25 times the size of the stage in the project's chapter on the home page.
-   Everything starts on the canvas's left edge: text stops at 40rem, the
-   title block and the stage run to the stage's right edge, and the spec
-   strip takes the width of its cells. */
+   Everything starts on the reading column's left edge, where the body's text
+   starts: the title block and the stage run to the stage's right edge, and
+   the spec strip takes the width of its cells. The head stands on the world's
+   own ground, the same `--cb-band` the body's tinted bands use, and its
+   containers are the body system's: the role line and what I did are
+   `.cb-card`, the spec strip and the ledger are drawn in `--cb-line`. */
 
+.case-head {
+  background-color: var(--cb-band);
+}
+
+/* The body's reading column is the 40rem measure centred on the page, and the
+   head's text starts on its left edge. The title block and the stage start
+   there too and run on to the right, as far as the stage is wide. */
 .case-head-main,
 .case-head-body,
 .case-stage-zoom {
   grid-column: 1 / -1;
+  width: 100%;
   min-width: 0;
+}
+
+.case-head-body {
+  max-width: 40rem;
+  margin-inline: auto;
 }
 
 .case-head-main {
@@ -27,18 +43,32 @@
 
 @media (min-width: 1024px) {
   .case-head {
-    /* The stage on screen: its natural width, the 7 of 12 columns of the
-       chapter grid (app/worlds.css, .chapter-grid) times 1.15, at zoom 1.25.
-       Set here, outside the zoom, so the stage's own units are untouched. */
-    --case-stage-w: calc(1.25 * (min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+    /* The stage at its natural width: the 7 of 12 columns of the chapter
+       grid (app/worlds.css, .chapter-grid) times 1.15. */
+    --case-natural: calc((min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+    /* The room from the reading column's left edge to the window's right
+       edge, less a gutter. The column is centred, so this is half the window
+       plus half the measure. */
+    --case-room: calc((100vw + 40rem) / 2 - 1rem);
+    /* On screen: 1.25 times the natural width where there is room for it; a
+       narrower window gives the stage less, and CaseStage.tsx lowers the zoom
+       to what the stage is then drawn at. */
+    --case-stage-w: min(calc(1.25 * var(--case-natural)), var(--case-room));
+    --case-zoom: 1.25;
+    /* Where the reading column starts inside the canvas. */
+    --case-inset: calc((100% - 40rem) / 2);
+  }
+
+  .case-head-main,
+  .case-stage-zoom {
+    width: var(--case-stage-w);
+    margin-left: var(--case-inset);
   }
 
   /* The title sets beside the number, which keeps to the right however long
-     the title is: its column takes a quarter of the block, never less than
-     13rem. */
+     the title is: the number's column is 13rem, and the title takes the rest. */
   .case-head-main {
-    width: var(--case-stage-w);
-    grid-template-columns: minmax(0, 1fr) minmax(0, max(13rem, 25%));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
     column-gap: 2rem;
     align-items: start;
   }
@@ -46,7 +76,7 @@
 
 @media (min-width: 1280px) {
   .case-head {
-    --case-stage-w: calc(1.25 * (min(100vw, 84rem) - 8rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+    --case-natural: calc((min(100vw, 84rem) - 8rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
   }
 }
 
@@ -69,7 +99,12 @@
   .case-title {
     font-size: 4.5rem;
   }
+}
 
+/* From 1280 the title's column is wide enough for a long name at its full
+   56px in two lines; below that the name keeps the fluid size, so it sets in
+   three rather than four. */
+@media (min-width: 1280px) {
   .case-title[data-long='true'] {
     font-size: 3.5rem;
   }
@@ -103,8 +138,13 @@
    --------------------------------------------------------------------------- */
 /* The label, the dash and the role run as one line of text, so on a narrow
    screen the line wraps as a sentence does and the label never sits alone. */
+/* The role line is the head's one card of its own: what I was on the project,
+   set on the system's surface so that it reads at a glance. */
 .case-role {
+  width: fit-content;
+  max-width: 100%;
   margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
   font-family: var(--w-ui);
 }
 
@@ -137,9 +177,11 @@
 /* ---------------------------------------------------------------------------
    The one number
    --------------------------------------------------------------------------- */
+/* The number and its caption end on the stage's right edge. */
 .case-figure {
   margin: 0;
   min-width: 0;
+  text-align: right;
 }
 
 .case-figure-num {
@@ -153,8 +195,13 @@
   white-space: nowrap;
 }
 
+/* The caption under the number, held to two lines: a project whose chapter
+   has no short caption shows the chapter's own sentence here. */
 .case-figure-fact {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   margin-top: 0.5rem;
   font-family: var(--w-ui);
   font-size: 0.875rem;
@@ -179,12 +226,11 @@
     padding-top: 1.25rem;
   }
 
-  .case-stage-zoom {
-    width: var(--case-stage-w);
-  }
-
+  /* The stage lays out at its natural width and the zoom only scales what is
+     drawn, so a narrower window lowers the zoom rather than reflowing it. */
   .case-stage-scale {
-    zoom: 1.25;
+    width: var(--case-natural);
+    zoom: var(--case-zoom);
   }
 
   /* The IELTS chips' flight is measured with getBoundingClientRect, which
@@ -193,7 +239,7 @@
      start and land where the stage measured them to.
      (components/worlds/IeltsStage.tsx) */
   .case-stage-scale .ie-chip {
-    zoom: calc(1 / 1.25);
+    zoom: calc(1 / var(--case-zoom));
   }
 
   /* The transcreation stage pins itself under the masthead while its track
@@ -202,14 +248,14 @@
      the zoom: on screen the pinned stage fits the window and the track is as
      long as it was. (components/worlds/transcreation/transcreation.css) */
   .case-head .case-stage .tc-pinned {
-    top: calc((var(--masthead-h) + 1.5rem) / 1.25);
-    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / 1.25);
+    top: calc((var(--masthead-h) + 1.5rem) / var(--case-zoom));
+    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / var(--case-zoom));
   }
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .case-head .case-stage .tc-track {
-    height: calc(280vh / 1.25);
+    height: calc(280vh / var(--case-zoom));
   }
 }
 
@@ -222,8 +268,10 @@
   max-width: 40rem;
 }
 
+/* What I did: the system's card, the same surface the body's containers use. */
 .case-did {
   margin-top: 2rem;
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .case-did-h {
@@ -264,7 +312,7 @@
   width: max-content;
   max-width: 100%;
   margin-top: 2rem;
-  border-block: 1px solid var(--rule-strong);
+  border-block: 1px solid var(--cb-line);
 }
 
 .fact {
@@ -276,20 +324,20 @@
 }
 
 .fact + .fact {
-  border-left: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--cb-line);
 }
 
 .fact dt {
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--cb-muted);
 }
 
 .fact dd {
   margin-top: 0.125rem;
   font-size: var(--text-aux);
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--cb-ink);
 }
 
 @media (max-width: 639px) {
@@ -305,38 +353,34 @@
 
   .fact + .fact {
     border-left: 0;
-    border-top: 1px solid var(--rule-strong);
+    border-top: 1px solid var(--cb-line);
+  }
+}
+
+/* The ledger in brief: one hairline over the list and one under each item. */
+.case-evidence-list {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--cb-line);
+}
+
+.case-evidence-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--cb-line);
+}
+
+@media (min-width: 640px) {
+  .case-evidence-item {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
   }
 }
 
 .case-evidence,
 .case-links {
   margin-top: 2rem;
-}
-
-/* ---------------------------------------------------------------------------
-   Head to body
-   --------------------------------------------------------------------------- */
-
-/* A blank band that runs the head's ground into the body's, so the two never
-   meet at a hard edge. Where the body stands on the world's own ground the
-   two ends are one colour and the band is that colour. The band is the body
-   root's sibling, so it cannot read the body's variables: a body with a
-   ground of its own states it here. */
-.case-ground-band {
-  --body-ground: var(--w-ground);
-  height: 17.5rem;
-  background: linear-gradient(in oklab, var(--w-ground), var(--body-ground));
-}
-
-/* The transcreation body stands on its own paper: --c-body-ground in
-   components/bodies/transcreation/body.css. */
-[data-world='transcreation'] .case-ground-band {
-  --body-ground: color-mix(in oklab, #6e1d1b 30%, #f5efe7);
-}
-
-@media print {
-  .case-ground-band {
-    display: none;
-  }
 }

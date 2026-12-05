@@ -73,7 +73,7 @@ function FactBar({ project, locale }: { project: Project; locale: Locale }) {
  */
 function RoleLine({ project, locale }: { project: Project; locale: Locale }) {
   return (
-    <dl className="case-role">
+    <dl className="case-role cb-card">
       <dt>{UI.roleLabel[locale]}</dt>
       <dd>
         <span aria-hidden="true" className="case-role-dash">
@@ -88,11 +88,12 @@ function RoleLine({ project, locale }: { project: Project; locale: Locale }) {
 
 /**
  * The one number the head carries: the project's strongest piece of
- * evidence, with the words that say what it counts. `stat` is the short
- * caption; until it is written the chapter's own sentence stands in.
+ * evidence, with the words that say what it counts. The chapter's `stat` is
+ * the short caption; where a project has none, the chapter's own sentence
+ * stands in, held to two lines.
  */
 function HeadFigure({ project, locale }: { project: Project; locale: Locale }) {
-  const stat = (project as { stat?: L }).stat?.[locale] ?? project.chapter.fact[locale];
+  const stat = project.chapter.stat?.[locale] ?? project.chapter.fact[locale];
   return (
     <p className="case-figure">
       <span className="case-figure-num tnum">{project.chapter.figure}</span>
@@ -106,7 +107,7 @@ function WhatIDid({ project, locale }: { project: Project; locale: Locale }) {
   const did = (project as { did?: L<string[]> }).did?.[locale];
   if (!did || did.length === 0) return null;
   return (
-    <section aria-labelledby="what-i-did" className="case-did">
+    <section aria-labelledby="what-i-did" className="case-did cb-card">
       <h2 id="what-i-did" className="case-did-h">
         {UI.whatIDid[locale]}
       </h2>
@@ -197,7 +198,7 @@ export default async function CaseStudy({
     .map(({ id, label }) => ({ id, label }));
   const ledger = sections.find(({ section }) => section.kind === 'evidence');
   /** A project with a body of its own renders it instead of the shared sections. */
-  const body = BODIES[slug];
+  const Body = BODIES[slug];
 
   // The hero figure follows the section it illustrates: the head of the page
   // is the project's stage, so the figure belongs with its section.
@@ -259,7 +260,7 @@ export default async function CaseStudy({
 
             <FactBar project={project} locale={locale} />
 
-            {ledger && ledger.section.kind === 'evidence' && ledger.id && !body?.showsLedger ? (
+            {ledger && ledger.section.kind === 'evidence' && ledger.id ? (
               <EvidenceSummary
                 items={ledger.section.items}
                 heading={UI.evidence[locale]}
@@ -288,13 +289,9 @@ export default async function CaseStudy({
         </div>
       </header>
 
-      {/* The head's ground runs into the body's over a blank band, so the two
-          never meet at a hard edge. */}
-      <div className="case-ground-band" />
-
       <div>
-        {body ? (
-          <body.Body project={project} locale={locale} />
+        {Body ? (
+          <Body project={project} locale={locale} />
         ) : (
           sections.map(({ section }, i) => (
             <div key={i} className="contents">
