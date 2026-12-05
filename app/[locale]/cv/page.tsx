@@ -132,7 +132,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                   defaultOpen={false}
                   label={`${details}: ${entry.title[locale]}`}
                   lead={
-                    entry.org ? <LogoTile org={entry.org} title={entry.title} locale={locale} /> : undefined
+                    <LogoTile org={entry.org} title={entry.title} locale={locale} />
                   }
                   head={
                     <>
@@ -205,7 +205,10 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                                 <BrandGlyph key={g.title} glyph={g} />
                               ))}
                             </span>
-                          ) : null}
+                          ) : (
+                            // An empty box of the same size, so a cell without a mark still lines up.
+                            <span className="skill-marks" data-empty="true" aria-hidden="true" />
+                          )}
                           <span className="skill-name">{item}</span>
                         </li>
                       );
