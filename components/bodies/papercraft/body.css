@@ -70,6 +70,12 @@
   line-height: 1.14;
 }
 
+/* Chinese breaks between any two characters, which splits words; a heading
+   breaks only at the word boundaries its markup marks. */
+:lang(zh) .pcb-h {
+  word-break: keep-all;
+}
+
 :lang(zh) .pcb-h2 {
   max-width: 18em;
   line-height: 1.3;

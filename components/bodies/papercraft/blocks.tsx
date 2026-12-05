@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { inline } from '@/lib/inline';
 import type { L, Locale } from '@/content/types';
 
@@ -9,6 +10,49 @@ export function Paragraphs({ body, className = '' }: { body: string[]; className
         <p key={i}>{inline(p)}</p>
       ))}
     </div>
+  );
+}
+
+/** Punctuation that must not start a line, and punctuation that must not end one. */
+const CLOSING = /^[，。、；：？！）」』】》〉”’%,.!?:;)\]}]/;
+const OPENING = /[（「『【《〈“‘(\[{]$/;
+
+/**
+ * A section heading. Chinese may break a line between any two characters,
+ * which splits words, so a Chinese heading may break only where the
+ * segmenter finds a word boundary, and never before closing punctuation or
+ * after opening punctuation.
+ */
+export function Heading({
+  level,
+  text,
+  locale,
+  id,
+}: {
+  level: 2 | 3;
+  text: string;
+  locale: Locale;
+  id?: string;
+}) {
+  const Tag = level === 2 ? 'h2' : 'h3';
+  const className = `pcb-h pcb-h${level}`;
+  if (locale !== 'zh') {
+    return (
+      <Tag id={id} className={className}>
+        {text}
+      </Tag>
+    );
+  }
+  const words = [...new Intl.Segmenter('zh', { granularity: 'word' }).segment(text)].map((s) => s.segment);
+  return (
+    <Tag id={id} className={className}>
+      {words.map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && !CLOSING.test(word) && !OPENING.test(words[i - 1]) ? <wbr /> : null}
+          {word}
+        </Fragment>
+      ))}
+    </Tag>
   );
 }
 

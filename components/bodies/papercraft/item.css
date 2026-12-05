@@ -178,7 +178,7 @@
   font-family: var(--pc-display);
   font-size: var(--t-lede, clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem));
   line-height: 1.4;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: var(--pc-ink);
   opacity: 1;
   transform: none;

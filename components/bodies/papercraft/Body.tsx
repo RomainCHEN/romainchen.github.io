@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Badges } from './Badges';
 import { Board } from './Board';
-import { Caption, Paragraphs, Table } from './blocks';
+import { Caption, Heading, Paragraphs, Table } from './blocks';
 import { ItemCard } from './ItemCard';
 import { Loop } from './Loop';
 import { anchorOf, of, partsOf, prose, SECTION_ORDER } from './parts';
@@ -68,7 +68,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(bugs.heading!.en)} className="pcb-band canvas" data-band="problem">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{bugs.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={bugs.heading![locale]} />
           </div>
           <div className="pcb-problem">
             <div className="pcb-problem-card">
@@ -85,7 +85,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(walk.heading.en)} className="pcb-band pcb-band-steps canvas" data-band="steps">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{walk.heading[locale]}</h2>
+            <Heading level={2} locale={locale} text={walk.heading[locale]} />
             <p className="pcb-intro">{inline(walk.intro[locale][0])}</p>
           </div>
           <div>
@@ -97,13 +97,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(code.heading!.en)} className="pcb-band canvas" data-band="code">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{code.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={code.heading![locale]} />
             <Paragraphs body={code.body[locale]} />
           </div>
           <div className="pcb-checktable">
-            <h3 id={id(checks.heading!.en)} className="pcb-h pcb-h3">
-              {checks.heading![locale]}
-            </h3>
+            <Heading level={3} locale={locale} id={id(checks.heading!.en)} text={checks.heading![locale]} />
             <Table head={checks.head} rows={checks.rows} locale={locale} />
           </div>
         </div>
@@ -112,7 +110,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(loops.heading.en)} className="pcb-band canvas" data-band="loops">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{loops.heading[locale]}</h2>
+            <Heading level={2} locale={locale} text={loops.heading[locale]} />
             <p className="pcb-intro">{inline(loops.intro[locale][0])}</p>
           </div>
           <figure className="pcb-plate">
@@ -148,7 +146,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(metrics.heading!.en)} className="pcb-band pcb-band-board canvas" data-band="board">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{metrics.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={metrics.heading![locale]} />
           </div>
           <div>
             <Board
@@ -166,13 +164,11 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(prompt.heading!.en)} className="pcb-band canvas" data-band="rules">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{prompt.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={prompt.heading![locale]} />
             <Paragraphs body={prompt.body[locale]} />
           </div>
           <div className="pcb-ruleblock">
-            <h3 id={id(rules.heading!.en)} className="pcb-h pcb-h3">
-              {rules.heading![locale]}
-            </h3>
+            <Heading level={3} locale={locale} id={id(rules.heading!.en)} text={rules.heading![locale]} />
             <Table head={rules.head} rows={rules.rows} caption={rules.caption} locale={locale} />
           </div>
         </div>
@@ -181,7 +177,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(setLevel.heading!.en)} className="pcb-band canvas" data-band="setlevel">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{setLevel.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={setLevel.heading![locale]} />
             <p className="pcb-lede">{inline(setLevel.body[locale][0])}</p>
             <Paragraphs body={setLevel.body[locale].slice(1)} />
           </div>
@@ -192,7 +188,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(teachers.heading!.en)} className="pcb-band canvas" data-band="pilot">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{teachers.heading![locale]}</h2>
+            <Heading level={2} locale={locale} text={teachers.heading![locale]} />
             <Paragraphs body={teachers.body[locale]} />
           </div>
           <div>
@@ -205,7 +201,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(evidence.heading.en)} className="pcb-band canvas" data-band="evidence">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{evidence.heading[locale]}</h2>
+            <Heading level={2} locale={locale} text={evidence.heading[locale]} />
             <p className="pcb-intro">{inline(evidence.intro[locale][0])}</p>
           </div>
           <div>
@@ -220,9 +216,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
             />
           </div>
           <div className="pcb-limits">
-            <h3 id={id(limits.heading!.en)} className="pcb-h pcb-h3">
-              {limits.heading![locale]}
-            </h3>
+            <Heading level={3} locale={locale} id={id(limits.heading!.en)} text={limits.heading![locale]} />
             <dl>
               {limits.rows.map((row) => (
                 <div key={row[0].en}>
@@ -239,7 +233,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section className="pcb-band canvas" data-band="wall">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{STR.wall[locale]}</h2>
+            <Heading level={2} locale={locale} text={STR.wall[locale]} />
             <p className="pcb-intro pcb-wall-hint">{STR.wallHint[locale]}</p>
           </div>
           <div>
@@ -276,7 +270,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <section id={id(refs.heading.en)} className="pcb-band canvas" data-band="refs">
         <div className="field">
           <div className="pcb-label">
-            <h2 className="pcb-h pcb-h2">{refs.heading[locale]}</h2>
+            <Heading level={2} locale={locale} text={refs.heading[locale]} />
             {refs.note ? <Paragraphs body={[refs.note[locale]]} /> : null}
           </div>
           <ol className="pcb-refs">
