@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * A chapter's stage: one real artefact set out with depth, which works once.
+ * A chapter's stage: one real artefact, which works once.
  *
  * Still, it is a finished composition. When its middle band reaches the
  * viewport it plays once; pointing at it with a mouse plays it again. It never
@@ -11,11 +11,6 @@ import { useEffect, useRef, useState } from 'react';
  * its child as `run`. A world plays its artefact whenever `run` changes and
  * cancels a run in flight when it changes again, so a replay never
  * interleaves two runs. `run` is 0 before the first play.
- *
- * Depth is a small parallax on [data-depth] layers inside, written by CSS from
- * the stage's position in the viewport, so it costs no script. Where that is
- * unsupported, on a narrow screen, or with motion reduced, the layers sit at
- * rest, which is the same composition.
  *
  * Under reduced motion the stage never plays: the world shows its finished
  * state, which every world renders when `still` is true.

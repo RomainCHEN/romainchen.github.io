@@ -96,7 +96,7 @@ function Composition({
         data-banked={step >= 3 ? 'true' : 'false'}
         {...hidden}
       >
-        <div className="ie-form" data-depth style={{ '--depth': 10 } as React.CSSProperties} aria-hidden="true">
+        <div className="ie-form" aria-hidden="true">
           <p className="ie-form-h">{IE_FORM.head}</p>
           {IE_FORM.fields.map((field) => (
             <div key={field.label} className="ie-field-row">
@@ -108,7 +108,7 @@ function Composition({
           ))}
         </div>
 
-        <div className="ie-answer" data-depth style={{ '--depth': -6 } as React.CSSProperties} aria-hidden="true">
+        <div className="ie-answer" aria-hidden="true">
           <span className="ie-answer-h">{IE_ANSWER.head}</span>
           <p className="ie-answer-t">
             {IE_ANSWER.runs.map((run, i) =>
@@ -132,7 +132,7 @@ function Composition({
           </div>
         </div>
 
-        <div className="ie-phone" data-depth style={{ '--depth': 4 } as React.CSSProperties}>
+        <div className="ie-phone">
           <Device kind="iphone" width={262} tone="light">
             <div className="ie-phone-screen">
               <div className="ie-phone-top" aria-hidden="true">

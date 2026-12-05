@@ -196,7 +196,8 @@ export function Masthead({ locale }: { locale: Locale }) {
 /**
  * The language switch, which is also one of the two places the site allows
  * itself a joke: the label is written in the language you are going to, so the
- * control is already a small act of translation.
+ * control is already a small act of translation. Its accessible name opens
+ * with that label, so it can be spoken as it is seen.
  */
 function LocaleSwitch({
   href,
@@ -211,7 +212,7 @@ function LocaleSwitch({
     <Link
       href={href}
       hrefLang={other}
-      aria-label={UI.switchLangLabel[locale]}
+      aria-label={`${UI.switchLang[locale]} · ${UI.switchLangLabel[locale]}`}
       className="tint group relative px-2 py-1.5 text-aux text-muted hover:text-ink"
     >
       <span className="link-draw">{UI.switchLang[locale]}</span>

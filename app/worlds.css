@@ -544,19 +544,14 @@
 /* ---------------------------------------------------------------------------
    Stages
 
-   A stage is one real artefact set out with depth: a device or browser frame,
-   a slight tilt, a shadow, and two or three layers that drift apart by a few
-   pixels as the stage crosses the viewport. Layers declare their depth with
-   --depth (pixels of travel, negative to move against the scroll). The drift
-   is scroll-driven where supported and absent elsewhere; the composition at
-   rest is the same either way.
+   A stage is one real artefact: a device or browser frame with a shadow. It
+   lies flat on the page; what moves inside it is the artefact's own working.
    --------------------------------------------------------------------------- */
 @layer components {
   .stage {
     position: relative;
     min-width: 0;
     max-width: 100%;
-    perspective: 1600px;
     font-family: var(--w-ui);
   }
 
@@ -578,9 +573,6 @@
 
   .stage-layer {
     position: relative;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--rz, 0deg));
-    transform-origin: 60% 50%;
-    transition: transform 1.1s var(--ease-out);
   }
 
   /* A frame drawn in CSS: a browser window or a phone. */
@@ -620,38 +612,6 @@
     white-space: nowrap;
     font-size: 14px;
     color: var(--frame-muted, #6b6660);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .js [data-depth] {
-      animation: w-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
-    @keyframes w-drift {
-      from {
-        translate: 0 calc(var(--depth, 0) * 1px);
-      }
-      to {
-        translate: 0 calc(var(--depth, 0) * -1px);
-      }
-    }
-  }
-}
-
-/* Narrow screens: stages lie flat, nothing tilts or drifts, and the stage
-   follows the copy at full width. */
-@media (max-width: 1023px) {
-  .stage-layer {
-    transform: none;
-  }
-
-  .js [data-depth] {
-    animation: none;
-    translate: none;
   }
 }
 
