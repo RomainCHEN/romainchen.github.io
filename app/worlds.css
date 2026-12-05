@@ -468,27 +468,34 @@
     align-items: center;
   }
 
+  .chapter-copy {
+    min-width: 0;
+  }
+
   @media (min-width: 1024px) {
     /* The page's twelve columns: the copy over five, the stage over seven,
-       each starting on a column line. */
+       each starting on a column line. The copy's five are never narrower
+       than 400px, and the stage starts 48px from the copy's edge. */
     .chapter-grid {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: max(400px, calc((500% - 14rem) / 12)) minmax(0, 1fr);
       column-gap: 2rem;
     }
 
     .chapter-copy {
-      grid-column: 1 / 6;
+      grid-column: 1;
     }
 
     .chapter-grid > :last-child {
-      grid-column: 6 / -1;
+      grid-column: 2;
+      margin-left: 1rem;
     }
   }
 
-  /* From 1280px the stage is scaled up to about 800px (components/StageZoom
-     in ChapterStage.tsx). It starts one gap to the left of its column, so
-     that at 1440 it runs from 600 to 1400, and the copy stops 48px short of
-     it. */
+  /* From 1280px the stage is scaled up to one and a half times its column, or
+     62% of the canvas, whichever is less (components/StageZoom in
+     ChapterStage.tsx). It starts one gap to the left of its column and never
+     closer than 48px to the copy, so at 1440 it runs from 600 to 1400, and
+     it grows with the screen from there. */
   @media (min-width: 1280px) {
     .chapter-copy {
       max-width: 27.5rem;
@@ -498,10 +505,6 @@
       width: 100%;
       margin-left: -2rem;
     }
-  }
-
-  .chapter-copy {
-    min-width: 0;
   }
 
   .chapter-title {
@@ -774,7 +777,10 @@
 
     /* The line and the way in open below the card, which grows downward on
        its own: the row keeps its height, so no other card moves. The open
-       part carries the card's ground, its side edges and its rounded foot. */
+       part carries the card's ground, its side edges and its rounded foot.
+       It is inset by the card's own padding, so its text starts where the
+       card's text starts, and the three gaps in it (under the card, between
+       the line and the way in, above its foot) are one rhythm: 1rem. */
     .shelf-card {
       position: relative;
     }
@@ -807,14 +813,18 @@
         opacity 0s linear 360ms;
     }
 
+    /* The inset is on the side only: a block padding here would keep the
+       closed panel from collapsing to nothing. */
     .shelf-more-in {
       min-height: 0;
       overflow: hidden;
+      padding-inline: 1.25rem;
     }
 
     .shelf-go {
       display: block;
-      margin-bottom: 1.25rem;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
     }
 
     .shelf-card:hover .shelf-more,

@@ -36,11 +36,14 @@ export function ChapterStage({
   }
 }
 
-/** The width a chapter's stage is scaled up to at 1440, and the most it is scaled. */
-const WIDTH = 800;
-const LIMIT = 1.25;
+/** The most a stage is scaled up from the width of its column. */
+const LIMIT = 1.5;
+/** The stage's width as a share of the canvas, however wide the screen. */
+const SHARE = 0.62;
 /** The gap the stage keeps from the right edge of the viewport. */
 const EDGE = 40;
+/** The least the stage keeps from the copy beside it. */
+const CLEARANCE = 48;
 
 /**
  * Scales a chapter's stage up on a wide screen, so the interface inside it
@@ -51,13 +54,14 @@ const EDGE = 40;
  * flight from getBoundingClientRect lands where it should without knowing
  * about any of this.
  *
- * The stage keeps its natural width and is scaled until it is WIDTH wide, as
- * far as the room to its right allows. StageFit inside still fits the stage
- * to the viewport, and this takes its zoom into account so the two together
- * come to one scale: the larger of the two where there is height for it, and
- * never more than the chapter's height allows. The box is given the stage's
- * natural width in its own pixels, since a zoomed box's percentage width
- * would still be the column's.
+ * The stage is as wide on screen as one and a half times its column, or 62%
+ * of the canvas, whichever is less, as far as the room to its right allows.
+ * So it grows with the screen, and the right edge of the viewport stays 40px
+ * clear of it. It starts one gap to the left of its column, and never closer
+ * than 48px to the copy. StageFit inside still fits the stage to the
+ * viewport, so the box is never zoomed past what the chapter's height allows.
+ * The box is given the stage's natural width in its own pixels, since a
+ * zoomed box's percentage width would still be the column's.
  *
  * Below 1280px the stage is left as it is.
  */
@@ -79,8 +83,9 @@ export function StageZoom({ children }: { children: React.ReactNode }) {
       const grid = box.parentElement;
       const canvas = grid?.parentElement;
       const chapter = box.closest('.chapter');
+      const copy = grid?.querySelector<HTMLElement>('.chapter-copy');
       const stage = box.firstElementChild;
-      if (!grid || !canvas || !chapter || !(stage instanceof HTMLElement)) return;
+      if (!grid || !canvas || !chapter || !copy || !(stage instanceof HTMLElement)) return;
 
       // The stage at its natural size. With a width and a zoom of its own on
       // this box, offsetWidth is read in the box's scaled space, so both come
@@ -88,14 +93,14 @@ export function StageZoom({ children }: { children: React.ReactNode }) {
       box.style.width = '100%';
       box.style.zoom = '';
       const natural = box.offsetWidth;
-      const fitted = parseFloat(getComputedStyle(stage).zoom) || 1;
-      const height = box.offsetHeight / fitted;
+      const height = box.offsetHeight;
       if (!natural || !height) return;
 
       // Where the stage starts, from the layout rather than from a rect, which
       // a covering page's scale would distort. It starts one gap to the left
-      // of its column; a zoomed box's own margin scales with it, so the margin
-      // is written back divided by the zoom.
+      // of its column, or 48px clear of the copy where the copy is wider than
+      // the room that leaves; a zoomed box's own margin scales with it, so the
+      // margin is written back divided by the zoom.
       const shift = 2 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const canvasStyle = getComputedStyle(canvas);
       const gridStyle = getComputedStyle(grid);
@@ -103,18 +108,19 @@ export function StageZoom({ children }: { children: React.ReactNode }) {
       const gap = parseFloat(gridStyle.columnGap) || 0;
       const start = parseInt(getComputedStyle(box).gridColumnStart, 10) || 1;
       const before = tracks.slice(0, start - 1).reduce((sum, track) => sum + track + gap, 0);
-      const left = canvas.offsetLeft + parseFloat(canvasStyle.paddingLeft) + before - shift;
+      const column = canvas.offsetLeft + parseFloat(canvasStyle.paddingLeft) + before;
+      const copyRight = copy.offsetLeft + copy.offsetWidth;
+      const left = Math.max(column - shift, copyRight + CLEARANCE);
       const room = document.documentElement.clientWidth - EDGE - left;
 
       const chapterStyle = getComputedStyle(chapter);
       const heightRoom =
         window.innerHeight - parseFloat(chapterStyle.paddingTop) - parseFloat(chapterStyle.paddingBottom);
-      const wanted = Math.min(LIMIT, WIDTH / natural, room / natural, Math.max(1, heightRoom / height));
-      const scale = Math.min(heightRoom / height, Math.max(fitted, wanted));
-      const zoom = scale / fitted;
+      const width = Math.min(LIMIT * natural, SHARE * canvas.offsetWidth, room);
+      const zoom = Math.min(width / natural, heightRoom / height);
       box.style.width = `${natural}px`;
       box.style.zoom = zoom.toFixed(4);
-      box.style.marginLeft = `${(-shift / zoom).toFixed(2)}px`;
+      box.style.marginLeft = `${((left - column) / zoom).toFixed(2)}px`;
     };
 
     fit();
