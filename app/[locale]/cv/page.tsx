@@ -131,7 +131,9 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                   className="cv-entry border-b border-rule py-6"
                   defaultOpen={section.id === 'education' || section.id === 'research'}
                   label={`${details}: ${entry.title[locale]}`}
-                  lead={<LogoTile org={entry.org} title={entry.title} locale={locale} />}
+                  lead={
+                    section.id === 'education' && entry.org ? <LogoTile org={entry.org} locale={locale} /> : undefined
+                  }
                   head={
                     <>
                       <div className="cv-titlerow flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">

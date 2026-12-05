@@ -33,33 +33,42 @@ export function Table({
   locale: Locale;
 }) {
   return (
-    <div className="pcb-table-wrap" tabIndex={0} role="region" aria-label={head.map((h) => h[locale]).join(' · ')}>
-      <table className="pcb-table">
-        <thead>
-          <tr>
-            {head.map((cell, j) => (
-              <th key={j} scope="col">
-                {cell[locale]}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, r) => (
-            <tr key={r}>
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  <th key={j} scope="row">
-                    {inline(cell[locale])}
-                  </th>
-                ) : (
-                  <td key={j}>{inline(cell[locale])}</td>
-                ),
-              )}
+    <div className="pcb-table-wrap">
+      {/* Only the table scrolls sideways on a narrow screen; the caption
+          stays in the card, at the card's width. */}
+      <div
+        className="pcb-table-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label={head.map((h) => h[locale]).join(' · ')}
+      >
+        <table className="pcb-table">
+          <thead>
+            <tr>
+              {head.map((cell, j) => (
+                <th key={j} scope="col">
+                  {cell[locale]}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    <th key={j} scope="row">
+                      {inline(cell[locale])}
+                    </th>
+                  ) : (
+                    <td key={j}>{inline(cell[locale])}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {caption ? <Caption>{inline(caption[locale])}</Caption> : null}
     </div>
   );
