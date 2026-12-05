@@ -48,7 +48,7 @@ export function Fields({
             </figure>
           ))}
         </div>
-        <ul className="col-wide gt-legend" aria-hidden="true">
+        <ul className="col-wide gt-tiers" aria-hidden="true">
           {TIERS.map((tier) => (
             <li key={tier} data-tier={tier}>
               <span>{inline(STRINGS.field[tier][locale])}</span>

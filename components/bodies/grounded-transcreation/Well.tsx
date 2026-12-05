@@ -90,7 +90,7 @@ export function Well({
 /** The well itself: rings narrowing to the literal default at the bottom. */
 function Stage({ step, locale }: { step: number; locale: Locale }) {
   return (
-    <figure className="gt-stage" data-step={step} role="img" aria-label={STRINGS.well.aria[locale]}>
+    <figure className="gt-well-stage" data-step={step} role="img" aria-label={STRINGS.well.aria[locale]}>
       <p className="gt-stage-source" lang="zh">
         {FILM.source}
       </p>

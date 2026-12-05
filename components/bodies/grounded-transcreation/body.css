@@ -3,8 +3,8 @@
 
    The night of 白日焰火: night #0d1620 (the world ground), ice #cfe3ea,
    sodium-lamp orange #f29b38. Every plate sits on the case grid: prose in
-   .col-body, plates in .col-wide, and split sections on a nine-column grid
-   inside .col-wide, so no left edge moves off the body's. Type uses the case
+   .col-body, plates in .col-wide, and split sections on the twelve-column
+   field, so no left edge moves off the canvas's. Type uses the case
    scale only (h2, h3, body, small, and one --t-num per screen). Motion uses
    one curve and runs only where the browser supports scroll timelines and
    the reader has not asked for less motion.
@@ -13,11 +13,10 @@
 .gt-body {
   --gt-ink: var(--w-ink, #eef5f7);
   --gt-soft: var(--w-ink-soft, #cfe3ea);
-  /* The reading column and the widest plate. Prose sits on the measure in
-     the middle of the field; a corpus sheet, a split or a timeline may break
-     out to the spread, centred on the same axis. */
+  /* The reading column. Prose and headings take the measure from the
+     canvas's left edge; a corpus sheet, a split or a timeline runs the
+     whole twelve-column field from the same edge. */
   --measure: 40rem;
-  --spread: 64rem;
   /* Inactive text: the world's soft ice, 13:1 on the night ground. */
   --gt-idle: var(--gt-soft);
   --gt-ice: #cfe3ea;
@@ -96,23 +95,18 @@
   font-style: italic;
 }
 
-/* --------------------------------------------------------------- centre */
-/* The body reads down the middle of the page. A section's prose takes the
-   reading measure; a plate takes the spread. Both centre on the same axis,
-   so no band starts at a column of its own and the margins stay equal. */
+/* --------------------------------------------------------------- left edge */
+/* Every band starts at the canvas's left edge, the same line as the home
+   page's cards and the work index. Prose takes the reading measure from
+   there; a plate takes the full field from there. */
 .gt-body .canvas.field > .col-body,
 .gt-body .canvas.field > .col-wide {
   grid-column: 1 / -1;
   width: 100%;
-  margin-inline: auto;
 }
 
 .gt-body .canvas.field > .col-body {
   max-width: var(--measure);
-}
-
-.gt-body .canvas.field > .col-wide {
-  max-width: var(--spread);
 }
 
 .gt-body .gt-band-refs .col-wide.gt-refs-col {
@@ -130,8 +124,9 @@
     0 14px 36px rgb(0 0 0 / 0.26);
 }
 
-/* Split sections: a nine-column grid inside .col-wide, plate on five
-   columns and text on four, mirrored by .gt-split-flip. */
+/* Split sections: the plate on the first seven columns of the field, the
+   text on the last four. A heading with paragraphs under it starts level
+   with the plate's top edge. */
 .gt-split > .gt-split-text,
 .gt-split > .gt-split-plate {
   grid-column: 1 / -1;
@@ -143,37 +138,30 @@
 
 @media (min-width: 1024px) {
   .gt-split {
-    align-items: center;
+    align-items: start;
   }
 
   .gt-split > .gt-split-plate {
-    grid-column: 2 / 7;
+    grid-column: 1 / 8;
     grid-row: 1;
     margin-top: 0;
   }
 
   .gt-split > .gt-split-text {
-    grid-column: 7 / 12;
+    grid-column: 9 / -1;
     grid-row: 1;
-  }
-
-  .gt-split-flip > .gt-split-text {
-    grid-column: 2 / 7;
-  }
-
-  .gt-split-flip > .gt-split-plate {
-    grid-column: 7 / 12;
   }
 }
 
 /* -------------------------------------------------- 1. the gravity well */
 
+.gt-well-h,
 .gt-well-pin,
 .gt-well-steps {
   grid-column: 1 / -1;
 }
 
-.gt-stage {
+.gt-well-stage {
   display: grid;
   grid-template-rows: auto auto auto auto;
   justify-items: center;
@@ -244,51 +232,51 @@
 /* The well's states, one per step card. The mark (the title) starts above
    the rings, sinks to the literal default at the bottom, flares when the
    self-check fires, and climbs out to the right. Step 3, the finished state,
-   is what narrow screens and reduced motion show. */
+   is what reduced motion shows. */
 .gt-mark-g {
   transform: translate(190px, -170px);
 }
 
-.gt-stage[data-step='0'] .gt-mark-g {
+.gt-well-stage[data-step='0'] .gt-mark-g {
   transform: translate(0, -210px);
 }
 
-.gt-stage[data-step='1'] .gt-mark-g,
-.gt-stage[data-step='2'] .gt-mark-g {
+.gt-well-stage[data-step='1'] .gt-mark-g,
+.gt-well-stage[data-step='2'] .gt-mark-g {
   transform: translate(0, 0);
 }
 
-.gt-stage[data-step='0'] .gt-stage-released,
-.gt-stage[data-step='1'] .gt-stage-released,
-.gt-stage[data-step='2'] .gt-stage-released {
+.gt-well-stage[data-step='0'] .gt-stage-released,
+.gt-well-stage[data-step='1'] .gt-stage-released,
+.gt-well-stage[data-step='2'] .gt-stage-released {
   opacity: 0;
   transform: translateY(0.75rem);
 }
 
-.gt-stage[data-step='0'] .gt-stage-literal {
+.gt-well-stage[data-step='0'] .gt-stage-literal {
   color: var(--gt-soft);
   text-decoration-color: transparent;
 }
 
-.gt-stage[data-step='1'] .gt-stage-literal {
+.gt-well-stage[data-step='1'] .gt-stage-literal {
   color: var(--gt-ink);
   text-decoration-color: transparent;
 }
 
-.gt-stage[data-step='2'] .gt-stage-literal {
+.gt-well-stage[data-step='2'] .gt-stage-literal {
   color: var(--gt-ink);
 }
 
-.gt-stage[data-step='2'] .gt-mark-halo {
+.gt-well-stage[data-step='2'] .gt-mark-halo {
   opacity: 1;
 }
 
-.gt-stage[data-step='2'] .gt-ring {
+.gt-well-stage[data-step='2'] .gt-ring {
   stroke: color-mix(in srgb, var(--gt-sodium) calc(70% - var(--r) * 8%), transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gt-stage > *,
+  .gt-well-stage > *,
   .gt-mark-g,
   .gt-mark-halo,
   .gt-ring {
@@ -301,23 +289,27 @@
 }
 
 @media (min-width: 1024px) {
+  .gt-well-h {
+    max-width: var(--measure);
+  }
+
   .gt-well-pin {
-    grid-column: 2 / 7;
-    grid-row: 1;
+    grid-column: 1 / 8;
+    grid-row: 2;
     align-self: start;
     position: sticky;
     top: 12vh;
   }
 
-  .gt-stage {
+  .gt-well-stage {
     min-height: 76vh;
     align-content: center;
   }
 
   .gt-well-steps {
-    grid-column: 7 / 12;
-    grid-row: 1;
-    padding-block: 14vh 38vh;
+    grid-column: 9 / -1;
+    grid-row: 2;
+    padding-block: 14vh 10vh;
   }
 }
 
@@ -434,7 +426,7 @@
   stroke-width: 0.8;
 }
 
-.gt-legend {
+.gt-tiers {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
@@ -443,28 +435,28 @@
   color: var(--gt-soft);
 }
 
-.gt-legend li {
+.gt-tiers li {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.gt-legend li::before {
+.gt-tiers li::before {
   content: '';
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 50%;
 }
 
-.gt-legend [data-tier='none']::before {
+.gt-tiers [data-tier='none']::before {
   background: var(--gt-sodium);
 }
 
-.gt-legend [data-tier='some']::before {
+.gt-tiers [data-tier='some']::before {
   background: color-mix(in srgb, var(--gt-ice) 55%, transparent);
 }
 
-.gt-legend [data-tier='all']::before {
+.gt-tiers [data-tier='all']::before {
   background: var(--gt-ice);
 }
 

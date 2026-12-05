@@ -30,11 +30,13 @@
 }
 
 /* The corpus behind the card, as its ground: the legend clear above the
-   card, the field running behind it. */
+   card, the field running behind it. Its width is capped so that the field,
+   three times as wide as it is tall, stays inside the first 420px of the
+   stage however wide the stage is made. */
 .gt-screen {
   grid-area: 1 / 1;
   margin: 0 0 0 auto;
-  width: 92%;
+  width: min(92%, 56rem);
   padding: 22px 24px 24px;
   border: 1px solid var(--gt-rule);
   border-radius: 14px;
@@ -114,7 +116,9 @@
 
 /* The title card, in front: the subject of the stage. It starts below the
    legend and a band of the field, and holds its height through a run, so
-   nothing under it moves. */
+   nothing under it moves. The band is deep enough for a legend that wraps
+   to two lines on a narrow stage, and the card with its release title then
+   still ends inside the first 420px of the stage. */
 .gt-card {
   grid-area: 1 / 1;
   align-self: start;
@@ -124,7 +128,7 @@
   flex-direction: column;
   width: 64%;
   min-height: 26rem;
-  margin-top: 7.5rem;
+  margin-top: 6rem;
   padding: 26px 32px 24px;
   border: 1px solid var(--gt-rule);
   border-radius: 14px;

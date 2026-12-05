@@ -3,6 +3,7 @@ import { UI } from '@/content/site';
 import type { Locale, Section } from '@/content/types';
 import { APPROVED, DEFENCE, MONTHS, SPANS } from './field';
 import { STRINGS, months } from './strings';
+import { words } from './words';
 
 /**
  * A Gantt chart from October 2026 to April 2027: one row per evidence item,
@@ -24,14 +25,14 @@ export function Timeline({
 
   return (
     <section className="gt-band">
-      <div className="canvas field gt-split gt-split-flip">
+      <div className="canvas field gt-split">
         <div className="gt-split-text">
           <h2 id={id ?? undefined} className="gt-h">
-            {section.heading[locale]}
+            {words(section.heading[locale])}
           </h2>
           <div className="gt-prose">
             {section.intro[locale].map((p, i) => (
-              <p key={i}>{inline(p)}</p>
+              <p key={i}>{words(inline(p))}</p>
             ))}
           </div>
         </div>
@@ -56,7 +57,7 @@ export function Timeline({
               return (
                 <details key={item.label.en} className="gt-gantt-row" data-state={item.state}>
                   <summary>
-                    <span className="gt-gantt-label">{inline(item.label[locale])}</span>
+                    <span className="gt-gantt-label">{words(inline(item.label[locale]))}</span>
                     <span className="gt-gantt-state">{UI.evidenceStates[item.state][locale]}</span>
                     <span
                       className="gt-gantt-track"
@@ -69,7 +70,7 @@ export function Timeline({
                       />
                     </span>
                   </summary>
-                  <p className="gt-gantt-detail">{inline(item.detail[locale])}</p>
+                  <p className="gt-gantt-detail">{words(inline(item.detail[locale]))}</p>
                 </details>
               );
             })}
