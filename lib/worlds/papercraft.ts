@@ -51,13 +51,18 @@ export const PC_RETRY = 'on failure: PREVIOUS ATTEMPT FAILED VALIDATION: “The 
 
 /** The rule a pilot teacher accepted, as the proposal card shows it. */
 export const PC_RULE = {
-  head: 'Learned from your edits · awaiting your decision',
+  lead: 'Learned from your edits',
+  awaiting: 'awaiting your decision',
+  pending: 'awaiting a pilot teacher’s decision',
+  accepted: 'accepted · in force',
+  declined: 'declined',
+  pilot: 'accepted by a pilot teacher · in force',
   text: '“Across the six gaps, vary the tested word classes so the exercise includes nouns, adjectives, prepositions or other lexico-grammatical items, not only verbs or gerunds.”',
   source: 'accepted by a pilot teacher · A2 Reading Part 4',
   accept: 'Start using this',
   reword: 'Reword first',
   refuse: 'No thanks',
-  inForce: 'In force',
+  change: 'Change',
 } as const;
 
 /** The three exercises whose edits the offline distiller groups into one shape. */

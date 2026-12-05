@@ -326,6 +326,13 @@
   line-height: 1.45;
 }
 
+.pc-rule-s {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--g);
+}
+
 .pc-rule-a {
   margin-top: 10px;
   display: flex;
@@ -358,13 +365,6 @@
 
 .pc-btn[data-press='true'] {
   transform: scale(0.96);
-}
-
-.pc-inforce {
-  margin-left: auto;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--g);
 }
 
 [data-in-force='true'] .pc-rule {
@@ -406,11 +406,6 @@
 
 [data-operable='true'] .pc-btn:disabled {
   cursor: default;
-}
-
-[data-in-force='true'] .pc-btn:not(.pc-btn-green),
-[data-refused='true'] .pc-btn-green {
-  opacity: 0.45;
 }
 
 .pc-btn:focus-visible,

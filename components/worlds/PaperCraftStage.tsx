@@ -14,11 +14,13 @@ import './papercraft.css';
  *
  * One run is the teacher loop in miniature: the four program checks tick in
  * the trace, the teacher strikes option C "visit" and writes "drive", the
- * edit log slides out, and the rule learned from such edits arrives; on the
- * home page "Start using this" is pressed and the rule is in force.
+ * edit log slides out, and the rule learned from such edits arrives. The
+ * home page ends on the pilot teacher's acceptance, named as hers; the
+ * reader there is watching, not deciding.
  *
  * At the head of the case study the stage is operable: the run stops at the
- * proposal, and the reader decides. "Run the checks again" replays the run.
+ * proposal, and the reader decides, accepting, declining, or changing the
+ * decision afterwards. "Run the checks again" replays the run.
  */
 
 /** ms before each step: 1-4 the ticks, 5 the edit, 6 the proposal, 7 the press, 8 in force. */
@@ -63,11 +65,23 @@ function Workspace({
   // made in, so a new run starts undecided.
   const [decision, setDecision] = useState<{ run: number; accept: boolean } | null>(null);
   const decided = operable && decision?.run === run && step >= 6 ? decision : null;
-  const inForce = operable ? decided?.accept === true : step >= 8;
-  const refused = decided?.accept === false;
+  // The home sequence ends on the pilot teacher's acceptance, never on a
+  // reader's press: this stage is a recording, not the reader's decision.
+  const accepted = decided?.accept === true || (!operable && step >= 8);
+  const declined = decided?.accept === false;
+  const inForce = accepted;
+  const awaiting = !accepted && !declined;
+  const title = accepted
+    ? operable
+      ? PC_RULE.accepted
+      : PC_RULE.pilot
+    : declined
+      ? PC_RULE.declined
+      : operable
+        ? PC_RULE.awaiting
+        : PC_RULE.pending;
   // Inside a still image nothing is reachable; on the operable stage the controls are.
   const hidden = operable ? {} : ({ 'aria-hidden': true } as const);
-  const tab = operable ? undefined : -1;
 
   return (
     <div
@@ -77,7 +91,7 @@ function Workspace({
       data-edited={step >= 5 ? 'true' : 'false'}
       data-proposed={step >= 6 ? 'true' : 'false'}
       data-in-force={inForce ? 'true' : 'false'}
-      data-refused={refused ? 'true' : undefined}
+      data-refused={declined ? 'true' : undefined}
       data-operable={operable ? 'true' : 'false'}
       {...hidden}
     >
@@ -119,34 +133,41 @@ function Workspace({
             </aside>
           </div>
           <div className="pc-rule" data-depth style={{ '--depth': -6 } as React.CSSProperties}>
-            <p className="pc-rule-h">{PC_RULE.head}</p>
+            <p className="pc-rule-h" aria-live={operable ? 'polite' : undefined}>
+              {PC_RULE.lead} · {title}
+            </p>
             <p className="pc-rule-t">{PC_RULE.text}</p>
-            <div className="pc-rule-a">
-              <button
-                type="button"
-                tabIndex={tab}
-                className="pc-btn pc-btn-green"
-                data-press={step === 7 ? 'true' : undefined}
-                aria-pressed={operable ? inForce : undefined}
-                disabled={operable && step < 6}
-                onClick={operable ? () => setDecision({ run, accept: true }) : undefined}
-              >
-                {PC_RULE.accept}
-              </button>
-              <button
-                type="button"
-                tabIndex={tab}
-                className="pc-btn"
-                aria-pressed={operable ? refused : undefined}
-                disabled={operable && step < 6}
-                onClick={operable ? () => setDecision({ run, accept: false }) : undefined}
-              >
-                {PC_RULE.refuse}
-              </button>
-              <span className="pc-inforce" role={operable ? 'status' : undefined}>
-                {inForce ? PC_RULE.inForce : ''}
-              </span>
-            </div>
+            {inForce ? <p className="pc-rule-s">{PC_RULE.source}</p> : null}
+            {operable ? (
+              <div className="pc-rule-a">
+                {awaiting ? (
+                  <>
+                    <button
+                      type="button"
+                      className="pc-btn pc-btn-green"
+                      aria-pressed={accepted}
+                      disabled={step < 6}
+                      onClick={() => setDecision({ run, accept: true })}
+                    >
+                      {PC_RULE.accept}
+                    </button>
+                    <button
+                      type="button"
+                      className="pc-btn"
+                      aria-pressed={declined}
+                      disabled={step < 6}
+                      onClick={() => setDecision({ run, accept: false })}
+                    >
+                      {PC_RULE.refuse}
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="pc-btn" onClick={() => setDecision(null)}>
+                    {PC_RULE.change}
+                  </button>
+                )}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
