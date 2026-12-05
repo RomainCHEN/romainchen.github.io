@@ -283,7 +283,13 @@ function Panel({ kind, locale }: { kind: 'state' | 'form' | 'card' | 'revised'; 
   }
   const c = IE_SESSION_CARD;
   return (
-    <article className="ies-card ies-answer" ref={card}>
+    <article
+      className="ies-card ies-answer"
+      ref={card}
+      tabIndex={0}
+      role="region"
+      aria-label={t.answerShot[locale]}
+    >
       <p className="ies-card-k">ielts_answers.html · {c.day}</p>
       <div className="ies-answer-h">
         <span className="ies-type">Part 2</span>

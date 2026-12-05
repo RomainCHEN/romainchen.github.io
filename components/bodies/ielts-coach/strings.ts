@@ -66,4 +66,5 @@ export const S = {
   /** Device alt text. */
   tabletAlt: { en: 'the page on an iPad', zh: '同一页在 iPad 上' },
   phoneAlt: { en: 'the page on an iPhone', zh: '同一页在 iPhone 上' },
+  phoneScroll: { en: 'Study site page, scrolls vertically', zh: '备考站点页面，可上下滚动' },
 } as const satisfies Record<string, { en: string; zh: string } | Record<string, { en: string; zh: string }>>;

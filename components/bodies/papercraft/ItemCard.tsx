@@ -32,7 +32,7 @@ export function ItemCard({ locale }: { locale: Locale }) {
           Swimming club meeting on <b>Friday at 4 pm</b>. <span className="pcb-mark">Bring your swimsuit.</span>
         </p>
       </div>
-      <ul className="pcb-choices" role="group" aria-label={STR.instruction[locale]}>
+      <ul className="pcb-choices" aria-label={STR.instruction[locale]}>
         {OPTIONS.map((option) => {
           const isPick = picked === option.letter;
           return (

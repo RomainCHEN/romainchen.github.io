@@ -22,7 +22,7 @@ const SHOTS: Record<string, { phone: [number, number]; tablet: [number, number] 
  */
 function PhonePage({ shown, locale }: { shown: (typeof IE_SITE_PAGES)[number]; locale: Locale }) {
   return (
-    <div className="ie-phone-scroll">
+    <div className="ie-phone-scroll" tabIndex={0} role="region" aria-label={`${shown.title}. ${S.phoneScroll[locale]}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/work/ielts-coach/site-phone-${shown.key}.webp`}

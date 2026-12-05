@@ -48,22 +48,22 @@
 
 .pcb-loop-step[data-tone='model'] .pcb-loop-tag {
   border-color: color-mix(in srgb, var(--o) 40%, transparent);
-  color: var(--o-ink);
+  color: color-mix(in oklab, var(--o-ink) 60%, var(--pc-ink));
 }
 
 .pcb-loop-step[data-tone='teacher'] .pcb-loop-tag {
   border-color: color-mix(in srgb, var(--b) 40%, transparent);
-  color: var(--b);
+  color: color-mix(in oklab, var(--b) 60%, var(--pc-ink));
 }
 
 .pcb-loop-step[data-tone='offline'] .pcb-loop-tag {
   border-color: color-mix(in srgb, var(--amber, #b45309) 40%, transparent);
-  color: var(--amber, #b45309);
+  color: color-mix(in oklab, var(--amber, #b45309) 60%, var(--pc-ink));
 }
 
 .pcb-loop-step[data-tone='next'] .pcb-loop-tag {
   border-color: color-mix(in srgb, var(--g) 40%, transparent);
-  color: var(--g);
+  color: color-mix(in oklab, var(--g) 60%, var(--pc-ink));
 }
 
 .pcb-loop-title {
@@ -109,18 +109,25 @@
     flex-direction: column;
     justify-content: center;
     min-height: 30svh;
-    opacity: 0.4;
+    border-color: transparent;
+    background: transparent;
     transition:
-      opacity 300ms var(--pc-ease),
+      background 300ms var(--pc-ease),
       border-color 300ms var(--pc-ease);
+  }
+
+  .pcb-loop-title {
+    color: var(--pc-idle);
+    transition: color 300ms var(--pc-ease);
   }
 
   .pcb-loop-step[data-on='true'] {
     border-color: var(--pc-line-strong);
+    background: var(--pc-panel);
   }
 
-  .pcb-loop-step[data-on='true'] {
-    opacity: 1;
+  .pcb-loop-step[data-on='true'] .pcb-loop-title {
+    color: var(--pc-ink);
   }
 
   .pcb-loop-inline {

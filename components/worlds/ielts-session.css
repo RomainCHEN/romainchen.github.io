@@ -62,7 +62,8 @@
 }
 
 .ies-log:focus-visible,
-.ies-form-shot:focus-visible {
+.ies-form-shot:focus-visible,
+.ies-answer:focus-visible {
   outline: 2px solid var(--term-gold);
   outline-offset: -2px;
 }

@@ -24,7 +24,10 @@
 
 .case-nav[data-visible='false'] {
   transform: translateY(calc(100% + 24px));
-  opacity: 0;
+  /* Hidden by position, not by opacity: a fixed element below the viewport
+     is out of sight already, and Chrome drops an opacity-0 subtree from the
+     tab order. The contents would then need focus to appear and need to
+     appear to take focus. */
   pointer-events: none;
 }
 

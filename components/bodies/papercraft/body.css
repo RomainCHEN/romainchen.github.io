@@ -6,6 +6,8 @@
 .pcb {
   --pc-ink: var(--w-ink, var(--ink));
   --pc-soft: var(--w-ink-soft, var(--ink-soft));
+  /* Inactive text: the world's soft grey, 7:1 on the paper. */
+  --pc-idle: var(--pc-soft);
   --pc-line: color-mix(in srgb, var(--pc-ink) 14%, transparent);
   --pc-line-strong: color-mix(in srgb, var(--pc-ink) 26%, transparent);
   --pc-panel: var(--w-ground, var(--ground));

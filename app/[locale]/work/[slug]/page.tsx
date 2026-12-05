@@ -158,6 +158,11 @@ export default async function CaseStudy({
     <article data-world={worldOf(slug)} className="case-page pb-24">
       <PrintFolds />
 
+      {/* The contents capsule is fixed to the foot of the window, so its DOM
+          place is free: before the head, where its links come straight after
+          the site nav and before the stage and the body. */}
+      {contents.length > 2 ? <CaseNav entries={contents} locale={locale} /> : null}
+
       {/* ------------------------------------------------------------------
           Head, in the project's world: its name in its own face, the one
           line, and its stage, larger and operable. Then the lede, the facts
@@ -244,8 +249,6 @@ export default async function CaseStudy({
           </section>
         ) : null}
       </div>
-
-      {contents.length > 2 ? <CaseNav entries={contents} locale={locale} /> : null}
 
       {neighbours ? (
         <nav aria-label={UI.adjacent[locale]} className="canvas mt-20" data-print="hide">

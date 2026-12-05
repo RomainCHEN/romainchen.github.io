@@ -15,7 +15,9 @@
 .spb {
   --spb-ink: var(--w-ink, #191510);
   --spb-soft: var(--w-ink-soft, #554c3f);
-  --spb-muted: color-mix(in srgb, var(--w-ink-soft, #554c3f) 78%, var(--w-ground, #ebe1d1));
+  /* Inactive text: the world's soft ink, which passes 4.5:1 on the ground. */
+  --spb-idle: var(--spb-soft);
+  --spb-muted: color-mix(in srgb, var(--w-ink-soft, #554c3f) 88%, var(--w-ground, #ebe1d1));
   --spb-line: color-mix(in srgb, var(--spb-ink) 14%, transparent);
   --spb-line-strong: color-mix(in srgb, var(--spb-ink) 28%, transparent);
   --spb-accent: var(--w-accent-ink, #a63a22);

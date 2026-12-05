@@ -66,7 +66,9 @@ export function RollingValue({ value }: { value: string }) {
         });
 
   return (
-    <span ref={ref} className="roll" aria-label={value}>
+    <span ref={ref} className="roll">
+      {/* The final value, for assistive technology. */}
+      <span className="sr-only">{value}</span>
       {/* The final value holds the box; the rolling copy is laid over it. */}
       <span className="roll-size" aria-hidden="true">
         {value}

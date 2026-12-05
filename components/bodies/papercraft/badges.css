@@ -180,7 +180,7 @@
   font-size: var(--t-small, 1rem);
   font-weight: 650;
   letter-spacing: 0.06em;
-  color: var(--o-ink);
+  color: color-mix(in oklab, var(--o-ink) 60%, var(--pc-ink));
 }
 
 .pcb-pilot-date {

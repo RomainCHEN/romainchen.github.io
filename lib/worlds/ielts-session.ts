@@ -91,6 +91,7 @@ export const IE_SESSION_UI = {
   replay: { en: 'Replay', zh: '重播' },
   next: { en: 'Next step', zh: '跳到下一步' },
   formShot: { en: 'Topic discovery form, scrolls vertically', zh: '话题访谈表单，可上下滚动' },
+  answerShot: { en: 'Answer card, scrolls vertically', zh: '答题卡，可上下滚动' },
   formCaption: {
     en: 'The form topic_form_server.py served, filled in as the demo learner.',
     zh: 'topic_form_server.py 打开的表单，按演示学习者的设定填写。',

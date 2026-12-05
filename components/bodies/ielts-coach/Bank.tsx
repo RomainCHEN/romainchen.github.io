@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Locale, Section } from '@/content/types';
 import { CELLS, matches, type Cell, type FilterKey } from './data';
 import { S } from './strings';
+
+const COLUMNS = 10;
 
 const FILTERS: { key: FilterKey; label: { en: string; zh: string } }[] = [
   { key: 'all', label: S.all },
@@ -18,6 +20,10 @@ const FILTERS: { key: FilterKey; label: { en: string; zh: string } }[] = [
  * focusing a square reads its topic out below, and the 88 squares that apply
  * to mainland candidates stay filled while the 12 that do not stay open. The
  * season's section table sits under the grid.
+ *
+ * The grid is one tab stop: arrow keys move the focused square, Home and End
+ * go to the first and last, and the grid is left with a single Tab. The
+ * readout is the same aria-live region whichever square has focus.
  */
 export function Bank({
   locale,
@@ -30,11 +36,33 @@ export function Bank({
 }) {
   const [filter, setFilter] = useState<FilterKey>('all');
   const [on, setOn] = useState<Cell | null>(null);
+  const [at, setAt] = useState(0);
+  const cells = useRef<(HTMLButtonElement | null)[]>([]);
   const shown = CELLS.filter((cell) => matches(cell, filter));
   const mainland = shown.filter((cell) => cell.mainland).length;
 
   const read = (cell: Cell | null) => {
     if (cell) setOn(cell);
+  };
+
+  const move = (to: number) => {
+    const next = Math.max(0, Math.min(CELLS.length - 1, to));
+    setAt(next);
+    read(CELLS[next]);
+    cells.current[next]?.focus();
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent, i: number) => {
+    let next: number | null = null;
+    if (event.key === 'ArrowRight') next = i + 1;
+    else if (event.key === 'ArrowLeft') next = i - 1;
+    else if (event.key === 'ArrowDown') next = i + COLUMNS;
+    else if (event.key === 'ArrowUp') next = i - COLUMNS;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = CELLS.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    move(next);
   };
 
   return (
@@ -62,11 +90,15 @@ export function Bank({
       </div>
 
       <div className="ie-grid" role="group" aria-label={S.grid[locale]} onMouseLeave={() => setOn(null)}>
-        {CELLS.map((cell) => (
+        {CELLS.map((cell, i) => (
           <button
             key={cell.key}
+            ref={(node) => {
+              cells.current[i] = node;
+            }}
             type="button"
             className="ie-cell"
+            tabIndex={i === at ? 0 : -1}
             data-on={matches(cell, filter)}
             data-mainland={cell.mainland}
             data-carried={cell.carried}
@@ -74,7 +106,11 @@ export function Bank({
             aria-label={`${locale === 'zh' ? cell.topic.zh : cell.topic.en}${cell.mainland ? '' : `, ${S.outsideNote[locale]}`}`}
             onMouseEnter={() => read(cell)}
             onFocus={() => read(cell)}
-            onClick={() => read(cell)}
+            onClick={() => {
+              setAt(i);
+              read(cell);
+            }}
+            onKeyDown={(e) => onKeyDown(e, i)}
           />
         ))}
       </div>

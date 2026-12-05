@@ -13,6 +13,8 @@
 .gt-body {
   --gt-ink: var(--w-ink, #eef5f7);
   --gt-soft: var(--w-ink-soft, #cfe3ea);
+  /* Inactive text: the world's soft ice, 13:1 on the night ground. */
+  --gt-idle: var(--gt-soft);
   --gt-ice: #cfe3ea;
   --gt-sodium: #f29b38;
   --gt-line: color-mix(in srgb, var(--gt-ink) 14%, transparent);
@@ -180,11 +182,11 @@
 }
 
 .gt-stage-literal {
-  color: var(--gt-ice);
+  color: var(--gt-idle);
   text-decoration-line: line-through;
   text-decoration-color: var(--gt-sodium);
   text-decoration-thickness: 2px;
-  opacity: 0.55;
+  transition: color 0.6s var(--gt-ease);
 }
 
 .gt-stage-rings {
@@ -236,17 +238,17 @@
 }
 
 .gt-stage[data-step='0'] .gt-stage-literal {
-  opacity: 0.2;
+  color: var(--gt-soft);
   text-decoration-color: transparent;
 }
 
 .gt-stage[data-step='1'] .gt-stage-literal {
-  opacity: 1;
+  color: var(--gt-ink);
   text-decoration-color: transparent;
 }
 
 .gt-stage[data-step='2'] .gt-stage-literal {
-  opacity: 1;
+  color: var(--gt-ink);
 }
 
 .gt-stage[data-step='2'] .gt-mark-halo {
@@ -307,12 +309,15 @@
     display: grid;
     align-content: center;
     min-height: 36vh;
-    opacity: 0.38;
-    transition: opacity 0.5s var(--gt-ease);
+    padding-left: 1rem;
+    border-left: 2px solid transparent;
+    color: var(--gt-idle);
+    transition: color 0.5s var(--gt-ease), border-color 0.5s var(--gt-ease);
   }
 
   .gt-well-step[data-on='true'] {
-    opacity: 1;
+    border-left-color: var(--gt-sodium);
+    color: var(--gt-ink);
   }
 }
 

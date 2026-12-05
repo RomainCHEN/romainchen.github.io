@@ -545,6 +545,18 @@
     font-family: var(--w-ui);
   }
 
+  /* The hover target around a stage: it takes no box of its own, so the
+     stage inside keeps the layout it had. */
+  .stage-hover {
+    display: contents;
+  }
+
+  /* The stage's contents, in a box that takes no space but carries inert on a
+     still stage. */
+  .stage-inert {
+    display: contents;
+  }
+
   .chapter-stage {
     min-width: 0;
   }

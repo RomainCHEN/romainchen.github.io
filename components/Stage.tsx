@@ -71,17 +71,26 @@ export function Stage({
 
   return (
     <div
-      ref={ref}
-      role={operable ? 'group' : 'img'}
-      aria-label={label}
-      className={`stage ${className}`.trim()}
-      data-run={run}
+      className="stage-hover"
       onPointerEnter={(event) => {
         // An operable stage is the reader's to drive; hover never restarts it.
         if (event.pointerType === 'mouse' && run > 0 && !still && !operable) setRun((n) => n + 1);
       }}
     >
-      {children({ run, still, replay: () => setRun((n) => n + 1) })}
+      <div
+        ref={ref}
+        role={operable ? 'group' : 'img'}
+        aria-label={label}
+        className={`stage ${className}`.trim()}
+        data-run={run}
+      >
+        {/* A still stage is one image: nothing inside it is reachable, so its
+            buttons leave the tab order and the accessibility tree while the
+            stage's own label stays. */}
+        <div className="stage-inert" inert={!operable}>
+          {children({ run, still, replay: () => setRun((n) => n + 1) })}
+        </div>
+      </div>
     </div>
   );
 }

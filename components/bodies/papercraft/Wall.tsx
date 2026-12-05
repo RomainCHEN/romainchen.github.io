@@ -21,7 +21,7 @@ export function Wall({
   shots: Shot[];
 }) {
   return (
-    <div className="pcb-wall" aria-label={STR.wall[locale]}>
+    <div className="pcb-wall" role="group" aria-label={STR.wall[locale]}>
       {shots.map((shot) => {
         const box = figureBox(shot.w, shot.h);
         return (

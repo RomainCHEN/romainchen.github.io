@@ -15,15 +15,15 @@ const CELLS = 40;
 function DotTrack({ on }: { on: boolean }) {
   const lit = on ? 36 : 7;
   return (
-    <ul className="pcb-dots" role="img" aria-label={`${lit} / 40`}>
+    <div className="pcb-dots" role="img" aria-label={`${lit} / 40`}>
       {Array.from({ length: CELLS }, (_, i) => (
-        <li
+        <i
           key={i}
           data-lit={i < lit ? 'true' : 'false'}
           style={{ '--i': i } as React.CSSProperties}
         />
       ))}
-    </ul>
+    </div>
   );
 }
 

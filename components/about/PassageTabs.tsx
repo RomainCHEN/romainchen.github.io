@@ -31,8 +31,13 @@ export function PassageTabs({
   const id = useId();
 
   function onKey(e: React.KeyboardEvent) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const next = (active + (e.key === 'ArrowRight' ? 1 : passages.length - 1)) % passages.length;
+    let next: number | null = null;
+    if (e.key === 'ArrowRight') next = (active + 1) % passages.length;
+    else if (e.key === 'ArrowLeft') next = (active + passages.length - 1) % passages.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = passages.length - 1;
+    if (next === null) return;
+    e.preventDefault();
     setActive(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   }
