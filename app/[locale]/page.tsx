@@ -5,6 +5,7 @@ import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
 import { CopyEmail } from '@/components/CopyEmail';
 import { EnterObserver } from '@/components/EnterObserver';
+import { HeroPaper } from '@/components/HeroPaper';
 import { HeroScene } from '@/components/HeroScene';
 import { PageStack } from '@/components/PageStack';
 import { ProjectShelf } from '@/components/ProjectShelf';
@@ -85,10 +86,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
          ------------------------------------------------------------------ */}
       <EnterObserver />
       <PageStack>
-        <HeroScene
-          locale={locale}
-          note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
-        />
+        <div className="hero-page">
+          <HeroPaper />
+          <HeroScene
+            locale={locale}
+            note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
+          />
+        </div>
         {PROJECTS.map((project) => (
           <Chapter
             key={project.slug}

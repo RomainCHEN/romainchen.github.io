@@ -603,6 +603,9 @@
      ------------------------------------------------------------------------- */
   .shelf {
     position: relative;
+    /* Its own stacking context, so a card that opens downward stays above
+       whatever follows the shelf. */
+    z-index: 1;
     min-height: 100svh;
     display: flex;
     align-items: center;
@@ -756,11 +759,39 @@
       padding-top: 1rem;
     }
 
-    /* The line and the way in open downward on hover or focus. */
+    /* The line and the way in open below the card, which grows downward on
+       its own: the row keeps its height, so no other card moves. The open
+       part carries the card's ground, its side edges and its rounded foot. */
+    .shelf-card {
+      position: relative;
+    }
+
+    .shelf-card:hover,
+    .shelf-card:focus-visible {
+      z-index: 2;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
     .shelf-more {
+      position: absolute;
+      top: 100%;
+      left: -1px;
+      right: -1px;
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 360ms var(--ease-out);
+      border: 1px solid var(--panel-edge);
+      border-top: 0;
+      border-radius: 0 0 16px 16px;
+      background-color: var(--w-ground);
+      box-shadow: var(--panel-lift);
+      /* Closed, it is a hairline under the card: it must neither show nor
+         take the pointer. */
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        grid-template-rows 360ms var(--ease-out),
+        opacity 0s linear 360ms;
     }
 
     .shelf-more-in {
@@ -770,11 +801,17 @@
 
     .shelf-go {
       display: block;
+      margin-bottom: 1.25rem;
     }
 
     .shelf-card:hover .shelf-more,
     .shelf-card:focus-visible .shelf-more {
       grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        grid-template-rows 360ms var(--ease-out),
+        opacity 0s linear 0s;
     }
   }
 
@@ -791,6 +828,8 @@
     position: absolute;
     left: 0;
     top: 0;
+    /* Above the shelf, which it crosses on its way to the fifth card. */
+    z-index: 2;
     transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px));
     transform-origin: 0 0;
     opacity: 0;
