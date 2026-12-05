@@ -120,7 +120,7 @@ export const papercraft: Project = {
         {
           value: '7 → 36',
           unit: { en: 'of 40', zh: '/ 40' },
-          label: { en: 'drafts following Teacher A’s word-class rule', zh: '份遵循教师 A 词类规则（关 → 开）' },
+          label: { en: 'Drafts following Teacher A’s word-class rule', zh: '遵循教师 A 词类规则的初稿' },
           note: { en: 'Holm; POS tagger agrees', zh: 'Holm 校正；词性标注器复核' },
         },
         {
@@ -142,7 +142,7 @@ export const papercraft: Project = {
       w: 2880,
       h: 1800,
       alt: {
-        en: 'The review step on the Generate page, final build: the draft with its answer key, the expanded "How this was made" list of checks, the rules in force for this draft, a note field, the CEFR vocabulary bar, and the Approve, Reject and Regenerate buttons.',
+        en: 'The review step on the Generate page, final build: the draft with its answer key, the expanded “How this was made” list of checks, the rules in force for this draft, a note field, the CEFR vocabulary bar, and the Approve, Reject and Regenerate buttons.',
         zh: '最终版生成页的审阅界面：初稿与答案、展开后的校验清单、本稿生效规则、备注栏、CEFR 词汇占比条，以及通过、退回和重新生成按钮。',
       },
       caption: {

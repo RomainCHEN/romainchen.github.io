@@ -7,22 +7,22 @@ import type { L } from '@/content/types';
 export const STRINGS = {
   well: {
     aria: {
-      en: 'The title 白日焰火 falls toward the literal rendering Fireworks in Broad Daylight, monitoring flags the mismatch, and it climbs out to the release title Black Coal, Thin Ice.',
-      zh: '片名《白日焰火》先落向直译 Fireworks in Broad Daylight，监控发觉不对，它再爬出来，落到官方译名 Black Coal, Thin Ice。',
+      en: 'The title 白日焰火 falls towards the literal rendering Fireworks in Broad Daylight, monitoring flags the mismatch, and it climbs out to the release title Black Coal, Thin Ice.',
+      zh: '片名《白日焰火》先落向直译 Fireworks in Broad Daylight，监控发现偏差后跳出直译，最终定为官方译名 Black Coal, Thin Ice。',
     },
     literal: { en: 'DeepL, literal', zh: 'DeepL 直译' },
   },
   field: {
     aria: {
-      en: 'Literal overlap between Chinese titles and their English Wikipedia titles: the share of the English release title’s content words traceable to the Chinese title’s literal gloss, one dot per half percent. Films: 55.0% no word shared, 30.4% some words shared, 14.6% all words shared. Series: 55.5%, 32.2%, 12.3%. Micro-dramas: not yet screened.',
-      zh: '中文片名与英文维基译名的字面重合度：英文发行名中可追溯到中文片名直译释义的实词比例，每个点代表 0.5%。电影无共同词 55.0%，部分共同词 30.4%，全部共同词 14.6%；剧集依次为 55.5%、32.2%、12.3%；微短剧尚未初筛。',
+      en: 'Literal overlap between Chinese titles and their English Wikipedia titles: the share of the English release title’s content words traceable to the Chinese title’s literal gloss, one dot per 0.5%. Films: 55.0% no word shared, 30.4% some words shared, 14.6% all words shared. Series: 55.5%, 32.2%, 12.3%. Micro-dramas: not yet screened.',
+      zh: '中文片名与英文维基译名的字面重合度：英文译名中可追溯到中文片名直译释义的实词比例，每个点代表 0.5%。电影无重合词 55.0%，部分重合 30.4%，全部重合 14.6%；剧集依次为 55.5%、32.2%、12.3%；微短剧尚未初筛。',
     },
     films: { en: 'Films', zh: '电影' },
     series: { en: 'Series', zh: '剧集' },
     micro: { en: 'Micro-dramas', zh: '微短剧' },
-    none: { en: 'No word shared', zh: '无共同词' },
-    some: { en: 'Some words shared', zh: '部分共同词' },
-    all: { en: 'All words shared', zh: '全部共同词' },
+    none: { en: 'No word shared', zh: '无重合词' },
+    some: { en: 'Some words shared', zh: '部分重合' },
+    all: { en: 'All words shared', zh: '全部重合' },
     unscreened: { en: 'Not yet screened', zh: '尚未初筛' },
   },
   probe: {
@@ -35,11 +35,11 @@ export const STRINGS = {
     input: { en: 'Text-free poster · synopsis', zh: '去字海报 · 简介' },
     output: { en: 'Candidate title', zh: '候选译名' },
     full: { en: 'Full harness', zh: '完整框架' },
-    hint: { en: 'Remove a module to see which habit goes with it.', zh: '拆掉一个模块，看看候选译名少了哪项依据。' },
-    remove: { en: 'Remove', zh: '拆掉' },
-    restore: { en: 'Put back', zh: '装回' },
+    hint: { en: 'Remove a module to see which habit drops out.', zh: '移除任意模块，看看候选译名少了哪项依据。' },
+    remove: { en: 'Remove', zh: '移除' },
+    restore: { en: 'Restore', zh: '恢复' },
     kept: { en: 'Always kept', zh: '始终保留' },
-    lost: { en: 'Basis lost', zh: '失去的依据' },
+    lost: { en: 'Basis lost', zh: '缺失依据' },
   },
   timeline: {
     aria: {

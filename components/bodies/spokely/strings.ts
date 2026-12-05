@@ -7,16 +7,16 @@ import type { Locale } from '@/content/types';
  */
 export const STRINGS = {
   /** The lede, as its layers are drawn. */
-  ledeLayers: { en: 'Layers drawn on this paragraph', zh: '这段话上画出的图层' },
+  ledeLayers: { en: 'Layers drawn on this paragraph', zh: '这段话标出的图层' },
 
   /** The paper / spoken comparison. */
-  paper: { en: 'On paper', zh: '纸上' },
-  spoken: { en: 'Spoken', zh: '现场' },
+  paper: { en: 'On paper', zh: '书面' },
+  spoken: { en: 'Spoken', zh: '口语' },
   compareLabel: { en: 'Divider between the written sentence and its score', zh: '原句与韵律谱之间的分隔线' },
   compareHint: { en: 'Drag the divider', zh: '拖动分隔线' },
 
   /** The index-only pipeline demonstration. */
-  pipeLabel: { en: 'The five stages of an index-only pass', zh: '只返回下标的五个阶段' },
+  pipeLabel: { en: 'The five stages of an index-only pass', zh: '只返回词下标的五个阶段' },
   pipeTokens: { en: 'Frozen tokens', zh: '锁定的词元' },
   pipeModel: { en: 'The model returns', zh: '模型返回' },
   pipeCheck: { en: 'Fresh tokenisation of the script', zh: '原稿重新分词' },
@@ -31,10 +31,10 @@ export const STRINGS = {
 
   /** The rehearsal stage. */
   rehearsal: { en: 'Rehearsal', zh: '排练' },
-  rehearsalLabel: { en: 'The demo script on the rehearsal stage, the current line following the voice', zh: '排练舞台上的示例讲稿，当前行跟着示范音推进' },
+  rehearsalLabel: { en: 'The demo script on the rehearsal stage, the current line following the voice', zh: '排练视图中的示例讲稿，当前行随示范音推进' },
 
   /** The counter-finding cards. */
-  finding: { en: 'Finding', zh: '文献结论' },
+  finding: { en: 'Finding', zh: '反证结论' },
   change: { en: 'Change in Spokely', zh: 'Spokely 的改动' },
   turn: { en: 'Turn over', zh: '翻面' },
 
