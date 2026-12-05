@@ -141,7 +141,7 @@ export const spokely: Project = {
         },
         {
           value: '136 + 29',
-          label: { en: 'automated Vitest unit and Playwright e2e tests', zh: '项自动化测试（136 单元 + 29 端到端）' },
+          label: { en: 'automated Vitest unit and Playwright e2e tests', zh: '项自动化测试（单元 + 端到端）' },
         },
         {
           value: '176 + 40',
