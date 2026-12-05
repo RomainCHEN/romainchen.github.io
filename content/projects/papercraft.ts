@@ -317,8 +317,8 @@ export const papercraft: Project = {
           view: 'next',
           title: { en: 'Apply', zh: '作用新稿' },
           body: {
-            en: 'Across 40 paired topics, compliance rose 27 → 39 and 7 → 36.',
-            zh: '40 组配对话题中，词类遵循率从 27 升至 39（B）和 7 升至 36（A）。',
+            en: 'The accepted rule goes into the next draft.',
+            zh: '规则被接受后进入下一稿。',
           },
         },
       ],
@@ -442,11 +442,11 @@ export const papercraft: Project = {
       body: {
         en: [
           'With simulated teachers, a drafting-time rule (two+ function-word keys) cut edited drafts from 30 / 31 to 0 / 32.',
-          'A set-level rule (key never longest) failed in prompts. As a code check it cut cues 31 → 17 of 84 (2.81 vs 1.06 calls) and halved edits (3.0 → 1.5), though 25 / 32 drafts still needed fixes.',
+          'A set-level rule (key never longest) failed in prompts. As a code check it cut cues 31 → 17 of 84 and halved edits (3.0 → 1.5), though 25 / 32 drafts still needed fixes.',
         ],
         zh: [
           '模拟教师测试里，起草时可数清的标准（两道以上功能词答案）让需改初稿从 30 / 31 降到 0 / 32。',
-          '「答案不能最长」写进 prompt 没用。改成程序阻断后，84 题里的长度线索题从 31 降到 17 道（调用 2.81 vs 1.06 次），平均改题减半（3.0 → 1.5），仍有 25 / 32 份要改。',
+          '「答案不能最长」写进 prompt 没用。改成程序阻断后，84 题里的长度线索题从 31 降到 17 道，平均改题减半（3.0 → 1.5），仍有 25 / 32 份要改。',
         ],
       },
     },
