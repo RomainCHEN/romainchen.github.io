@@ -12,7 +12,7 @@ export const STRINGS = {
   /** The paper / spoken comparison. */
   paper: { en: 'On paper', zh: '纸上' },
   spoken: { en: 'Spoken', zh: '连贯读法' },
-  compareLabel: { en: 'Divider between the written sentence and its score', zh: '原句与韵律谱之间的分隔线' },
+  compareLabel: { en: 'Divider between the written script and its score', zh: '原稿与韵律谱之间的分隔线' },
   compareHint: { en: 'Drag the divider', zh: '拖动分隔线' },
 
   /** The index-only pipeline demonstration. */

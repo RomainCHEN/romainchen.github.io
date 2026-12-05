@@ -1,40 +1,40 @@
 /* ---------------------------------------------------------------------------
    Spokely's case body.
 
-   The page says what Spokely says: a script read as a score. The ground is
-   the world's paper, the display face Instrument Serif, the interface Geist.
-   The score keeps the studio's own inks and five tone colours (spokely.css,
-   docs/visual-grammar.md), restated here because the body is drawn outside
-   .sp-stage and the score must look the same in both places.
+   The page says what Spokely says: a script read as a score. The display face
+   is Instrument Serif, the interface Geist. The score keeps the studio's own
+   inks and five tone colours (spokely.css, docs/visual-grammar.md), restated
+   here because the body is drawn outside .sp-stage and the score must look
+   the same in both places.
 
-   Type comes in the case scale and nothing else: --t-h2 for section heads,
-   --t-lede for the scored paragraph and the small conclusions, --t-body for
-   prose, --t-small for captions and controls, --t-num for a figure. Each is
-   read with the shared fallback, so the body holds if the scale moves.
+   Grounds, containers and type are the case body's own system
+   (app/case-body.css): each band is a .cb-band on one of two grounds, every
+   container is a .cb-card, and the four type sizes are the system's. This
+   file names them for the body so that the parts below read in one scale.
    --------------------------------------------------------------------------- */
 .spb {
   --spb-ink: var(--w-ink, #191510);
   --spb-soft: var(--w-ink-soft, #554c3f);
   /* Inactive text: the world's soft ink, which passes 4.5:1 on the ground. */
   --spb-idle: var(--spb-soft);
-  --spb-muted: color-mix(in srgb, var(--w-ink-soft, #554c3f) 88%, var(--w-ground, #ebe1d1));
-  --spb-line: color-mix(in srgb, var(--spb-ink) 14%, transparent);
+  --spb-muted: var(--cb-muted);
+  --spb-line: var(--cb-line);
   --spb-line-strong: color-mix(in srgb, var(--spb-ink) 28%, transparent);
   --spb-accent: var(--w-accent-ink, #a63a22);
   --spb-fill: var(--w-accent, #d8462a);
-  --spb-panel: color-mix(in srgb, var(--w-ground, #ebe1d1) 55%, #faf6ee);
-  --spb-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px rgb(60 44 20 / 0.09);
+  /* The one surface a container wears is the system's. */
+  --spb-panel: var(--cb-surface);
+  --spb-shadow: var(--cb-shadow);
   --spb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spb-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
 
-  /* The case scale, stated once for this body so every use resolves to the
-     same four steps whether or not the shared tokens have landed yet. */
-  --t-lede: 1.5rem;
-  --t-h2: 2.25rem;
-  --t-h3: 1.375rem;
-  --t-body: 1.1875rem;
-  --t-small: 1rem;
-  --t-num: clamp(3rem, 4vw, 4.5rem);
+  /* The case body's scale, under the names this body has always used. */
+  --t-lede: var(--cb-lead);
+  --t-h2: var(--cb-h2);
+  --t-h3: var(--cb-lead);
+  --t-body: var(--cb-body);
+  --t-small: var(--cb-small);
+  --t-num: var(--cb-num);
 
   /* The score, in the studio's inks. */
   --sp-ink: var(--spb-ink);
@@ -54,8 +54,6 @@
 }
 
 .dark .spb {
-  --spb-panel: color-mix(in srgb, var(--w-ground, #2a2014) 60%, #1c1610);
-  --spb-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
   --sp-link: #8fd3bd;
   --sp-fall: #ff8a6b;
   --sp-rise: #8fd3bd;
@@ -64,76 +62,47 @@
 }
 
 /* ---------------------------------------------------------------- grid */
+/* One left edge, the canvas's own: every block starts on the field's first
+   line. Text runs at most 40rem from it; a plate, grid or table takes the
+   twelve columns from it and may run to the canvas's right edge. */
 .spb-band {
   position: relative;
-  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
-.spb-band .field {
+.spb-band > .canvas > .field {
   align-items: start;
 }
 
-.spb-band > .field > * {
+.spb-band > .canvas > .field > * {
   grid-column: 1 / -1;
+  min-width: 0;
 }
 
-/* The body column. Everything shares its left edge; a wide plate keeps that
-   edge and runs to the canvas's right edge, which is the most the grid
-   allows without a spread that leaves the column. */
-.spb-text,
-.spb-wide {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 1024px) {
-  .spb-text {
-    grid-column: 4 / 12;
-  }
-
-  .spb-wide {
-    grid-column: 4 / -1;
-  }
-}
-
-/* The left edge is the body column's on every spread; only a section head
-   and a deliberate full-width plate go anywhere else, and neither does. */
+/* Size, weight and leading are .cb-h2's; the world's display face stays. */
 .spb-head {
   grid-row: 1;
   max-width: 22em;
   margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   font-family: var(--font-display);
-  font-size: var(--t-h2, 2.25rem);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
   color: var(--spb-ink);
-  text-wrap: balance;
 }
 
 :lang(zh) .spb-head {
   max-width: 18em;
   font-family: var(--font-sans);
-  font-size: calc(var(--t-h2, 2.25rem) * 0.85);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0;
 }
 
-.spb-head + .spb-text {
-  margin-top: 0;
-}
-
 .spb-prose {
-  max-width: 65ch;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.68;
+  max-width: 40rem;
   color: var(--spb-soft);
-  text-wrap: pretty;
 }
 
 :lang(zh) .spb-prose {
-  max-width: 34em;
-  line-height: 1.85;
+  line-height: 1.75;
 }
 
 .spb-prose > p + p {
@@ -151,9 +120,7 @@
 
 .spb-caption {
   margin-top: 0.85rem;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
-  color: var(--spb-muted);
+  color: var(--cb-muted);
 }
 
 .spb-table-head {
@@ -162,58 +129,54 @@
   gap: 0 1.25rem;
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--spb-line-strong);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   color: var(--spb-muted);
 }
 
 /* ------------------------------------------------------------ spreads */
-/* Text and plate, side by side on one baseline; the plate runs to the
-   canvas's right edge, which the grid allows and the prose measure does not. */
+/* Text and plate side by side: the prose keeps the left edge and the reading
+   measure, and the plate takes the five columns on the right. */
 .spb-split-plate {
   margin-top: 2rem;
 }
 
 @media (min-width: 1024px) {
-  /* A split's head stands on the edge of its left-hand column, which is
-     where its prose or its plate begins. */
-  .spb-band[data-form='split'] > .field > .spb-head,
-  .spb-band[data-form='split-reverse'] > .field > .spb-head {
-    grid-column: 4 / -1;
-  }
-
-  .spb-band[data-form='split'] > .field > .spb-split-text {
-    grid-column: 4 / 8;
+  .spb-band[data-form='split'] > .canvas > .field > .spb-split-text {
+    grid-column: 1 / 8;
     grid-row: 2;
   }
 
-  .spb-band[data-form='split'] > .field > .spb-split-plate {
+  .spb-band[data-form='split'] > .canvas > .field > .spb-split-plate {
     grid-column: 8 / -1;
     grid-row: 2;
     margin-top: 0;
   }
 
-  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-plate {
-    grid-column: 4 / 8;
-    grid-row: 2;
-    margin-top: 0;
+  /* The marks: the toggles enlarged over eight columns, the six marks under
+     them, and the whole panel beside them for context. */
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks-strip,
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks {
+    grid-column: 1 / 9;
   }
 
-  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-text {
-    grid-column: 8 / -1;
-    grid-row: 2;
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks-panel {
+    grid-column: 9 / -1;
   }
 }
 
-/* A split's two halves meet at the top, so the prose and the plate start on
-   the same line whatever their heights. */
-.spb-split-plate,
-.spb-split-text {
-  align-self: start;
+.spb-marks-strip {
+  margin-bottom: 2rem;
 }
-
 
 /* ------------------------------------------------------------- figures */
+/* A figure takes seven columns from the left edge and its caption the four
+   on the right, centred on the figure's height; a figure with no caption
+   leaves those columns empty. The figure's own grid repeats the field's
+   columns, so the caption's left edge is the field's ninth line. */
 .spb-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.85rem;
   margin: 0;
 }
 
@@ -223,15 +186,20 @@
 
 .spb-figure .case-caption {
   max-width: var(--box);
+  margin-top: 0;
+  font-size: var(--cb-small);
+  line-height: 1.5;
+  color: var(--cb-muted);
 }
 
+/* A picture never floats on the ground: it carries the system's hairline. */
 .spb-figure .srb-frame {
-  border-color: var(--spb-line-strong);
+  border: 1px solid var(--cb-line);
 }
 
+/* Size is .cb-lead's; the world's display face and the ink stay. */
 .spb-figure-title {
   font-family: var(--font-display);
-  font-size: var(--t-h3, 1.375rem);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -250,45 +218,90 @@
 }
 
 /* A band that holds nothing but a figure: the picture takes seven of the
-   twelve columns and its title and note the four beside it, so it never
-   arrives with nothing to read. Below the breakpoint the note sits under
-   it, where the width is all the picture can have. */
+   twelve columns from the left edge and its title and note the four beside
+   it, centred on the picture's height. Below the breakpoint the note sits
+   under the picture, where the width is all the picture can have. */
 @media (min-width: 1024px) {
-  .spb-band[data-form='figure'] .spb-figure {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 2rem;
-    align-items: start;
+    align-items: center;
   }
 
-  .spb-band[data-form='figure'] .spb-figure-text {
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure > .case-figure-frame {
+    grid-column: 1 / 8;
+  }
+
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure > .spb-figure-text {
+    grid-column: 9 / -1;
     max-width: none;
     margin-top: 0;
   }
 }
 
+/* A view shows one rectangle of the source, in the source's own pixels, at
+   the frame's width: the image is laid out at the scale that makes the
+   rectangle fill the frame, and the frame clips the rest. */
+.spb-figure-view > .case-figure-frame {
+  position: relative;
+  max-width: none;
+  aspect-ratio: var(--vw) / var(--vh);
+}
+
+.spb-figure-view .case-figure-img {
+  position: absolute;
+  top: calc(-100% * var(--vy) / var(--vh));
+  left: calc(-100% * var(--vx) / var(--vw));
+  width: calc(100% * var(--src-w) / var(--vw));
+  max-width: none;
+  height: auto;
+}
+
+
 /* --------------------------------------------------------------- refs */
 .spb-refs summary {
+  position: relative;
   margin-bottom: 1.5rem;
   cursor: pointer;
-  list-style-position: outside;
+  list-style: none;
 }
 
 .spb-refs summary::-webkit-details-marker {
-  color: var(--spb-accent);
+  display: none;
+}
+
+/* The disclosure arrow is drawn here rather than left to the browser, whose
+   marker sits outside the canvas on a phone. It hangs in the margin the
+   canvas keeps, so the summary's words stay on the body's left edge. */
+.spb-refs summary::before {
+  content: '';
+  position: absolute;
+  top: calc(0.55em - 0.32rem);
+  right: 100%;
+  margin-right: 0.5rem;
+  border-block: 0.32rem solid transparent;
+  border-left: 0.5rem solid var(--spb-accent);
+}
+
+.spb-refs[open] summary::before {
+  transform: rotate(90deg);
+}
+
+:lang(zh) .spb-refs summary::before {
+  top: calc(0.65em - 0.32rem);
 }
 
 .spb-refs ol {
   display: grid;
   gap: 0.7rem;
-  max-width: 72ch;
+  max-width: 40rem;
   counter-reset: ref;
 }
 
 .spb-refs li {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--spb-soft);
 }
@@ -315,5 +328,11 @@
 @media print {
   .spb-band {
     padding-block: 1rem;
+  }
+
+  /* A printed page has no twelve-column field to repeat. */
+  .spb-figure,
+  .spb-lede {
+    display: block;
   }
 }
