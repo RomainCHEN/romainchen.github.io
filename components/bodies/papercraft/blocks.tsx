@@ -19,7 +19,8 @@ export function Caption({ children }: { children: React.ReactNode }) {
 /**
  * A table from the content. The first cell of each row is its row header, so
  * a reader on a narrow screen still knows which check or rule a figure
- * belongs to.
+ * belongs to. Every other cell carries its column's name, which the narrow
+ * layout prints as the cell's label when the columns give way to cards.
  */
 export function Table({
   head,
@@ -53,7 +54,9 @@ export function Table({
                     {inline(cell[locale])}
                   </th>
                 ) : (
-                  <td key={j}>{inline(cell[locale])}</td>
+                  <td key={j} data-label={head[j]?.[locale]}>
+                    {inline(cell[locale])}
+                  </td>
                 ),
               )}
             </tr>

@@ -4,7 +4,7 @@ import { Board } from './Board';
 import { Caption, Paragraphs, Table } from './blocks';
 import { ItemCard } from './ItemCard';
 import { Loop } from './Loop';
-import { anchorOf, of, prose, SECTION_ORDER } from './parts';
+import { anchorOf, of, partsOf, prose, SECTION_ORDER } from './parts';
 import { Pilot } from './Pilot';
 import { STR } from './strings';
 import { Wall } from './Wall';
@@ -125,6 +125,18 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
                 sizes="(min-width: 1600px) 1180px, 100vw"
               />
             </div>
+            <ol className="pcb-stages">
+              {partsOf(
+                hero.alt[locale],
+                STR.stages.map((stage) => stage[locale]),
+                locale,
+              ).map((part) => (
+                <li key={part.name}>
+                  <h3 className="pcb-stages-h">{part.name}</h3>
+                  <p>{part.body}</p>
+                </li>
+              ))}
+            </ol>
             <figcaption>
               <Caption>{inline(loops.caption[locale])}</Caption>
             </figcaption>
@@ -228,7 +240,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
         <div className="field">
           <div className="pcb-label">
             <h2 className="pcb-h pcb-h2">{STR.wall[locale]}</h2>
-            <p className="pcb-intro">{STR.wallHint[locale]}</p>
+            <p className="pcb-intro pcb-wall-hint">{STR.wallHint[locale]}</p>
           </div>
           <div>
             <Wall

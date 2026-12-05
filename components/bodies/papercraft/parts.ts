@@ -1,5 +1,5 @@
 import { sectionId } from '@/components/SectionRenderer';
-import type { Project, Section } from '@/content/types';
+import type { Locale, Project, Section } from '@/content/types';
 
 type Any = Section;
 
@@ -29,6 +29,32 @@ export function anchorOf(project: Project, en: string): string {
   const i = sections.findIndex((s) => 'heading' in s && s.heading?.en === en);
   if (i === -1) throw new Error(`papercraft body: no section headed "${en}"`);
   return sectionId(sections[i], i) ?? '';
+}
+
+/**
+ * The system diagram's parts as text, for a narrow screen where the diagram's
+ * own labels are too small to read. The sentences are the alt text's: a part
+ * starts at the sentence that names it, and where the alt opened that
+ * sentence with the name, the name becomes the heading and leaves the
+ * sentence. Fails loudly if the alt no longer names every part.
+ */
+export function partsOf(alt: string, names: string[], locale: Locale): { name: string; body: string }[] {
+  const sentences = [...new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(alt)].map((s) => s.segment.trim());
+  const parts: { name: string; sentences: string[] }[] = [];
+  for (const sentence of sentences) {
+    const name = names[parts.length];
+    if (name !== undefined && sentence.includes(name)) {
+      const rest = sentence.startsWith(name) ? sentence.slice(name.length).replace(/^[时]?[：:,，]\s*/, '') : sentence;
+      parts.push({ name, sentences: [rest.charAt(0).toUpperCase() + rest.slice(1)] });
+    } else if (parts.length > 0) {
+      parts[parts.length - 1].sentences.push(sentence);
+    }
+  }
+  if (parts.length !== names.length) {
+    throw new Error(`papercraft body: the diagram's alt text names ${parts.length} of ${names.length} parts`);
+  }
+  const gap = locale === 'zh' ? '' : ' ';
+  return parts.map(({ name, sentences: own }) => ({ name, body: own.join(gap) }));
 }
 
 /**
