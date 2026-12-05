@@ -87,7 +87,7 @@ export function Journey({ locale }: { locale: Locale }) {
                     <code>{moment.files}</code>
                   </span>
                   <span className="ie-step-time">
-                    {clock(moment.seconds)} · {moment.tools} {S.tools[locale]}
+                    {clock(moment.seconds)} · {moment.tools} {moment.tools === 1 ? S.toolOne[locale] : S.tools[locale]}
                   </span>
                 </p>
                 <p className="ie-step-name">{IE_SESSION_MOMENTS[i].label[locale]}</p>

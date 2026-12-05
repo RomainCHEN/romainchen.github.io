@@ -17,6 +17,7 @@ export const S = {
   steps: { en: 'session', zh: '会话' },
   stage: { en: 'Session screen', zh: '会话画面' },
   tools: { en: 'tool calls', zh: '次工具调用' },
+  toolOne: { en: 'tool call', zh: '次工具调用' },
   did: {
     open: {
       en: 'Reads the state files, dry-runs the season migration, proposes the day’s topic.',
