@@ -23,13 +23,17 @@ export const STR = {
   promptBar: { en: 'Rule in the prompt', zh: '规则写进 prompt' } as L,
   codeBar: { en: 'Rule in a code check', zh: '规则改由程序校验' } as L,
   of84: { en: 'Out of 84 items', zh: '共 84 道题' } as L,
-  step: { en: 'Step', zh: '第' } as L,
-  stepTail: { en: 'of 6', zh: '步，共 6 步' } as L,
   session: { en: 'Session', zh: '第' } as L,
   sessionTail: { en: '', zh: ' 轮' } as L,
   enlarge: { en: 'Full size', zh: '查看原图' } as L,
   wall: { en: 'The workspace, as built', zh: '建成的工作台' } as L,
   wallHint: { en: 'Scroll sideways for all three.', zh: '横向滑动查看全部三张。' } as L,
+  /** The system diagram's three parts, which head its text version on a narrow screen. */
+  stages: [
+    { en: 'Online authoring', zh: '在线出题' },
+    { en: 'Classroom', zh: '课堂端' },
+    { en: 'Offline distillation', zh: '离线蒸馏' },
+  ] as L[],
   generateAlt: {
     en: 'The Generate page: exam, exercise type, topic, difficulty and grammar focus on the left, and on the right the drafted A2 Key Part 4 cloze, with its badges, complete reference passage, gapped passage and the first questions.',
     zh: '生成页：左侧是考试、题型、话题、难度和语法点，右侧是一份 A2 Key 第 4 部分完形初稿，含标签、参考全文、挖空短文和前两道题。',

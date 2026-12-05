@@ -1,96 +1,218 @@
-/* The six-step loop: steps on the left, one fixed PaperCraft window on the
-   right, the window crossfading as the current step changes. */
-.pcb-band-steps {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-}
+/* The six-step loop. The steps run down a rail on the left; the current one
+   is the only card, and the PaperCraft window beside it (pinned above it on
+   a narrow screen) crossfades to that step. */
 
 .pcb-loop {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  --loop-gap: clamp(2.5rem, 4vw, 4.5rem);
+  /* From the rail to the step's text. */
+  --loop-rail: 2.75rem;
+  --loop-node: 0.875rem;
+  --loop-pad: 1.25rem;
+  --loop-nbox: clamp(3.5rem, 6vw, 5.5rem);
+  /* Where the node sits, measured from the top of the step: the middle of
+     the number's line box. */
+  --loop-node-y: calc(var(--loop-pad) + var(--loop-nbox) / 2);
+  --loop-step-gap: 1.5rem;
+  --loop-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
   display: grid;
-  gap: 1.5rem;
+  gap: var(--loop-gap);
 }
 
 .pcb-loop-steps {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 1rem;
   min-width: 0;
 }
 
 .pcb-loop-step {
-  border: 1px solid var(--pc-line);
-  border-radius: 14px;
-  background: var(--pc-panel);
-  padding: 1.25rem 1.4rem 1.4rem;
+  position: relative;
+  padding: 0 0 var(--loop-step-gap) var(--loop-rail);
   min-width: 0;
 }
 
-.pcb-loop-n {
-  display: block;
-  font-size: var(--t-small, 1rem);
-  font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--pc-soft) 72%, var(--pc-ink));
+.pcb-loop-step:last-child {
+  padding-bottom: 0;
+}
+
+/* The rail, one segment per step so it follows the steps' own heights: the
+   whole of it in the page's hairline, and over that the filled part, which
+   reaches the current step's node. */
+.pcb-loop-step::before,
+.pcb-loop-step::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--loop-node) / 2 - 1px);
+  width: 2px;
+}
+
+.pcb-loop-step::before {
+  top: 0;
+  bottom: 0;
+  background: color-mix(in oklab, var(--cb-ink) 16%, transparent);
+}
+
+.pcb-loop-step:first-child::before {
+  top: var(--loop-node-y);
+}
+
+.pcb-loop-step:last-child::before {
+  bottom: calc(100% - var(--loop-node-y));
+}
+
+.pcb-loop-step::after {
+  top: 0;
+  height: 0;
+  background: var(--cb-accent);
+  transition: height 300ms var(--loop-ease);
+}
+
+.pcb-loop-step[data-passed='true']::after {
+  height: 100%;
+}
+
+.pcb-loop-step[data-on='true']::after {
+  height: var(--loop-node-y);
+}
+
+/* The first step's node is where the rail starts, so there is nothing to
+   fill above it. */
+.pcb-loop-step:first-child::after {
+  top: var(--loop-node-y);
+}
+
+.pcb-loop-step:first-child[data-passed='true']::after {
+  height: calc(100% - var(--loop-node-y));
+}
+
+.pcb-loop-step:first-child[data-on='true']::after {
+  height: 0;
+}
+
+/* A step is text on the ground until it is current; only then is it a card.
+   The padding and the transparent border are the same either way, so a step
+   does not move when it becomes current. The base rules carry no specificity
+   of their own, so the system's .cb-card and .cb-num win when they are on. */
+:where(.pcb-loop-card) {
+  position: relative;
+  padding: var(--loop-pad) 1.75rem 1.75rem;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+
+.pcb-loop-node {
+  position: absolute;
+  left: calc(var(--loop-node) / 2 - var(--loop-rail));
+  top: var(--loop-node-y);
+  width: var(--loop-node);
+  height: var(--loop-node);
+  border-radius: 50%;
+  border: 2px solid color-mix(in oklab, var(--cb-ink) 26%, transparent);
+  background: var(--cb-under);
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 300ms var(--loop-ease),
+    border-color 300ms var(--loop-ease),
+    box-shadow 300ms var(--loop-ease),
+    transform 300ms var(--loop-ease);
+}
+
+.pcb-loop-step[data-passed='true'] .pcb-loop-node,
+.pcb-loop-step[data-on='true'] .pcb-loop-node {
+  border-color: var(--cb-accent);
+  background: var(--cb-accent);
+}
+
+.pcb-loop-step[data-on='true'] .pcb-loop-node {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--cb-accent) 24%, transparent);
+  transform: translate(-50%, -50%) scale(1.4);
+}
+
+:where(.pcb-loop-n) {
+  display: flex;
+  align-items: center;
+  height: var(--loop-nbox);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--cb-muted);
+}
+
+.pcb-loop-step[data-on='true'] .pcb-loop-n {
+  color: var(--cb-ink);
 }
 
 .pcb-loop-tag {
-  align-self: flex-start;
-  display: inline-block;
-  margin: 0.35rem 0 0.5rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--pc-line-strong);
-  font-size: var(--t-small, 1rem);
-  font-weight: 600;
-  color: var(--pc-soft);
+  margin-top: 0.75rem;
 }
 
-.pcb-loop-step[data-tone='model'] .pcb-loop-tag {
-  border-color: color-mix(in srgb, var(--o) 40%, transparent);
-  color: color-mix(in oklab, var(--o-ink) 60%, var(--pc-ink));
+.pcb-loop-step[data-on='false'] .pcb-loop-tag {
+  color: var(--cb-muted);
 }
 
-.pcb-loop-step[data-tone='teacher'] .pcb-loop-tag {
-  border-color: color-mix(in srgb, var(--b) 40%, transparent);
-  color: color-mix(in oklab, var(--b) 60%, var(--pc-ink));
-}
-
-.pcb-loop-step[data-tone='offline'] .pcb-loop-tag {
-  border-color: color-mix(in srgb, var(--amber, #b45309) 40%, transparent);
-  color: color-mix(in oklab, var(--amber, #b45309) 60%, var(--pc-ink));
-}
-
-.pcb-loop-step[data-tone='next'] .pcb-loop-tag {
-  border-color: color-mix(in srgb, var(--g) 40%, transparent);
-  color: color-mix(in oklab, var(--g) 60%, var(--pc-ink));
+/* The teacher's two steps carry the red pen. */
+.pcb-loop-tag .cb-pill-dot {
+  background: var(--mark-red);
 }
 
 .pcb-loop-title {
-  margin: 0;
+  margin: 0.75rem 0 0;
   font-family: var(--pc-display);
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: var(--pc-display-weight);
+  font-size: 1.625rem;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--pc-display-track);
-  color: var(--pc-ink);
+  color: var(--cb-muted);
+  text-wrap: balance;
 }
 
-:lang(zh) .pcb-loop-title {
-  font-family: var(--pc-ui);
-  font-weight: 600;
+.pcb-loop-step[data-on='true'] .pcb-loop-title {
+  color: var(--cb-ink);
 }
 
 .pcb-loop-body {
-  margin: 0.4rem 0 0;
-  max-width: 36em;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.65;
-  color: var(--pc-soft);
+  margin: 0.5rem 0 0;
+  max-width: 34em;
+  color: var(--cb-muted);
 }
 
+.pcb-loop-step[data-on='true'] .pcb-loop-body {
+  color: var(--cb-ink);
+}
+
+/* The hairline from the current card to the window, with a dot where it
+   meets the window. */
+.pcb-loop-link {
+  position: absolute;
+  left: 100%;
+  top: calc((100% - var(--loop-step-gap)) / 2);
+  width: var(--loop-gap);
+  height: 1px;
+  background: var(--cb-accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--loop-ease);
+}
+
+.pcb-loop-link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cb-accent);
+  transform: translate(50%, -50%);
+}
+
+/* Without scripting every step carries its own window, so nothing depends on
+   the scroll position. */
 .pcb-loop-inline {
-  margin-top: 1.1rem;
+  margin-top: 1.25rem;
 }
 
 .pcb-loop-window {
@@ -98,87 +220,270 @@
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
-  .pcb-loop {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-    gap: clamp(2.5rem, 4vw, 4.5rem);
+.js .pcb-loop-window {
+  display: block;
+}
+
+.js .pcb-loop-inline {
+  display: none;
+}
+
+/* The window holds still with its middle on the reading line, which is the
+   middle of what lies under the masthead. Its height is the tallest of the
+   six devices, which the script measures. */
+.pcb-loop-sticky {
+  position: sticky;
+  top: max(var(--masthead-h), calc(50svh + var(--masthead-h) / 2 - var(--loop-stack-h, 34rem) / 2));
+}
+
+.pcb-loop-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pcb-loop-frame {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(10px) scale(0.99);
+  transition:
+    opacity 260ms var(--loop-ease),
+    transform 420ms var(--loop-ease);
+  pointer-events: none;
+}
+
+.pcb-loop-frame[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The window's frame is the card's; the product's own frame inside it would
+   be a second border on the same edge. The window is the one surface, so the
+   device and its head do not paint one of their own, and the hairlines that
+   separate the rows and notes inside it are the product's, a shade darker
+   so each is separated from what it stands on. */
+.pcb-loop-window.pc-stage {
+  --div: #d6d1c8;
+}
+
+.pcb-loop-stack .pc-device {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.pcb-loop-window .pc-device-head {
+  background: none;
+}
+
+.pcb-loop-window .pc-distil li {
+  border: 1px solid var(--div);
+}
+
+/* A narrow screen: the window is pinned under the masthead, the steps scroll
+   under it. The ground behind the window hides the steps passing beneath. */
+@media (max-width: 1023px) {
+  /* The window and the steps share one row, so the window's own box is as
+     tall as the whole loop and the window can stay pinned while the steps
+     scroll under it. The steps start below the window's height. */
+  .pcb-loop-window,
+  .pcb-loop-steps {
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  .pcb-loop-step {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 30svh;
-    border-color: transparent;
-    background: transparent;
-    transition:
-      background 300ms var(--pc-ease),
-      border-color 300ms var(--pc-ease);
-  }
-
-  .pcb-loop-title {
-    color: var(--pc-idle);
-    transition: color 300ms var(--pc-ease);
-  }
-
-  .pcb-loop-step[data-on='true'] {
-    border-color: var(--pc-line-strong);
-    background: var(--pc-panel);
-  }
-
-  .pcb-loop-step[data-on='true'] .pcb-loop-title {
-    color: var(--pc-ink);
-  }
-
-  .pcb-loop-inline {
-    display: none;
-  }
-
-  .pcb-loop-window {
-    display: block;
+  .js .pcb-loop-steps {
+    margin-top: calc(var(--loop-stack-h, 30rem) + var(--loop-gap));
   }
 
   .pcb-loop-sticky {
-    position: sticky;
-    top: max(5rem, calc(50svh - 18rem));
+    top: var(--masthead-h);
+    z-index: 1;
   }
 
-  .pcb-loop-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
+  .pcb-loop-sticky::before {
+    content: '';
+    position: absolute;
+    inset: -0.5rem 0 -0.75rem;
+    background: var(--cb-under);
+    z-index: -1;
   }
 
-  .pcb-loop-frame {
-    min-width: 0;
+  .pcb-loop-link {
+    display: none;
   }
 
-  .pcb-loop-frame {
-    grid-area: 1 / 1;
-    opacity: 0;
-    transform: translateY(10px) scale(0.99);
-    transition:
-      opacity 260ms var(--pc-ease),
-      transform 420ms var(--pc-ease);
+  /* The window has half the viewport's height at most, so on a narrow screen
+     it sets its own spacing tighter, as the stage's window does in the head.
+     No text goes under 14px. */
+  .pcb-loop-window .pc-device-head {
+    padding: 5px 12px;
+  }
+
+  .pcb-loop-window .pc-device-body {
+    padding: 8px 12px;
+  }
+
+  .pcb-loop-window .pc-passage {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .pcb-loop-window .pc-options {
+    margin-top: 6px;
+    gap: 4px;
+  }
+
+  .pcb-loop-window .pc-option {
+    padding: 0 10px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pcb-loop-window .pc-letter {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pcb-loop-window .pc-panel {
+    margin-top: 6px;
+    min-height: 0;
+  }
+
+  .pcb-loop-window .pc-note {
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .pcb-loop-window .pc-note-k {
+    margin-bottom: 2px;
+  }
+
+  .pcb-loop-window .pc-checks ul,
+  .pcb-loop-window .pc-distil ul {
+    gap: 4px;
+  }
+
+  .pcb-loop-window .pc-checks li {
+    grid-template-columns: 22px auto minmax(0, 1fr);
+    column-gap: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  /* A check's name and its detail share the row; the detail wraps inside its
+     own column where the pair is too long. */
+  .pcb-loop-window .pc-checks li em {
+    grid-column: auto;
+    text-wrap: pretty;
+  }
+
+  .pcb-loop-window .pc-checks .pc-tick {
+    grid-row: auto;
+  }
+
+  .pcb-loop-window .pc-distil li {
+    padding: 1px 8px;
+    line-height: 1.35;
+  }
+
+  .pcb-loop-window .pc-retry,
+  .pcb-loop-window .pc-distil-note,
+  .pcb-loop-window .pc-audit,
+  .pcb-loop-window .pc-decide-a {
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  .pcb-loop-window .pc-decide-a {
+    gap: 6px;
+  }
+
+  .pcb-loop-window .pc-btn {
+    padding: 5px 9px;
+  }
+}
+
+/* A viewport too short to hold the window at half its height without
+   shrinking the product's text: the steps carry their own windows again. The
+   script makes the same call from the window's measured height; this is what
+   the page shows until it has. */
+@media (max-width: 1023px) and (max-height: 799px) {
+  .js .pcb-loop:not([data-pin]) .pcb-loop-window {
+    position: absolute;
+    width: 100%;
+    visibility: hidden;
+    height: 0;
+    overflow: visible;
     pointer-events: none;
   }
 
-  .pcb-loop-frame[data-on='true'] {
-    opacity: 1;
-    transform: none;
+  .js .pcb-loop:not([data-pin]) .pcb-loop-steps {
+    margin-top: 0;
   }
 
-  .pcb-loop-count {
-    margin: 1rem 0 0;
-    font-size: var(--t-small, 1rem);
-    text-align: end;
-    color: color-mix(in srgb, var(--pc-soft) 76%, var(--pc-ink));
+  .js .pcb-loop:not([data-pin]) .pcb-loop-inline {
+    display: block;
+  }
+}
+
+/* The window keeps its width and its layout when it is not pinned, so the
+   height the script reads is the same either way. */
+.pcb-loop[data-pin='false'] .pcb-loop-window {
+  position: absolute;
+  width: 100%;
+  visibility: hidden;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pcb-loop[data-pin='false'] .pcb-loop-steps {
+  margin-top: 0;
+}
+
+.pcb-loop[data-pin='false'] .pcb-loop-inline {
+  display: block;
+}
+
+.pcb-loop[data-pin='false'] .pcb-loop-link {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pcb-loop {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .pcb-loop-steps {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pcb-loop-window {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pcb-loop-step {
+    min-height: 30svh;
+  }
+
+  .pcb-loop-step[data-on='true'] .pcb-loop-link {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pcb-loop-frame,
-  .pcb-loop-step {
+  .pcb-loop-step::after,
+  .pcb-loop-node,
+  .pcb-loop-link {
     transition: none;
   }
 }

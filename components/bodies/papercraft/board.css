@@ -6,10 +6,6 @@
 }
 
 .pcb-card {
-  border: 1px solid var(--div);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: var(--pc-shadow);
   padding: clamp(1.1rem, 2vw, 1.6rem);
   color: var(--prod-ink);
 }
@@ -38,9 +34,10 @@
 .pcb-board-h {
   margin: 0;
   max-width: 34ch;
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--cb-body);
   font-weight: 600;
   line-height: 1.4;
+  text-wrap: balance;
   color: var(--prod-ink);
 }
 
@@ -50,7 +47,7 @@
   border-radius: 999px;
   background: var(--warm);
   border: 1px solid var(--div);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
 }
 
 .pcb-switch button {
@@ -104,18 +101,13 @@
 .pcb-board-read {
   margin: 1.1rem 0 0;
   font-family: var(--pc-ui);
-  font-size: var(--t-num, clamp(3rem, 4vw, 4.5rem));
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.03em;
   color: var(--g);
 }
 
 .pcb-board-read .pcb-board-unit {
   margin-inline-start: 0.6rem;
-  font-size: var(--t-small, 1rem);
-  font-weight: 500;
+  font-size: var(--cb-small);
+  font-weight: 400;
   letter-spacing: 0;
   color: var(--prod-mut);
 }
@@ -123,14 +115,15 @@
 .pcb-board-unit {
   display: inline;
   margin: 0;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   color: var(--prod-mut);
 }
 
 .pcb-board-note {
   margin: 0.6rem 0 0;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   line-height: 1.45;
+  text-wrap: pretty;
   color: var(--prod-mut);
 }
 
@@ -161,7 +154,7 @@
 
 .pcb-bar-label {
   grid-column: 1 / -1;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   color: var(--prod-soft);
 }
 
@@ -186,8 +179,8 @@
 }
 
 .pcb-bar-n {
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: 650;
+  font-size: var(--cb-lead);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--prod-ink);
 }
@@ -231,15 +224,15 @@
   display: grid;
   place-content: center;
   margin: 0;
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: 650;
+  font-size: var(--cb-lead);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--prod-ink);
 }
 
 .pcb-ring-n span {
-  font-size: var(--t-small, 1rem);
-  font-weight: 500;
+  font-size: var(--cb-small);
+  font-weight: 400;
   color: var(--prod-mut);
 }
 

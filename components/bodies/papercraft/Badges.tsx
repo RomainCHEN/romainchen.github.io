@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { inline } from '@/lib/inline';
+import { zhBreaks } from './blocks';
 import type { Evidence } from '@/content/types';
 
 /**
@@ -38,16 +39,16 @@ export function Badges({
           <li key={item.label} data-open={on ? 'true' : 'false'}>
             <button
               type="button"
-              className="pcb-badge"
+              className="pcb-badge cb-card"
               data-mark={mark}
               aria-expanded={on}
               onClick={() => setOpen(on ? null : i)}
             >
               <span className="pcb-badge-tick" data-mark={mark} aria-hidden="true" />
-              <span className="pcb-badge-label">{inline(item.label)}</span>
+              <span className="pcb-badge-label">{zhBreaks(inline(item.label))}</span>
               <span className="pcb-badge-state">{item.stateWord}</span>
             </button>
-            {on ? <p className="pcb-badge-detail">{inline(item.detail)}</p> : null}
+            {on ? <p className="pcb-badge-detail">{zhBreaks(inline(item.detail))}</p> : null}
           </li>
         );
       })}

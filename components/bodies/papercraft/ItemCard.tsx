@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { STR } from './strings';
+import { zhBreaks } from './blocks';
 import type { Locale } from '@/content/types';
 
 /**
@@ -22,7 +23,7 @@ export function ItemCard({ locale }: { locale: Locale }) {
   const shown = picked !== null;
 
   return (
-    <div className="pcb-item" data-shown={shown ? 'true' : 'false'}>
+    <div className="pcb-item cb-card" data-shown={shown ? 'true' : 'false'}>
       <p className="pcb-prompt">{STR.instruction[locale]}</p>
       <div className="pcb-notice">
         <p className="pcb-notice-k" lang="en">
@@ -70,7 +71,7 @@ export function ItemCard({ locale }: { locale: Locale }) {
         <span className="pcb-verdict-mark" aria-hidden="true">
           ✓
         </span>
-        {STR.verdict[locale]}
+        {zhBreaks(STR.verdict[locale])}
       </p>
     </div>
   );
