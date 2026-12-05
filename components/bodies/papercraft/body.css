@@ -12,17 +12,11 @@
      nothing is offset to one side. */
   --measure: 40rem;
   --spread: 64rem;
-  /* Inactive text: the world's soft grey, 7:1 on the paper. */
-  --pc-idle: var(--pc-soft);
   --pc-line: color-mix(in srgb, var(--pc-ink) 14%, transparent);
   --pc-line-strong: color-mix(in srgb, var(--pc-ink) 26%, transparent);
-  --pc-panel: var(--w-ground, var(--ground));
-  --pc-panel: oklch(from var(--pc-panel) calc(l + 0.035) c h);
   --pc-display: var(--w-display, var(--font-display));
-  --pc-display-weight: var(--w-display-weight, 400);
   --pc-display-track: var(--w-display-track, -0.02em);
   --pc-ui: var(--w-ui, var(--font-sans));
-  --pc-shadow: 0 1px 2px rgb(40 30 20 / 0.05), 0 12px 30px rgb(40 30 20 / 0.07);
   --pc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Product ink, for the artefact panels: one light palette, both themes. */
   --o: #c44d20;
@@ -81,9 +75,24 @@
   max-width: 22em;
 }
 
-/* Chinese breaks between any two characters, which splits words; a heading
-   breaks only at the word boundaries its markup marks. */
-:lang(zh) .pcb-h {
+/* Chinese breaks between any two characters, which splits words; where the
+   markup marks word boundaries, a line breaks only there. Every element
+   listed here has its text marked (blocks.tsx, zhBreaks). */
+:lang(zh) .pcb-h,
+:lang(zh) .pcb-prose p,
+:lang(zh) .pcb-lede,
+:lang(zh) .pcb-intro,
+:lang(zh) .pcb-caption,
+:lang(zh) .pcb-loop-body,
+:lang(zh) .pcb-verdict,
+:lang(zh) .pcb-table tbody th,
+:lang(zh) .pcb-table td,
+:lang(zh) .pcb-limits dt,
+:lang(zh) .pcb-limits dd,
+:lang(zh) .pcb-badge-label,
+:lang(zh) .pcb-badge-detail,
+:lang(zh) .pcb-stages p,
+:lang(zh) .pcb-board-ringcard .pcb-board-note {
   word-break: keep-all;
 }
 
@@ -119,7 +128,7 @@
 }
 
 .pcb-prose {
-  max-width: 64ch;
+  max-width: 58ch;
 }
 
 :lang(zh) .pcb-prose {

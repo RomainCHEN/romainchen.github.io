@@ -254,6 +254,7 @@
   padding-inline-start: 1.25rem;
   display: grid;
   gap: 0.6rem;
+  max-width: 34rem;
   font-size: var(--cb-small);
   line-height: 1.5;
   color: var(--pc-soft);

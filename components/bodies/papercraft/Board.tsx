@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { RollingValue } from '@/components/case/RollingValue';
 import { STR } from './strings';
+import { zhBreaks } from './blocks';
 import type { Locale } from '@/content/types';
 
 const CELLS = 40;
@@ -125,7 +126,7 @@ export function Board({
         </div>
         <div className="pcb-card cb-card pcb-board-ringcard">
           <Ring />
-          <p className="pcb-board-note">{pass}</p>
+          <p className="pcb-board-note">{zhBreaks(pass)}</p>
         </div>
       </div>
     </div>

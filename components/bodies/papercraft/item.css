@@ -10,7 +10,7 @@
   font-size: var(--cb-body);
   font-weight: 600;
   text-wrap: pretty;
-  color: var(--pc-soft);
+  color: var(--prod-soft);
 }
 
 .pcb-notice {
@@ -174,7 +174,7 @@
   font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
-  color: var(--pc-ink);
+  color: var(--prod-ink);
   opacity: 1;
   transform: none;
   transition:

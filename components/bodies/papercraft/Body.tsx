@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Badges } from './Badges';
 import { Board } from './Board';
-import { Caption, Heading, Paragraphs, Table } from './blocks';
+import { Caption, Heading, Paragraphs, Table, zhBreaks } from './blocks';
 import { ItemCard } from './ItemCard';
 import { Loop } from './Loop';
 import { anchorOf, of, partsOf, prose, SECTION_ORDER } from './parts';
@@ -60,7 +60,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
         <section className="cb-band" data-band="lede">
           <div className="canvas">
             <div className="field">
-              <p className="pcb-lede cb-lead col-body">{inline(lede.body[locale][1])}</p>
+              <p className="pcb-lede cb-lead col-body">{zhBreaks(inline(lede.body[locale][1]))}</p>
             </div>
           </div>
         </section>
@@ -91,7 +91,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
           <div className="field">
             <div className="pcb-label">
               <Heading level={2} locale={locale} text={walk.heading[locale]} />
-              <p className="pcb-intro cb-lead">{inline(walk.intro[locale][0])}</p>
+              <p className="pcb-intro cb-lead">{zhBreaks(inline(walk.intro[locale][0]))}</p>
             </div>
             <div>
               <Loop steps={walk.steps} locale={locale} />
@@ -120,7 +120,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
           <div className="field">
             <div className="pcb-label">
               <Heading level={2} locale={locale} text={loops.heading[locale]} />
-              <p className="pcb-intro cb-lead">{inline(loops.intro[locale][0])}</p>
+              <p className="pcb-intro cb-lead">{zhBreaks(inline(loops.intro[locale][0]))}</p>
             </div>
             <figure className="pcb-plate">
               <div className="cb-card pcb-frame-plain">
@@ -140,7 +140,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
                 ).map((part) => (
                   <li key={part.name}>
                     <h3 className="pcb-stages-h">{part.name}</h3>
-                    <p>{part.body}</p>
+                    <p>{zhBreaks(part.body)}</p>
                   </li>
                 ))}
               </ol>
@@ -193,7 +193,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
           <div className="field">
             <div className="pcb-label">
               <Heading level={2} locale={locale} text={setLevel.heading![locale]} />
-              <p className="pcb-lede cb-lead">{inline(setLevel.body[locale][0])}</p>
+              <p className="pcb-lede cb-lead">{zhBreaks(inline(setLevel.body[locale][0]))}</p>
               <Paragraphs body={setLevel.body[locale].slice(1)} />
             </div>
           </div>
@@ -221,7 +221,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
           <div className="field">
             <div className="pcb-label">
               <Heading level={2} locale={locale} text={evidence.heading[locale]} />
-              <p className="pcb-intro cb-lead">{inline(evidence.intro[locale][0])}</p>
+              <p className="pcb-intro cb-lead">{zhBreaks(inline(evidence.intro[locale][0]))}</p>
             </div>
             <div>
               <Badges
@@ -239,8 +239,8 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
               <dl>
                 {limits.rows.map((row) => (
                   <div key={row[0].en}>
-                    <dt>{inline(row[0][locale])}</dt>
-                    <dd>{inline(row[1][locale])}</dd>
+                    <dt>{zhBreaks(inline(row[0][locale]))}</dt>
+                    <dd>{zhBreaks(inline(row[1][locale]))}</dd>
                   </div>
                 ))}
               </dl>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { STR } from './strings';
+import { zhBreaks } from './blocks';
 import type { Locale } from '@/content/types';
 
 /**
@@ -70,7 +71,7 @@ export function ItemCard({ locale }: { locale: Locale }) {
         <span className="pcb-verdict-mark" aria-hidden="true">
           ✓
         </span>
-        {STR.verdict[locale]}
+        {zhBreaks(STR.verdict[locale])}
       </p>
     </div>
   );
