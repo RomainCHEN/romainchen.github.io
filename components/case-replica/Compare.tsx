@@ -9,9 +9,19 @@ const REST = 44;
 /**
  * One state of the items under comparison, a cell each, with the count it
  * makes. The first state's count sits at the left edge and the second's at
- * the right, so each is read on its own side of the handle.
+ * the right, so each is read on its own side of the handle. A board that
+ * carries `lines` is drawn as its text rows instead, one row a line.
  */
 function BoardLayer({ board, side }: { board: Board; side: 'l' | 'r' }) {
+  if (board.lines) {
+    return (
+      <ul className="ec-board-lines" data-side={side}>
+        {board.lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    );
+  }
   const cols = board.total > 48 ? 12 : 8;
   return (
     <div className="ec-board">
@@ -56,6 +66,7 @@ export function Compare({
   const [held, setHeld] = useState(false);
   // The label of the side that fills less of the frame hides.
   const show = pos < 50 ? 'after' : pos > 50 ? 'before' : undefined;
+  const lines = before.lines || after.lines ? 'true' : undefined;
 
   return (
     <div
@@ -63,6 +74,7 @@ export function Compare({
       style={{ '--pos': `${pos}%` } as CSSProperties}
       data-show={show}
       data-held={held ? 'true' : undefined}
+      data-lines={lines}
     >
       <div className="ec-ba-layer ec-ba-after">
         <BoardLayer board={after} side="r" />

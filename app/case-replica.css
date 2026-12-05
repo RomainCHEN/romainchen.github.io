@@ -39,6 +39,14 @@
     'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
   --ec-f-mono: var(--font-ec-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
+  /* One spacing scale, one value per kind of distance. A narrow screen takes
+     the smaller set (see the 860px block at the end of this file). */
+  --ec-gap-label: 14px;
+  --ec-gap-head: 24px;
+  --ec-gap-body: 40px;
+  --ec-gap-block: 64px;
+  --ec-gap-note: 24px;
+
   background-color: var(--ec-bg);
   color: var(--ec-ink);
   font-family: var(--ec-f-sans);
@@ -194,11 +202,9 @@
   font-style: italic;
 }
 
-.ec-wrap {
-  max-width: 1160px;
-  margin-inline: auto;
-  padding-inline: 16px;
-}
+/* The content column is the site's own: every `.ec-wrap` also carries the
+   `canvas` class, so the page, the header and the footer share one left edge.
+   This file sets nothing on it. */
 
 /* ---------------------------------------------------------------------------
    Hero: the title on the left, the lede and the role chips on the right, and
@@ -214,6 +220,9 @@
   color: var(--ec-muted);
   font-size: 15px;
   text-decoration: none;
+  /* The link keeps its place and its look, and its hit area grows to 42px. */
+  padding-block: 9px;
+  margin-block: -9px;
 }
 
 .ec-back:hover {
@@ -281,9 +290,53 @@
   box-shadow: var(--ec-window-shadow);
 }
 
-.ec-hero-stage .ec-window {
-  max-width: 1120px;
-  margin-inline: auto;
+/* The hero arrives once, in reading order: the title, the lede, the role
+   chips, then the window, whose picture settles from slightly large. These
+   are plain CSS animations, so they play once on load and never replay; the
+   keyframes read literal values only. */
+@keyframes ec-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ec-settle {
+  from {
+    transform: scale(1.04);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.ec-title,
+.ec-lede,
+.ec-tags,
+.ec-hero-stage {
+  animation: ec-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ec-lede {
+  animation-delay: 80ms;
+}
+
+.ec-tags {
+  animation-delay: 160ms;
+}
+
+.ec-hero-stage {
+  animation-delay: 240ms;
+}
+
+.ec-hero-stage .ec-window img {
+  animation: ec-settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 /* ---------------------------------------------------------------------------
@@ -337,13 +390,16 @@
   box-shadow: var(--ec-shadow);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  transform: translateX(-50%);
+  transform: translate(-50%, 8px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .ec-chapters[data-show='true'] {
+  transform: translate(-50%, 0);
   opacity: 1;
   pointer-events: auto;
 }
@@ -355,6 +411,9 @@
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .ec-chapters a:hover {
@@ -384,7 +443,7 @@
 
 .ec-label {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: var(--ec-gap-label);
   color: var(--ec-accent);
   font-size: 15px;
   font-weight: 600;
@@ -392,7 +451,7 @@
 
 .ec-statement {
   max-width: 20ch;
-  margin-bottom: clamp(32px, 4vw, 48px);
+  margin-bottom: var(--ec-gap-head);
   font-size: clamp(32px, 4.6vw, 58px);
   font-weight: 600;
   line-height: 1.05;
@@ -407,7 +466,7 @@
 
 .ec-h2 {
   max-width: 20ch;
-  margin-bottom: 20px;
+  margin-bottom: var(--ec-gap-head);
   font-size: clamp(32px, 4.4vw, 54px);
   font-weight: 600;
   line-height: 1.06;
@@ -417,7 +476,7 @@
 
 .ec-sec-lede {
   max-width: 57ch;
-  margin-bottom: 36px;
+  margin-bottom: var(--ec-gap-body);
   color: var(--ec-muted);
   font-size: clamp(17px, 1.7vw, 20px);
   line-height: 1.55;
@@ -426,7 +485,7 @@
 
 .ec-body {
   max-width: 52ch;
-  margin-bottom: clamp(32px, 5vw, 48px);
+  margin-bottom: var(--ec-gap-body);
   color: var(--ec-muted);
   font-size: clamp(18px, 1.8vw, 20px);
   line-height: 1.6;
@@ -434,6 +493,17 @@
 
 .ec-body p + p {
   margin-top: 0.9em;
+}
+
+/* Two paragraphs side by side under a statement. */
+.ec-body[data-cols='2'] {
+  max-width: none;
+  columns: 2;
+  column-gap: 48px;
+}
+
+.ec-body[data-cols='2'] p {
+  break-inside: avoid;
 }
 
 .ec-h3 {
@@ -444,12 +514,19 @@
   letter-spacing: -0.02em;
 }
 
-.ec-block + .ec-block {
-  margin-top: clamp(40px, 6vw, 72px);
+/* A section's blocks. The wrapper is its own formatting context, so the
+   head's bottom margin stops at its edge and every block after the first
+   is spaced by the scale rather than by whichever margins happen to meet. */
+.ec-blocks {
+  display: flow-root;
+}
+
+.ec-blocks > * + * {
+  margin-top: var(--ec-gap-block);
 }
 
 .ec-caption {
-  margin-top: 10px;
+  margin-top: var(--ec-gap-note);
   color: var(--ec-muted);
   font-size: 14px;
 }
@@ -712,7 +789,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 40px);
-  margin-top: clamp(24px, 4vw, 40px);
+  margin-top: var(--ec-gap-note);
   padding-top: 22px;
   border-top: 1px solid var(--ec-line);
 }
@@ -1076,6 +1153,38 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A board of text rows: the two states are stacked in the grid rather than
+   laid over a fixed frame, so the frame takes its height from the rows. */
+.ec-ba[data-lines='true'] {
+  display: grid;
+  aspect-ratio: auto;
+}
+
+.ec-ba[data-lines='true'] .ec-ba-layer {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.ec-board-lines {
+  display: grid;
+  gap: 8px;
+  padding: 56px 20px 20px;
+}
+
+.ec-board-lines li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ec-ink) 6%, var(--ec-surface));
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* The rows span the frame so the two states' rows line up; each state's text
+   sits on its own side of the handle. */
+.ec-board-lines[data-side='r'] li {
+  text-align: right;
+}
+
 /* ---------------------------------------------------------------------------
    Table, expandable list, references
    --------------------------------------------------------------------------- */
@@ -1318,6 +1427,19 @@
 }
 
 @media (max-width: 860px) {
+  /* The smaller set of the spacing scale. */
+  .ec {
+    --ec-gap-label: 12px;
+    --ec-gap-head: 20px;
+    --ec-gap-body: 32px;
+    --ec-gap-block: 40px;
+    --ec-gap-note: 20px;
+  }
+
+  .ec-body[data-cols='2'] {
+    columns: 1;
+  }
+
   .ec-hero-head,
   .ec-cards,
   .ec-cards[data-cols='3'],
@@ -1400,7 +1522,8 @@
   }
 
   /* The column names move into the cells; the header stays for assistive
-     technology only. */
+     technology only. Its rows and cells are blocks too, so the hidden header
+     is one pixel wide and nothing in it reaches past the table. */
   .ec-table thead {
     position: absolute;
     width: 1px;
@@ -1409,6 +1532,11 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  .ec-table thead tr,
+  .ec-table thead th {
+    display: block;
   }
 
   .ec-table tbody tr {

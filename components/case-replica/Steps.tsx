@@ -9,13 +9,16 @@ import { StepFigure } from './views';
 function StepPicture({ step }: { step: Step }) {
   if (!step.figure) return <StepFigure view={step.view} />;
   return (
-    <div className="ec-window">
+    <div
+      className="ec-window"
+      style={step.figure.maxWidth ? { maxWidth: step.figure.maxWidth } : undefined}
+    >
       <Image
         src={step.figure.src}
         alt={step.figure.alt}
         width={step.figure.w}
         height={step.figure.h}
-        sizes="(min-width: 861px) 640px, 100vw"
+        sizes="(min-width: 861px) 720px, 100vw"
       />
     </div>
   );

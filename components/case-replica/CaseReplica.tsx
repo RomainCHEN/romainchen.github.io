@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Chapters } from './Chapters';
 import { Compare } from './Compare';
 import { ExpandList } from './ExpandList';
@@ -13,19 +13,28 @@ import { inline } from '@/lib/inline';
 import type { Locale } from '@/content/types';
 
 /** How wide a figure is drawn, for the browser's choice of source file. */
-const SIZES = '(min-width: 1192px) 1128px, 100vw';
+const SIZES = '(min-width: 1280px) 1312px, 100vw';
 
 function Shot({ figure }: { figure: Figure }) {
   return <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} />;
+}
+
+/** The window frame a figure sits in, capped where the figure asks for it. */
+function Frame({ figure, children }: { figure?: Figure; children: ReactNode }) {
+  return (
+    <div className="ec-window" style={figure?.maxWidth ? { maxWidth: figure.maxWidth } : undefined}>
+      {children}
+    </div>
+  );
 }
 
 /** A figure in the reference's window frame, with its caption under it. */
 function Window({ figure }: { figure: Figure }) {
   return (
     <figure>
-      <div className="ec-window">
+      <Frame figure={figure}>
         <Shot figure={figure} />
-      </div>
+      </Frame>
       {figure.caption ? <figcaption className="ec-caption">{inline(figure.caption)}</figcaption> : null}
     </figure>
   );
@@ -155,7 +164,7 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'refs':
       return (
-        <ol className="ec-refs">
+        <ol className="ec-refs" data-reveal>
           {block.items.map((item) => (
             <li key={item.text}>
               {item.href ? (
@@ -169,11 +178,23 @@ function BlockView({ block }: { block: Block }) {
           ))}
         </ol>
       );
+    case 'custom':
+      return (
+        <div className="ec-block" data-reveal>
+          {block.node}
+        </div>
+      );
   }
 }
 
 /** The label, title, statement and prose every section opens with. */
 function Head({ section }: { section: Section }) {
+  const twoCols = section.bodyCols === 2;
+  if (twoCols && (!section.statement || section.body?.length !== 2)) {
+    throw new Error(
+      `Section "${section.id}": bodyCols 2 needs a statement and exactly two paragraphs of body`,
+    );
+  }
   return (
     <>
       {section.label ? (
@@ -197,7 +218,7 @@ function Head({ section }: { section: Section }) {
         </p>
       ) : null}
       {section.body ? (
-        <div className="ec-body" data-reveal>
+        <div className="ec-body" data-cols={twoCols ? '2' : undefined} data-reveal>
           {section.body.map((paragraph) => (
             <p key={paragraph}>{inline(paragraph)}</p>
           ))}
@@ -215,7 +236,7 @@ function SectionView({ section }: { section: Section }) {
       data-tone={section.tone ?? 'plain'}
       data-chapter={section.chapter}
     >
-      <div className="ec-wrap">
+      <div className="ec-wrap canvas">
         {section.aside ? (
           <div className="ec-split" data-flip={section.aside.flip ? 'true' : undefined}>
             <div className="ec-split-text">
@@ -228,9 +249,13 @@ function SectionView({ section }: { section: Section }) {
         ) : (
           <>
             <Head section={section} />
-            {section.blocks.map((block, i) => (
-              <BlockView key={i} block={block} />
-            ))}
+            {section.blocks.length > 0 ? (
+              <div className="ec-blocks">
+                {section.blocks.map((block, i) => (
+                  <BlockView key={i} block={block} />
+                ))}
+              </div>
+            ) : null}
           </>
         )}
       </div>
@@ -250,7 +275,7 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
       {data.chapters.length > 0 ? <Chapters chapters={data.chapters} label={UI.contents[locale]} /> : null}
 
       <header className="ec-hero">
-        <div className="ec-wrap">
+        <div className="ec-wrap canvas">
           <Link href={data.back.href} className="ec-back">
             {data.back.label}
           </Link>
@@ -267,11 +292,11 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
               </ul>
             </div>
           </div>
-          {data.hero ? (
-            <div className="ec-hero-stage" data-reveal>
-              <div className="ec-window">
-                <Shot figure={data.hero} />
-              </div>
+          {data.hero || data.heroNode ? (
+            <div className="ec-hero-stage">
+              <Frame figure={data.hero}>
+                {data.heroNode ?? (data.hero ? <Shot figure={data.hero} /> : null)}
+              </Frame>
             </div>
           ) : null}
         </div>
@@ -279,7 +304,7 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
 
       {data.did ? (
         <section className="ec-did" aria-labelledby="ec-did-label">
-          <div className="ec-wrap" data-reveal>
+          <div className="ec-wrap canvas" data-reveal>
             <p className="ec-label" id="ec-did-label">
               {data.did.label}
             </p>
@@ -296,9 +321,9 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
         <SectionView key={section.id} section={section} />
       ))}
 
-      <div className="ec-wrap">
+      <div className="ec-wrap canvas">
         {data.links.length > 0 ? (
-          <nav className="ec-links" aria-label={EC.links[locale]}>
+          <nav className="ec-links" aria-label={EC.links[locale]} data-reveal>
             {data.links.map((link) => (
               <a
                 key={link.href}
@@ -314,7 +339,7 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
           </nav>
         ) : null}
         {data.next ? (
-          <Link href={data.next.href} className="ec-next">
+          <Link href={data.next.href} className="ec-next" data-reveal>
             <span>
               <span className="ec-mono">{data.next.label}</span>
               <b>{data.next.title}</b>

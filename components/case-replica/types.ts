@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Evidence } from '@/content/types';
 
 /**
@@ -17,6 +18,8 @@ export interface Figure {
   w: number;
   h: number;
   caption?: string;
+  /** Caps the window's width in px, so a small image is shown at its own width and not stretched. */
+  maxWidth?: number;
 }
 
 export interface Row {
@@ -69,6 +72,8 @@ export interface Board {
   /** The count as the page prints it, e.g. "36" and "of 40 paired topics". */
   readout: string;
   unit: string;
+  /** Text rows to draw instead of the cells and the count, one row a line. */
+  lines?: string[];
 }
 
 export type Block =
@@ -94,7 +99,9 @@ export type Block =
   | { kind: 'table'; title?: string; label: string; head: string[]; rows: string[][]; caption?: string }
   /** 列表条目原地展开 */
   | { kind: 'expand'; items: ExpandItem[] }
-  | { kind: 'refs'; items: { text: string; href?: string }[] };
+  | { kind: 'refs'; items: { text: string; href?: string }[] }
+  /** A project's own piece, rendered as a block of the section it belongs to. */
+  | { kind: 'custom'; node: ReactNode };
 
 export interface Section {
   id: string;
@@ -107,6 +114,13 @@ export interface Section {
   statement?: string;
   lede?: string;
   body?: string[];
+  /**
+   * Set to 2 on a section that opens with a statement and has exactly two
+   * paragraphs of body: the two paragraphs then stand side by side on a wide
+   * screen. The template fails the build if the section does not have that
+   * shape, so the option is never silently ignored.
+   */
+  bodyCols?: 2;
   /** 图文分栏: the head and body sit in one column and this figure in the other. */
   aside?: { figure: Figure; hue?: Hue; flip?: boolean };
   blocks: Block[];
@@ -123,6 +137,8 @@ export interface ReplicaCase {
   lede: string;
   chips: string[];
   hero?: Figure;
+  /** A project's own hero visual, drawn in the hero's window in place of the `hero` image. */
+  heroNode?: ReactNode;
   /**
    * What I did on the project, as a note between the hero and the first
    * section. It belongs to no chapter and takes no tone of its own.
