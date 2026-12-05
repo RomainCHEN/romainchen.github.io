@@ -105,15 +105,6 @@ export function rowBottom(row: Row): number {
   return rowTop(row) + ROW_H;
 }
 
-/** The span the scan line crosses: top of row 1 to foot of row 9. */
-export const SCAN = { from: FIRST, to: TABLE.bottom - 4 } as const;
-
-/** The row under a point on the sheet. */
-export function rowAt(y: number): Row {
-  const i = Math.floor((y - FIRST) / ROW_H);
-  return ROWS[Math.min(ROWS.length - 1, Math.max(0, i))];
-}
-
 /**
  * A view of the sheet: a rectangle in image pixels, at the table's aspect,
  * so the frame keeps one height whatever the view is doing.
@@ -147,7 +138,8 @@ export function pushedIn(y: number, at: number): View {
 /**
  * The scan's view: the source-title and genre columns, the point `y` at
  * `at` of the frame's height. Along the scan the line stays at `at`; at the
- * table's ends the view holds instead and the line moves within it.
+ * table's ends the view holds instead and the line moves within it, which
+ * keeps the row under the line inside the frame.
  */
 export function scanView(y: number, at: number): View {
   return clampView(TABLE.source, y, TABLE.genre - TABLE.source, at);
