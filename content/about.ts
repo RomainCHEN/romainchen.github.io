@@ -61,17 +61,17 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
 
 export const CURRENTLY: L<string[]> = {
   en: [
-    'PaperCraft concluded in November 2026 after a two-teacher pilot and final report; the manuscript (*Teacher-in-the-Loop LLM Exercise Authoring for Cambridge KET and PET*) is in preparation for *IEEE TLT*.',
-    'Released Spokely (spokely.z-chen.dev, MIT), an open-source prosody studio that lays spoken rhythm over an English script without changing a word, paired with ASR-verified audio and a public counter-evidence audit.',
-    'Passed the November 2026 proposal review for my GDUFS B.A. thesis, *Grounded Transcreation of Chinese Audiovisual Titles* (supervised by Prof. Chen Lang), and am now starting stratified corpus coding.',
-    'Coding our 100-pair English–Chinese film-title corpus with a three-person team under the cultural-schema manual.',
+    'PaperCraft concluded in November 2026 after a two-teacher pilot and final report; the manuscript is in preparation for *IEEE TLT*.',
+    'Passed the November 2026 proposal review for my GDUFS B.A. thesis (supervised by Prof. Chen Lang) and am starting stratified corpus coding ahead of an April 2027 defence.',
     'Reading on evidence-centred design, item response theory and Best–Worst Scaling in reception studies.',
+    'Coding our 100-pair English–Chinese film-title corpus with two co-authors under the cultural-schema manual toward an inter-coder reliability check.',
+    'Spokely is live under MIT (spokely.z-chen.dev); the 20–30-script phonetician benchmark protocol is written and awaiting evaluation.',
   ],
   zh: [
-    'PaperCraft 已于 2026 年 11 月完成两位教师试点并结题，手稿《面向剑桥 KET 与 PET 考试的教师在环大模型出题》拟投 *IEEE TLT*。',
-    '开源上线英语韵律乐谱工作室 Spokely（spokely.z-chen.dev，MIT），不改原稿一字即可排出语调与停顿，附带经 ASR 核对的示范音与反证边界。',
-    '广外本科毕业论文《有据可依的影视剧片名译创》（陈朗教授指导）已于 2026 年 11 月通过开题，正推进分层编码。',
-    '和三人课题组对照三层认知图式手册，推进 100 对中英电影片名语料的正式编码。',
-    '研读以证据为中心的设计（ECD）、项目反应理论（IRT）与最佳与最差量表（Best–Worst Scaling）。',
+    'PaperCraft 已于 2026 年 11 月完成两位教师试点与结题报告，论文手稿拟投 *IEEE TLT*。',
+    '广外本科毕业论文（陈朗教授指导）已于 2026 年 11 月通过开题，正启动分层语料编码，计划 2027 年 4 月答辩。',
+    '正在研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众研究中的最佳与最差量表（Best–Worst Scaling）。',
+    '正与两位合作者对照文化图式手册推进 100 对中英电影片名语料编码，准备开展信度检验。',
+    'Spokely 已按 MIT 协议上线（spokely.z-chen.dev），20 至 30 篇讲稿的语音专家标注基准方案已定，尚未实施。',
   ],
 };
