@@ -45,8 +45,11 @@ export function zhBreaks(node: ReactNode): ReactNode {
     );
   }
   if (isValidElement(node)) {
-    const { children } = node.props as { children?: ReactNode };
+    const { children, className } = node.props as { children?: ReactNode; className?: string };
     if (children === undefined || children === null) return node;
+    // A run that must stay on one line has no break to mark, and a mark
+    // inside it would give it one.
+    if (typeof className === 'string' && className.split(/\s+/).includes('whitespace-nowrap')) return node;
     return cloneElement(node, undefined, zhBreaks(children));
   }
   return node;
