@@ -260,11 +260,27 @@
 }
 
 /* The window's frame is the card's; the product's own frame inside it would
-   be a second border on the same edge. */
+   be a second border on the same edge. The window is the one surface, so the
+   device and its head do not paint one of their own, and the hairlines that
+   separate the rows and notes inside it are the product's, a shade darker
+   so each is separated from what it stands on. */
+.pcb-loop-window.pc-stage {
+  --div: #d6d1c8;
+}
+
 .pcb-loop-stack .pc-device {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  background: none;
+}
+
+.pcb-loop-window .pc-device-head {
+  background: none;
+}
+
+.pcb-loop-window .pc-distil li {
+  border: 1px solid var(--div);
 }
 
 /* A narrow screen: the window is pinned under the masthead, the steps scroll
@@ -372,7 +388,7 @@
   }
 
   .pcb-loop-window .pc-distil li {
-    padding: 2px 8px;
+    padding: 1px 8px;
     line-height: 1.35;
   }
 

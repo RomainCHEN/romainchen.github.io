@@ -200,6 +200,12 @@
   max-width: var(--box);
 }
 
+/* The frame is the card; its chrome bar is a row with a hairline under it,
+   not a second surface. */
+.pcb-frame .frame-chrome {
+  background: none;
+}
+
 .pcb-frame img {
   display: block;
   width: 100%;
