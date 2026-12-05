@@ -4,18 +4,16 @@
    Old film-poster inks: deep red ground, cream paper, gold rule (the world's
    --w-* tokens, app/worlds.css). One type scale, the site's --t-* variables
    with fallbacks; the Han title face is Noto Serif SC 900 beside Newsreader
-   italic. Every band opens at the same left edge, col 4 of the page grid.
+   italic. Every band opens at the canvas's left edge.
    --------------------------------------------------------------------------- */
 .tcb {
-  /* The body stands on a light warm-grey red paper, not the poster's deep
-     red: long reading needs the lower saturation. The deep red stays on the
-     page head, the stage and the emphases. */
-  --c-body-ground: color-mix(in oklab, #6e1d1b 30%, #f5efe7);
-  /* Prose reads on the measure in the middle of the field; a table, the
-     ladder or the poster may break out to the spread, centred on the same
-     axis. */
+  /* The body stands on the site's own paper with a little of the poster's
+     red in it: long reading needs the lower saturation. The deep red stays
+     on the page head, the stage and the emphases. */
+  --c-body-ground: color-mix(in oklab, #6e1d1b 5%, #f4efe6);
+  /* Prose reads on the measure; a table, the ladder or the poster may run
+     out to the full field. Both start at the canvas's left edge. */
   --measure: 40rem;
-  --spread: 64rem;
   --c-ink: #24100d;
   --c-soft: #3a1d18;
   /* Accent text on the paper: the deep red, 7.36:1 here. */
@@ -48,19 +46,15 @@
   padding-block: 0 clamp(3rem, 6vw, 5rem);
 }
 
-/* --------------------------------------------------------------- centre */
-/* The body reads down the middle of the page. Headings and prose take the
-   reading measure; a table, the ladder or the poster may break out to the
-   spread. Both centre on the page's axis, so the left edge is one edge. */
+/* ------------------------------------------------------------ left edge */
+/* The body reads from the canvas's left edge, the line the home page's
+   cards and the work page start on. Headings and prose take the reading
+   measure; a table, the ladder or the poster run out to the full field. */
 .tcb .field > .col-wide,
 .tcb .field > .col-body {
   grid-column: 1 / -1;
   width: 100%;
-  margin-inline: auto;
-}
-
-.tcb .field > .col-wide {
-  max-width: var(--spread);
+  margin-inline: 0;
 }
 
 .tcb .field > .col-body {
@@ -70,52 +64,39 @@
 .tcb-lede,
 .tcb-copy {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .tcb-split,
 .tcb-tiers,
 .tcb-deck {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .tcb-split {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.tcb-ladder {
-  max-width: var(--spread);
-  margin-inline: auto;
-}
-
-.tcb-ladder-intro,
-.tcb-ladder-read {
+.tcb-ladder-intro {
   max-width: var(--measure);
-  margin-inline: auto;
-}
-
-.tcb-markets-wrap {
-  max-width: var(--spread);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .tcb-markets-k,
 .tcb-markets-cap,
 .tcb-note {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .tcb-poster {
-  max-width: var(--spread);
-  margin-inline: auto;
-  justify-items: center;
+  justify-items: start;
 }
 
 .tcb h2 {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   font-family: var(--font-display);
   font-size: var(--t-h2, 2.25rem);
@@ -134,7 +115,7 @@
 
 .tcb-h-small {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
   font-size: var(--t-h3, 1.375rem);
   font-weight: 500;
 }
@@ -159,7 +140,7 @@
 
 .tcb-lede {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
   font-family: var(--font-display);
   font-size: var(--t-lede, 1.5rem);
   font-weight: 300;
@@ -170,7 +151,7 @@
 
 :lang(zh) .tcb-lede {
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
   font-family: var(--c-han);
   font-weight: 500;
   line-height: 1.6;
@@ -905,7 +886,7 @@
 
 .tcb-poster {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 1rem;
 }
 
