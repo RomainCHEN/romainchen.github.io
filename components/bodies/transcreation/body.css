@@ -1,29 +1,13 @@
 /* ---------------------------------------------------------------------------
    The transcreation case body
 
-   The structure is the shared case-body system (app/case-body.css): two
-   grounds alternating band by band, one raised card for every container,
-   four type sizes, pills for labels. The palette is this world's: the site's
-   paper with a little of the poster's red for the neutral ground, the deep
-   red for the tint bands, the gold for accents on red. Every band opens at
+   The structure and the palette are the shared case-body system
+   (app/case-body.css): two grounds alternating band by band, one raised card
+   for every container, four type sizes, pills for labels. This world is dark
+   in both themes, so its body is always the dark ground. Every band opens at
    the canvas's left edge.
    --------------------------------------------------------------------------- */
 .tcb {
-  /* The neutral ground: the site's own paper with a little red in it. The
-     deep red belongs to the tint bands, the head and the stage. */
-  --cb-ground: color-mix(in oklab, #6e1d1b 5%, #f4efe6);
-  /* Ink on the paper. A tint band and a card set the tokens again, so every
-     container reads against the ground it stands on. */
-  --cb-ink: #24100d;
-  --cb-muted: #3a1d18;
-  /* Accent text on the paper: the deep red, 7.36:1 here. */
-  --cb-accent: #4a1311;
-  --cb-pill: #1d1d1f;
-  --cb-pill-ink: #ffffff;
-  --cb-line: color-mix(in oklab, #24100d 12%, transparent);
-  --cb-shadow:
-    0 1px 2px rgb(20 4 4 / 0.06),
-    0 10px 28px rgb(20 4 4 / 0.06);
   /* Prose reads on the measure; a table, the ladder or the poster may run
      out to the full field. Both start at the canvas's left edge. */
   --measure: 40rem;
@@ -31,7 +15,6 @@
   --c-latin: var(--font-newsreader), Georgia, serif;
   --c-ui: var(--w-ui, var(--font-sans));
   --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  color: var(--cb-ink);
   font-family: var(--c-latin);
   font-variation-settings: 'opsz' 19;
 }
@@ -40,50 +23,10 @@
   font-family: var(--c-ui);
 }
 
-/* On a tint band the ground is the world's deep red, so the ink is cream. */
-.tcb-band[data-tone='tint'] {
-  --cb-ink: #f8efe0;
-  --cb-muted: #efe3cf;
-  --cb-accent: #e2c286;
-  --cb-pill: #f8efe0;
-  --cb-pill-ink: #4a1311;
-  --cb-line: color-mix(in oklab, #f8efe0 18%, transparent);
-}
-
-/* A card keeps the dark ink, whichever ground it stands on. */
-.tcb .cb-card {
-  --cb-ink: #24100d;
-  --cb-muted: #3a1d18;
-  --cb-accent: #4a1311;
-  --cb-pill: #1d1d1f;
-  --cb-pill-ink: #ffffff;
-  --cb-line: color-mix(in oklab, #24100d 12%, transparent);
-  color: var(--cb-ink);
-}
-
 /* A card inside a card takes the neutral ground, so the two levels stay
    distinct when both are open. */
 .tcb .cb-card .cb-card {
   background: var(--cb-ground);
-}
-
-.dark .tcb {
-  --cb-ground: #11100d;
-  --cb-ink: #f8efe0;
-  --cb-muted: color-mix(in oklab, #efe3cf 78%, #531614);
-  --cb-accent: #e2c286;
-  --cb-pill: #f8efe0;
-  --cb-pill-ink: #531614;
-  --cb-line: color-mix(in oklab, #f8efe0 16%, transparent);
-}
-
-.dark .tcb .cb-card {
-  --cb-ink: #f8efe0;
-  --cb-muted: color-mix(in oklab, #efe3cf 78%, #531614);
-  --cb-accent: #e2c286;
-  --cb-pill: #f8efe0;
-  --cb-pill-ink: #531614;
-  --cb-line: color-mix(in oklab, #f8efe0 16%, transparent);
 }
 
 /* ------------------------------------------------------------ left edge */
@@ -210,11 +153,11 @@
   border-top: 1px solid var(--cb-line);
 }
 
-/* The human rendering is the row the metric scores: a solid tint of the
-   accent, not an overlay. */
+/* The human rendering is the row the metric scores. It sits on the dark
+   ground inside the card, where the gold of the shared character carries. */
 .tcb-diagram-row[data-tone='cand'] {
   border-bottom: 2px solid var(--cb-accent);
-  background: color-mix(in oklab, var(--cb-accent) 8%, var(--cb-surface));
+  background: var(--cb-ground);
 }
 
 .tcb-diagram-row .tcb-diagram-k {
@@ -485,6 +428,7 @@
 .tcb-ladder-read-k {
   margin-bottom: 0.6rem;
   font-family: var(--c-ui);
+  color: var(--cb-muted);
 }
 
 .tcb-ladder-read .cb-prose {
@@ -544,6 +488,7 @@
 
 .tcb-deck-k {
   font-family: var(--c-ui);
+  color: var(--cb-muted);
 }
 
 .tcb-deck-title {
@@ -872,7 +817,6 @@
 }
 
 .tcb-poster-link {
-  justify-self: start;
   border-bottom: 1px solid var(--cb-accent);
   color: var(--cb-accent);
   transition: color 200ms var(--c-ease);
