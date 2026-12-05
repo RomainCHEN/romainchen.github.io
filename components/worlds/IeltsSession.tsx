@@ -40,38 +40,25 @@ function gap(i: number): number {
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
 /**
- * The recorded IELTS Coach session, replayed in a terminal. Before hydration,
- * without JS and under prefers-reduced-motion the whole session is shown; once
- * the terminal scrolls into view the replay starts from the first line. The
- * learner's prompts type out, agent replies land as blocks, and each tool call
- * is one line that opens to its input and output. Beside the terminal, the
- * moment's artefact: the learner's state, the discovery form, the answer card.
+ * The recorded IELTS Coach session, replayed in a terminal. It opens on the
+ * whole session with its last line in view, as it is without JS; Replay
+ * starts it again from the first line. The learner's prompts type out, agent
+ * replies land as blocks, and each tool call is one line that opens to its
+ * input and output. Beside the terminal, the moment's artefact: the learner's
+ * state, the discovery form, the answer card.
  */
 export function IeltsSession({ locale }: { locale: Locale }) {
   const [shown, setShown] = useState(ITEMS.length);
   const [typed, setTyped] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const t = IE_SESSION_UI;
 
-  // Start once, on first view, unless motion is reduced. Until then the
-  // whole session stays on screen, as the server rendered it.
+  // The finished session is what the reader arrives at, so the terminal opens
+  // at its end, where the artefact beside it is the revised answer card.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const node = root.current;
-    if (!node) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        setShown(0);
-        setPlaying(true);
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(node);
-    return () => io.disconnect();
+    const el = log.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, []);
 
   // One timer per step: type the learner's next character, or reveal the next line.
@@ -140,7 +127,7 @@ export function IeltsSession({ locale }: { locale: Locale }) {
   }, [shown]);
 
   return (
-    <div className="ies" ref={root}>
+    <div className="ies">
       <div className="ies-main">
         <div className="ies-term">
           <div className="ies-chrome" aria-hidden="true">

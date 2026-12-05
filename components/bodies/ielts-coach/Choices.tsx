@@ -56,23 +56,23 @@ export function Choices({ paragraphs, locale }: { paragraphs: string[]; locale: 
             onClick={() => setOpen(isOpen ? null : choice.key)}
           >
             <span className="ie-choice-inner">
-              <span className="ie-choice-face ie-choice-front">
+              <span className="cb-card ie-choice-face ie-choice-front" data-accent="top">
                 <span className="ie-choice-icon" aria-hidden="true">
                   <svg viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.7">
                     {ICONS[choice.key]}
                   </svg>
                 </span>
                 <span className="ie-choice-title">{title}</span>
-                <span className="ie-choice-said">{inline(said)}</span>
+                <span className="cb-prose ie-choice-said">{inline(said)}</span>
               </span>
-              <span className="ie-choice-face ie-choice-back">
-                <span className="ie-choice-file">{S.choiceFiles[locale]}</span>
-                <span className="ie-choice-paths">
+              <span className="cb-card ie-choice-face ie-choice-back" data-accent="top">
+                <span className="cb-small ie-choice-file">{S.choiceFiles[locale]}</span>
+                <span className="cb-small ie-choice-paths">
                   {choice.files.map((file) => (
                     <code key={file}>{file}</code>
                   ))}
                 </span>
-                <span className="ie-choice-code">{choice.code}</span>
+                <span className="cb-small ie-choice-code">{choice.code}</span>
               </span>
             </span>
           </button>

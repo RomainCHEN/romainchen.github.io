@@ -68,9 +68,9 @@ export function Bank({
   return (
     <div className="ie-bank">
       <p className="ie-bank-head">
-        <span className="ie-count">{shown.length}</span>
-        <span className="ie-count-of">/ {CELLS.length} {S.topics[locale]}</span>
-        <span className="ie-bank-count-note">
+        <span className="cb-num">{shown.length}</span>
+        <span className="cb-lead ie-count-of">/ {CELLS.length} {S.topics[locale]}</span>
+        <span className="cb-small ie-bank-count-note">
           {mainland} {S.shownCount[locale]}
         </span>
       </p>
@@ -80,7 +80,8 @@ export function Bank({
           <button
             key={f.key}
             type="button"
-            className="ie-filter"
+            className="cb-pill ie-filter"
+            data-quiet={f.key === filter ? undefined : 'true'}
             aria-pressed={f.key === filter}
             onClick={() => setFilter(f.key)}
           >
@@ -115,14 +116,20 @@ export function Bank({
         ))}
       </div>
 
-      <p className="ie-readout" aria-live="polite">
+      <p className="cb-small ie-readout" aria-live="polite">
         {on ? (
           <>
             <b>{locale === 'zh' ? on.topic.zh : on.topic.en}</b>
             <span>{locale === 'zh' ? on.topic.en : on.topic.zh}</span>
-            <em>{on.mainland ? S.mainlandNote[locale] : S.outsideNote[locale]}</em>
-            {on.carried ? <em>{S.retained[locale]}</em> : null}
-            {on.done ? <em className="ie-done">{S.readyNote[locale]}</em> : null}
+            <em className="cb-pill" data-quiet="true">
+              {on.mainland ? S.mainlandNote[locale] : S.outsideNote[locale]}
+            </em>
+            {on.carried ? (
+              <em className="cb-pill" data-quiet="true">
+                {S.retained[locale]}
+              </em>
+            ) : null}
+            {on.done ? <em className="cb-pill">{S.readyNote[locale]}</em> : null}
           </>
         ) : (
           <span>{S.hoverHint[locale]}</span>
@@ -130,33 +137,35 @@ export function Bank({
       </p>
 
       {table ? (
-        <table className="ie-table" id={tableId ?? undefined}>
-          <caption>{table.heading?.[locale]}</caption>
-          <thead>
-            <tr>
-              {table.head.map((cell) => (
-                <th key={cell.en} scope="col">
-                  {cell[locale]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row) => (
-              <tr key={row[0].en}>
-                {row.map((cell, c) =>
-                  c === 0 ? (
-                    <th key={c} scope="row">
-                      {cell[locale]}
-                    </th>
-                  ) : (
-                    <td key={c}>{cell[locale]}</td>
-                  ),
-                )}
+        <div className="cb-card ie-table-wrap">
+          <table className="cb-small ie-table" id={tableId ?? undefined}>
+            <caption>{table.heading?.[locale]}</caption>
+            <thead>
+              <tr>
+                {table.head.map((cell) => (
+                  <th key={cell.en} scope="col">
+                    {cell[locale]}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row[0].en}>
+                  {row.map((cell, c) =>
+                    c === 0 ? (
+                      <th key={c} scope="row">
+                        {cell[locale]}
+                      </th>
+                    ) : (
+                      <td key={c}>{cell[locale]}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );

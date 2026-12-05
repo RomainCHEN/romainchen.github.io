@@ -48,61 +48,64 @@ export function Journey({ locale }: { locale: Locale }) {
   }, []);
 
   return (
-    <section className="ie-band canvas field">
-      <div className="col-wide ie-in">
-        <h2 className="ie-h ie-journey-h">
-          {S.journey.en} · <span lang="zh">{S.journey.zh}</span>
-        </h2>
-        <div className="ie-journey" style={{ '--phone': `${PHONE}px` } as React.CSSProperties}>
-          <div className="ie-stage">
-            <ol className="ie-path" aria-label={S.steps[locale]}>
-              {IE_SESSION_MOMENTS.map((moment, i) => (
-                <li key={moment.key} data-on={i <= at} title={moment.label[locale]}>
-                  <span className="ie-node" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span className="ie-node-name">{moment.label[locale]}</span>
+    <section className="cb-band" data-tone="tint">
+      <div className="canvas field">
+        <div className="col-wide ie-in">
+          <h2 className="cb-h2 ie-journey-h">
+            {S.journey.en} · <span lang="zh">{S.journey.zh}</span>
+          </h2>
+          <div className="ie-journey" style={{ '--phone': `${PHONE}px` } as React.CSSProperties}>
+            <div className="ie-stage">
+              <ol className="ie-path" aria-label={S.steps[locale]}>
+                {IE_SESSION_MOMENTS.map((moment, i) => (
+                  <li key={moment.key} data-on={i <= at} title={moment.label[locale]}>
+                    <span className="ie-node" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span className="ie-node-name">{moment.label[locale]}</span>
+                  </li>
+                ))}
+                <span className="ie-path-fill" style={{ '--at': at } as React.CSSProperties} aria-hidden="true" />
+              </ol>
+
+              <div className="ie-phone">
+                <Device kind="iphone" width={PHONE} tone={at === 1 ? 'light' : 'dark'}>
+                  <div className="ie-screen">
+                    <Screen index={at} locale={locale} where={S.stage[locale]} />
+                  </div>
+                </Device>
+              </div>
+            </div>
+
+            <ol className="ie-steps" ref={list} aria-label={S.steps[locale]}>
+              {MOMENTS.map((moment, i) => (
+                <li className="cb-card" key={moment.key} data-step={i} data-on={i === at}>
+                  <p className="ie-step-line">
+                    {/* The card being read has a filled pill and the others an outlined one. */}
+                    <span className="cb-pill" data-quiet={i === at ? undefined : 'true'}>
+                      {i + 1} / 4
+                    </span>
+                    <span className="cb-pill" data-quiet="true">
+                      <code>{moment.files}</code>
+                    </span>
+                    <span className="cb-small ie-step-time">
+                      {clock(moment.seconds)} · {moment.tools} {moment.tools === 1 ? S.toolOne[locale] : S.tools[locale]}
+                    </span>
+                  </p>
+                  <p className="ie-step-name">{IE_SESSION_MOMENTS[i].label[locale]}</p>
+                  <p className="cb-small ie-step-did">{S.did[moment.key][locale]}</p>
+
+                  <div className="ie-step-screen">
+                    <Device kind="iphone" width={252} tone={i === 1 ? 'light' : 'dark'}>
+                      <div className="ie-screen">
+                        <Screen index={i} locale={locale} where={`${S.steps[locale]} ${i + 1}`} />
+                      </div>
+                    </Device>
+                  </div>
                 </li>
               ))}
-              <span className="ie-path-fill" style={{ '--at': at } as React.CSSProperties} aria-hidden="true" />
             </ol>
-
-            <div className="ie-phone">
-              <Device kind="iphone" width={PHONE} tone={at === 1 ? 'light' : 'dark'}>
-                <div className="ie-screen">
-                  <Screen index={at} locale={locale} where={S.stage[locale]} />
-                </div>
-              </Device>
-            </div>
           </div>
-
-          <ol className="ie-steps" ref={list} aria-label={S.steps[locale]}>
-            {MOMENTS.map((moment, i) => (
-              <li key={moment.key} data-step={i} data-on={i === at}>
-                <p className="ie-step-line">
-                  <span className="ie-tag" data-tone={i === at ? 'gold' : 'line'}>
-                    {i + 1} / 4
-                  </span>
-                  <span className="ie-tag" data-tone="quiet">
-                    <code>{moment.files}</code>
-                  </span>
-                  <span className="ie-step-time">
-                    {clock(moment.seconds)} · {moment.tools} {moment.tools === 1 ? S.toolOne[locale] : S.tools[locale]}
-                  </span>
-                </p>
-                <p className="ie-step-name">{IE_SESSION_MOMENTS[i].label[locale]}</p>
-                <p className="ie-step-did">{S.did[moment.key][locale]}</p>
-
-                <div className="ie-step-screen">
-                  <Device kind="iphone" width={252} tone={i === 1 ? 'light' : 'dark'}>
-                    <div className="ie-screen">
-                      <Screen index={i} locale={locale} where={`${S.steps[locale]} ${i + 1}`} />
-                    </div>
-                  </Device>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>
