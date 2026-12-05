@@ -10,11 +10,12 @@
    --------------------------------------------------------------------------- */
 
 /* --------------------------------------------------------------- lede */
-/* One sentence in its own plate, five marks beside it. The plate is the
-   sentence's size, not the screen's: no pinned scene, no empty room to
-   scroll through. */
+/* One paragraph in its own plate, five marks beside it. The plate takes the
+   field's first seven columns and the switches the last four, the same
+   spread the figures use. */
 .spb-lede {
-  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .spb-lede-head {
@@ -22,8 +23,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 56rem;
-  margin-inline: auto;
+  margin-bottom: 0.6rem;
 }
 
 .spb-lede-label {
@@ -42,9 +42,8 @@
 
 .spb-lede-progress {
   display: block;
-  max-width: 56rem;
   height: 1px;
-  margin: 0.6rem auto 1.5rem;
+  margin-bottom: 1.5rem;
   background: var(--spb-line);
 }
 
@@ -56,18 +55,23 @@
   transition: width 420ms var(--spb-ease);
 }
 
-.spb-lede-grid {
-  display: grid;
-  gap: 1.5rem;
-  max-width: 56rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 900px) {
-  .spb-lede-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
-    gap: clamp(2rem, 4vw, 3.5rem);
+@media (min-width: 1024px) {
+  .spb-lede {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
     align-items: start;
+  }
+
+  .spb-lede-head,
+  .spb-lede-progress,
+  .spb-lede-score {
+    grid-column: 1 / 8;
+  }
+
+  .spb-lede-legend {
+    grid-column: 9 / -1;
+    grid-row: 3;
+    margin-top: 0;
   }
 }
 
@@ -113,11 +117,11 @@
   font-size: 0;
 }
 
-/* The five layers, one a row; each is a switch, off until pressed. */
+/* The five layers, one a row; each is a switch. */
 .spb-lede-legend {
   display: grid;
   align-content: start;
-  margin: 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--spb-line);
@@ -230,7 +234,6 @@
    (COMPOSITION.md, form four). The plate is sticky inside its own column, so
    the words and the thing they describe are never on different screens. */
 .spb-pipe {
-  grid-column: 1 / -1;
   display: grid;
   gap: 2rem;
   margin-top: clamp(2rem, 4vw, 3rem);
@@ -238,7 +241,6 @@
 
 @media (min-width: 1024px) {
   .spb-pipe {
-    grid-column: 4 / -1;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: 2.5rem;
     align-items: start;
@@ -531,6 +533,18 @@
   transition: background 200ms linear;
 }
 
+/* On a phone 86 bars at 2px with 2px between them are wider than the card:
+   the last bars are drawn on the page. */
+@media (max-width: 639px) {
+  .spb-stage-wave {
+    gap: 1px;
+  }
+
+  .spb-stage-wave i {
+    min-width: 1px;
+  }
+}
+
 .spb-stage[data-line='0'] .spb-stage-wave i[data-line='0'],
 .spb-stage[data-line='1'] .spb-stage-wave i[data-line='1'],
 .spb-stage[data-line='2'] .spb-stage-wave i[data-line='2'],
@@ -584,10 +598,10 @@
 
 /* ------------------------------------------------------------ flips */
 .spb-flips {
-  grid-column: 1 / -1;
   display: grid;
   gap: 1rem;
   grid-auto-rows: 1fr;
+  margin-top: 2.5rem;
   padding: 0;
   list-style: none;
 }
@@ -600,7 +614,6 @@
 
 @media (min-width: 1024px) {
   .spb-flips {
-    grid-column: 4 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -711,7 +724,6 @@
 
 /* ------------------------------------------------------------ staff */
 .spb-staff {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
@@ -722,7 +734,6 @@
 
 @media (min-width: 900px) {
   .spb-staff {
-    grid-column: 4 / -1;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
   }

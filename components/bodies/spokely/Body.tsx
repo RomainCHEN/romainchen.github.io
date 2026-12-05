@@ -55,23 +55,29 @@ function Band({
   );
 }
 
-function Head({ text, className = 'spb-head' }: { text: string; className?: string }) {
-  return (
-    <h2 className={`${className} spb-wide`}>
-      {inline(text)}
-    </h2>
-  );
+function Head({ text }: { text: string }) {
+  return <h2 className="spb-head">{inline(text)}</h2>;
 }
 
-function Prose({ lines }: { lines: string[] }) {
+function Prose({ lines, id }: { lines: string[]; id?: string }) {
   return (
-    <div className="spb-prose spb-text">
+    <div className="spb-prose" id={id}>
       {lines.map((line, i) => (
         <p key={i}>{inline(line)}</p>
       ))}
     </div>
   );
 }
+
+/**
+ * The score panel's six layer toggles, in the source's own pixels
+ * (score-notation.webp). The toggles are what the figure's caption talks
+ * about, so they are shown large enough to read.
+ */
+const TOGGLE_ROW = { x: 27, y: 288, w: 1080, h: 100 };
+
+/** The first counter-finding card, in the source's own pixels (research-counter.webp). */
+const COUNTER_CARD = { x: 173, y: 270, w: 1033, h: 494 };
 
 export function SpokelyBody({ project, locale }: { project: Project; locale: Locale }) {
   const s = project.sections;
@@ -92,6 +98,10 @@ export function SpokelyBody({ project, locale }: { project: Project; locale: Loc
 
   const id = (i: number) => sectionId(s[i], i);
   const text = (value: L | undefined) => (value ? value[locale] : '');
+  // The two views are cut from their sources in source pixels, so a source
+  // that is recaptured must be measured again rather than cropped blind.
+  if (notation.w !== 1614 || notation.h !== 1800) throw new Error('spokely body: score-notation.webp changed size');
+  if (research.w !== 2400 || research.h !== 1955) throw new Error('spokely body: research-counter.webp changed size');
 
   return (
     <div className={`spb ${WORLD_FONTS.spokely}`} lang={locale}>
@@ -119,17 +129,14 @@ export function SpokelyBody({ project, locale }: { project: Project; locale: Loc
       </Band>
 
       <Band id={null} form="figure">
-        <Figure figure={project.hero} locale={locale} className="spb-wide" />
+        <Figure figure={project.hero} locale={locale} />
       </Band>
 
-      <Band id={id(4)} form="split-reverse">
+      <Band id={id(4)} form="marks">
         <Head text={text(marks.heading)} />
-        <div className="spb-split-plate spb-split-reverse-plate">
-          <Figure figure={notation} locale={locale} />
-        </div>
-        <div className="spb-split-text spb-split-reverse-text">
-          <Marks head={marks.head} rows={marks.rows} locale={locale} />
-        </div>
+        <Figure figure={notation} locale={locale} className="spb-marks-strip" view={TOGGLE_ROW} decorative />
+        <Marks head={marks.head} rows={marks.rows} locale={locale} />
+        <Figure figure={notation} locale={locale} className="spb-marks-panel" />
       </Band>
 
       <Band id={id(5)} form="steps">
@@ -151,21 +158,20 @@ export function SpokelyBody({ project, locale }: { project: Project; locale: Loc
       </Band>
 
       <Band id={id(7)} form="figure">
-        <Figure figure={prompter} locale={locale} className="spb-wide" />
+        <Figure figure={prompter} locale={locale} />
       </Band>
 
-      <Band id={id(8)} form="text">
-        <Head text={text(counter.heading)} />
-        <Prose lines={counter.body[locale]} />
-      </Band>
-
+      {/* One section: the two paragraphs introduce the five cards. The
+          introduction keeps the id the prose section had, so the contents
+          capsule's link to it still lands. */}
       <Band id={id(9)} form="cards">
-        <Head text={text(counterTable.heading)} className="spb-head spb-head-narrow" />
+        <Head text={text(counterTable.heading)} />
+        <Prose lines={counter.body[locale]} id={id(8) ?? undefined} />
         <Flips rows={counterTable.rows} locale={locale} />
       </Band>
 
       <Band id={id(10)} form="figure">
-        <Figure figure={research} locale={locale} className="spb-wide" />
+        <Figure figure={research} locale={locale} view={COUNTER_CARD} />
       </Band>
 
       <Band id={id(11)} form="staff">
@@ -175,7 +181,7 @@ export function SpokelyBody({ project, locale }: { project: Project; locale: Loc
       </Band>
 
       <Band id={id(12)} form="refs">
-        <details className="spb-refs spb-text">
+        <details className="spb-refs">
           <summary className="spb-head spb-summary">{text(refs.heading)}</summary>
           <ol>
             {refs.items.map((item) => (

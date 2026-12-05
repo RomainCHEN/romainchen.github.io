@@ -64,6 +64,9 @@
 }
 
 /* ---------------------------------------------------------------- grid */
+/* One left edge, the canvas's own: every block starts on the field's first
+   line. Text runs at most 40rem from it; a plate, grid or table takes the
+   twelve columns from it and may run to the canvas's right edge. */
 .spb-band {
   position: relative;
   padding-block: clamp(4rem, 8vw, 7rem);
@@ -75,28 +78,9 @@
 
 .spb-band > .field > * {
   grid-column: 1 / -1;
+  min-width: 0;
 }
 
-/* The body column. Everything shares its left edge; a wide plate keeps that
-   edge and runs to the canvas's right edge, which is the most the grid
-   allows without a spread that leaves the column. */
-.spb-text,
-.spb-wide {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 1024px) {
-  .spb-text {
-    grid-column: 4 / 12;
-  }
-
-  .spb-wide {
-    grid-column: 4 / -1;
-  }
-}
-
-/* The left edge is the body column's on every spread; only a section head
-   and a deliberate full-width plate go anywhere else, and neither does. */
 .spb-head {
   grid-row: 1;
   max-width: 22em;
@@ -119,12 +103,8 @@
   letter-spacing: 0;
 }
 
-.spb-head + .spb-text {
-  margin-top: 0;
-}
-
 .spb-prose {
-  max-width: 65ch;
+  max-width: 40rem;
   font-size: var(--t-body, 1.1875rem);
   line-height: 1.68;
   color: var(--spb-soft);
@@ -132,7 +112,6 @@
 }
 
 :lang(zh) .spb-prose {
-  max-width: 34em;
   line-height: 1.85;
 }
 
@@ -167,15 +146,15 @@
 }
 
 /* ------------------------------------------------------------ spreads */
-/* Text and plate, side by side on one baseline; the plate runs to the
-   canvas's right edge, which the grid allows and the prose measure does not. */
+/* Text and plate side by side: the prose keeps the left edge and the reading
+   measure, and the plate takes the five columns on the right. */
 .spb-split-plate {
   margin-top: 2rem;
 }
 
 @media (min-width: 1024px) {
   .spb-band[data-form='split'] > .field > .spb-split-text {
-    grid-column: 4 / 8;
+    grid-column: 1 / 8;
     grid-row: 2;
   }
 
@@ -185,28 +164,31 @@
     margin-top: 0;
   }
 
-  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-plate {
-    grid-column: 4 / 8;
-    grid-row: 2;
-    margin-top: 0;
+  /* The marks: the toggles enlarged over eight columns, the six marks under
+     them, and the whole panel beside them for context. */
+  .spb-band[data-form='marks'] > .field > .spb-marks-strip,
+  .spb-band[data-form='marks'] > .field > .spb-marks {
+    grid-column: 1 / 9;
   }
 
-  .spb-band[data-form='split-reverse'] > .field > .spb-split-reverse-text {
-    grid-column: 8 / -1;
-    grid-row: 2;
+  .spb-band[data-form='marks'] > .field > .spb-marks-panel {
+    grid-column: 9 / -1;
   }
 }
 
-/* A split's two halves meet at the top, so the prose and the plate start on
-   the same line whatever their heights. */
-.spb-split-plate,
-.spb-split-text {
-  align-self: start;
+.spb-marks-strip {
+  margin-bottom: 2rem;
 }
-
 
 /* ------------------------------------------------------------- figures */
+/* A figure takes seven columns from the left edge and its caption the four
+   on the right, centred on the figure's height; a figure with no caption
+   leaves those columns empty. The figure's own grid repeats the field's
+   columns, so the caption's left edge is the field's ninth line. */
 .spb-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.85rem;
   margin: 0;
 }
 
@@ -216,27 +198,84 @@
 
 .spb-figure .case-caption {
   max-width: var(--box);
+  margin-top: 0;
 }
 
 .spb-figure .srb-frame {
   border-color: var(--spb-line-strong);
 }
 
+@media (min-width: 1024px) {
+  .spb-band[data-form='figure'] > .field > .spb-figure {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: center;
+  }
+
+  .spb-band[data-form='figure'] > .field > .spb-figure > .case-figure-frame {
+    grid-column: 1 / 8;
+  }
+
+  .spb-band[data-form='figure'] > .field > .spb-figure > .case-caption {
+    grid-column: 9 / -1;
+  }
+}
+
+/* A view shows one rectangle of the source, in the source's own pixels, at
+   the frame's width: the image is laid out at the scale that makes the
+   rectangle fill the frame, and the frame clips the rest. */
+.spb-figure-view > .case-figure-frame {
+  position: relative;
+  max-width: none;
+  aspect-ratio: var(--vw) / var(--vh);
+}
+
+.spb-figure-view .case-figure-img {
+  position: absolute;
+  top: calc(-100% * var(--vy) / var(--vh));
+  left: calc(-100% * var(--vx) / var(--vw));
+  width: calc(100% * var(--src-w) / var(--vw));
+  max-width: none;
+  height: auto;
+}
+
 /* --------------------------------------------------------------- refs */
 .spb-refs summary {
+  position: relative;
   margin-bottom: 1.5rem;
   cursor: pointer;
-  list-style-position: outside;
+  list-style: none;
 }
 
 .spb-refs summary::-webkit-details-marker {
-  color: var(--spb-accent);
+  display: none;
+}
+
+/* The disclosure arrow is drawn here rather than left to the browser, whose
+   marker sits outside the canvas on a phone. It hangs in the margin the
+   canvas keeps, so the summary's words stay on the body's left edge. */
+.spb-refs summary::before {
+  content: '';
+  position: absolute;
+  top: calc(0.55em - 0.32rem);
+  right: 100%;
+  margin-right: 0.5rem;
+  border-block: 0.32rem solid transparent;
+  border-left: 0.5rem solid var(--spb-accent);
+}
+
+.spb-refs[open] summary::before {
+  transform: rotate(90deg);
+}
+
+:lang(zh) .spb-refs summary::before {
+  top: calc(0.65em - 0.32rem);
 }
 
 .spb-refs ol {
   display: grid;
   gap: 0.7rem;
-  max-width: 72ch;
+  max-width: 40rem;
   counter-reset: ref;
 }
 
@@ -270,5 +309,11 @@
 @media print {
   .spb-band {
     padding-block: 1rem;
+  }
+
+  /* A printed page has no twelve-column field to repeat. */
+  .spb-figure,
+  .spb-lede {
+    display: block;
   }
 }

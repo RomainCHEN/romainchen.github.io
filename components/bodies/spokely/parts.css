@@ -24,12 +24,6 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .spb-meters {
-    grid-column: 4 / -1;
-  }
-}
-
 .spb-meter {
   display: flex;
   flex-direction: column;

@@ -61,30 +61,28 @@ export function LedeScore({ locale }: { locale: Locale }) {
       <span className="spb-lede-progress" aria-hidden="true">
         <i style={{ '--drawn': `${(on.length / ROWS.length) * 100}%` } as React.CSSProperties} />
       </span>
-      <div className="spb-lede-grid">
-        <div className="spb-lede-score w-panel">
-          <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
-        </div>
-        <ol className="spb-lede-legend">
-          {ROWS.map((row, i) => {
-            const pressed = on.includes(row.key);
-            return (
-              <li key={row.key} data-on={pressed ? 'true' : undefined}>
-                <button
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => toggle(row.key)}
-                  className="spb-lede-switch"
-                >
-                  <span className="spb-lede-n tnum">{String(i + 1).padStart(2, '0')}</span>
-                  <span>{row.label[locale]}</span>
-                  <span className="spb-lede-mark" aria-hidden="true" />
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+      <div className="spb-lede-score w-panel">
+        <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
       </div>
+      <ol className="spb-lede-legend">
+        {ROWS.map((row, i) => {
+          const pressed = on.includes(row.key);
+          return (
+            <li key={row.key} data-on={pressed ? 'true' : undefined}>
+              <button
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => toggle(row.key)}
+                className="spb-lede-switch"
+              >
+                <span className="spb-lede-n tnum">{String(i + 1).padStart(2, '0')}</span>
+                <span>{row.label[locale]}</span>
+                <span className="spb-lede-mark" aria-hidden="true" />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
