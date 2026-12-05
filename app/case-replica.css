@@ -1,0 +1,1333 @@
+/* ---------------------------------------------------------------------------
+   Case-study replica
+
+   The layout of estellecai.com's case pages, rebuilt for this site's project
+   pages. Every rule is scoped to `.ec`, so nothing here reaches the rest of
+   the site, and nothing outside `.ec` is styled by it. Sizes are in px, as
+   the reference sets them, so the page keeps its geometry whatever the site's
+   root font scale is.
+
+   Tokens are the reference's measured values. Each project adds one very pale
+   tint of its own (`--ec-tint`), which the warm sections and the hero fade
+   are mixed from, and three hues for the cards and steps that code a kind of
+   work: `--ec-c*` fills, `--ec-t*` the text-safe versions of the same hues.
+   --------------------------------------------------------------------------- */
+.ec {
+  --ec-bg: #f7f7f5;
+  --ec-surface: #ffffff;
+  --ec-ink: #1d1d1f;
+  --ec-muted: #6e6e73;
+  --ec-line: #e4e4e0;
+  --ec-chip: #2b2b2d;
+  --ec-chip-ink: #ffffff;
+  --ec-select: #2563eb;
+  --ec-shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 8px 24px rgba(20, 20, 30, 0.08);
+  --ec-shadow-lg: 0 2px 4px rgba(20, 20, 30, 0.06), 0 24px 48px rgba(20, 20, 30, 0.14);
+  --ec-window-shadow: 0 1px 2px rgba(60, 40, 20, 0.08), 0 24px 56px rgba(60, 40, 20, 0.16);
+
+  --ec-tint: #fff5ed;
+  --ec-paper: color-mix(in srgb, var(--ec-tint) 80%, var(--ec-bg));
+  --ec-c1: #ffa052;
+  --ec-t1: #a84b00;
+  --ec-c2: #27a1ff;
+  --ec-t2: #0b66b0;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #1f7a55;
+  --ec-accent: var(--ec-t1);
+
+  --ec-f-sans: var(--font-ec-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --ec-f-mono: var(--font-ec-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  background-color: var(--ec-bg);
+  color: var(--ec-ink);
+  font-family: var(--ec-f-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PaperCraft: warm paper, and the product's own orange for the model. */
+.ec[data-ec='papercraft'] {
+  --ec-tint: #fff5ed;
+  --ec-c1: #ffa052;
+  --ec-t1: #a84b00;
+  --ec-c2: #27a1ff;
+  --ec-t2: #0b66b0;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #1f7a55;
+}
+
+/* Spokely: beige, with its vermilion. */
+.ec[data-ec='spokely'] {
+  --ec-tint: #f8f1e3;
+  --ec-c1: #e8694a;
+  --ec-t1: #a63a22;
+  --ec-c2: #c79a5b;
+  --ec-t2: #7a5520;
+  --ec-c3: #6f9a8a;
+  --ec-t3: #2f6654;
+}
+
+/* Film-title research: a cool grey-blue. */
+.ec[data-ec='grounded-transcreation'] {
+  --ec-tint: #eef3f8;
+  --ec-c1: #5b9be6;
+  --ec-t1: #1d5aa6;
+  --ec-c2: #8a93a6;
+  --ec-t2: #474f61;
+  --ec-c3: #58b0a0;
+  --ec-t3: #1f6b5d;
+}
+
+/* Film-title corpus: a pale rose. */
+.ec[data-ec='transcreation'] {
+  --ec-tint: #fbeff1;
+  --ec-c1: #e58aa0;
+  --ec-t1: #a8324f;
+  --ec-c2: #c79a8a;
+  --ec-t2: #7d4a3a;
+  --ec-c3: #8f8fc4;
+  --ec-t3: #4a4a8c;
+}
+
+/* IELTS Coach: a pale violet. */
+.ec[data-ec='ielts-coach'] {
+  --ec-tint: #f3f0fa;
+  --ec-c1: #9a82e0;
+  --ec-t1: #5535a8;
+  --ec-c2: #6fa8dc;
+  --ec-t2: #1f5f96;
+  --ec-c3: #d98fb0;
+  --ec-t3: #9c3562;
+}
+
+.dark .ec {
+  --ec-bg: #141416;
+  --ec-surface: #1d1d20;
+  --ec-ink: #f2f2f0;
+  --ec-muted: #a0a0a6;
+  --ec-line: #2e2e33;
+  --ec-chip: #f2f2f0;
+  --ec-chip-ink: #141416;
+  --ec-select: #6b9bff;
+  --ec-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --ec-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.5);
+  --ec-window-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.5);
+  --ec-tint: #2a211b;
+  --ec-c1: #ffa052;
+  --ec-t1: #ffb277;
+  --ec-c2: #27a1ff;
+  --ec-t2: #7cc4ff;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #7fd9b4;
+}
+
+.dark .ec[data-ec='spokely'] {
+  --ec-tint: #2b241a;
+  --ec-t1: #f2a08c;
+  --ec-t2: #dcb784;
+  --ec-t3: #9cc7b8;
+}
+
+.dark .ec[data-ec='grounded-transcreation'] {
+  --ec-tint: #1b222b;
+  --ec-t1: #9cc4f2;
+  --ec-t2: #b4bccb;
+  --ec-t3: #8fd0c3;
+}
+
+.dark .ec[data-ec='transcreation'] {
+  --ec-tint: #2b1f22;
+  --ec-t1: #f0a9b8;
+  --ec-t2: #d9b3a5;
+  --ec-t3: #b4b4dc;
+}
+
+.dark .ec[data-ec='ielts-coach'] {
+  --ec-tint: #221f2e;
+  --ec-t1: #bcaaf0;
+  --ec-t2: #9cc4ea;
+  --ec-t3: #eaaec8;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+.ec *,
+.ec *::before,
+.ec *::after {
+  box-sizing: border-box;
+}
+
+.ec :where(h1, h2, h3, p, ul, ol, dl, dd, dt, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+.ec :where(ul, ol) {
+  list-style: none;
+}
+
+.ec :where(h1, h2, h3) {
+  font-family: inherit;
+  font-variation-settings: normal;
+}
+
+.ec img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ec a {
+  color: inherit;
+}
+
+.ec :focus-visible {
+  outline: 2px solid var(--ec-select);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.ec em {
+  font-style: italic;
+}
+
+.ec-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: the title on the left, the lede and the role chips on the right, and
+   the product's own screen in a window under them.
+   --------------------------------------------------------------------------- */
+.ec-hero {
+  padding-block: clamp(28px, 5vw, 56px) clamp(56px, 8vw, 96px);
+  background: linear-gradient(180deg, var(--ec-bg) 0%, var(--ec-paper) 100%);
+}
+
+.ec-back {
+  display: inline-block;
+  color: var(--ec-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.ec-back:hover {
+  color: var(--ec-ink);
+}
+
+.ec-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  margin: 18px 0 clamp(36px, 5vw, 56px);
+}
+
+.ec-title {
+  font-size: clamp(54px, 7vw, 92px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* A longer name steps down a size so it stays in its column. */
+.ec-title[data-fit='m'] {
+  font-size: clamp(46px, 5.4vw, 76px);
+}
+
+.ec-title[data-fit='s'] {
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.02;
+}
+
+.ec-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ec-lede {
+  max-width: 34ch;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.ec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ec-tags li {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ec-c1) 18%, var(--ec-surface));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Product screens sit in a light window frame, never a device mockup. */
+.ec-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ec-tint);
+  box-shadow: var(--ec-window-shadow);
+}
+
+.ec-hero-stage .ec-window {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Chapters: one row of links, fixed at the foot of the window once the reader
+   is past the hero. The current chapter takes the chip colour.
+   --------------------------------------------------------------------------- */
+.ec-chapters {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  display: flex;
+  gap: 2px;
+  max-width: calc(100vw - 24px);
+  padding: 5px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ec-surface) 72%, transparent);
+  box-shadow: var(--ec-shadow);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.ec-chapters[data-show='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ec-chapters a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ec-muted);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ec-chapters a:hover {
+  color: var(--ec-ink);
+}
+
+.ec-chapters a[aria-current='true'] {
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Sections and their heads
+   --------------------------------------------------------------------------- */
+.ec-sec {
+  padding-block: clamp(72px, 10vw, 128px);
+  scroll-margin-top: 72px;
+}
+
+.ec-sec[data-tone='warm'] {
+  background: var(--ec-paper);
+}
+
+.ec-label {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ec-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ec-statement {
+  max-width: 20ch;
+  margin-bottom: clamp(32px, 4vw, 48px);
+  font-size: clamp(32px, 4.6vw, 58px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ec-statement em {
+  color: var(--ec-accent);
+  font-weight: 500;
+}
+
+.ec-h2 {
+  max-width: 20ch;
+  margin-bottom: 20px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ec-sec-lede {
+  max-width: 60ch;
+  margin-bottom: 36px;
+  color: var(--ec-muted);
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.ec-body {
+  max-width: 52ch;
+  margin-bottom: clamp(32px, 5vw, 48px);
+  color: var(--ec-muted);
+  font-size: clamp(18px, 1.8vw, 20px);
+  line-height: 1.6;
+}
+
+.ec-body p + p {
+  margin-top: 0.9em;
+}
+
+.ec-h3 {
+  margin-bottom: 8px;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ec-block + .ec-block {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.ec-caption {
+  margin-top: 10px;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reveal: content is visible by default; a scripted page fades each marked
+   element up as it enters, and a reduced-motion reader sees no movement.
+   --------------------------------------------------------------------------- */
+.js .ec [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.js .ec [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Card grid: a big figure, what it counts, a title, and rows under a rule.
+   --------------------------------------------------------------------------- */
+.ec-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ec-cards[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ec-card {
+  --c: var(--ec-c1);
+  --t: var(--ec-t1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--ec-line);
+  border-radius: 28px;
+  background: var(--ec-surface);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* A soft disc of the card's hue in the corner. */
+.ec-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  pointer-events: none;
+  transition: transform 0.5s ease;
+}
+
+.ec-card:hover,
+.ec-card:focus-visible {
+  border-color: var(--c);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--c) 18%, transparent);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+.ec-card:hover::after,
+.ec-card:focus-visible::after {
+  transform: scale(1.4);
+}
+
+.ec-card[data-hue='b'] {
+  --c: var(--ec-c2);
+  --t: var(--ec-t2);
+}
+
+.ec-card[data-hue='c'] {
+  --c: var(--ec-c3);
+  --t: var(--ec-t3);
+}
+
+.ec-card-num {
+  color: var(--t);
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec-card-cap {
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec-card h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ec-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ec-line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.ec-rows small {
+  flex: none;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+/* A road of cards: numbered dots joined by a dashed line. */
+.ec-cards[data-road='true'] {
+  position: relative;
+  gap: clamp(16px, 3vw, 32px);
+  padding-top: 8px;
+}
+
+.ec-cards[data-road='true']::before {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ec-c1) 0 6px, transparent 6px 12px);
+}
+
+.ec-cards[data-road='true'] .ec-card {
+  padding-top: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.ec-cards[data-road='true'] .ec-card::after {
+  display: none;
+}
+
+.ec-cards[data-road='true'] .ec-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.ec-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 6px var(--ec-paper);
+  color: #2b1408;
+  font-weight: 600;
+}
+
+.ec-cards[data-road='true'] .ec-card h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 28px);
+}
+
+.ec-cards[data-road='true'] .ec-card p {
+  max-width: 34ch;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------------------
+   Split: the head and its body in one column, the figure in the other.
+   --------------------------------------------------------------------------- */
+.ec-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.ec-split[data-flip='true'] .ec-split-media {
+  order: -1;
+}
+
+.ec-split-text .ec-body:last-child {
+  margin-bottom: 0;
+}
+
+/* A title beside a figure shares its column with the prose, so it sets one
+   size down from a title that has the page's width. */
+.ec-split-text .ec-h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+
+.ec-split-media {
+  --c: var(--ec-c1);
+  margin: 0;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--c) 12%, var(--ec-paper));
+}
+
+.ec-split-media[data-hue='b'] {
+  --c: var(--ec-c2);
+}
+
+.ec-split-media[data-hue='c'] {
+  --c: var(--ec-c3);
+}
+
+.ec-split-media img {
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+   Full-width visual, and the notes under it
+   --------------------------------------------------------------------------- */
+.ec-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: clamp(24px, 4vw, 40px);
+  padding-top: 22px;
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-notes[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ec-notes p {
+  color: var(--ec-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ec-notes b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Steps: one fixed figure, and the steps that scroll past it. The step
+   nearest the reading line is the current one, and the figure shows it.
+   --------------------------------------------------------------------------- */
+.ec-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+
+.ec-steps-list {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  padding-block: 4vh 30vh;
+}
+
+.ec-step {
+  --c: var(--ec-c1);
+  --t: var(--ec-t1);
+  padding-top: 16px;
+  border-top: 1px solid var(--ec-line);
+  transition: opacity 0.3s ease;
+}
+
+.ec-step[data-hue='b'] {
+  --c: var(--ec-c2);
+  --t: var(--ec-t2);
+}
+
+.ec-step[data-hue='c'] {
+  --c: var(--ec-c3);
+  --t: var(--ec-t3);
+}
+
+.ec-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.ec-step-num {
+  color: var(--ec-muted);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.ec-step-tag {
+  color: var(--t);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ec-step h3 {
+  margin-bottom: 8px;
+  color: color-mix(in srgb, var(--ec-ink) 64%, var(--ec-bg));
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  transition: color 0.2s ease;
+}
+
+.ec-step p {
+  max-width: 40ch;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ec-step[data-on='true'] .ec-step-num,
+.ec-step[data-on='true'] h3 {
+  color: var(--t);
+}
+
+.ec-step[data-on='true'] {
+  border-top-color: var(--c);
+}
+
+.ec-steps-stage {
+  position: sticky;
+  top: calc(var(--masthead-h) + 24px);
+  padding: clamp(16px, 2.4vw, 32px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ec-c1) 12%, var(--ec-paper));
+}
+
+.ec-steps-stack {
+  display: grid;
+}
+
+.ec-steps-frame {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease;
+}
+
+.ec-steps-frame[data-on='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.ec-steps-frame > * {
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+}
+
+/* A narrow screen has no room for a fixed figure beside the steps: each step
+   carries its own figure instead, so nothing depends on the scroll position. */
+.ec-step-figure {
+  display: none;
+  margin-top: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Before / after: the copy in one column, a draggable comparison in the other.
+   The line is thin and white, the handle a white disc with two chevrons, and
+   each side's label is a pill that hides when its side is the smaller part.
+   --------------------------------------------------------------------------- */
+.ec-chg {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.ec-chg-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ec-chg-n {
+  color: var(--ec-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ec-chg-copy .ec-card-num {
+  color: var(--ec-accent);
+  font-size: clamp(48px, 5.4vw, 72px);
+}
+
+.ec-chg-copy h3 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ec-chg-copy p {
+  color: var(--ec-muted);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.ec-ba {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: var(--ec-surface);
+  box-shadow: var(--ec-window-shadow);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ec-ba-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ec-ba-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.ec-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 2;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  transform: translateX(-1px);
+}
+
+.ec-ba-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.ec-ba[data-held='true'] .ec-ba-handle::after {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.ec-ba:focus-within .ec-ba-handle::after {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.ec-ba-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.ec-ba-label {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.55);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ec-ba-label.l {
+  left: 14px;
+}
+
+.ec-ba-label.r {
+  right: 14px;
+}
+
+.ec-ba[data-show='after'] .ec-ba-label.l {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.ec-ba[data-show='before'] .ec-ba-label.r {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+/* The board a comparison shows: the same items in both states, one cell each,
+   with the count each state makes. */
+.ec-board {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(12px, 1.6vw, 20px);
+  height: 100%;
+  padding: clamp(48px, 6vw, 64px) clamp(20px, 3vw, 36px) clamp(20px, 3vw, 32px);
+}
+
+.ec-board-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(5px, 0.8vw, 10px);
+  min-height: 0;
+}
+
+.ec-board-cells i {
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--ec-ink) 8%, var(--ec-surface));
+  transition: background-color 0.3s ease;
+}
+
+.ec-board-cells i[data-lit='true'] {
+  background: var(--ec-c1);
+}
+
+.ec-board-read {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec-board-read[data-side='r'] {
+  justify-content: flex-end;
+}
+
+.ec-board-read b {
+  color: var(--ec-t1);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Table, expandable list, references
+   --------------------------------------------------------------------------- */
+.ec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+}
+
+.ec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ec-table th,
+.ec-table td {
+  padding: 14px 18px;
+  border-top: 1px solid var(--ec-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ec-table thead th {
+  border-top: 0;
+  color: var(--ec-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ec-table tbody th {
+  font-weight: 600;
+}
+
+.ec-table td {
+  color: var(--ec-muted);
+}
+
+.ec-expand {
+  padding-inline: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+}
+
+.ec-expand li + li {
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-expand button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ec-expand button:hover .ec-expand-label {
+  color: var(--ec-t1);
+}
+
+.ec-expand-label {
+  font-size: 17px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.ec-expand-state {
+  flex: none;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+.ec-expand-detail {
+  max-width: 68ch;
+  padding-bottom: 16px;
+  color: var(--ec-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ec-refs {
+  display: grid;
+  gap: 14px;
+  counter-reset: ec-ref;
+}
+
+.ec-refs li {
+  position: relative;
+  padding-left: 36px;
+  color: var(--ec-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ec-refs li::before {
+  content: counter(ec-ref, decimal-leading-zero);
+  counter-increment: ec-ref;
+  position: absolute;
+  top: 2px;
+  left: 0;
+  color: var(--ec-accent);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+}
+
+.ec-refs a {
+  text-decoration-color: var(--ec-line);
+  text-underline-offset: 3px;
+}
+
+.ec-refs a:hover {
+  color: var(--ec-ink);
+  text-decoration-color: currentColor;
+}
+
+/* ---------------------------------------------------------------------------
+   The foot of the page: the project's own links, then the next project.
+   --------------------------------------------------------------------------- */
+.ec-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 72px;
+}
+
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+  color: var(--ec-ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ec-btn:hover {
+  box-shadow: var(--ec-shadow);
+  transform: translateY(-1px);
+}
+
+.ec-btn.dark {
+  border-color: var(--ec-chip);
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+.ec-mono {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ec-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-block: 32px 96px;
+  padding: 28px;
+  border: 1px solid var(--ec-line);
+  border-radius: 24px;
+  background: var(--ec-surface);
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.ec-next:hover {
+  box-shadow: var(--ec-shadow-lg);
+}
+
+.ec-next b {
+  display: block;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* ---------------------------------------------------------------------------
+   Chinese: Han glyphs take no negative tracking and want a taller line.
+   --------------------------------------------------------------------------- */
+:lang(zh) .ec :is(.ec-title, .ec-statement, .ec-h2, .ec-h3, .ec-card h3, .ec-step h3, .ec-next b, .ec-lede) {
+  letter-spacing: 0;
+}
+
+:lang(zh) .ec .ec-title {
+  line-height: 1.08;
+}
+
+:lang(zh) .ec .ec-statement {
+  max-width: 15em;
+  line-height: 1.2;
+}
+
+:lang(zh) .ec .ec-h2 {
+  max-width: 17em;
+  line-height: 1.18;
+}
+
+:lang(zh) .ec .ec-step h3 {
+  line-height: 1.15;
+}
+
+:lang(zh) .ec :is(.ec-lede, .ec-body, .ec-sec-lede) {
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Narrow screens, at the reference's own breakpoints
+   --------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .ec-chg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .ec-hero-head,
+  .ec-cards,
+  .ec-cards[data-cols='3'],
+  .ec-split,
+  .ec-notes,
+  .ec-notes[data-cols='3'],
+  .ec-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ec-split[data-flip='true'] .ec-split-media {
+    order: 0;
+  }
+
+  .ec-chapters {
+    display: none;
+  }
+
+  /* The road turns: the dashed line runs down the left edge. */
+  .ec-cards[data-road='true'] {
+    gap: 28px;
+  }
+
+  .ec-cards[data-road='true']::before {
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--ec-c1) 0 6px, transparent 6px 12px);
+  }
+
+  .ec-cards[data-road='true'] .ec-card {
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .ec-cards[data-road='true'] .ec-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* No fixed figure beside the steps: each step shows its own. */
+  .ec-steps-list {
+    gap: 48px;
+    padding-block: 0;
+  }
+
+  .ec-steps-stage {
+    display: none;
+  }
+
+  .ec-step-figure {
+    display: block;
+  }
+
+  .ec-step-figure > * {
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+  }
+}
+
+@media (max-width: 640px) {
+  .ec-table th,
+  .ec-table td {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .ec-ba-handle::after {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ec-next {
+    margin-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .ec [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ec *,
+  .ec *::before,
+  .ec *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

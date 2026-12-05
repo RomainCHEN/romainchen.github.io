@@ -1,4 +1,4 @@
-import { DM_Sans, Geist, Instrument_Serif, Noto_Serif_SC, Source_Serif_4 } from 'next/font/google';
+import { DM_Sans, Geist, Instrument_Serif, JetBrains_Mono, Noto_Serif_SC, Source_Serif_4 } from 'next/font/google';
 
 /**
  * The Han display face, for Chinese headings and the interlinear gloss.
@@ -71,3 +71,27 @@ export const WORLD_FONTS: Record<string, string> = {
   transcreation: '',
   'ielts-coach': '',
 };
+
+/*
+ * The case-study replica's faces: the two the reference case pages set their
+ * type in. DM Sans carries every size and both weights the layout uses, with
+ * its italic for the emphasised phrase of a statement; JetBrains Mono sets the
+ * few small labels. Neither is preloaded, so a visitor downloads them only
+ * once some text on the page is set in them.
+ */
+export const ecSans = DM_Sans({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  preload: false,
+  axes: ['opsz'],
+  variable: '--font-ec-sans',
+});
+
+export const ecMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-ec-mono',
+});

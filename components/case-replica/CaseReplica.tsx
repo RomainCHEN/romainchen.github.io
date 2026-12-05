@@ -1,0 +1,309 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type { CSSProperties } from 'react';
+import { Chapters } from './Chapters';
+import { Compare } from './Compare';
+import { ExpandList } from './ExpandList';
+import { Reveal } from './Reveal';
+import { Steps } from './Steps';
+import { EC } from './strings';
+import type { Block, Card, Figure, ReplicaCase, Section } from './types';
+import { UI } from '@/content/site';
+import { inline } from '@/lib/inline';
+import type { Locale } from '@/content/types';
+
+/** How wide a figure is drawn, for the browser's choice of source file. */
+const SIZES = '(min-width: 1192px) 1128px, 100vw';
+
+function Shot({ figure }: { figure: Figure }) {
+  return <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} />;
+}
+
+/** A figure in the reference's window frame, with its caption under it. */
+function Window({ figure }: { figure: Figure }) {
+  return (
+    <figure>
+      <div className="ec-window">
+        <Shot figure={figure} />
+      </div>
+      {figure.caption ? <figcaption className="ec-caption">{inline(figure.caption)}</figcaption> : null}
+    </figure>
+  );
+}
+
+function CardView({ card, index }: { card: Card; index: number }) {
+  return (
+    <article className="ec-card" data-hue={card.hue} data-reveal style={{ '--d': index } as CSSProperties}>
+      {card.dot ? (
+        <span className="ec-dot" aria-hidden="true">
+          {card.dot}
+        </span>
+      ) : null}
+      {card.value ? <p className="ec-card-num">{card.value}</p> : null}
+      {card.unit ? <p className="ec-card-cap">{inline(card.unit)}</p> : null}
+      <h3>{inline(card.title)}</h3>
+      {card.lines?.map((line) => <p key={line}>{inline(line)}</p>)}
+      {card.rows ? (
+        <ul className="ec-rows">
+          {card.rows.map((row) => (
+            <li key={row.text}>
+              <span>{inline(row.text)}</span>
+              {row.note ? <small>{row.note}</small> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </article>
+  );
+}
+
+function BlockView({ block }: { block: Block }) {
+  switch (block.kind) {
+    case 'visual':
+      return (
+        <figure className="ec-block" data-reveal>
+          <Window figure={block.figure} />
+          {block.notes ? (
+            <div className="ec-notes" data-cols={block.notes.length === 3 ? '3' : undefined}>
+              {block.notes.map((note) => (
+                <p key={note.title}>
+                  <b>{note.title}</b>
+                  {inline(note.body)}
+                </p>
+              ))}
+            </div>
+          ) : null}
+        </figure>
+      );
+    case 'steps':
+      return <Steps steps={block.steps} label={block.label} />;
+    case 'cards':
+      return (
+        <div
+          className="ec-cards"
+          data-cols={block.cards.length === 3 ? '3' : undefined}
+          data-road={block.road ? 'true' : undefined}
+        >
+          {block.cards.map((card, i) => (
+            <CardView key={card.title} card={card} index={i} />
+          ))}
+        </div>
+      );
+    case 'compare':
+      return (
+        <div className="ec-chg" data-reveal>
+          <div className="ec-chg-copy">
+            <p className="ec-card-num">
+              {block.before.readout} → {block.after.readout}
+            </p>
+            <h3>{inline(block.title)}</h3>
+            <p>{inline(block.note)}</p>
+          </div>
+          <Compare
+            label={block.label}
+            beforeLabel={block.beforeLabel}
+            afterLabel={block.afterLabel}
+            before={block.before}
+            after={block.after}
+          />
+        </div>
+      );
+    case 'table':
+      return (
+        <div className="ec-block" data-reveal>
+          {block.title ? <h3 className="ec-h3">{inline(block.title)}</h3> : null}
+          <div className="ec-table-wrap" tabIndex={0} role="region" aria-label={block.label}>
+            <table className="ec-table">
+              <thead>
+                <tr>
+                  {block.head.map((cell) => (
+                    <th key={cell} scope="col">
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r}>
+                    {row.map((cell, c) =>
+                      c === 0 ? (
+                        <th key={c} scope="row">
+                          {inline(cell)}
+                        </th>
+                      ) : (
+                        <td key={c}>{inline(cell)}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {block.caption ? <p className="ec-caption">{inline(block.caption)}</p> : null}
+        </div>
+      );
+    case 'expand':
+      return (
+        <div data-reveal>
+          <ExpandList items={block.items} />
+        </div>
+      );
+    case 'refs':
+      return (
+        <ol className="ec-refs">
+          {block.items.map((item) => (
+            <li key={item.text}>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.text}
+                </a>
+              ) : (
+                item.text
+              )}
+            </li>
+          ))}
+        </ol>
+      );
+  }
+}
+
+/** The label, title, statement and prose every section opens with. */
+function Head({ section }: { section: Section }) {
+  return (
+    <>
+      {section.label ? (
+        <span className="ec-label" data-reveal>
+          {section.label}
+        </span>
+      ) : null}
+      {section.statement ? (
+        <h2 className="ec-statement" data-reveal>
+          {inline(section.statement)}
+        </h2>
+      ) : null}
+      {section.title ? (
+        <h2 className="ec-h2" data-reveal>
+          {inline(section.title)}
+        </h2>
+      ) : null}
+      {section.lede ? (
+        <p className="ec-sec-lede" data-reveal>
+          {inline(section.lede)}
+        </p>
+      ) : null}
+      {section.body ? (
+        <div className="ec-body" data-reveal>
+          {section.body.map((paragraph) => (
+            <p key={paragraph}>{inline(paragraph)}</p>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function SectionView({ section }: { section: Section }) {
+  return (
+    <section
+      id={section.id}
+      className="ec-sec"
+      data-tone={section.tone ?? 'plain'}
+      data-chapter={section.chapter}
+    >
+      <div className="ec-wrap">
+        {section.aside ? (
+          <div className="ec-split" data-flip={section.aside.flip ? 'true' : undefined}>
+            <div className="ec-split-text">
+              <Head section={section} />
+            </div>
+            <div className="ec-split-media" data-hue={section.aside.hue} data-reveal>
+              <Window figure={section.aside.figure} />
+            </div>
+          </div>
+        ) : (
+          <>
+            <Head section={section} />
+            {section.blocks.map((block, i) => (
+              <BlockView key={i} block={block} />
+            ))}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A case study in the reference's layout: the hero, then one section after
+ * another, each with a single protagonist, and the chapter pill over them.
+ */
+export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Locale }) {
+  const fit = data.title.length > 24 ? 's' : data.title.length > 9 ? 'm' : undefined;
+  return (
+    <article className="ec" data-ec={data.slug}>
+      <Reveal />
+      {data.chapters.length > 0 ? <Chapters chapters={data.chapters} label={UI.contents[locale]} /> : null}
+
+      <header className="ec-hero">
+        <div className="ec-wrap">
+          <Link href={data.back.href} className="ec-back">
+            {data.back.label}
+          </Link>
+          <div className="ec-hero-head">
+            <h1 className="ec-title" data-fit={fit}>
+              {data.title}
+            </h1>
+            <div className="ec-hero-side">
+              <p className="ec-lede">{inline(data.lede)}</p>
+              <ul className="ec-tags" aria-label={UI.roleLabel[locale]}>
+                {data.chips.map((chip) => (
+                  <li key={chip}>{chip}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {data.hero ? (
+            <div className="ec-hero-stage" data-reveal>
+              <div className="ec-window">
+                <Shot figure={data.hero} />
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </header>
+
+      {data.sections.map((section) => (
+        <SectionView key={section.id} section={section} />
+      ))}
+
+      <div className="ec-wrap">
+        {data.links.length > 0 ? (
+          <nav className="ec-links" aria-label={EC.links[locale]}>
+            {data.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={link.primary ? 'ec-btn dark' : 'ec-btn'}
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </nav>
+        ) : null}
+        {data.next ? (
+          <Link href={data.next.href} className="ec-next">
+            <span>
+              <span className="ec-mono">{data.next.label}</span>
+              <b>{data.next.title}</b>
+            </span>
+            <span className="ec-btn dark">{data.next.cta} →</span>
+          </Link>
+        ) : null}
+      </div>
+    </article>
+  );
+}

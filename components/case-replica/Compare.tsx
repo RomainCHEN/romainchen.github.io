@@ -1,0 +1,92 @@
+'use client';
+
+import { useState, type CSSProperties } from 'react';
+import type { Board } from './types';
+
+/** Where the handle rests: the first draft is the smaller part, as on the reference. */
+const REST = 44;
+
+/**
+ * One state of the items under comparison, a cell each, with the count it
+ * makes. The first state's count sits at the left edge and the second's at
+ * the right, so each is read on its own side of the handle.
+ */
+function BoardLayer({ board, side }: { board: Board; side: 'l' | 'r' }) {
+  const cols = board.total > 48 ? 12 : 8;
+  return (
+    <div className="ec-board">
+      <div
+        className="ec-board-cells"
+        role="img"
+        aria-label={`${board.readout} ${board.unit}`}
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+      >
+        {Array.from({ length: board.total }, (_, i) => (
+          <i key={i} data-lit={i < board.lit ? 'true' : 'false'} />
+        ))}
+      </div>
+      <p className="ec-board-read" data-side={side}>
+        <b>{board.readout}</b>
+        <span>{board.unit}</span>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Before / after, as a slider. The two states are stacked, the first clipped
+ * to the handle, and a range input over the whole frame takes the drag, the
+ * touch and the keyboard. Only the side that fills more of the frame keeps
+ * its label.
+ */
+export function Compare({
+  label,
+  beforeLabel,
+  afterLabel,
+  before,
+  after,
+}: {
+  label: string;
+  beforeLabel: string;
+  afterLabel: string;
+  before: Board;
+  after: Board;
+}) {
+  const [pos, setPos] = useState(REST);
+  const [held, setHeld] = useState(false);
+  // The label of the side that fills less of the frame hides.
+  const show = pos < 50 ? 'after' : pos > 50 ? 'before' : undefined;
+
+  return (
+    <div
+      className="ec-ba"
+      style={{ '--pos': `${pos}%` } as CSSProperties}
+      data-show={show}
+      data-held={held ? 'true' : undefined}
+    >
+      <div className="ec-ba-layer ec-ba-after">
+        <BoardLayer board={after} side="r" />
+      </div>
+      <div className="ec-ba-layer ec-ba-before">
+        <BoardLayer board={before} side="l" />
+      </div>
+      <span className="ec-ba-label l">{beforeLabel}</span>
+      <span className="ec-ba-label r">{afterLabel}</span>
+      <span className="ec-ba-handle" aria-hidden="true" />
+      <input
+        className="ec-ba-range"
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        aria-label={label}
+        aria-valuetext={`${beforeLabel} ${pos}%, ${afterLabel} ${100 - pos}%`}
+        onChange={(event) => setPos(Number(event.target.value))}
+        onPointerDown={() => setHeld(true)}
+        onPointerUp={() => setHeld(false)}
+        onPointerCancel={() => setHeld(false)}
+        onBlur={() => setHeld(false)}
+      />
+    </div>
+  );
+}
