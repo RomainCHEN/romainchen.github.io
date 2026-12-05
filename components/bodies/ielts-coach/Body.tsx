@@ -1,7 +1,5 @@
-import Image from 'next/image';
 import { Fold } from '@/components/Fold';
 import { sectionId } from '@/components/SectionRenderer';
-import { figureBox } from '@/lib/figure';
 import { inline } from '@/lib/inline';
 import type { Locale, Project, Section } from '@/content/types';
 import { OWN, TELLS } from './data';
@@ -9,7 +7,7 @@ import { Bank } from './Bank';
 import { Choices } from './Choices';
 import { Journey } from './Journey';
 import { Site } from './Site';
-import { S } from './strings';
+import { ARCH, S } from './strings';
 import './body.css';
 import './sections.css';
 import './parts.css';
@@ -121,25 +119,64 @@ function TextSpread({ id, section, locale }: { id: string | null; section: Prose
   );
 }
 
-/** The project's own architecture diagram, the one figure the head no longer
- * carries once the body takes over the sections. */
-function Hero({ project, locale }: { project: Project; locale: Locale }) {
-  const hero = project.hero;
-  if (!hero) return null;
-  const box = figureBox(hero.w, hero.h);
+/** The project's own architecture diagram, set as three blocks in the page's own type. */
+function Arch({ locale }: { locale: Locale }) {
   return (
     <section className="canvas field py-10">
-      <figure className="col-body">
-        <div className="relative overflow-hidden border border-rule bg-raise" style={{ maxWidth: `${box.width}px` }}>
-          <Image
-            src={hero.src}
-            alt={hero.alt[locale]}
-            width={hero.w ?? 2400}
-            height={hero.h ?? 1500}
-            sizes={box.sizes}
-            className="h-auto w-full"
-          />
-        </div>
+      <figure className="col-wide ie-in ie-arch">
+        {ARCH.map((block) => (
+          <div className="ie-arch-block" key={block.n}>
+            <div className="ie-arch-head">
+              <h3 className="ie-arch-h">
+                <span className="ie-tag" data-tone="gold">
+                  {block.n}
+                </span>
+                {block.title[locale]}
+              </h3>
+              <p className="ie-arch-lede">{block.head[locale]}</p>
+              <p className="ie-arch-line">{block.line[locale]}</p>
+            </div>
+
+            <div className="ie-arch-body">
+              {block.card.pairs ? (
+                <ul className="ie-arch-pairs">
+                  {block.card.pairs.map((pair) => (
+                    <li key={pair.lead.en}>
+                      <span className="ie-tag" data-tone="quiet">
+                        {pair.lead[locale]}
+                      </span>
+                      <span>{pair.text[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="ie-arch-card">
+                  {block.card.kicker ? (
+                    <p className="ie-tag" data-tone="quiet">
+                      {block.card.kicker[locale]}
+                    </p>
+                  ) : null}
+                  {block.card.quote ? <p className="ie-arch-quote">{block.card.quote[locale]}</p> : null}
+                  {block.card.note ? <p className="ie-arch-note">{block.card.note[locale]}</p> : null}
+                  {block.card.bullets ? (
+                    <ul className="ie-arch-bullets">
+                      {block.card.bullets.map((bullet) => (
+                        <li key={bullet.en}>{bullet[locale]}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              )}
+
+              <ul className="ie-arch-notes">
+                {block.notes.map((note) => (
+                  <li key={note.en}>{note[locale]}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+        <figcaption className="ie-arch-cap">{S.archCaption[locale]}</figcaption>
       </figure>
     </section>
   );
@@ -186,7 +223,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       {interview ? (
         <>
           <TextSpread id={id(1)} section={interview} locale={locale} />
-          <Hero project={project} locale={locale} />
+          <Arch locale={locale} />
           <Journey locale={locale} />
         </>
       ) : null}
