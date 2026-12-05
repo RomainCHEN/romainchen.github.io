@@ -54,7 +54,7 @@ export const spokely: Project = {
     src: '/work/spokely/cover.webp',
     w: 2400,
     h: 1800,
-    after: 'Sparse typographic cues carry spoken rhythm without scoring accents',
+    after: 'How do you show rhythm without scoring accents?',
     thumb: { src: '/work/spokely/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'The Spokely studio on a warm-paper canvas: the 37-word English script and four delivery presets labelled by evidence tier on the left, and the six-group prosody score with layer toggles, playback speed control, rehearsal and export buttons, and notation legend on the right.',
@@ -147,7 +147,7 @@ export const spokely: Project = {
     },
     {
       kind: 'metrics',
-      heading: { en: 'Four measured checks from code, live runs and literature', zh: '代码、实模核验与文献审计的四组数字' },
+      heading: { en: '4 checks across code, live runs and literature', zh: '4 组代码、实模与文献核验数字' },
       items: [
         {
           value: '6 / 6',
@@ -172,7 +172,7 @@ export const spokely: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Sparse typographic cues carry spoken rhythm without scoring accents', zh: '克制的排版记号传递口语节奏，不评口音' },
+      heading: { en: 'How do you show rhythm without scoring accents?', zh: '不评口音，怎么标出说话节奏？' },
       body: {
         en: [
           'Each line encodes tonality, tonicity and tone (Wells, 2006; Brazil, 1997; Gilbert, 2008). Following Fischer et al. (2026) and Skarnitzl (2026), Spokely caps breath groups at 3–8 words with at most two peaks: a nucleus and an optional earlier anchor.',
@@ -200,7 +200,7 @@ export const spokely: Project = {
     },
     {
       kind: 'table',
-      heading: { en: 'Six score marks and the code guards behind each', zh: '六类谱面记号与对应的程序规则' },
+      heading: { en: 'Six score marks and their code guards', zh: '六类谱面记号与程序规则' },
       head: [
         { en: 'Mark on the page', zh: '页面记号' },
         { en: 'Spoken action', zh: '对应读法' },
@@ -241,7 +241,7 @@ export const spokely: Project = {
     },
     {
       kind: 'pipeline',
-      heading: { en: 'Index-only annotation keeps the model from editing a single word', zh: '只输出词下标的管线，从接口层杜绝模型改字' },
+      heading: { en: 'Index-only annotation keeps the model from editing a single word', zh: '只返回词下标，从接口层挡住模型改动原文' },
       intro: {
         en: ['The model proposes prosody via token indices only; deterministic code protects the script and enforces structure.'],
         zh: ['模型只返回词下标，原文完整性与结构规则全部由确定性代码把关。'],
@@ -311,7 +311,7 @@ export const spokely: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Client-timed pauses and ASR checks keep reference audio honest', zh: '客户端控停顿加 ASR 核对，让示范音不说谎' },
+      heading: { en: 'Timed pauses and ASR-checked audio', zh: '定时停顿与 ASR 核对示范音' },
       body: {
         en: [
           'Twelve repeat Xiaomi MiMo TTS probes showed per-group stress prompts do not reproduce reliably without a seed. Spokely therefore guarantees what code controls: per-group synthesis, trimmed edge silence (`audio-trim.ts`), score-timed pauses and proportional 0.85–1.5× scaling.',
@@ -340,7 +340,7 @@ export const spokely: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Five counter-findings reshaped product claims and UI controls', zh: '五项反证文献直接改写了产品边界与界面控件' },
+      heading: { en: '176 references, five counter-findings', zh: '176 篇文献里的五项反证' },
       body: {
         en: [
           'Alongside the code, Spokely publishes 176 references and a 40-paper 2023–2026 recency audit. Five counter-findings constrained the studio directly instead of sitting in footnotes.',
@@ -354,7 +354,7 @@ export const spokely: Project = {
     },
     {
       kind: 'table',
-      heading: { en: 'How five counter-findings changed Spokely', zh: '五项反证文献如何改写 Spokely' },
+      heading: { en: 'What did each counter-finding change?', zh: '五项反证分别改了什么？' },
       head: [
         { en: 'Counter-finding', zh: '反证结论' },
         { en: 'Design change in Spokely', zh: '对 Spokely 的改动' },
@@ -399,7 +399,7 @@ export const spokely: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Studio and invariants are verified; human studies have not run', zh: '工作台与不变量已核验，人工与听者实验待开展' },
+      heading: { en: 'Verified software, unrun human studies', zh: '已核验工程与待开展实验' },
       intro: {
         en: ['Shipped open-source software with verified structural and audio invariants; expert and listener studies have not yet run.'],
         zh: ['开源工作台已上线，结构与音频核对已实测，专家基准和听者实验尚未开展。'],

@@ -127,7 +127,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Strategy only works as a means to handle a cultural schema', zh: '策略只是手段，决定成败的是文化图式' },
+      heading: { en: 'A three-tier cultural-schema framework', zh: '策略、认知与文化图式的三层模型' },
       body: {
         en: [
           'Our model connects three directed tiers. Tier 1 logs surface strategy (literal, domestication, transcreation); Tier 2 traces cognitive moves such as metaphor mapping and conceptual blending; Tier 3 names the cultural schema that decides whether the blend holds.',
@@ -141,7 +141,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'schemas',
-      heading: { en: 'Four schema operations separate easy matches from cultural invention', zh: '四类图式操作拉开常规映射与文化再造的差距' },
+      heading: { en: '4 schema operations by cognitive load', zh: '4 类图式操作与认知负荷梯度' },
       intro: {
         en: ['Select an operation to compare source title, human release title, machine default and cognitive load.'],
         zh: ['点选任意操作，对照原片名、官方译名、模型默认输出与认知负荷。'],
@@ -195,7 +195,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'table',
-      heading: { en: 'Coding manual: strategy codes anchored to cultural schemas', zh: '编码手册：锚定文化图式的策略代码' },
+      heading: { en: 'Coding manual by schema operation', zh: '按图式操作归类的编码手册' },
       head: [
         { en: 'Schema operation (Tier 3)', zh: '图式操作（第三层）' },
         { en: 'Cognitive demand', zh: '认知负荷' },
@@ -266,7 +266,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Transcreation opens up the black box of free translation', zh: '用译创机制拆开「意译」的黑箱' },
+      heading: { en: 'What sits inside “free translation”?', zh: '「意译」背后究竟发生了什么？' },
       body: {
         en: [
           'Traditional *free translation* lumps light paraphrase and total reinvention together without explaining what changed.',
@@ -280,7 +280,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Corpus and model outputs are complete; full coding is underway', zh: '语料与模型输出已收齐，全量编码推进中' },
+      heading: { en: '100 title pairs collected, full coding next', zh: '100 对片名已收齐，全量编码待完成' },
       intro: {
         en: ['Three-person manuscript in preparation: framework, literature, 100-pair corpus and both models’ outputs are ready; full coding and distribution tests follow next.'],
         zh: ['三人合著论文推进中，框架、文献、100 对语料和两款模型输出已齐备，正开展全量编码与分布对比。'],
@@ -338,7 +338,7 @@ export const transcreation: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'This descriptive framework led directly to my 2026 thesis harness', zh: '这套描述框架直接长出了 2026 年的毕设约束系统' },
+      heading: { en: 'From a 2025 descriptive lens to a 2026 thesis harness', zh: '从 2025 年描述框架走向 2026 年毕设约束系统' },
       body: {
         en: [
           'PaperCraft measures irreplaceable teacher judgement in edit logs; this study measures irreplaceable cultural judgement in schema operations. Both put human judgement on the dependent-variable side instead of taking it on faith.',

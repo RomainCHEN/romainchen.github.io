@@ -140,7 +140,7 @@ export const ieltsCoach: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Three architectural choices keep the workflow durable across a season', zh: '三项架构取舍让备考流程经得起整季使用' },
+      heading: { en: 'Three choices for a full exam season', zh: '撑起整季备考的三项架构取舍' },
       stack: true,
       body: {
         en: [
@@ -171,7 +171,7 @@ export const ieltsCoach: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'A validating parser keeps the 100-topic seasonal bank accurate', zh: '带校验的解析脚本守住百题季库的准确度' },
+      heading: { en: '100 speaking topics, checked on every rollover', zh: '100 个当季口语话题与换季校验' },
       body: {
         en: [
           'The current bank parses the 2026 September–December PDF (cut-off 24 September): 100 speaking topics, 88 for mainland candidates, with 48 carried over from May–August.',
@@ -211,7 +211,7 @@ export const ieltsCoach: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Preparation compiles into a phone-ready site instead of a chat log', zh: '备考结果编译成手机可翻的站点，不再沉在聊天记录里' },
+      heading: { en: 'Why compile into a static site instead of a chat log?', zh: '为什么把备考记录编译成静态站点？' },
       body: {
         en: [
           'At the end of a cycle, the skill builds a static study site: countdown stats, personal story cards, Task 1 and Task 2 templates, a red-flagged coverage map and a searchable expression bank.',

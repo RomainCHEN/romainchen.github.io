@@ -60,7 +60,7 @@ export const groundedTranscreation: Project = {
     src: '/work/grounded-transcreation/cover.webp',
     w: 2400,
     h: 920,
-    after: 'Zero-recall micro-dramas separate real translation from training memory',
+    after: '0 of 30 micro-dramas recalled',
     thumb: { src: '/work/grounded-transcreation/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'Architecture of the Grounded Transcreation thesis across three linked studies: a three-layer released title corpus (3,240 films, 1,464 series, and micro-dramas with 0 of 30 recalled in memorisation probes), a four-step ablatable LLM harness with an explicit synopsis self-check, and a Best–Worst Scaling reader evaluation.',
@@ -131,8 +131,8 @@ export const groundedTranscreation: Project = {
     {
       kind: 'prose',
       heading: {
-        en: 'Zero-recall micro-dramas separate real translation from training memory',
-        zh: '零召回微短剧把真翻译和背答案分开',
+        en: '0 of 30 micro-dramas recalled',
+        zh: '30 部微短剧的零召回验证',
       },
       body: {
         en: [
@@ -148,8 +148,8 @@ export const groundedTranscreation: Project = {
     {
       kind: 'prose',
       heading: {
-        en: 'Three release layers ground rules across films, series and micro-dramas',
-        zh: '三层已发行语料打通电影、剧集与微短剧',
+        en: 'Three release layers across films, series and micro-dramas',
+        zh: '电影、剧集与微短剧的三层语料',
       },
       body: {
         en: [
@@ -183,8 +183,8 @@ export const groundedTranscreation: Project = {
       kind: 'table',
       collapsed: false,
       heading: {
-        en: 'Each harness step maps to a translation habit and one ablation',
-        zh: '四步框架各自对应一项译者习惯与单项消融',
+        en: 'What does each ablation remove?',
+        zh: '每组消融分别拆掉什么？',
       },
       head: [
         { en: 'Harness module', zh: '框架模块' },
@@ -216,7 +216,7 @@ export const groundedTranscreation: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Proposal approved; coding and experiments start next', zh: '开题已获审定，编码与实验即将启动' },
+      heading: { en: 'Approved proposal and next milestones', zh: '开题进度与后续节点' },
       intro: {
         en: ['Approved in November 2026 for an April 2027 defence; screening and recall probes are complete, while coding and experiments remain planned.'],
         zh: ['开题已于 2026 年 11 月通过，计划 2027 年 4 月答辩。初筛与记忆探测已完成，正式编码与实验待开展。'],

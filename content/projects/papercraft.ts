@@ -56,7 +56,7 @@ export const papercraft: Project = {
     src: '/work/papercraft/system-loop.webp',
     w: 2400,
     h: 1152,
-    after: 'Online drafting and offline distillation meet only at the teacher',
+    after: 'Two loops, one human gate',
     thumb: { src: '/work/papercraft/workspace-generate.webp', w: 2880, h: 1800 },
     alt: {
       en: 'PaperCraft in three parts. Online authoring: the teacher selects exam, part, topic and grammar; prompt assembly adds accepted rules and a recent-work summary; the model drafts a candidate; deterministic checks verify schema, handbook counts, vocabulary, answer-key spread and passage alignment, plus a blind model checks cloze gaps, retrying up to three times; the teacher approves, edits or rejects with a reason. Classroom: approved exercises flow to the bank, papers, exports and class results. Offline distillation: the edit log counts the same change across three or more drafts; one model drafts a rule and a second vendor votes three times; refused rules stay logged with reasons; only teacher-accepted rules enter future prompts.',
@@ -172,7 +172,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Code settles fixed specs so the teacher settles teaching', zh: '固定规格交给程序，教学判断留给教师' },
+      heading: { en: 'Code settles fixed specs; the teacher settles teaching', zh: '固定规格交给程序，教学判断留给教师' },
       body: {
         en: [
           'Models draft items and word candidate rules; deterministic code enforces checkable specs; the teacher makes every pedagogical call.',
@@ -186,7 +186,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'loops',
-      heading: { en: 'Online drafting and offline distillation meet only at the teacher', zh: '在线出题与离线蒸馏，只在教师那里交汇' },
+      heading: { en: 'Two loops, one human gate', zh: '在线出题与离线蒸馏双环' },
       intro: {
         en: ['Drafting runs left to right; offline edits distil into rules that re-enter prompts only after approval.'],
         zh: ['上行生成初稿，下行离线回收批改，候选规则须经教师采纳才回到 prompt。'],
@@ -255,7 +255,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'walkthrough',
-      heading: { en: 'One edit becomes an active rule in six steps', zh: '一次改题走完六步，变成生效规则' },
+      heading: { en: '6 steps from one edit to an active rule', zh: '6 步把一次改题变成规则' },
       intro: {
         en: ['One A2 Key Reading Part 4 item stays beside each step.'],
         zh: ['右侧固定同一道 A2 Key 阅读第 4 部分题目，逐步走到规则生效。'],
@@ -325,7 +325,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'table',
-      heading: { en: 'Seven draft checks and what each leaves to the teacher', zh: '七道初稿校验与留给教师的边界' },
+      heading: { en: 'Seven checks before the teacher', zh: '交付审阅前的七道校验' },
       head: [
         { en: 'Check', zh: '校验项' },
         { en: 'Automated verdict', zh: '自动判定' },
@@ -371,7 +371,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Structural checks miss answer bugs, so two guards were added', zh: '结构校验抓不住答案漏洞，因此补了两道防护' },
+      heading: { en: 'What slips past structural checks?', zh: '结构校验会漏掉什么？' },
       body: {
         en: [
           'A blind solver and challenger screened 77 banked items and caught two rival-answer bugs, one indisputable: a 4 pm swim notice keyed to “bring your swimsuit” where “in the afternoon” also holds.',
@@ -399,7 +399,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Prompt rules lift countable compliance, not per-gap judgement', zh: 'prompt 规则对可计数标准有效，对逐空判断无效' },
+      heading: { en: 'Which teacher rules actually move the model?', zh: '哪些规则真正改得动模型？' },
       body: {
         en: [
           'On 40 paired topics per part, both word-class rules shifted drafts (POS tagger agrees); per-gap judgement rules failed to replicate under a second judge.',
@@ -413,7 +413,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'table',
-      heading: { en: 'Paired-topic compliance across all eight accepted rules', zh: '八条已采纳规则的配对话题遵循数据' },
+      heading: { en: '8 accepted rules across 40 paired topics', zh: '8 条已采纳规则的 40 组配对实测' },
       head: [
         { en: 'Teacher', zh: '教师' },
         { en: 'Accepted rule', zh: '已采纳规则' },
@@ -438,7 +438,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Set-level constraints fail in prompts and belong in code checks', zh: '跨选项约束写进 prompt 不起效，须改由代码拦住' },
+      heading: { en: 'Moving set-level constraints into code', zh: '把跨选项约束移进代码' },
       body: {
         en: [
           'With simulated teachers, a drafting-time rule (two+ function-word keys) cut edited drafts from 30 / 31 to 0 / 32.',
@@ -452,7 +452,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: 'Two teachers asked for editing control, not accept or refuse', zh: '两位试点教师要的是规则掌控权，而不止点头或拒绝' },
+      heading: { en: '2 teachers, 3 sessions, and editable rules', zh: '2 位教师与 3 轮试用的反馈' },
       body: {
         en: [
           'In October 2026, two teachers each edited four drafts, distilled rules and generated two more. Most edits fixed distractors; both accepted all four rules, two from written notes.',
@@ -466,7 +466,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Tool and offline tests are done; classroom trials come next', zh: '平台与离线评测已完成，多轮课堂实验待开展' },
+      heading: { en: 'What is built, piloted and instrumented', zh: '已上线、已试点与待进课堂' },
       intro: {
         en: ['Completed Nov 2026 with live workspace, pilot and offline tests; classroom trials next.'],
         zh: ['2026 年 11 月结题，线上工作台、试点与离线评测已完成，下一步进课堂。'],
