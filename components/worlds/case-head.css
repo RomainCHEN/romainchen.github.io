@@ -13,6 +13,16 @@
   background-color: var(--cb-band);
 }
 
+/* The head's cards stand on the world's own ground, and for two of the five
+   worlds that ground is dark in both themes. The system's light surface is
+   white, so on those grounds, and in the dark theme, the head's cards take
+   the surface the dark theme uses: the ground raised toward the ink.
+   (app/case-body.css) */
+:is([data-world='grounded'], [data-world='transcreation']) :is(.case-role, .case-did),
+.dark :is(.case-role, .case-did) {
+  --cb-surface: color-mix(in oklab, var(--w-ground) 82%, var(--w-ink));
+}
+
 /* The body's reading column is the 40rem measure centred on the page, and the
    head's text starts on its left edge. The title block and the stage start
    there too and run on to the right, as far as the stage is wide. */
@@ -50,11 +60,11 @@
        edge, less a gutter. The column is centred, so this is half the window
        plus half the measure. */
     --case-room: calc((100vw + 40rem) / 2 - 1rem);
-    /* On screen: 1.25 times the natural width where there is room for it; a
-       narrower window gives the stage less, and CaseStage.tsx lowers the zoom
-       to what the stage is then drawn at. */
+    /* On screen: 1.25 times the natural width. From 1024 the window is always
+       wide enough for that; the room only caps the box the stage sits in, in
+       the few widths just under 1280 where the stage is a hair wider than the
+       window less its gutter. */
     --case-stage-w: min(calc(1.25 * var(--case-natural)), var(--case-room));
-    --case-zoom: 1.25;
     /* Where the reading column starts inside the canvas. */
     --case-inset: calc((100% - 40rem) / 2);
   }
@@ -227,10 +237,10 @@
   }
 
   /* The stage lays out at its natural width and the zoom only scales what is
-     drawn, so a narrower window lowers the zoom rather than reflowing it. */
+     drawn, so the stage never reflows for its size here. */
   .case-stage-scale {
     width: var(--case-natural);
-    zoom: var(--case-zoom);
+    zoom: 1.25;
   }
 
   /* The IELTS chips' flight is measured with getBoundingClientRect, which
@@ -239,7 +249,7 @@
      start and land where the stage measured them to.
      (components/worlds/IeltsStage.tsx) */
   .case-stage-scale .ie-chip {
-    zoom: calc(1 / var(--case-zoom));
+    zoom: calc(1 / 1.25);
   }
 
   /* The transcreation stage pins itself under the masthead while its track
@@ -248,15 +258,68 @@
      the zoom: on screen the pinned stage fits the window and the track is as
      long as it was. (components/worlds/transcreation/transcreation.css) */
   .case-head .case-stage .tc-pinned {
-    top: calc((var(--masthead-h) + 1.5rem) / var(--case-zoom));
-    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / var(--case-zoom));
+    top: calc((var(--masthead-h) + 1.5rem) / 1.25);
+    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / 1.25);
   }
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .case-head .case-stage .tc-track {
-    height: calc(280vh / var(--case-zoom));
+    height: calc(280vh / 1.25);
   }
+}
+
+/* Two bodies style blocks of their own under the stage's class names, and
+   both stylesheets load on the case page, so the body's rules reached the
+   head's stage: IELTS Coach's stage became a sticky flex column that covered
+   its replay button, and was hidden outright on a phone; Grounded's stage
+   took the padding, glow and centred grid of the body's gravity well. The
+   head's stage is the home page's stage, so it states the world's own values
+   here. (components/bodies/ielts-coach, components/bodies/grounded-transcreation) */
+.case-head .ie-stage {
+  display: block;
+  width: auto;
+  position: relative;
+  top: auto;
+}
+
+.case-head .ie-grid {
+  grid-template-columns: repeat(11, 1fr);
+  gap: 4px;
+}
+
+.case-head .ie-site {
+  margin-top: 2.5rem;
+}
+
+.case-head .ie-phone {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .case-head .ie-stage {
+    display: grid;
+    gap: 16px;
+    justify-items: stretch;
+  }
+}
+
+.case-head .gt-stage {
+  display: block;
+  justify-items: normal;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: start;
+}
+
+.case-head .gt-legend {
+  gap: 6px 16px;
+  margin-top: 0;
+  font-size: 14px;
 }
 
 /* ---------------------------------------------------------------------------
