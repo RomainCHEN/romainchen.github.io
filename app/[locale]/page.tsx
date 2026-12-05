@@ -5,8 +5,10 @@ import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
 import { CopyEmail } from '@/components/CopyEmail';
 import { EnterObserver } from '@/components/EnterObserver';
+import { HeroPaper } from '@/components/HeroPaper';
 import { HeroScene } from '@/components/HeroScene';
 import { PageStack } from '@/components/PageStack';
+import { ProjectShelf } from '@/components/ProjectShelf';
 import { Reveal } from '@/components/Reveal';
 import { inline } from '@/lib/inline';
 import { PROJECTS } from '@/content/projects';
@@ -78,14 +80,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           comes up from below and covers the page before it. The opening is
           the statement and the line that says who is saying it; each
           chapter is a project in its own world, and its title is a section
-          heading of the page.
+          heading of the page. The last page is the shelf, where the five
+          projects stand side by side and the last chapter gathers into its
+          card.
          ------------------------------------------------------------------ */}
       <EnterObserver />
       <PageStack>
-        <HeroScene
-          locale={locale}
-          note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
-        />
+        <div className="hero-page">
+          <HeroPaper />
+          <HeroScene
+            locale={locale}
+            note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
+          />
+        </div>
         {PROJECTS.map((project) => (
           <Chapter
             key={project.slug}
@@ -94,10 +101,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             stage={<ChapterStage project={project} locale={locale} />}
           />
         ))}
+        <ProjectShelf locale={locale} collapse />
       </PageStack>
 
       {/* ------------------------------------------------------------------
-          The close. The chapters are the index, so there is none here. Who
+          The close. The shelf is the index, so there is none here. Who
           is writing, what is going on now, and
           the invitation, as one passage: the portrait with a sentence and
           two ways on; three current items at reading size, each its first

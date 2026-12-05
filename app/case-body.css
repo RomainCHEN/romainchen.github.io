@@ -45,7 +45,7 @@
 /* Two worlds are dark in both themes, so they take the dark surfaces in
    both. Every other world follows the site theme. */
 .dark .case-page,
-.case-page[data-world='grounded-transcreation'],
+.case-page[data-world='grounded'],
 .case-page[data-world='transcreation'] {
   --cb-ground: #11100d;
   /* The band is a tint of the world's ground in the neutral one, so a
