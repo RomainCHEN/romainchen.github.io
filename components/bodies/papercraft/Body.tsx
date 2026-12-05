@@ -57,235 +57,259 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
     <div className="pcb">
       {/* The sentence the page head did not print, before the walk-through. */}
       {lede && lede.kind === 'lede' && lede.body[locale].length > 1 ? (
-        <section className="pcb-band canvas" data-band="lede">
-          <div className="field">
-            <p className="pcb-lede col-body">{inline(lede.body[locale][1])}</p>
+        <section className="cb-band" data-band="lede">
+          <div className="canvas">
+            <div className="field">
+              <p className="pcb-lede cb-lead col-body">{inline(lede.body[locale][1])}</p>
+            </div>
           </div>
         </section>
       ) : null}
 
       {/* 1. The problem: one item the reader can get wrong. */}
-      <section id={id(bugs.heading!.en)} className="pcb-band canvas" data-band="problem">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={bugs.heading![locale]} />
-          </div>
-          <div className="pcb-problem">
-            <div className="pcb-problem-card">
-              <ItemCard locale={locale} />
+      <section id={id(bugs.heading!.en)} className="cb-band" data-band="problem" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={bugs.heading![locale]} />
             </div>
-            <div className="pcb-problem-copy">
-              <Paragraphs body={bugs.body[locale]} />
+            <div className="pcb-problem">
+              <div className="pcb-problem-card">
+                <ItemCard locale={locale} />
+              </div>
+              <div className="pcb-problem-copy">
+                <Paragraphs body={bugs.body[locale]} />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. The six steps, with the code checks that hold the draft to spec. */}
-      <section id={id(walk.heading.en)} className="pcb-band pcb-band-steps canvas" data-band="steps">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={walk.heading[locale]} />
-            <p className="pcb-intro">{inline(walk.intro[locale][0])}</p>
-          </div>
-          <div>
-            <Loop steps={walk.steps} locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section id={id(code.heading!.en)} className="pcb-band canvas" data-band="code">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={code.heading![locale]} />
-            <Paragraphs body={code.body[locale]} />
-          </div>
-          <div className="pcb-checktable">
-            <Heading level={3} locale={locale} id={id(checks.heading!.en)} text={checks.heading![locale]} />
-            <Table head={checks.head} rows={checks.rows} locale={locale} />
-          </div>
-        </div>
-      </section>
-
-      <section id={id(loops.heading.en)} className="pcb-band canvas" data-band="loops">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={loops.heading[locale]} />
-            <p className="pcb-intro">{inline(loops.intro[locale][0])}</p>
-          </div>
-          <figure className="pcb-plate">
-            <div className="pcb-frame-plain">
-              <Image
-                src={hero.src}
-                alt={hero.alt[locale]}
-                width={hero.w ?? 2400}
-                height={hero.h ?? 1152}
-                sizes="(min-width: 1600px) 1180px, 100vw"
-              />
+      <section id={id(walk.heading.en)} className="cb-band" data-band="steps">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={walk.heading[locale]} />
+              <p className="pcb-intro cb-lead">{inline(walk.intro[locale][0])}</p>
             </div>
-            <ol className="pcb-stages">
-              {partsOf(
-                hero.alt[locale],
-                STR.stages.map((stage) => stage[locale]),
-                locale,
-              ).map((part) => (
-                <li key={part.name}>
-                  <h3 className="pcb-stages-h">{part.name}</h3>
-                  <p>{part.body}</p>
-                </li>
-              ))}
-            </ol>
-            <figcaption>
-              <Caption>{inline(loops.caption[locale])}</Caption>
-            </figcaption>
-          </figure>
+            <div>
+              <Loop steps={walk.steps} locale={locale} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id={id(code.heading!.en)} className="cb-band" data-band="code" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={code.heading![locale]} />
+              <Paragraphs body={code.body[locale]} />
+            </div>
+            <div className="pcb-checktable">
+              <Heading level={3} locale={locale} id={id(checks.heading!.en)} text={checks.heading![locale]} />
+              <Table head={checks.head} rows={checks.rows} locale={locale} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id={id(loops.heading.en)} className="cb-band" data-band="loops">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={loops.heading[locale]} />
+              <p className="pcb-intro cb-lead">{inline(loops.intro[locale][0])}</p>
+            </div>
+            <figure className="pcb-plate">
+              <div className="cb-card pcb-frame-plain">
+                <Image
+                  src={hero.src}
+                  alt={hero.alt[locale]}
+                  width={hero.w ?? 2400}
+                  height={hero.h ?? 1152}
+                  sizes="(min-width: 1600px) 1180px, 100vw"
+                />
+              </div>
+              <ol className="pcb-stages">
+                {partsOf(
+                  hero.alt[locale],
+                  STR.stages.map((stage) => stage[locale]),
+                  locale,
+                ).map((part) => (
+                  <li key={part.name}>
+                    <h3 className="pcb-stages-h">{part.name}</h3>
+                    <p>{part.body}</p>
+                  </li>
+                ))}
+              </ol>
+              <figcaption>
+                <Caption>{inline(loops.caption[locale])}</Caption>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       {/* 3. Results, as the product's own board. */}
-      <section id={id(metrics.heading!.en)} className="pcb-band pcb-band-board canvas" data-band="board">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={metrics.heading![locale]} />
-          </div>
-          <div>
-            <Board
-              locale={locale}
-              label={wordClass.label[locale]}
-              note={wordClass.note?.[locale] ?? ''}
-              length={length.value}
-              lengthNote={length.note?.[locale] ?? ''}
-              pass={pass.label[locale]}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id={id(prompt.heading!.en)} className="pcb-band canvas" data-band="rules">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={prompt.heading![locale]} />
-            <Paragraphs body={prompt.body[locale]} />
-          </div>
-          <div className="pcb-ruleblock">
-            <Heading level={3} locale={locale} id={id(rules.heading!.en)} text={rules.heading![locale]} />
-            <Table head={rules.head} rows={rules.rows} caption={rules.caption} locale={locale} />
+      <section id={id(metrics.heading!.en)} className="cb-band" data-band="board" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={metrics.heading![locale]} />
+            </div>
+            <div>
+              <Board
+                locale={locale}
+                label={wordClass.label[locale]}
+                note={wordClass.note?.[locale] ?? ''}
+                length={length.value}
+                lengthNote={length.note?.[locale] ?? ''}
+                pass={pass.label[locale]}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id={id(setLevel.heading!.en)} className="pcb-band canvas" data-band="setlevel">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={setLevel.heading![locale]} />
-            <p className="pcb-lede">{inline(setLevel.body[locale][0])}</p>
-            <Paragraphs body={setLevel.body[locale].slice(1)} />
+      <section id={id(prompt.heading!.en)} className="cb-band" data-band="rules">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={prompt.heading![locale]} />
+              <Paragraphs body={prompt.body[locale]} />
+            </div>
+            <div className="pcb-ruleblock">
+              <Heading level={3} locale={locale} id={id(rules.heading!.en)} text={rules.heading![locale]} />
+              <Table head={rules.head} rows={rules.rows} caption={rules.caption} locale={locale} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id={id(setLevel.heading!.en)} className="cb-band" data-band="setlevel" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={setLevel.heading![locale]} />
+              <p className="pcb-lede cb-lead">{inline(setLevel.body[locale][0])}</p>
+              <Paragraphs body={setLevel.body[locale].slice(1)} />
+            </div>
           </div>
         </div>
       </section>
 
       {/* 4. The pilot, three rounds on one line. */}
-      <section id={id(teachers.heading!.en)} className="pcb-band canvas" data-band="pilot">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={teachers.heading![locale]} />
-            <Paragraphs body={teachers.body[locale]} />
-          </div>
-          <div>
-            <Pilot locale={locale} />
+      <section id={id(teachers.heading!.en)} className="cb-band" data-band="pilot">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={teachers.heading![locale]} />
+              <Paragraphs body={teachers.body[locale]} />
+            </div>
+            <div>
+              <Pilot locale={locale} />
+            </div>
           </div>
         </div>
       </section>
 
       {/* 5. What is behind each claim. */}
-      <section id={id(evidence.heading.en)} className="pcb-band canvas" data-band="evidence">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={evidence.heading[locale]} />
-            <p className="pcb-intro">{inline(evidence.intro[locale][0])}</p>
-          </div>
-          <div>
-            <Badges
-              label={evidence.heading[locale]}
-              items={evidence.items.map((item) => ({
-                label: item.label[locale],
-                state: item.state,
-                detail: item.detail[locale],
-                stateWord: UI.evidenceStates[item.state][locale],
-              }))}
-            />
-          </div>
-          <div className="pcb-limits">
-            <Heading level={3} locale={locale} id={id(limits.heading!.en)} text={limits.heading![locale]} />
-            <dl>
-              {limits.rows.map((row) => (
-                <div key={row[0].en}>
-                  <dt>{inline(row[0][locale])}</dt>
-                  <dd>{inline(row[1][locale])}</dd>
-                </div>
-              ))}
-            </dl>
+      <section id={id(evidence.heading.en)} className="cb-band" data-band="evidence" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={evidence.heading[locale]} />
+              <p className="pcb-intro cb-lead">{inline(evidence.intro[locale][0])}</p>
+            </div>
+            <div>
+              <Badges
+                label={evidence.heading[locale]}
+                items={evidence.items.map((item) => ({
+                  label: item.label[locale],
+                  state: item.state,
+                  detail: item.detail[locale],
+                  stateWord: UI.evidenceStates[item.state][locale],
+                }))}
+              />
+            </div>
+            <div className="pcb-limits">
+              <Heading level={3} locale={locale} id={id(limits.heading!.en)} text={limits.heading![locale]} />
+              <dl>
+                {limits.rows.map((row) => (
+                  <div key={row[0].en}>
+                    <dt>{inline(row[0][locale])}</dt>
+                    <dd>{inline(row[1][locale])}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 6. The builds themselves, then the references. */}
-      <section className="pcb-band canvas" data-band="wall">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={STR.wall[locale]} />
-            <p className="pcb-intro pcb-wall-hint">{STR.wallHint[locale]}</p>
-          </div>
-          <div>
-            <Wall
-              locale={locale}
-              shots={[
-                {
-                  src: '/work/papercraft/workspace-generate.webp',
-                  w: 2880,
-                  h: 1800,
-                  alt: STR.generateAlt,
-                  caption: STR.generateCaption,
-                },
-                {
-                  src: review.src,
-                  w: review.w ?? 2880,
-                  h: review.h ?? 1800,
-                  alt: review.alt,
-                  caption: review.caption ?? { en: '', zh: '' },
-                },
-                {
-                  src: spread.src,
-                  w: spread.w ?? 1600,
-                  h: spread.h ?? 878,
-                  alt: spread.alt,
-                  caption: spread.caption ?? { en: '', zh: '' },
-                },
-              ]}
-            />
+      <section className="cb-band" data-band="wall">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={STR.wall[locale]} />
+              <p className="pcb-intro cb-lead pcb-wall-hint">{STR.wallHint[locale]}</p>
+            </div>
+            <div>
+              <Wall
+                locale={locale}
+                shots={[
+                  {
+                    src: '/work/papercraft/workspace-generate.webp',
+                    w: 2880,
+                    h: 1800,
+                    alt: STR.generateAlt,
+                    caption: STR.generateCaption,
+                  },
+                  {
+                    src: review.src,
+                    w: review.w ?? 2880,
+                    h: review.h ?? 1800,
+                    alt: review.alt,
+                    caption: review.caption ?? { en: '', zh: '' },
+                  },
+                  {
+                    src: spread.src,
+                    w: spread.w ?? 1600,
+                    h: spread.h ?? 878,
+                    alt: spread.alt,
+                    caption: spread.caption ?? { en: '', zh: '' },
+                  },
+                ]}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section id={id(refs.heading.en)} className="pcb-band canvas" data-band="refs">
-        <div className="field">
-          <div className="pcb-label">
-            <Heading level={2} locale={locale} text={refs.heading[locale]} />
-            {refs.note ? <Paragraphs body={[refs.note[locale]]} /> : null}
+      <section id={id(refs.heading.en)} className="cb-band" data-band="refs" data-tone="tint">
+        <div className="canvas">
+          <div className="field">
+            <div className="pcb-label">
+              <Heading level={2} locale={locale} text={refs.heading[locale]} />
+              {refs.note ? <Paragraphs body={[refs.note[locale]]} /> : null}
+            </div>
+            <ol className="pcb-refs">
+              {refs.items.map((item) => (
+                <li key={item.text}>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.text}
+                    </a>
+                  ) : (
+                    item.text
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="pcb-refs">
-            {refs.items.map((item) => (
-              <li key={item.text}>
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.text}
-                  </a>
-                ) : (
-                  item.text
-                )}
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
     </div>

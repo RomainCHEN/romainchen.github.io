@@ -38,7 +38,7 @@ export function Badges({
           <li key={item.label} data-open={on ? 'true' : 'false'}>
             <button
               type="button"
-              className="pcb-badge"
+              className="pcb-badge cb-card"
               data-mark={mark}
               aria-expanded={on}
               onClick={() => setOpen(on ? null : i)}

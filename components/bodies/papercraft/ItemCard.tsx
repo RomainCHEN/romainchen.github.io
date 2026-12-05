@@ -22,7 +22,7 @@ export function ItemCard({ locale }: { locale: Locale }) {
   const shown = picked !== null;
 
   return (
-    <div className="pcb-item" data-shown={shown ? 'true' : 'false'}>
+    <div className="pcb-item cb-card" data-shown={shown ? 'true' : 'false'}>
       <p className="pcb-prompt">{STR.instruction[locale]}</p>
       <div className="pcb-notice">
         <p className="pcb-notice-k" lang="en">

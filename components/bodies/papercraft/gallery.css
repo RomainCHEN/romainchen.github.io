@@ -6,10 +6,6 @@
 
 .pcb-frame-plain {
   overflow: hidden;
-  border: 1px solid var(--pc-line-strong);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--pc-shadow);
 }
 
 .pcb-frame-plain img {
@@ -37,29 +33,26 @@
 
 .pcb-stages-h {
   margin: 0;
-  font-size: var(--t-body, 1.1875rem);
-  font-weight: 650;
+  font-size: var(--cb-body);
+  font-weight: 600;
   line-height: 1.4;
   color: var(--pc-ink);
 }
 
 .pcb-stages p {
   margin: 0.25rem 0 0;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   line-height: 1.6;
   color: var(--pc-soft);
 }
 
 .pcb-table-wrap {
   margin-top: 1rem;
-  border: 1px solid var(--pc-line);
-  border-radius: 12px;
-  background: var(--pc-panel);
 }
 
 .pcb-table-scroll {
   overflow-x: auto;
-  border-radius: 11px 11px 0 0;
+  border-radius: calc(var(--cb-radius) - 1px) calc(var(--cb-radius) - 1px) 0 0;
 }
 
 /* The caption is inside the card, so it takes the cells' padding rather
@@ -72,7 +65,7 @@
   width: 100%;
   min-width: 34rem;
   border-collapse: collapse;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   line-height: 1.5;
 }
 
@@ -86,13 +79,12 @@
 
 .pcb-table thead th {
   border-top: 0;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--pc-ink);
-  background: color-mix(in srgb, var(--pc-ink) 4%, transparent);
 }
 
 .pcb-table tbody th {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--pc-ink);
 }
 
@@ -113,6 +105,7 @@
   .pcb-table-wrap {
     border: 0;
     background: none;
+    box-shadow: none;
   }
 
   .pcb-table {
@@ -139,9 +132,10 @@
 
   .pcb-table tbody tr {
     padding: 0.8rem 0.9rem;
-    border: 1px solid var(--pc-line);
-    border-radius: 12px;
-    background: var(--pc-panel);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    background: var(--cb-surface);
+    box-shadow: var(--cb-shadow);
   }
 
   .pcb-table tbody tr + tr {
@@ -163,7 +157,7 @@
 
   .pcb-table td::before {
     content: attr(data-label);
-    font-weight: 650;
+    font-weight: 600;
     color: var(--pc-ink);
   }
 }
@@ -219,7 +213,7 @@
   gap: 0.4rem 1rem;
   margin-top: 0.7rem;
   max-width: var(--box);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   color: var(--pc-soft);
 }
 
@@ -260,7 +254,7 @@
   padding-inline-start: 1.25rem;
   display: grid;
   gap: 0.6rem;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   line-height: 1.5;
   color: var(--pc-soft);
 }

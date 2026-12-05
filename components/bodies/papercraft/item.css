@@ -1,32 +1,26 @@
-/* The swimming-club notice, rebuilt as an A2 Key Reading Part 1 card. */
+/* The swimming-club notice, rebuilt as an A2 Key Reading Part 1 card. The card
+   is the one surface; the notice and the options sit on it with no surface
+   of their own, so nothing inside the card wears the card's colour. */
 .pcb-item {
-  border: 1px solid var(--pc-line);
-  border-radius: 16px;
-  background: var(--pc-panel);
-  box-shadow: var(--pc-shadow);
   padding: clamp(1.1rem, 2.2vw, 1.75rem);
 }
 
 .pcb-prompt {
   margin: 0 0 1rem;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-body);
   font-weight: 600;
   text-wrap: pretty;
   color: var(--pc-soft);
 }
 
 .pcb-notice {
-  border: 1px solid var(--div);
-  border-radius: 12px;
-  background: #fff;
-  padding: clamp(1rem, 2vw, 1.5rem);
   color: var(--prod-ink);
 }
 
 .pcb-notice-k {
   margin: 0 0 0.6rem;
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
+  font-size: var(--cb-small);
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--o-ink);
@@ -34,7 +28,7 @@
 
 .pcb-notice-text {
   margin: 0;
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--cb-body);
   line-height: 1.55;
   text-wrap: pretty;
 }
@@ -60,9 +54,9 @@
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--div);
   border-radius: 10px;
-  background: #fff;
+  background: transparent;
   font: inherit;
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--cb-body);
   line-height: 1.4;
   color: var(--prod-ink);
   text-align: start;
@@ -94,8 +88,8 @@
   height: 1.7rem;
   border-radius: 50%;
   background: var(--warm);
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
+  font-size: var(--cb-small);
+  font-weight: 600;
   color: var(--prod-mut);
 }
 
@@ -106,7 +100,7 @@
 
 .pcb-tag {
   flex: none;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--cb-small);
   font-weight: 600;
 }
 
@@ -176,7 +170,8 @@
   gap: 0.55rem;
   margin: 1rem 0 0;
   font-family: var(--pc-display);
-  font-size: var(--t-lede, clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem));
+  font-size: var(--cb-lead);
+  font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
   color: var(--pc-ink);

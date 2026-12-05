@@ -5,7 +5,7 @@ import type { L, Locale } from '@/content/types';
 /** A run of prose paragraphs, in the case study's own words. */
 export function Paragraphs({ body, className = '' }: { body: string[]; className?: string }) {
   return (
-    <div className={`pcb-prose ${className}`.trim()}>
+    <div className={`pcb-prose cb-prose ${className}`.trim()}>
       {body.map((p, i) => (
         <p key={i}>{inline(p)}</p>
       ))}
@@ -35,7 +35,7 @@ export function Heading({
   id?: string;
 }) {
   const Tag = level === 2 ? 'h2' : 'h3';
-  const className = `pcb-h pcb-h${level}`;
+  const className = level === 2 ? 'pcb-h pcb-h2 cb-h2' : 'pcb-h pcb-h3';
   if (locale !== 'zh') {
     return (
       <Tag id={id} className={className}>
@@ -57,7 +57,7 @@ export function Heading({
 }
 
 export function Caption({ children }: { children: React.ReactNode }) {
-  return <p className="pcb-caption">{children}</p>;
+  return <p className="pcb-caption cb-small">{children}</p>;
 }
 
 /**
@@ -78,7 +78,7 @@ export function Table({
   locale: Locale;
 }) {
   return (
-    <div className="pcb-table-wrap">
+    <div className="pcb-table-wrap cb-card">
       {/* Only the table scrolls sideways on a narrow screen; the caption
           stays in the card, at the card's width. */}
       <div

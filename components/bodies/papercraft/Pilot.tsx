@@ -31,7 +31,7 @@ export function Pilot({ locale }: { locale: Locale }) {
   return (
     <ol className="pcb-pilot">
       {ROUNDS.map((round, i) => (
-        <li key={round.id} className="pcb-pilot-card" style={{ '--i': i } as React.CSSProperties}>
+        <li key={round.id} className="pcb-pilot-card cb-card" style={{ '--i': i } as React.CSSProperties}>
           <span className="pcb-pilot-dot" aria-hidden="true" />
           <p className="pcb-pilot-id tnum">
             {STR.session[locale]} {i + 1}

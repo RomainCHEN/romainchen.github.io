@@ -93,7 +93,7 @@ export function Board({
 
   return (
     <div className="pcb-board">
-      <div className="pcb-card pcb-board-main">
+      <div className="pcb-card cb-card pcb-board-main">
         <div className="pcb-board-top">
           <p className="pcb-board-h">{label}</p>
           <div className="pcb-switch" role="group" aria-label={label}>
@@ -106,7 +106,7 @@ export function Board({
           </div>
         </div>
         <DotTrack on={on} />
-        <p className="pcb-board-read tnum">
+        <p className="pcb-board-read cb-num tnum">
           <RollingValue key={String(on)} value={on ? '36' : '7'} />
           <span className="pcb-board-unit">{STR.of40[locale]}</span>
         </p>
@@ -114,7 +114,7 @@ export function Board({
       </div>
 
       <div className="pcb-board-side">
-        <div className="pcb-card">
+        <div className="pcb-card cb-card">
           <p className="pcb-board-h">{STR.lengthLabel[locale]}</p>
           <Bar value={from} label={STR.promptBar[locale]} />
           <Bar value={to} label={STR.codeBar[locale]} />
@@ -123,7 +123,7 @@ export function Board({
             {lengthNote ? ` · ${lengthNote}` : ''}
           </p>
         </div>
-        <div className="pcb-card pcb-board-ringcard">
+        <div className="pcb-card cb-card pcb-board-ringcard">
           <Ring />
           <p className="pcb-board-note">{pass}</p>
         </div>
