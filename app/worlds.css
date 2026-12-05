@@ -256,6 +256,12 @@
      in, so the strip of the first chapter showing under the opening screen
      does not dim it. The opening screen only dims: its scene pins the
      statement with position: fixed, which a scaled ancestor would break.
+     The last page has nothing over it, so it neither settles back nor dims.
+
+     From the second chapter on, a slot starts 30vh below the one before it,
+     so a chapter is seen whole for that much scrolling before the next
+     begins to cover it. The first chapter has no such wait: its ground
+     shows under the opening screen from the first frame.
 
      Below 900px, and under reduced motion, the pages are ordinary blocks in
      the flow and meet at hard edges.
@@ -276,6 +282,10 @@
       box-shadow:
         0 -1px 0 rgb(0 0 0 / 0.05),
         0 -14px 32px -10px rgb(0 0 0 / 0.14);
+    }
+
+    .page-slot + .page-slot + .page-slot {
+      margin-top: 30vh;
     }
 
     /* On dark grounds a shadow does not show; a faint light edge does. */
@@ -314,12 +324,17 @@
         animation-name: page-under;
       }
 
-      .page-slot:first-child {
+      .page-slot:first-child,
+      .page-slot:last-child {
         animation-name: none;
       }
 
       .page-slot::after {
         animation-name: page-veil;
+      }
+
+      .page-slot:last-child::after {
+        animation-name: none;
       }
     }
   }
@@ -432,7 +447,7 @@
 
   .chapter-link {
     display: inline-block;
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
     padding-bottom: 0.3rem;
     font-family: var(--w-ui);
     font-size: var(--text-base);
