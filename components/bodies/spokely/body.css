@@ -222,6 +222,44 @@
   border-color: var(--spb-line-strong);
 }
 
+.spb-figure-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h3, 1.375rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--spb-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .spb-figure-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.spb-figure-note {
+  margin-top: 0.6rem;
+}
+
+/* A band that holds nothing but a figure: the picture takes seven of the
+   twelve columns and its title and note the four beside it, so it never
+   arrives with nothing to read. Below the breakpoint the note sits under
+   it, where the width is all the picture can have. */
+@media (min-width: 1024px) {
+  .spb-band[data-form='figure'] .spb-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .spb-band[data-form='figure'] .spb-figure-text {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
 /* --------------------------------------------------------------- refs */
 .spb-refs summary {
   margin-bottom: 1.5rem;

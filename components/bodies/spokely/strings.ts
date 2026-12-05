@@ -29,6 +29,9 @@ export const STRINGS = {
     zh: '标注结果没能逐字还原原稿，请重新标注。',
   },
 
+  /** Titles beside the figures that a band shows on their own. */
+  studio: { en: 'The studio', zh: '工作台' },
+
   /** The rehearsal stage. */
   rehearsal: { en: 'Rehearsal', zh: '排练' },
   rehearsalLabel: { en: 'The demo script on the rehearsal stage, the current line following the voice', zh: '排练视图中的示例讲稿，当前行随示范音推进' },

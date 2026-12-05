@@ -312,9 +312,10 @@ export const spokely: Project = {
         en: 'The dark-mode rehearsal teleprompter showing the six-group prosody score in large type, with top controls for font size (90%), target duration (0:18), mirror mode, fullscreen, cue toggle and Start button, and a footer stating that rehearsal sends no requests.',
         zh: '深色排练提词器视图：居中大字显示六组韵律谱，顶栏含字号、目标时长、镜像、全屏和提示开关，底栏注明本地运行不发请求。',
       },
+      title: { en: 'Local teleprompter', zh: '本地提词器' },
       caption: {
-        en: 'Local teleprompter: timed scroll, no network calls.',
-        zh: '本地提词器，按目标时长滚动，不发网络请求。',
+        en: 'Timed scroll, no network calls.',
+        zh: '按目标时长滚动，不发网络请求。',
       },
     },
     {
@@ -370,9 +371,10 @@ export const spokely: Project = {
         en: 'The dark counter-evidence section on spokely.z-chen.dev/research displaying five numbered counter-findings (Quamer et al. 2025, Maindidze & Randall 2025, Wang & Sun 2026, Pataca et al. 2023 and Fischer et al. 2026, Thomson & Derwing 2026 and Levis 2024) with DOI links and bottom disclosures on synthetic voice hierarchies and accent reduction.',
         zh: '线上研究页的反证板块，以深色卡片列出五项带 DOI 链接的反证文献及合成语音与口音边界说明。',
       },
+      title: { en: 'Counter-evidence panel on spokely.z-chen.dev/research', zh: '线上研究页反证板块，每条附论文 DOI' },
       caption: {
-        en: 'Counter-evidence panel on spokely.z-chen.dev/research.',
-        zh: '线上研究页反证板块，每条附论文 DOI。',
+        en: 'Five counter-findings constrained the studio directly instead of sitting in footnotes.',
+        zh: '其中五项反证直接改写了界面与主张，没有藏进脚注。',
       },
     },
     {

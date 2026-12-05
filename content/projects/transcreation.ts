@@ -238,9 +238,10 @@ export const transcreation: Project = {
         en: 'The original course poster on Chinese-English film title translation, laid out as a scrapbook: ten numbered strategy categories, each with its strategy, theoretical basis, examples, and a comparison with machine translation.',
         zh: '最初那张课程海报《电影标题的中英翻译》，以剪贴簿版式列出十类策略、理论依据、片例与机器翻译对照。',
       },
+      title: { en: 'Original course poster', zh: '早期课程海报' },
       caption: {
-        en: 'Original course poster: ten title categories beside MT outputs.',
-        zh: '早期课程海报，按十类标签对照机器翻译。',
+        en: 'Ten title categories beside MT outputs.',
+        zh: '按十类标签对照机器翻译。',
       },
     },
     {

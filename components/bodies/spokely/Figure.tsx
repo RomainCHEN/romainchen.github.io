@@ -9,13 +9,24 @@ import type { Locale } from '@/content/types';
  * wears the world's panel edge. The mask reveal and the settle from 1.04 are
  * the case styles' own figure animation (components/case-type.css), so every
  * figure on the site enters the same way.
+ *
+ * The title and the caption are one figcaption, so a band that holds nothing
+ * but a figure can set them beside it (body.css) and the picture never
+ * arrives with nothing to read.
  */
 export function Figure({
   figure,
   locale,
   className = '',
 }: {
-  figure: { src: string; w?: number; h?: number; alt: { en: string; zh: string }; caption?: { en: string; zh: string } };
+  figure: {
+    src: string;
+    w?: number;
+    h?: number;
+    alt: { en: string; zh: string };
+    title?: { en: string; zh: string };
+    caption?: { en: string; zh: string };
+  };
   locale: Locale;
   className?: string;
 }) {
@@ -36,7 +47,12 @@ export function Figure({
           className="case-figure-img"
         />
       </div>
-      {figure.caption ? <figcaption className="case-caption">{inline(figure.caption[locale])}</figcaption> : null}
+      {figure.title || figure.caption ? (
+        <figcaption className="case-caption spb-figure-text">
+          {figure.title ? <h3 className="spb-figure-title">{figure.title[locale]}</h3> : null}
+          {figure.caption ? <p className="spb-figure-note">{inline(figure.caption[locale])}</p> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

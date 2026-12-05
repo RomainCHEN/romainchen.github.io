@@ -53,6 +53,8 @@ export type Section =
       kind: 'figure';
       src: string;
       alt: L;
+      /** Short heading beside the figure, where a body sets it in two columns. */
+      title?: L;
       caption: L;
       /** Intrinsic pixel size of the file. lib/figure.ts derives the display size from it. */
       w?: number;
