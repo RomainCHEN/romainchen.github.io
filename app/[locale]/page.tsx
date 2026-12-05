@@ -97,8 +97,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </PageStack>
 
       {/* ------------------------------------------------------------------
-          The close. The chapters are the index, so there is none here (the
-          work page keeps one). Who is writing, what is going on now, and
+          The close. The chapters are the index, so there is none here. Who
+          is writing, what is going on now, and
           the invitation, as one passage: the portrait with a sentence and
           two ways on; three current items at reading size, each its first
           sentence only (the rest is on the about page); then the line that
