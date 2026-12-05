@@ -567,7 +567,7 @@ export const papercraft: Project = {
       items: [
         {
           text: 'Mislevy, R. J., Steinberg, L. S., & Almond, R. G. (2003). Focus article: On the structure of educational assessments. Measurement: Interdisciplinary Research and Perspectives, 1(1), 3–62.',
-          href: 'https://doi.org/10.1207/S15366359MEAS0101_02',
+          href: 'https://doi.org/10.1207/s15366359mea0101_02',
         },
         {
           text: 'Haladyna, T. M., Downing, S. M., & Rodriguez, M. C. (2002). A review of multiple-choice item-writing guidelines for classroom assessment. Applied Measurement in Education, 15(3), 309–333.',
