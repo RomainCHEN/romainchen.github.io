@@ -21,6 +21,11 @@ import { STRINGS } from './strings';
  *
  * Below `lg` nothing pins: the plate sits above the stages, the stages are a
  * plain list, and the plate shows the finished pass with the button live.
+ *
+ * Above it the plate holds still at the middle of the viewport. Its height
+ * is measured and handed to the stylesheet, which is what lets the plate sit
+ * centred without a transform that would lift it over the text above before
+ * the section is scrolled to.
  */
 const LAST = 4;
 
@@ -45,7 +50,9 @@ export function Pipeline({
   // nothing pins, the plate shows what the whole pass does.
   const [stage, setStage] = useState(4);
   const [tampered, setTampered] = useState(false);
+  const [plateHeight, setPlateHeight] = useState<number | null>(null);
   const steps = useRef<(HTMLLIElement | null)[]>([]);
+  const plate = useRef<HTMLDivElement>(null);
   const at = tampered ? LAST : stage;
   const failing = tampered && at === LAST;
 
@@ -63,9 +70,23 @@ export function Pipeline({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const node = plate.current;
+    if (!node) throw new Error('spokely body: the pipeline plate is missing');
+    const observer = new ResizeObserver(() => setPlateHeight(node.offsetHeight));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="spb-pipe">
-      <div className="spb-pipe-plate" data-at={at} data-bad={failing ? 'true' : undefined}>
+      <div
+        ref={plate}
+        className="spb-pipe-plate"
+        data-at={at}
+        data-bad={failing ? 'true' : undefined}
+        style={{ '--plate-h': plateHeight === null ? undefined : `${plateHeight}px` } as React.CSSProperties}
+      >
         <Panel n={0} at={at} title={STRINGS.pipeTokens[locale]}>
           <ol className="spb-pipe-tokens">
             {SENTENCE_TOKENS.map((token, i) => (

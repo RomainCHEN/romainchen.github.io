@@ -24,10 +24,20 @@
 
 .pcb-table-wrap {
   margin-top: 1rem;
-  overflow-x: auto;
   border: 1px solid var(--pc-line);
   border-radius: 12px;
   background: var(--pc-panel);
+}
+
+.pcb-table-scroll {
+  overflow-x: auto;
+  border-radius: 11px 11px 0 0;
+}
+
+/* The caption is inside the card, so it takes the cells' padding rather
+   than touching the border. */
+.pcb-table-wrap > .pcb-caption {
+  padding: 0.7rem 0.9rem 0.8rem;
 }
 
 .pcb-table {
