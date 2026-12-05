@@ -118,6 +118,7 @@
   font-weight: 400;
   color: var(--spb-muted);
   background: var(--spb-panel);
+  white-space: nowrap;
 }
 
 .spb-meter-axis b:last-child {
