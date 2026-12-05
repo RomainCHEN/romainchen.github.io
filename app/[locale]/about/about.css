@@ -62,7 +62,8 @@
 .about-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.9rem;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.65rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: var(--raise);
@@ -74,6 +75,13 @@
 
 .about-chip:hover {
   border-color: var(--rule-strong);
+}
+
+.about-chip-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
 }
 
 @media (min-width: 900px) {
@@ -217,8 +225,6 @@
   line-height: 1.75;
 }
 
-/* The sign that joins the two degrees: a small mark in the muted ink, sized
-   to sit in the gap between the cards rather than over them. */
 .about-times {
   justify-self: center;
   display: grid;
@@ -269,6 +275,9 @@
     left: 50%;
     top: 3rem;
     translate: -50% 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 3rem;
     z-index: 1;
   }
 
@@ -278,20 +287,63 @@
 }
 
 /* ---- 3. What I work on ------------------------------------------------ */
-.about-passages {
-  display: grid;
-  gap: 3.5rem;
+.about-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Each passage's own name, in the interface face: the quote under it is the
-   display type, so the name stays a quiet line above it. */
-.about-passage-title {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-sans);
+.about-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
   font-size: var(--text-base);
-  font-weight: 500;
-  line-height: 1.5;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 160ms var(--ease-flow),
+    border-color 160ms var(--ease-flow);
+}
+
+.about-tab-n {
+  font-size: var(--text-data);
+}
+
+.about-tab:hover {
   color: var(--ink);
+}
+
+.about-tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.about-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.about-panels {
+  display: grid;
+  padding-top: 2.25rem;
+}
+
+.about-panel {
+  grid-area: 1 / 1;
+  transition:
+    opacity 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-panel[data-active='false'] {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
 }
 
 .about-quote {
@@ -315,19 +367,13 @@
   max-width: 30em;
 }
 
-.about-cols {
-  margin-top: 1.25rem;
-  max-width: 42rem;
-}
-
 @media (min-width: 1280px) {
   .about-cols {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 2rem;
     align-items: start;
-    margin-top: 1.5rem;
-    max-width: none;
+    padding-top: 1.5rem;
   }
 
   .about-cols > * {
@@ -339,11 +385,34 @@
   }
 }
 
+@media (max-width: 1279px) {
+  .about-cols {
+    padding-top: 1.25rem;
+    max-width: 42rem;
+  }
+}
+
 /* ---- 4. Experience and writing ---------------------------------------- */
-/* Two lists, one above the other, each across the full width of the page. */
 .about-split {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3.5rem;
+}
+
+@media (min-width: 1280px) {
+  /* The page's twelve columns: the rows over seven, the cards over five. */
+  .about-split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .about-split > :first-child {
+    grid-column: 1 / 8;
+  }
+
+  .about-split > :last-child {
+    grid-column: 8 / -1;
+  }
 }
 
 .about-timeline {
@@ -365,36 +434,52 @@
   color: var(--ink);
 }
 
+.about-tl-entry .xp-panel-inner {
+  padding-left: calc(2.75rem + 1.25rem);
+}
+
 @media (max-width: 639px) {
   .about-tl-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
+
+  .about-tl-entry .xp-panel-inner {
+    padding-left: 0;
+  }
 }
 
-/* Writing: every card on the page, four across when there is room for four,
-   two on a tablet, one on a phone. A row's cards share one height. */
+/* Writing: a horizontal strip that scrolls, cards snapping into place. */
 .about-cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 17rem);
+  align-items: stretch;
   gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  /* The strip fades at its right edge, so a cut card reads as "more". */
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
 }
 
-@media (min-width: 640px) {
-  .about-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.about-cards:hover,
+.about-cards:focus-within {
+  mask-image: none;
 }
 
-@media (min-width: 1024px) {
-  .about-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.about-cards:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .about-card {
   display: flex;
   flex-direction: column;
+  scroll-snap-align: start;
   padding: 1.5rem;
   border: 1px solid var(--rule);
   border-radius: 16px;
@@ -407,6 +492,17 @@
 .about-card:hover {
   border-color: var(--rule-strong);
   translate: 0 -2px;
+}
+
+.about-card-mark {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.about-card-mark .brand-glyph {
+  width: 2rem;
+  height: 2rem;
 }
 
 .about-reads {
@@ -437,6 +533,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .about-times,
+  .about-panel,
   .about-card {
     transition: none;
   }

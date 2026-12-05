@@ -129,10 +129,10 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                 <Entry
                   key={entry.title.en}
                   className="cv-entry border-b border-rule py-6"
-                  defaultOpen={section.id === 'education' || section.id === 'research'}
+                  defaultOpen={section.id === 'education'}
                   label={`${details}: ${entry.title[locale]}`}
                   lead={
-                    section.id === 'education' && entry.org ? <LogoTile org={entry.org} locale={locale} /> : undefined
+                    entry.org ? <LogoTile org={entry.org} locale={locale} /> : undefined
                   }
                   head={
                     <>
@@ -184,7 +184,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
               paper the cells run inline and brand.css restores the " · "
               joins. */}
           <dl data-skills className="cv-skills">
-            {SKILLS.groups.map((group) => (
+            {SKILLS.groups.filter((group) => group.label.en !== 'Languages').map((group) => (
               <div key={group.label.en} className="cv-skill-group">
                 <dt data-print-label className="cv-label">
                   {group.label[locale]}

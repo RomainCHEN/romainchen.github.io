@@ -13,21 +13,6 @@ export const ABOUT_LEDE: Paragraphs = {
 
 export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
   {
-    heading: { en: 'What comes next', zh: '接下来的方向' },
-    body: {
-      en: [
-        'The thread across all five projects is human-centred human–AI interaction.',
-        'I build interfaces and harnesses for working and learning with AI and agents, and watch how people adapt when a model enters their craft. What the model outputs matters; what the person decides, checks and learns matters just as much.',
-        'Good work here pairs software sturdy enough for real use with studies clean enough to test it. Building PaperCraft, Spokely and the title-translation harnesses taught me to turn questions into running tools; next I want to go deeper into measurement, experimental design and learning data at scale.',
-      ],
-      zh: [
-        '把五个项目串起来的主线，是以人为本的人机交互。',
-        '我设计让人与 AI、agent 一起工作和学习的界面与约束框架，也观察模型介入后人的判断和习惯怎么变。模型产出什么固然重要，人在过程里决定了什么、核对了什么、学会了什么，分量一样重。',
-        '这个方向靠两条腿走路，一边是经得住日常使用的软件，一边是经得起检验的实验。做完 PaperCraft、Spokely 和片名译创框架后，我想在测量方法、实验设计和大规模学习数据分析上扎得更深。',
-      ],
-    },
-  },
-  {
     heading: { en: 'Where the questions started', zh: '问题从哪来' },
     body: {
       en: [
@@ -56,7 +41,22 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
         '软件先得真正好用，才能收到真实数据，工程实现本身就是研究方法。2026 年夏天，我也用这套架构帮一家上市制造企业在内网部署了量化大模型。写代码之外，六年面向大众的写作（阅读破十万的科技专栏、词源随笔、校友特稿和一部短片）一直逼着我把话说直、把证据摆齐。',
       ],
     },
+  },  {
+    heading: { en: 'What comes next', zh: '接下来的方向' },
+    body: {
+      en: [
+        'The thread across all five projects is human-centred human–AI interaction.',
+        'I build interfaces and harnesses for working and learning with AI and agents, and watch how people adapt when a model enters their craft. What the model outputs matters; what the person decides, checks and learns matters just as much.',
+        'Good work here pairs software sturdy enough for real use with studies clean enough to test it. Building PaperCraft, Spokely and the title-translation harnesses taught me to turn questions into running tools; next I want to go deeper into measurement, experimental design and learning data at scale.',
+      ],
+      zh: [
+        '把五个项目串起来的主线，是以人为本的人机交互。',
+        '我设计让人与 AI、agent 一起工作和学习的界面与约束框架，也观察模型介入后人的判断和习惯怎么变。模型产出什么固然重要，人在过程里决定了什么、核对了什么、学会了什么，分量一样重。',
+        '这个方向靠两条腿走路，一边是经得住日常使用的软件，一边是经得起检验的实验。做完 PaperCraft、Spokely 和片名译创框架后，我想在测量方法、实验设计和大规模学习数据分析上扎得更深。',
+      ],
+    },
   },
+
 ];
 
 export const CURRENTLY: L<string[]> = {

@@ -13,7 +13,7 @@ export function BrandGlyph({ glyph }: { glyph: Glyph }) {
       focusable="false"
       viewBox="0 0 24 24"
       className="brand-glyph"
-      style={{ '--brand': glyph.hex, '--glyph-scale': glyph.scale ?? 1 } as React.CSSProperties}
+      style={{ '--brand': glyph.hex } as React.CSSProperties}
     >
       <path d={glyph.path} />
     </svg>
