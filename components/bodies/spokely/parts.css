@@ -65,50 +65,49 @@
 }
 
 /* ------------------------------------------------------ paper / spoken */
-/* One sentence, twice, in the same place: the two layers share every
-   typographic value, so each word sits under itself across the divider. */
+/* The whole script, twice, in the same place. Both layers are the same
+   markup, and each word's two forms share one box, so every word has the
+   same position on both sides of the divider. */
 .spb-compare {
   margin: 0;
 }
 
 .spb-compare-stage {
-  container-type: inline-size;
+  /* The divider's position, kept inside the plate so the knob is never cut
+     off at either end. The clip and the line both read it. */
+  --x: clamp(0.75rem, var(--at), calc(100% - 0.75rem));
   position: relative;
-  min-height: clamp(11rem, 20vw, 14rem);
+  display: grid;
+  overflow: hidden;
   border: 1px solid var(--spb-line);
   border-radius: 14px;
   background: var(--spb-panel);
   box-shadow: var(--spb-shadow);
-  overflow: hidden;
 }
 
-/* The sentence is drawn to fit its plate on one line, so no word ever lands
-   on a second line on one side and not the other. */
 .spb-compare-layer {
-  position: absolute;
-  top: 50%;
-  left: clamp(1.1rem, 3vw, 2rem);
-  right: clamp(1.1rem, 3vw, 2rem);
-  translate: 0 -50%;
-  margin: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 3.1rem clamp(1.1rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  letter-spacing: -0.012em;
 }
 
-.spb-compare-layer,
-.spb-compare-layer .sp-score {
-  font-family: var(--font-sans);
-  font-size: min(1.5rem, calc((100cqw - 4.5rem) / 17));
-  line-height: 1.5;
-  letter-spacing: 0;
-  white-space: nowrap;
+@media (min-width: 1024px) {
+  .spb-compare-layer {
+    font-size: 1.25rem;
+  }
 }
 
 .spb-compare-layer .sp-score {
   padding-top: 0;
+  font-size: inherit;
 }
 
 .spb-compare-paper {
   z-index: 1;
-  color: var(--spb-soft);
   /* Neither layer takes the pointer: the range input above owns the plate,
      and the two layers are read through the divider. */
   pointer-events: none;
@@ -116,24 +115,55 @@
 
 .spb-compare-spoken {
   z-index: 2;
-  clip-path: inset(0 0 0 var(--at));
+  clip-path: inset(0 0 0 var(--x));
   background: var(--spb-panel);
   pointer-events: none;
 }
 
-/* Weak forms keep their size here: the layers must stay word for word. */
-.spb-compare-spoken .sp-score[data-weak] .sp-t[data-weak] {
-  font-size: 1em;
-  font-weight: 420;
+/* A word's two forms: the plain one and the studio's. The box takes the
+   wider of the two and both start at its left edge. The line's hanging
+   indent stops here: a block that inherits it would measure its words one
+   indent narrower than they are drawn. */
+.spb-compare-pair {
+  display: inline-grid;
+  text-indent: 0;
 }
 
-.spb-compare-tags {
+.spb-compare-pair > * {
+  grid-area: 1 / 1;
+}
+
+.spb-compare-plain {
+  font-weight: 440;
+}
+
+.spb-compare-paper .spb-compare-mark,
+.spb-compare-paper .sp-join,
+.spb-compare-paper .sp-link {
+  visibility: hidden;
+}
+
+.spb-compare-spoken .spb-compare-plain {
+  visibility: hidden;
+}
+
+/* Each tag sits against its own side of the divider, so the tag for a side
+   shows exactly when that side has room. */
+.spb-compare-tag {
   position: absolute;
-  inset: 0.9rem 1rem auto;
-  display: flex;
-  justify-content: space-between;
+  top: 0.9rem;
   font-size: var(--t-small, 1rem);
+  line-height: 1.5;
   color: var(--spb-muted);
+  white-space: nowrap;
+}
+
+.spb-compare-paper .spb-compare-tag {
+  right: calc(100% - var(--x) + 2rem);
+}
+
+.spb-compare-spoken .spb-compare-tag {
+  left: calc(var(--x) + 1rem);
 }
 
 .spb-compare-line {
@@ -141,7 +171,7 @@
   z-index: 3;
   top: 0;
   bottom: 0;
-  left: var(--at);
+  left: var(--x);
   width: 1px;
   background: var(--spb-line-strong);
 }
@@ -149,7 +179,8 @@
 .spb-compare-knob {
   position: absolute;
   top: 0.55rem;
-  right: 0.35rem;
+  left: 50%;
+  translate: -50% 0;
   width: 1.15rem;
   height: 1.15rem;
   border: 1px solid var(--spb-line-strong);
