@@ -26,15 +26,15 @@
   margin-bottom: 0.6rem;
 }
 
+/* The band's label is the case body's kicker, in the accent that clears
+   4.5:1 at this size; the count beside it is small. */
 .spb-lede-label {
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
-  color: var(--spb-muted);
+  color: var(--spb-accent);
 }
 
 .spb-lede-count {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--spb-muted);
   white-space: nowrap;
@@ -75,18 +75,15 @@
   }
 }
 
-/* The sentence is the plate: the frame hugs the score's own lines. */
+/* The sentence is the plate: the frame hugs the score's own lines. The plate
+   is a .cb-card and the paragraph is set at the case body's lead size. */
 .spb-lede-score {
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  border: 1px solid var(--spb-line);
-  border-radius: 14px;
-  background: var(--spb-panel);
-  box-shadow: var(--spb-shadow);
 }
 
 .spb-lede-score .sp-score {
   font-family: var(--w-display, var(--font-display));
-  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-size: var(--t-lede);
   line-height: 1.45;
   padding-top: 0;
 }
@@ -107,7 +104,7 @@
 
 .spb[lang='zh'] .spb-lede-score .sp-score {
   font-family: var(--font-sans);
-  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  font-size: var(--t-lede);
   line-height: 1.85;
 }
 
@@ -139,7 +136,7 @@
   width: 100%;
   padding: 0.8rem 0.1rem;
   text-align: left;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.4;
   color: var(--spb-idle);
   transition: color 240ms var(--spb-ease);
@@ -156,7 +153,7 @@
 
 .spb-lede-n {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--t-small);
   color: var(--spb-muted);
   transition: color 240ms var(--spb-ease);
 }
@@ -247,14 +244,12 @@
   }
 }
 
+/* The plate is a .cb-card; a panel inside it is marked by its edge alone, so
+   nothing inside the card wears a second, fainter surface. */
 .spb-pipe-plate {
   display: grid;
   gap: 0.5rem;
   padding: 0.9rem;
-  border: 1px solid var(--spb-line);
-  border-radius: 14px;
-  background: var(--spb-panel);
-  box-shadow: var(--spb-shadow);
 }
 
 @media (min-width: 1024px) {
@@ -275,16 +270,15 @@
   padding: 0.6rem 0.7rem;
   border: 1px solid transparent;
   border-radius: 9px;
-  transition: border-color 320ms var(--spb-ease), background 320ms var(--spb-ease);
+  transition: border-color 320ms var(--spb-ease);
 }
 
 .spb-pipe-panel[data-on='true'] {
-  border-color: var(--spb-line);
-  background: color-mix(in srgb, var(--spb-panel) 55%, var(--spb-ink) 4%);
+  border-color: var(--spb-line-strong);
 }
 
 .spb-pipe-tag {
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.35;
   color: var(--spb-muted);
 }
@@ -299,7 +293,7 @@
 .spb-pipe-tokens li {
   position: relative;
   padding: 0.05rem 0.3rem;
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--t-body);
   line-height: 1.5;
   color: var(--spb-ink);
   border-radius: 4px;
@@ -307,7 +301,7 @@
 
 .spb-pipe-tokens .spb-token-n {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   color: var(--spb-accent);
   margin-right: 0.12rem;
 }
@@ -349,7 +343,7 @@
 .spb-pipe-json {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--spb-soft);
   overflow-wrap: anywhere;
@@ -360,7 +354,7 @@
   flex-wrap: wrap;
   gap: 0.2rem 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.9375rem;
+  font-size: var(--t-small);
   color: var(--spb-ink);
 }
 
@@ -372,7 +366,7 @@
 
 .spb-pipe-verdict {
   margin-top: 0.35rem;
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.4;
   color: var(--spb-muted);
 }
@@ -387,7 +381,7 @@
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--spb-ink);
   border-radius: 999px;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.2;
   color: var(--spb-ink);
   background: transparent;
@@ -417,6 +411,20 @@
   padding: 0;
 }
 
+/* The stage being read is the one raised surface: a .cb-card. Every stage
+   carries its padding, so the one that is current never shifts the others.
+   The card is the system's, so the resting state is declared at no
+   specificity and the card's own surface wins when the class is there. */
+:where(.spb-pipe-steps) > li {
+  padding: 1rem 1.1rem;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition:
+    background-color 320ms var(--spb-ease),
+    border-color 320ms var(--spb-ease),
+    box-shadow 320ms var(--spb-ease);
+}
+
 @media (min-width: 1024px) {
   .spb-pipe-steps {
     gap: 3.5rem;
@@ -425,17 +433,6 @@
 
   .spb-pipe-steps > li {
     min-height: 11rem;
-    padding: 1rem 1.1rem;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: transparent;
-    transition: background 320ms var(--spb-ease), border-color 320ms var(--spb-ease);
-  }
-
-  .spb-pipe-steps > li[aria-current='step'] {
-    border-color: var(--spb-line);
-    background: var(--spb-panel);
-    box-shadow: var(--spb-shadow);
   }
 }
 
@@ -446,14 +443,14 @@
   width: 100%;
   text-align: left;
   font-family: var(--font-display);
-  font-size: var(--t-h3, 1.375rem);
+  font-size: var(--t-h3);
   line-height: 1.25;
   color: var(--spb-ink);
 }
 
 .spb-pipe-n {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   line-height: 1.9;
   color: var(--spb-accent);
 }
@@ -462,19 +459,23 @@
   display: block;
 }
 
+/* In the plate a panel's tag is small print; beside a stage it is the
+   stage's label, a quiet pill. */
 .spb-pipe-tag {
   display: block;
 }
 
 .spb-pipe-steps .spb-pipe-tag {
+  display: inline-flex;
   grid-column: 2;
-  margin-top: 0.1rem;
+  justify-self: start;
+  margin-top: 0.35rem;
 }
 
 .spb-pipe-what {
   margin-top: 0.55rem;
   font-family: var(--font-sans);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--spb-soft);
 }
@@ -482,14 +483,20 @@
 .spb-pipe-why {
   margin-top: 0.3rem;
   font-family: var(--font-sans);
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.55;
   color: var(--spb-muted);
 }
 
 /* -------------------------------------------------------- rehearsal */
 /* The rehearsal stage keeps the studio's dark room in either theme: the
-   teleprompter is dark on the site too (src/lib/copy.ts, .teleprompter). */
+   teleprompter is dark on the site too (src/lib/copy.ts, .teleprompter). It
+   is the case body's dark card: the edge, the radius and the shadow are the
+   system's, and the surface is the studio's room. */
+.spb-stage.cb-card {
+  --cb-surface: #0f0d0a;
+}
+
 .spb-stage {
   --sp-ink: #f7f0e4;
   --sp-ink-soft: #ded3c2;
@@ -504,14 +511,11 @@
 
   position: relative;
   padding: clamp(1.1rem, 2.4vw, 1.75rem);
-  border-radius: 14px;
-  background: #0f0d0a;
   color: var(--sp-ink-soft);
-  box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.7);
 }
 
 .spb-stage-label {
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sp-muted);
@@ -569,7 +573,7 @@
 }
 
 .spb-stage-score .sp-score {
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--t-body);
   line-height: 1.55;
   padding-top: 0;
   color: var(--sp-ink-soft);
@@ -592,12 +596,6 @@
 
 .spb-stage-score .sp-t[aria-current='true'] {
   color: var(--sp-ink);
-}
-
-@media (min-width: 1024px) {
-  .spb-stage-score .sp-score {
-    font-size: 1.0625rem;
-  }
 }
 
 /* ------------------------------------------------------------ flips */
@@ -646,6 +644,8 @@
   transform: rotateY(180deg);
 }
 
+/* Each face is a .cb-card; the back is the category card, with the accent
+   along its top edge. */
 .spb-flip-face {
   grid-area: 1 / 1;
   display: flex;
@@ -653,17 +653,12 @@
   gap: 0.45rem;
   min-height: 11rem;
   padding: clamp(1.1rem, 2vw, 1.5rem);
-  border: 1px solid var(--spb-line);
-  border-radius: 12px;
-  background: var(--spb-panel);
-  box-shadow: var(--spb-shadow);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .spb-flip-back {
   transform: rotateY(180deg);
-  border-color: var(--spb-accent);
 }
 
 /* The face that is not showing is hidden, not merely turned: a turned face
@@ -675,21 +670,19 @@
   transition: visibility 0s 620ms;
 }
 
+/* The face's label is a pill: dark on the finding, quiet on the change. */
 .spb-flip-tag {
-  font-size: 0.875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--spb-muted);
+  align-self: start;
 }
 
 .spb-flip-cite {
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   line-height: 1.4;
   color: var(--spb-accent);
 }
 
 .spb-flip-claim {
-  font-size: var(--t-body, 1.1875rem);
+  font-size: var(--t-body);
   line-height: 1.5;
   color: var(--spb-ink);
   text-wrap: pretty;
@@ -697,7 +690,7 @@
 
 .spb-flip-hint {
   margin-top: auto;
-  font-size: 0.875rem;
+  font-size: var(--t-small);
   color: var(--spb-muted);
 }
 
@@ -707,7 +700,7 @@
 
 .spb-flip-back .spb-flip-claim {
   font-family: var(--font-display);
-  font-size: var(--t-h3, 1.375rem);
+  font-size: var(--t-h3);
   line-height: 1.35;
 }
 
@@ -802,25 +795,23 @@
 
 .spb-staff-text b {
   display: block;
-  font-size: var(--t-small, 1rem);
+  font-size: var(--t-small);
   font-weight: 500;
   line-height: 1.4;
   color: var(--spb-ink);
   text-wrap: pretty;
 }
 
+/* The state's own label, a quiet pill under the note it belongs to. */
 .spb-staff-text small {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: var(--spb-accent);
+  display: inline-flex;
+  margin-top: 0.45rem;
 }
 
 .spb-staff-text span {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.9375rem;
+  margin-top: 0.45rem;
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--spb-soft);
 }

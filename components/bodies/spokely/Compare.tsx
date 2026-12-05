@@ -29,15 +29,15 @@ export function Compare({ locale }: { locale: Locale }) {
 
   return (
     <figure className="spb-compare" style={{ '--v': at / 100 } as React.CSSProperties}>
-      <div className="spb-compare-stage w-panel">
+      <div className="spb-compare-stage cb-card">
         <div className="spb-compare-layer spb-compare-paper" lang="en">
-          <span className="spb-compare-tag" aria-hidden="true">
+          <span className="spb-compare-tag cb-pill" data-quiet="true" aria-hidden="true">
             {STRINGS.paper[locale]}
           </span>
           <Script />
         </div>
         <div className="spb-compare-layer spb-compare-spoken" aria-hidden="true">
-          <span className="spb-compare-tag">{STRINGS.spoken[locale]}</span>
+          <span className="spb-compare-tag cb-pill" data-quiet="true">{STRINGS.spoken[locale]}</span>
           <Script />
         </div>
         <span className="spb-compare-line" aria-hidden="true">
@@ -54,7 +54,7 @@ export function Compare({ locale }: { locale: Locale }) {
           onChange={(event) => setAt(Number(event.target.value))}
         />
       </div>
-      <figcaption className="spb-caption">{STRINGS.compareHint[locale]}</figcaption>
+      <figcaption className="spb-caption cb-small">{STRINGS.compareHint[locale]}</figcaption>
     </figure>
   );
 }

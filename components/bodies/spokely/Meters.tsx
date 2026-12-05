@@ -22,12 +22,12 @@ export function Meters({ items, locale }: { items: Item[]; locale: Locale }) {
   return (
     <div className="spb-meters">
       {items.map((item) => (
-        <div key={item.value} className="spb-meter w-panel">
-          <p className="spb-meter-value">
+        <div key={item.value} className="spb-meter cb-card">
+          <p className="spb-meter-value cb-num">
             <RollingValue value={item.value} />
             {item.unit ? <small>{item.unit[locale]}</small> : null}
           </p>
-          <p className="spb-meter-note">
+          <p className="spb-meter-note cb-small">
             {item.note ? `${item.label[locale]} · ${item.note[locale]}` : item.label[locale]}
           </p>
         </div>

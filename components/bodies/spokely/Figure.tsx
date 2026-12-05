@@ -66,8 +66,8 @@ export function Figure({
         />
       </div>
       {figure.title || (figure.caption && !decorative) ? (
-        <figcaption className="case-caption spb-figure-text">
-          {figure.title ? <h3 className="spb-figure-title">{figure.title[locale]}</h3> : null}
+        <figcaption className="case-caption spb-figure-text cb-small">
+          {figure.title ? <h3 className="spb-figure-title cb-lead">{figure.title[locale]}</h3> : null}
           {figure.caption && !decorative ? <p className="spb-figure-note">{inline(figure.caption[locale])}</p> : null}
         </figcaption>
       ) : null}

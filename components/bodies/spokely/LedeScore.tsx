@@ -53,7 +53,7 @@ export function LedeScore({ locale }: { locale: Locale }) {
   return (
     <div className="spb-lede">
       <div className="spb-lede-head">
-        <p className="spb-lede-label">{STRINGS.ledeLayers[locale]}</p>
+        <p className="spb-lede-label cb-kicker">{STRINGS.ledeLayers[locale]}</p>
         <p className="spb-lede-count tnum" aria-live="polite">
           {on.length} / {ROWS.length}
         </p>
@@ -61,7 +61,7 @@ export function LedeScore({ locale }: { locale: Locale }) {
       <span className="spb-lede-progress" aria-hidden="true">
         <i style={{ '--drawn': `${(on.length / ROWS.length) * 100}%` } as React.CSSProperties} />
       </span>
-      <div className="spb-lede-score w-panel">
+      <div className="spb-lede-score cb-card">
         <ScoreView paragraphs={[LEDE[locale]]} layers={layers} />
       </div>
       <ol className="spb-lede-legend">

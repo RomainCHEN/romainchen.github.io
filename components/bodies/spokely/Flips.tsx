@@ -31,16 +31,16 @@ export function Flips({ rows, locale }: { rows: { en: string; zh: string }[][]; 
           <li key={i} data-open={flipped ? 'true' : undefined}>
             <button type="button" aria-pressed={flipped} onClick={() => setOpen(flipped ? null : i)}>
               <span className="spb-flip-inner">
-                <span className="spb-flip-face" aria-hidden={flipped ? 'true' : undefined}>
-                  <span className="spb-flip-tag">{STRINGS.finding[locale]}</span>
+                <span className="spb-flip-face cb-card" aria-hidden={flipped ? 'true' : undefined}>
+                  <span className="spb-flip-tag cb-pill">{STRINGS.finding[locale]}</span>
                   {cite ? <span className="spb-flip-cite">{inline(cite)}</span> : null}
                   <span className="spb-flip-claim">{inline(claim)}</span>
                   <span className="spb-flip-hint" aria-hidden="true">
                     {STRINGS.turn[locale]}
                   </span>
                 </span>
-                <span className="spb-flip-face spb-flip-back" aria-hidden={flipped ? undefined : 'true'}>
-                  <span className="spb-flip-tag">{STRINGS.change[locale]}</span>
+                <span className="spb-flip-face spb-flip-back cb-card" data-accent="top" aria-hidden={flipped ? undefined : 'true'}>
+                  <span className="spb-flip-tag cb-pill" data-quiet="true">{STRINGS.change[locale]}</span>
                   <span className="spb-flip-claim">{inline(change)}</span>
                   <span className="spb-flip-hint" aria-hidden="true">
                     {STRINGS.turn[locale]}

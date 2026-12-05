@@ -82,7 +82,7 @@ export function Pipeline({
     <div className="spb-pipe">
       <div
         ref={plate}
-        className="spb-pipe-plate"
+        className="spb-pipe-plate cb-card"
         data-at={at}
         data-bad={failing ? 'true' : undefined}
         style={{ '--plate-h': plateHeight === null ? undefined : `${plateHeight}px` } as React.CSSProperties}
@@ -152,6 +152,7 @@ export function Pipeline({
             }}
             data-i={i}
             aria-current={!tampered && i === stage ? 'step' : undefined}
+            className={!tampered && i === stage ? 'cb-card' : undefined}
           >
             <button
               type="button"
@@ -166,7 +167,7 @@ export function Pipeline({
             >
               <span className="spb-pipe-n tnum">{item.id}</span>
               <span className="spb-pipe-head">{item.title[locale]}</span>
-              <span className="spb-pipe-tag">{STEP_LABEL[i]![locale]}</span>
+              <span className="spb-pipe-tag cb-pill" data-quiet="true">{STEP_LABEL[i]![locale]}</span>
             </button>
             <p className="spb-pipe-what">{item.what[locale]}</p>
             <p className="spb-pipe-why">{item.why[locale]}</p>
