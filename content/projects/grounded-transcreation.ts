@@ -74,6 +74,10 @@ export const groundedTranscreation: Project = {
       zh: '不换模型，靠官方先例与伴随文本约束，由受众盲评把关。',
     },
     figure: '~55%',
+    stat: {
+      en: 'of titles share zero content words',
+      zh: '片名零实词重合',
+    },
     fact: {
       en: 'of 3,240 films and 1,464 series on English Wikipedia share zero literal content words with their Chinese title',
       zh: '英文维基已发行译名与中文原名零实词重合（初筛 3,240 部电影与 1,464 部剧集）',

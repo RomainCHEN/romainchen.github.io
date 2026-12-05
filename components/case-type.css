@@ -408,19 +408,6 @@
   background: var(--c-fill);
 }
 
-.roll {
-  display: inline-grid;
-}
-
-.roll > * {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-}
-
-.roll-size {
-  visibility: hidden;
-}
-
 /* ------------------------------------------------- fixed plate, steps */
 .scrolly {
   display: grid;

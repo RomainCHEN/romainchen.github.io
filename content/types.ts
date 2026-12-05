@@ -238,7 +238,7 @@ export interface Project {
    * reports, never a new one; and what its stage shows, for assistive
    * technology (the cover's alt text if absent).
    */
-  chapter: { line: L; figure: string; fact: L; stage?: L };
+  chapter: { line: L; figure: string; stat: L; fact: L; stage?: L };
   sections: Section[];
   /** Listed on the index page in reading order. */
   featured: boolean;

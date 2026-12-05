@@ -41,7 +41,7 @@ export const BASE_METADATA: Metadata = {
     siteName: SITE.name,
     title: SITE.name,
     description: statementText('en'),
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: SITE.name }],
+    images: [{ url: '/og.png', width: 2400, height: 1260, alt: SITE.name }],
   },
   twitter: {
     card: 'summary_large_image',

@@ -5,14 +5,14 @@ import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
 import { Disclosure } from '@/components/about/Disclosure';
 import { InterestIcon } from '@/components/about/InterestIcon';
-import { PassageTabs } from '@/components/about/PassageTabs';
+import { Passages } from '@/components/about/Passages';
 import { Entry } from '@/components/cv/Entry';
 import { LogoTile } from '@/components/cv/LogoTile';
 import '@/components/cv/cv.css';
 import { Reveal } from '@/components/Reveal';
 import { ABOUT_BODY, ABOUT_LEDE } from '@/content/about';
 import { EDUCATION, EXPERIENCE, TEACHING, WRITING_MEDIA } from '@/content/cv';
-import { RESEARCH_INTERESTS, ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
+import { RESEARCH_INTERESTS, ROLE_LINE, SOCIAL, UI, path } from '@/content/site';
 import { LOGOS, platformMark } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
@@ -38,7 +38,6 @@ export async function generateMetadata({
 }
 
 const T = {
-  more: { en: 'Read more', zh: '读全文' },
   less: { en: 'Show less', zh: '收起' },
   courses: { en: 'Courses', zh: '课程' },
   coursesLess: { en: 'Hide courses', zh: '收起课程' },
@@ -121,11 +120,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             />
           </div>
           <div className="about-hero-text">
-            <h1 className="text-aux text-muted">
-              {UI.nav.about[locale]}
-              <span className="sr-only">: {SITE.name}</span>
-            </h1>
-            <p className="about-opening mt-4">{inline(opening)}</p>
+            <h1 className="about-opening">{inline(opening)}</h1>
             <p className="about-role mt-5 text-base text-ink-soft text-pretty">{ROLE_LINE[locale]}</p>
             <h2 className="sr-only">{UI.interests[locale]}</h2>
             <ul className="about-chips mt-8" aria-label={UI.interests[locale]}>
@@ -164,13 +159,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <p className="about-frame mt-8 text-aux text-muted">{inline(frame)}</p>
       </Reveal>
 
-      {/* 3. What I work on: one quote per passage, the rest behind a button. */}
+      {/* 3. What I work on: three passages, each opening on its first line. */}
       <Reveal as="section" className="canvas about-band">
         <h2 className="about-label">{T.body[locale]}</h2>
-        <PassageTabs
-          label={T.body[locale]}
-          more={T.more[locale]}
-          less={T.less[locale]}
+        <Passages
           passages={ABOUT_BODY.map((block) => {
             const [first, ...rest] = block.body[locale];
             return {
@@ -182,7 +174,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         />
       </Reveal>
 
-      {/* 4. Experience as a timeline of CV rows; writing as a row of cards. */}
+      {/* 4. Experience as a timeline of CV rows, then writing as a row of
+          cards, each list across the full width of the page. */}
       <Reveal as="section" className="canvas about-band about-split">
         <div className="about-col">
           <h2 className="about-label">
@@ -226,7 +219,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
         <div className="about-col">
           <h2 className="about-label">{WRITING_MEDIA.heading[locale]}</h2>
-          <ul className="about-cards" tabIndex={0} aria-label={WRITING_MEDIA.heading[locale]}>
+          <ul className="about-cards">
             {WRITING_MEDIA.entries.map((entry) => {
               const mark = platformMark(entry.title.en, entry.org?.en);
               const reads = readership(entry, locale);

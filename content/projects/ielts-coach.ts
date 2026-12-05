@@ -72,6 +72,10 @@ export const ieltsCoach: Project = {
       zh: '学习者先给出真实经历和观点，模型只据此起草与校准。',
     },
     figure: '88 / 100',
+    stat: {
+      en: 'speaking topics apply to mainland candidates',
+      zh: '口语话题适用内地考生',
+    },
     fact: {
       en: 'speaking topics in the Sep–Dec 2026 bank apply to mainland candidates (cut-off 24 Sep; 48 carried over)',
       zh: '个 2026 年 9–12 月季口语话题适用于内地考生（截至 9 月 24 日，48 个沿用上季）',

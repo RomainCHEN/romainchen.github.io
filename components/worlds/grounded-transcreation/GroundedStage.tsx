@@ -74,11 +74,8 @@ function Card({ locale, run, still, operable }: { locale: Locale; run: number; s
       data-operable={operable ? 'true' : 'false'}
       {...(step < DELAYS.length || pickStep < PICK.length ? { 'data-playing': 'true' } : {})}
     >
-      <div
-        className="stage-layer"
-        style={(operable ? {} : { '--ry': '-6deg', '--rx': '3deg' }) as React.CSSProperties}
-      >
-        <figure className="gt-screen" data-depth style={{ '--depth': 5 } as React.CSSProperties} aria-hidden="true">
+      <div className="stage-layer">
+        <figure className="gt-screen" aria-hidden="true">
           <figcaption className="gt-legend">
             <span className="gt-share">
               <b>{Math.round(OVERLAP.none * 100)}%</b> {COPY.tiers.none[locale]}
@@ -104,7 +101,7 @@ function Card({ locale, run, still, operable }: { locale: Locale; run: number; s
           </svg>
         </figure>
 
-        <div className="gt-card" data-depth style={{ '--depth': 12 } as React.CSSProperties}>
+        <div className="gt-card">
           <div key={view.pane} className="gt-pane" data-phase={view.phase} data-literal={title.literal ? 'true' : undefined} aria-hidden={hidden}>
             <span className="gt-medium">{title.medium[locale]}</span>
             <p className="gt-source" lang="zh-Hans">

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './case-body.css';
 
 /* Dark mode is class-driven so the user's explicit choice can beat the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -556,6 +557,15 @@
   .gloss-over-rest,
   .gloss-over-turn {
     bottom: calc(100% + 0.12em);
+  }
+
+  /* At rest the gloss is a quiet note above the word. The red belongs to the
+     exchange: it marks the slot where the two readings have changed places. */
+  .gloss-over-rest {
+    color: var(--muted);
+  }
+
+  .gloss-over-turn {
     color: var(--mark-red);
   }
 
@@ -1252,8 +1262,11 @@
     line-height: calc(1.16em + var(--gloss-room));
   }
 
+  /* A line that wraps on a narrow screen breaks evenly across its rows, so
+     no row is left holding a single word. */
   .statement-line-inner {
     display: block;
+    text-wrap: balance;
   }
 
   /* Words a line must not break between. */

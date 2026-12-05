@@ -27,6 +27,19 @@
   color: var(--ink-soft, #4b463d);
 }
 
+/* The evidence state is a label: cut in two, it leaves a word alone on its
+   second line. While the table has the width for it the label stays on one
+   line; where it has to wrap, it wraps evenly. */
+.project-index td:nth-child(3) {
+  text-wrap: balance;
+}
+
+@media (min-width: 700px) {
+  .project-index td:nth-child(3) {
+    white-space: nowrap;
+  }
+}
+
 .project-index tbody tr {
   position: relative;
   transition: background-color 180ms ease;
