@@ -946,6 +946,31 @@
   height: auto;
 }
 
+.tcb-poster-crop {
+  display: block;
+}
+
+/* On a phone the poster shows one category, the third, cropped to the
+   sheet's own pixels (16, 552) to (524, 668): its heading and first lines,
+   whole, at a size the type can be read at. */
+@media (max-width: 767px) {
+  .tcb-poster-open {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .tcb-poster-crop {
+    overflow: hidden;
+    aspect-ratio: 508 / 116;
+  }
+
+  .tcb-poster-crop img {
+    width: 236.2%;
+    max-width: none;
+    margin: -108.7% 0 0 -3.15%;
+  }
+}
+
 .tcb-poster-cap {
   display: flex;
   flex-wrap: wrap;
