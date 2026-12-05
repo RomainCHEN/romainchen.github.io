@@ -115,11 +115,11 @@ export function Reading({
   return (
     <>
       {heading ? (
-        <h2 id={id ?? undefined} className="gt-h">
+        <h2 id={id ?? undefined} className="cb-h2">
           {words(heading)}
         </h2>
       ) : null}
-      <div className="gt-prose">
+      <div className="cb-prose gt-prose">
         {paragraphs.map((p, i) => (
           <p key={i}>{words(inline(p))}</p>
         ))}
@@ -140,12 +140,12 @@ function References({ section, locale }: { section: Section; locale: Locale }) {
   const title = heading.replace(/\s*[（(][^）)]*[）)]\s*$/u, '');
 
   return (
-    <section className="gt-band gt-band-refs">
+    <section className="cb-band gt-band-refs" data-tone="tint">
       <div className="canvas field">
         <div className="col-wide gt-refs-col">
           <Fold id={sectionId(section, 6)} heading={title}>
-            {count ? <p className="gt-caption gt-refs-count">{words(count)}</p> : null}
-            <ol className="gt-refs">
+            {count ? <p className="cb-small gt-caption gt-refs-count">{words(count)}</p> : null}
+            <ol className="cb-small gt-refs">
               {section.items.map((item) => (
                 <li key={item.text}>
                   {item.href ? (
@@ -158,7 +158,7 @@ function References({ section, locale }: { section: Section; locale: Locale }) {
                 </li>
               ))}
             </ol>
-            {section.note ? <p className="gt-caption">{words(inline(section.note[locale]))}</p> : null}
+            {section.note ? <p className="cb-small gt-caption">{words(inline(section.note[locale]))}</p> : null}
           </Fold>
         </div>
       </div>

@@ -24,30 +24,30 @@ export function Timeline({
   const at = (m: number) => ({ '--at': m / MONTHS } as React.CSSProperties);
 
   return (
-    <section className="gt-band">
+    <section className="cb-band">
       <div className="canvas field gt-split">
         <div className="gt-split-text">
-          <h2 id={id ?? undefined} className="gt-h">
+          <h2 id={id ?? undefined} className="cb-h2">
             {words(section.heading[locale])}
           </h2>
-          <div className="gt-prose">
+          <div className="cb-prose gt-prose">
             {section.intro[locale].map((p, i) => (
               <p key={i}>{words(inline(p))}</p>
             ))}
           </div>
         </div>
 
-        <figure className="gt-split-plate gt-panel gt-gantt" aria-label={STRINGS.timeline.aria[locale]}>
-          <ol className="gt-gantt-months" aria-hidden="true">
+        <figure className="cb-card gt-split-plate gt-gantt" aria-label={STRINGS.timeline.aria[locale]}>
+          <ol className="cb-small gt-gantt-months" aria-hidden="true">
             {labels.map((m) => (
               <li key={m}>{m}</li>
             ))}
           </ol>
           <div className="gt-gantt-miles" aria-hidden="true">
-            <span className="gt-gantt-mile" style={at(APPROVED + 0.5)}>
+            <span className="cb-small gt-gantt-mile" style={at(APPROVED + 0.5)}>
               {STRINGS.timeline.approved[locale]}
             </span>
-            <span className="gt-gantt-mile" data-end="true" style={at(DEFENCE + 0.5)}>
+            <span className="cb-small gt-gantt-mile" data-end="true" style={at(DEFENCE + 0.5)}>
               {STRINGS.timeline.defence[locale]}
             </span>
           </div>
@@ -57,8 +57,11 @@ export function Timeline({
               return (
                 <details key={item.label.en} className="gt-gantt-row" data-state={item.state}>
                   <summary>
-                    <span className="gt-gantt-label">{words(inline(item.label[locale]))}</span>
-                    <span className="gt-gantt-state">{UI.evidenceStates[item.state][locale]}</span>
+                    <span className="cb-small gt-gantt-label">{words(inline(item.label[locale]))}</span>
+                    <span className="cb-pill gt-gantt-state" data-quiet="true">
+                      <span className="cb-pill-dot" />
+                      {UI.evidenceStates[item.state][locale]}
+                    </span>
                     <span
                       className="gt-gantt-track"
                       aria-hidden="true"
@@ -70,7 +73,7 @@ export function Timeline({
                       />
                     </span>
                   </summary>
-                  <p className="gt-gantt-detail">{words(inline(item.detail[locale]))}</p>
+                  <p className="cb-small gt-gantt-detail">{words(inline(item.detail[locale]))}</p>
                 </details>
               );
             })}

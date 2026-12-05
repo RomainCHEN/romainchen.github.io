@@ -27,25 +27,25 @@ export function Probe({
   const [context, finding] = section.body[locale];
 
   return (
-    <section className="gt-band">
+    <section className="cb-band">
       <div className="canvas field gt-split">
         <div className="gt-split-text">
           {section.heading ? (
-            <h2 id={id ?? undefined} className="gt-h">
+            <h2 id={id ?? undefined} className="cb-h2">
               {words(section.heading[locale])}
             </h2>
           ) : null}
-          <div className="gt-prose">
+          <div className="cb-prose gt-prose">
             <p>{words(inline(finding))}</p>
-            <p className="gt-caption">{words(inline(context))}</p>
+            <p className="cb-small gt-caption">{words(inline(context))}</p>
           </div>
         </div>
-        <figure className="gt-split-plate gt-panel gt-probe">
+        <figure className="cb-card gt-split-plate gt-probe">
           {BARS.map((bar, i) => (
             <div key={bar.key} className="gt-bar" style={{ '--i': i } as React.CSSProperties}>
-              <p className="gt-bar-name">{STRINGS.probe[bar.key][locale]}</p>
-              <p className="gt-bar-count">
-                <b>
+              <p className="cb-small gt-bar-name">{STRINGS.probe[bar.key][locale]}</p>
+              <p className="cb-small gt-bar-count">
+                <b className="cb-lead">
                   {bar.hit} / {bar.of}
                 </b>{' '}
                 {STRINGS.probe.recalled[locale]}

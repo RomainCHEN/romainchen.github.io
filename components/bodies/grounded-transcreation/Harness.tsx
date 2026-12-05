@@ -46,17 +46,19 @@ export function Harness({
   const last = modules.length - 1;
 
   return (
-    <section className="gt-band">
+    <section className="cb-band" data-tone="tint">
       <div className="canvas field">
         <div className="col-body">{prose}</div>
         <div className="col-wide gt-harness">
-          <h3 id={tableId ?? undefined} className="gt-h3">
+          <h3 id={tableId ?? undefined} className="cb-lead gt-h3">
             {copy.heading}
           </h3>
-          <p className="gt-caption">{copy.hint}</p>
+          <p className="cb-small gt-caption">{copy.hint}</p>
 
           <div className="gt-chain">
-            <p className="gt-chip">{copy.input}</p>
+            <p className="cb-pill gt-chip" data-quiet="true">
+              {copy.input}
+            </p>
             <ol className="gt-modules">
               {modules.map((module, i) => {
                 const fixed = i === last;
@@ -65,14 +67,14 @@ export function Harness({
                   <li key={i} className="gt-module" data-out={removed}>
                     <button
                       type="button"
-                      className="gt-panel gt-module-card"
+                      className="cb-card gt-module-card"
                       aria-pressed={removed}
                       disabled={fixed}
                       onClick={() => setOut(removed ? null : i)}
                     >
-                      <span className="gt-module-name">{module.name}</span>
-                      <span className="gt-module-role">{module.role}</span>
-                      <span className="gt-module-act">
+                      <span className="cb-small gt-module-name">{module.name}</span>
+                      <span className="cb-small gt-module-role">{module.role}</span>
+                      <span className="cb-small gt-module-act">
                         {fixed ? copy.kept : removed ? copy.restore : copy.remove}
                       </span>
                     </button>
@@ -80,9 +82,9 @@ export function Harness({
                 );
               })}
             </ol>
-            <div className="gt-panel gt-output">
-              <p className="gt-output-name">{copy.output}</p>
-              <ul className="gt-bases">
+            <div className="cb-card gt-output">
+              <p className="cb-small gt-output-name">{copy.output}</p>
+              <ul className="cb-small gt-bases">
                 {modules.map((module, i) => (
                   <li key={i} data-out={out === i}>
                     {module.basis}
@@ -94,7 +96,7 @@ export function Harness({
 
           <div aria-live="polite">
             {out === null ? null : (
-              <p className="gt-readout">
+              <p className="cb-small gt-readout">
                 <b>{copy.lost}</b> {modules[out].basis}
               </p>
             )}

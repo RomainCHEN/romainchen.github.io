@@ -52,9 +52,9 @@ export function Well({
   }, []);
 
   return (
-    <section className="gt-band gt-well">
+    <section className="cb-band gt-well">
       <div className="canvas field">
-        <h2 id={id ?? undefined} className="gt-h gt-well-h">
+        <h2 id={id ?? undefined} className="cb-h2 gt-well-h">
           {heading}
         </h2>
         <div className="gt-well-pin">
@@ -71,9 +71,9 @@ export function Well({
               data-on={i === step}
               className="gt-well-step"
             >
-              <p className="gt-well-label">{s.label}</p>
+              <p className="cb-lead gt-well-label">{s.label}</p>
               {s.body.map((b, j) => (
-                <p key={j} className="gt-well-text">
+                <p key={j} className="cb-prose gt-well-text">
                   {b}
                 </p>
               ))}
@@ -88,8 +88,8 @@ export function Well({
 /** The well itself: rings narrowing to the literal default at the bottom. */
 function Stage({ step, locale }: { step: number; locale: Locale }) {
   return (
-    <figure className="gt-well-stage" data-step={step} role="img" aria-label={STRINGS.well.aria[locale]}>
-      <p className="gt-stage-source" lang="zh">
+    <figure className="cb-card gt-well-stage" data-step={step} role="img" aria-label={STRINGS.well.aria[locale]}>
+      <p className="cb-num gt-stage-source" lang="zh">
         {FILM.source}
       </p>
       <svg className="gt-stage-rings" viewBox="0 0 600 340" aria-hidden="true">
@@ -109,8 +109,8 @@ function Stage({ step, locale }: { step: number; locale: Locale }) {
           <circle className="gt-mark" cx="300" cy="280" r="9" />
         </g>
       </svg>
-      <p className="gt-stage-literal">{FILM.literal}</p>
-      <p className="gt-stage-released">{FILM.released}</p>
+      <p className="cb-lead gt-stage-literal">{FILM.literal}</p>
+      <p className="cb-lead gt-stage-released">{FILM.released}</p>
     </figure>
   );
 }
