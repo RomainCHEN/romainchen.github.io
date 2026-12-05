@@ -319,9 +319,32 @@
   align-items: baseline;
   gap: 0.9rem;
   padding: 1rem 1.15rem;
+  border-radius: 6px;
   cursor: pointer;
   list-style: none;
   font-family: var(--c-ui);
+  transition: background-color 200ms var(--c-ease);
+}
+
+.tcb-tier-bar:hover {
+  background: color-mix(in srgb, var(--c-gold) 12%, transparent);
+}
+
+/* The bar says it folds: an arrow that turns as the tier opens. */
+.tcb-tier-bar::after {
+  content: '';
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 200ms var(--c-ease);
+}
+
+.tcb-tier details[open] > .tcb-tier-bar::after {
+  transform: translateY(0.15rem) rotate(225deg);
 }
 
 .tcb-tier-bar::-webkit-details-marker {
@@ -598,11 +621,12 @@
 
 .tcb-deck-stack {
   display: grid;
-  min-height: 17rem;
 }
 
 /* The card in front, and the edges of the cards behind it, share one cell;
-   the card paints last, with its own paper, so the edges read as a stack. */
+   the card paints last, with its own paper, so the edges read as a stack.
+   Only the card in front is laid out, so the stack is as tall as the card
+   being read. */
 .tcb-deck-card {
   grid-area: 1 / 1;
   z-index: 1;
@@ -614,6 +638,10 @@
   box-shadow:
     0 1px 2px rgb(20 4 4 / 0.08),
     0 24px 48px -26px rgb(20 4 4 / 0.6);
+}
+
+.tcb-deck-card:not([data-on='true']) {
+  display: none;
 }
 
 /* The edges of the cards under the top one: a ruled strip each. */
@@ -1120,6 +1148,17 @@
 
   .tcb-diagram-sub {
     text-align: left;
+  }
+}
+
+/* On a phone the human title stays on one line, with the count under it. */
+@media (max-width: 767px) {
+  .tcb-diagram-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcb-diagram-out {
+    font-size: 2.25rem;
   }
 }
 

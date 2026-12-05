@@ -9,7 +9,9 @@ import { STRINGS } from './strings';
  * the one that follows, split at the semicolons rather than rewritten. Each
  * tier opens in place to its clause, a title that shows the move, and the
  * next tier's bar: strategy opens onto the cognitive operation, which opens
- * onto the cultural schema. The examples are the study's own cases.
+ * onto the cultural schema. All three stand open, so the whole frame is
+ * there to read; each bar folds its tier away. The examples are the study's
+ * own cases.
  */
 const TIERS = [
   { name: STRINGS.strategy, example: { source: 'The Lion King', human: '狮子王' } },
@@ -32,7 +34,7 @@ export function TierStack({ body, locale }: { body: string[]; locale: Locale }) 
 
   const tier = (i: number) => (
     <div className="tcb-tier" data-tier={i + 1}>
-      <details open={i === 0}>
+      <details open>
         <summary className="tcb-tier-bar">
           <span className="tcb-tier-n">
             {locale === 'zh' ? `${STRINGS.tier.zh} ${i + 1} ${STRINGS.tierSuffix.zh}` : `${STRINGS.tier.en} ${i + 1}`}
