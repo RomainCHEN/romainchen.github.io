@@ -1,6 +1,7 @@
 import { inline } from '@/lib/inline';
 import type { Locale, Section } from '@/content/types';
 import { STRINGS } from './strings';
+import { words } from './words';
 
 const BARS = [
   { key: 'films', hit: 8, of: 8 },
@@ -31,12 +32,12 @@ export function Probe({
         <div className="gt-split-text">
           {section.heading ? (
             <h2 id={id ?? undefined} className="gt-h">
-              {section.heading[locale]}
+              {words(section.heading[locale])}
             </h2>
           ) : null}
           <div className="gt-prose">
-            <p>{inline(finding)}</p>
-            <p className="gt-caption">{inline(context)}</p>
+            <p>{words(inline(finding))}</p>
+            <p className="gt-caption">{words(inline(context))}</p>
           </div>
         </div>
         <figure className="gt-split-plate gt-panel gt-probe">

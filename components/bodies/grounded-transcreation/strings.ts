@@ -34,7 +34,6 @@ export const STRINGS = {
   harness: {
     input: { en: 'Text-free poster · synopsis', zh: '去字海报 · 简介' },
     output: { en: 'Candidate title', zh: '候选译名' },
-    full: { en: 'Full harness', zh: '完整框架' },
     hint: { en: 'Remove a module to see which habit drops out.', zh: '移除任意模块，看看候选译名少了哪项依据。' },
     remove: { en: 'Remove', zh: '移除' },
     restore: { en: 'Restore', zh: '恢复' },

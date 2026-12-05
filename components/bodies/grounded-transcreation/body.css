@@ -79,6 +79,12 @@
   font-size: var(--t-small, 1rem);
   line-height: 1.55;
   color: var(--gt-muted);
+  text-wrap: pretty;
+}
+
+/* One Chinese word, kept whole across a line break (words.tsx). */
+.gt-word {
+  white-space: nowrap;
 }
 
 .gt-prose .gt-caption {
@@ -273,6 +279,20 @@
 
 .gt-well-stage[data-step='2'] .gt-ring {
   stroke: color-mix(in srgb, var(--gt-sodium) calc(70% - var(--r) * 8%), transparent);
+}
+
+/* Narrow screens have no pinned stage to scroll through the states, so the
+   stage stays at step 0: the title and the well, the mark hanging over its
+   mouth. The three states are the cards' to tell. */
+@media (max-width: 1023px) {
+  .gt-well-stage .gt-mark-g {
+    transform: translate(0, -210px);
+  }
+
+  .gt-well-stage .gt-stage-literal,
+  .gt-well-stage .gt-stage-released {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -645,7 +665,6 @@
 }
 
 .gt-readout {
-  min-height: 1.6em;
   margin-top: 1rem;
   font-size: var(--t-small, 1rem);
   color: var(--gt-soft);
@@ -801,6 +820,10 @@
   font-size: var(--t-small, 1rem);
   line-height: 1.55;
   color: var(--gt-soft);
+}
+
+.gt-refs-count {
+  margin-bottom: 1rem;
 }
 
 .gt-refs li::marker {

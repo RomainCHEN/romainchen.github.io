@@ -1,58 +1,68 @@
 'use client';
 
-import { useState } from 'react';
-import { inline } from '@/lib/inline';
-import type { Locale, Section } from '@/content/types';
-import { Reading } from './Body';
-import { STRINGS } from './strings';
+import { useState, type ReactNode } from 'react';
 
-type Table = Extract<Section, { kind: 'table' }>;
+/** What the section says around its modules. */
+export interface HarnessCopy {
+  heading: ReactNode;
+  hint: ReactNode;
+  input: ReactNode;
+  output: ReactNode;
+  remove: ReactNode;
+  restore: ReactNode;
+  kept: ReactNode;
+  lost: ReactNode;
+}
+
+/** One module of the chain: its name, the translation habit it stands for, the basis it gives the candidate. */
+export interface HarnessModule {
+  name: ReactNode;
+  role: ReactNode;
+  basis: ReactNode;
+}
 
 /**
  * The harness as a chain of four modules between the input (a text-free
  * poster and synopsis) and the candidate title. The candidate carries one
- * basis per module, the translation habit the table pairs it with. Taking a
- * module out, as its ablation does, drops it from the chain and strikes its
- * basis from the candidate. Module 4 is kept in every condition, so it
- * cannot be taken out. Structure only: no output is shown.
+ * basis per module. Taking a module out, as its ablation does, drops it
+ * from the chain and strikes its basis from the candidate. Module 4 is kept
+ * in every condition, so it cannot be taken out. Structure only: no output
+ * is shown.
+ *
+ * The prose, the copy and the modules' text come rendered from the body.
  */
 export function Harness({
-  section,
-  id,
-  table,
   tableId,
-  locale,
+  prose,
+  copy,
+  modules,
 }: {
-  section: Extract<Section, { kind: 'prose' }>;
-  id: string | null;
-  table: Table;
   tableId: string | null;
-  locale: Locale;
+  prose: ReactNode;
+  copy: HarnessCopy;
+  modules: HarnessModule[];
 }) {
   const [out, setOut] = useState<number | null>(null);
-  const rows = table.rows;
-  const last = rows.length - 1;
+  const last = modules.length - 1;
 
   return (
     <section className="gt-band">
       <div className="canvas field">
-        <div className="col-body">
-          <Reading heading={section.heading?.[locale]} id={id} paragraphs={section.body[locale]} />
-        </div>
+        <div className="col-body">{prose}</div>
         <div className="col-wide gt-harness">
           <h3 id={tableId ?? undefined} className="gt-h3">
-            {table.heading?.[locale]}
+            {copy.heading}
           </h3>
-          <p className="gt-caption">{STRINGS.harness.hint[locale]}</p>
+          <p className="gt-caption">{copy.hint}</p>
 
           <div className="gt-chain">
-            <p className="gt-chip">{STRINGS.harness.input[locale]}</p>
+            <p className="gt-chip">{copy.input}</p>
             <ol className="gt-modules">
-              {rows.map((row, i) => {
+              {modules.map((module, i) => {
                 const fixed = i === last;
                 const removed = out === i;
                 return (
-                  <li key={row[0].en} className="gt-module" data-out={removed}>
+                  <li key={i} className="gt-module" data-out={removed}>
                     <button
                       type="button"
                       className="gt-panel gt-module-card"
@@ -60,14 +70,10 @@ export function Harness({
                       disabled={fixed}
                       onClick={() => setOut(removed ? null : i)}
                     >
-                      <span className="gt-module-name">{inline(row[0][locale])}</span>
-                      <span className="gt-module-role">{inline(row[2][locale])}</span>
+                      <span className="gt-module-name">{module.name}</span>
+                      <span className="gt-module-role">{module.role}</span>
                       <span className="gt-module-act">
-                        {fixed
-                          ? STRINGS.harness.kept[locale]
-                          : removed
-                            ? STRINGS.harness.restore[locale]
-                            : STRINGS.harness.remove[locale]}
+                        {fixed ? copy.kept : removed ? copy.restore : copy.remove}
                       </span>
                     </button>
                   </li>
@@ -75,26 +81,24 @@ export function Harness({
               })}
             </ol>
             <div className="gt-panel gt-output">
-              <p className="gt-output-name">{STRINGS.harness.output[locale]}</p>
+              <p className="gt-output-name">{copy.output}</p>
               <ul className="gt-bases">
-                {rows.map((row, i) => (
-                  <li key={row[1].en} data-out={out === i}>
-                    {inline(row[1][locale])}
+                {modules.map((module, i) => (
+                  <li key={i} data-out={out === i}>
+                    {module.basis}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          <p className="gt-readout" aria-live="polite">
-            {out === null ? (
-              STRINGS.harness.full[locale]
-            ) : (
-              <>
-                <b>{STRINGS.harness.lost[locale]}</b> {inline(rows[out][1][locale])}
-              </>
+          <div aria-live="polite">
+            {out === null ? null : (
+              <p className="gt-readout">
+                <b>{copy.lost}</b> {modules[out].basis}
+              </p>
             )}
-          </p>
+          </div>
         </div>
       </div>
     </section>
