@@ -1,0 +1,449 @@
+/* ---------------------------------------------------------------------------
+   Transcreation: the load axis.
+
+   Four schema operations as stations on one line of cognitive load, lowest on
+   the left. Choosing a station runs the line out to it and opens that case
+   under the axis. A wide screen lays the stations across and shows one case
+   under them; a narrow one turns the line upright and opens the case under
+   the station that is current.
+   --------------------------------------------------------------------------- */
+
+.ec .transcreation-axis-intro {
+  max-width: 57ch;
+  margin-bottom: var(--ec-gap-body);
+  color: var(--ec-muted);
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.ec .transcreation-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 16px;
+  align-items: baseline;
+}
+
+/* The two ends of the line and what the line measures: three cells of one row
+   above the axis. The first paragraph makes no box of its own, so its two
+   spans take the first two cells. */
+.ec .transcreation-scale {
+  color: var(--ec-muted);
+  font-size: 13px;
+}
+
+.ec .transcreation-scale:first-child {
+  display: contents;
+}
+
+.ec .transcreation-scale > * {
+  grid-row: 1;
+  margin-bottom: 6px;
+}
+
+.ec .transcreation-scale > span {
+  grid-column: 1;
+}
+
+.ec .transcreation-scale > b {
+  grid-column: 2;
+}
+
+.ec .transcreation-scale-high {
+  grid-row: 1;
+  grid-column: 3;
+  margin-bottom: 6px;
+  text-align: right;
+}
+
+.ec .transcreation-scale b {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.ec .transcreation-stations {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* A station is its tab and its case. Across a wide screen the wrapper makes
+   no box of its own, so the tab sits in the axis's first row and the case of
+   the current station spans the second. */
+.ec .transcreation-station {
+  display: contents;
+}
+
+.ec .transcreation-tab {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ec .transcreation-tab:focus-visible {
+  outline: none;
+}
+
+/* The line: every station draws its own stretch of it, and the stretch the
+   reader has covered is drawn over it in the accent. */
+.ec .transcreation-rail {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.ec .transcreation-rail::before,
+.ec .transcreation-rail::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+}
+
+.ec .transcreation-rail::before {
+  right: 0;
+  background: var(--ec-line);
+}
+
+/* The covered stretch is scaled rather than given a width, and an uncovered
+   one is faded out as well: a box of no size under a transition leaves a
+   stale sliver of itself on the line. */
+.ec .transcreation-rail::after {
+  width: 100%;
+  background: var(--ec-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.ec .transcreation-station[data-fill='full'] .transcreation-rail::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.ec .transcreation-station[data-fill='half'] .transcreation-rail::after {
+  opacity: 1;
+  transform: scaleX(0.5);
+}
+
+.ec .transcreation-dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid var(--ec-line);
+  border-radius: 50%;
+  background: var(--ec-surface);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ec .transcreation-station[data-fill='full'] .transcreation-dot {
+  border-color: var(--ec-accent);
+}
+
+.ec .transcreation-station[data-on='true'] .transcreation-dot {
+  border-color: var(--ec-accent);
+  background: var(--ec-accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ec-accent) 18%, transparent);
+}
+
+.ec .transcreation-tab-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 84px;
+  margin: 0 6px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ec-line);
+  border-radius: 16px;
+  background: var(--ec-surface);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ec .transcreation-tab:hover .transcreation-tab-body {
+  border-color: color-mix(in srgb, var(--ec-accent) 55%, var(--ec-line));
+}
+
+.ec .transcreation-station[data-on='true'] .transcreation-tab-body {
+  border-color: var(--ec-accent);
+  background: color-mix(in srgb, var(--ec-accent) 7%, var(--ec-surface));
+  box-shadow: inset 0 0 0 1px var(--ec-accent);
+}
+
+.ec .transcreation-tab:focus-visible .transcreation-tab-body {
+  outline: 2px solid var(--ec-select);
+  outline-offset: 2px;
+}
+
+/* Cognitive load as four steps, the ones the case fills. */
+.ec .transcreation-load {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.ec .transcreation-load i {
+  display: block;
+  width: 6px;
+  border-radius: 1.5px;
+  background: var(--ec-line);
+  transition: background-color 0.25s ease;
+}
+
+.ec .transcreation-load i[data-on='true'] {
+  background: var(--ec-muted);
+}
+
+.ec .transcreation-station[data-on='true'] .transcreation-load i[data-on='true'] {
+  background: var(--ec-accent);
+}
+
+.ec .transcreation-op {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+.ec .transcreation-station[data-on='true'] .transcreation-op {
+  color: var(--ec-accent);
+}
+
+.ec .transcreation-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The case of the current station. */
+@keyframes transcreation-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ec .transcreation-station[data-on='false'] .transcreation-panel {
+  display: none;
+}
+
+.ec .transcreation-panel {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+  animation: transcreation-panel-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ec .transcreation-titles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.ec .transcreation-titles > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--ec-line);
+}
+
+.ec .transcreation-titles dt {
+  color: var(--ec-muted);
+  font-size: 13px;
+}
+
+.ec .transcreation-titles dd {
+  margin-top: 10px;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.ec .transcreation-human {
+  color: var(--ec-accent);
+}
+
+.ec .transcreation-machine {
+  color: var(--ec-muted);
+}
+
+.ec .transcreation-machine s {
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--ec-accent) 60%, transparent);
+}
+
+.ec .transcreation-reading {
+  max-width: 68ch;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ec-line);
+  color: var(--ec-muted);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* The line turns upright: the stations run down the page, the case opens under
+   the one that is current, and the line goes on through it to the next. */
+@media (max-width: 640px) {
+  .ec .transcreation-body {
+    display: block;
+  }
+
+  .ec .transcreation-scale:first-child {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .ec .transcreation-scale > * {
+    margin-bottom: 0;
+  }
+
+  .ec .transcreation-scale-high {
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .ec .transcreation-stations {
+    display: block;
+  }
+
+  .ec .transcreation-station {
+    display: block;
+  }
+
+  .ec .transcreation-tab {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .ec .transcreation-rail {
+    height: auto;
+  }
+
+  /* Upright, the covered stretch runs from the top of the station to its dot.
+     It is cut to that length rather than given a height, so the line keeps
+     its own height whatever the station grows to. */
+  .ec .transcreation-rail::before,
+  .ec .transcreation-rail::after {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: auto;
+    margin: 0 0 0 -1px;
+  }
+
+  .ec .transcreation-rail::after {
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.3s ease;
+  }
+
+  .ec .transcreation-station[data-fill='full'] .transcreation-rail::after {
+    clip-path: inset(0);
+  }
+
+  .ec .transcreation-station[data-fill='half'] .transcreation-rail::after {
+    clip-path: inset(0 0 calc(100% - 28px) 0);
+  }
+
+  .ec .transcreation-dot {
+    top: 28px;
+  }
+
+  .ec .transcreation-tab-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 0;
+    margin: 6px 0;
+    padding: 10px 14px;
+    border-color: transparent;
+    border-radius: 14px;
+    background: none;
+  }
+
+  .ec .transcreation-panel {
+    position: relative;
+    margin: 0 0 12px 40px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .ec .transcreation-panel::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    bottom: -12px;
+    left: -21px;
+    width: 2px;
+    background: var(--ec-line);
+  }
+
+  .ec .transcreation-titles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .ec .transcreation-titles > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ec .transcreation-titles dd {
+    margin-top: 4px;
+    font-size: 20px;
+  }
+
+  .ec .transcreation-reading {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
