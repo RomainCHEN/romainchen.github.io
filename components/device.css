@@ -47,11 +47,11 @@
   color: #fff;
 }
 
-.device-time,
 .device-glyphs {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-left: auto;
 }
 
 .device-glyphs > svg {

@@ -87,12 +87,11 @@
   display: grid;
   grid-template-columns: 1.75rem minmax(0, 1fr);
   gap: 0.5rem;
-  opacity: 0.45;
-  transition: opacity 320ms var(--spb-ease), color 320ms var(--spb-ease);
+  color: var(--spb-idle);
+  transition: color 320ms var(--spb-ease);
 }
 
 .spb-lede-legend li[data-on='true'] {
-  opacity: 1;
   color: var(--spb-accent);
 }
 
@@ -157,18 +156,16 @@
   padding: 0.6rem 0.7rem;
   border: 1px solid transparent;
   border-radius: 9px;
-  opacity: 0.38;
-  transition: opacity 320ms var(--spb-ease), border-color 320ms var(--spb-ease), background 320ms var(--spb-ease);
+  transition: border-color 320ms var(--spb-ease), background 320ms var(--spb-ease);
 }
 
 .spb-pipe-panel[data-on='true'] {
   border-color: var(--spb-line);
   background: color-mix(in srgb, var(--spb-panel) 55%, var(--spb-ink) 4%);
-  opacity: 1;
 }
 
 .spb-pipe-tag {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.35;
   color: var(--spb-muted);
 }
@@ -189,12 +186,11 @@
   border-radius: 4px;
 }
 
-.spb-pipe-tokens sup {
+.spb-pipe-tokens .spb-token-n {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.875rem;
   color: var(--spb-accent);
   margin-right: 0.12rem;
-  vertical-align: 0.4em;
 }
 
 .spb-pipe-tokens[data-placed='true'] li[data-weak='true'] {
@@ -234,7 +230,7 @@
 .spb-pipe-json {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--spb-soft);
   overflow-wrap: anywhere;
@@ -257,7 +253,7 @@
 
 .spb-pipe-verdict {
   margin-top: 0.35rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--spb-muted);
 }
@@ -311,15 +307,15 @@
   .spb-pipe-steps > li {
     min-height: 11rem;
     padding: 1rem 1.1rem;
-    border: 1px solid var(--spb-line);
+    border: 1px solid transparent;
     border-radius: 12px;
-    background: var(--spb-panel);
-    opacity: 0.6;
-    transition: opacity 320ms var(--spb-ease);
+    background: transparent;
+    transition: background 320ms var(--spb-ease), border-color 320ms var(--spb-ease);
   }
 
   .spb-pipe-steps > li[aria-current='step'] {
-    opacity: 1;
+    border-color: var(--spb-line);
+    background: var(--spb-panel);
     box-shadow: var(--spb-shadow);
   }
 }
@@ -338,7 +334,7 @@
 
 .spb-pipe-n {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.9;
   color: var(--spb-accent);
 }
@@ -550,7 +546,7 @@
 }
 
 .spb-flip-tag {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--spb-muted);
@@ -571,7 +567,7 @@
 
 .spb-flip-hint {
   margin-top: auto;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--spb-muted);
 }
 
@@ -688,7 +684,7 @@
 .spb-staff-text small {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.35;
   color: var(--spb-accent);
 }

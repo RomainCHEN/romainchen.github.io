@@ -114,7 +114,7 @@
   translate: 0 -50%;
   padding-inline: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--spb-muted);
   background: var(--spb-panel);
@@ -328,7 +328,7 @@
 
 .spb-mark-n {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--spb-muted);
 }
@@ -354,7 +354,7 @@
 
 .spb-mark-ends span {
   font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #8f5a12;
 }

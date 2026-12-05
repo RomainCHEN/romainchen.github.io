@@ -8,9 +8,10 @@ import './device.css';
  * corner radius. The Dynamic Island is part of the bezel image, so it covers
  * the content as on the device.
  *
- * The status bar follows iOS: 9:41 on the leading side, cellular, Wi-Fi and
- * battery on the trailing side, in the system face with tabular figures.
- * Content runs under it; `tone` picks white glyphs for a dark top edge.
+ * The status bar follows iOS: cellular, Wi-Fi and battery on the trailing
+ * side, in the system face. The clock is left out: at the device sizes the
+ * stages use it would fall below the 14px type floor, and it is decoration.
+ * Content runs under the bar; `tone` picks white glyphs for a dark top edge.
  *
  * Every size is a fraction of `width`, so the device scales as one piece.
  */
@@ -63,11 +64,8 @@ export function Device({
           className="device-bar"
           data-tone={tone}
           aria-hidden="true"
-          style={{ height: barH, paddingInline: ear ? 0 : 20 * pt, fontSize: (ear ? 17 : 13) * pt }}
+          style={{ height: barH, paddingInline: ear ? 0 : 20 * pt }}
         >
-          <span className="device-time" style={{ width: ear }}>
-            9:41
-          </span>
           <span className="device-glyphs" style={{ width: ear, gap: 5 * pt, height: (ear ? 12 : 10) * pt }}>
             <Cellular />
             <Wifi />

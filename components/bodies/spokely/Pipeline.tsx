@@ -70,7 +70,7 @@ export function Pipeline({
           <ol className="spb-pipe-tokens">
             {SENTENCE_TOKENS.map((token, i) => (
               <li key={i}>
-                <sup className="tnum">{i}</sup>
+                <span className="spb-token-n tnum">{i}</span>
                 <span>{token}</span>
               </li>
             ))}
@@ -93,7 +93,7 @@ export function Pipeline({
                   data-nucleus={i === 5 ? 'true' : undefined}
                   data-bad={bad ? 'true' : undefined}
                 >
-                  <sup className="tnum">{i}</sup>
+                  <span className="spb-token-n tnum">{i}</span>
                   <span>{bad ? TAMPERED : token}</span>
                 </li>
               );

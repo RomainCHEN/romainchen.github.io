@@ -302,9 +302,10 @@
     text-decoration-color 600ms var(--sp-ease);
 }
 
-/* Weak forms: smaller and lighter, never fainter (R3). */
+/* Weak forms: smaller and lighter, never fainter (R3), and never below the
+   site's 14px type floor. */
 .sp-score[data-weak] .sp-t[data-weak] {
-  font-size: 0.86em;
+  font-size: max(0.86em, 0.875rem);
   font-weight: 390;
   letter-spacing: 0;
   color: var(--sp-muted);
