@@ -9,7 +9,7 @@ type TableSection = Extract<Any, { kind: 'table' }>;
 /** IELTS Coach's chapter names, one word each. */
 const CHAPTERS: Record<string, L> = {
   problem: { en: 'Problem', zh: '问题' },
-  interview: { en: 'Interview', zh: '采访' },
+  interview: { en: 'Interview', zh: '访谈' },
   architecture: { en: 'Architecture', zh: '架构' },
   bank: { en: 'Bank', zh: '题库' },
   site: { en: 'Site', zh: '站点' },
@@ -60,23 +60,33 @@ const questionAlt = (n: number, locale: Locale): string =>
 
 /**
  * The three architectural choices, each paragraph of the prose as one card.
- * The card's title is the subject the paragraph opens on, so the card says
- * what the choice is and its body says what it does. Fails loudly if a
- * paragraph no longer opens on its subject.
+ * `prefix` matches the opening phrase the paragraph starts with so the body
+ * picks up cleanly after it; `title` is the parallel noun phrase shown on the
+ * card (without leading articles or verbs). Fails loudly if a paragraph no
+ * longer opens on its prefix.
  */
-const CHOICES: L[] = [
-  { en: 'An anti-AI tell checklist', zh: '内置反 AI 套话清单' },
-  { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },
-  { en: 'A lightweight MCP vision proxy', zh: '自带轻量 MCP 视觉代理' },
+const CHOICES: { prefix: L; title: L }[] = [
+  {
+    prefix: { en: 'An anti-AI tell checklist', zh: '内置反 AI 套话清单' },
+    title: { en: 'Anti-AI tell checklist', zh: '反 AI 套话清单' },
+  },
+  {
+    prefix: { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },
+    title: { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },
+  },
+  {
+    prefix: { en: 'A lightweight MCP vision proxy', zh: '自带轻量 MCP 视觉代理' },
+    title: { en: 'Lightweight MCP vision proxy', zh: '轻量 MCP 视觉代理' },
+  },
 ];
 
-function choiceOf(paragraph: string, subject: string): { title: string; body: string } {
-  if (!paragraph.startsWith(subject)) {
-    throw new Error(`case replica: "${paragraph}" no longer opens on "${subject}"`);
+function choiceOf(paragraph: string, prefix: string, title: string): { title: string; body: string } {
+  if (!paragraph.startsWith(prefix)) {
+    throw new Error(`case replica: "${paragraph}" no longer opens on "${prefix}"`);
   }
   // What the paragraph goes on to say, as a sentence of its own.
-  const rest = paragraph.slice(subject.length).replace(/^[，,]\s*/, '');
-  return { title: subject, body: rest.charAt(0).toUpperCase() + rest.slice(1) };
+  const rest = paragraph.slice(prefix.length).replace(/^[，,\s]+/, '');
+  return { title, body: rest.charAt(0).toUpperCase() + rest.slice(1) };
 }
 
 /** The season's bank by section: the count as the card's figure, the section as its title. */
@@ -117,9 +127,9 @@ export function ieltsCoachCase(project: Project, locale: Locale): ReplicaCase {
   }));
 
   const choiceCards: Card[] = choices.body[locale].map((paragraph, i) => {
-    const subject = CHOICES[i];
-    if (!subject) throw new Error('case replica: more architectural choices than the adapter names');
-    const { title, body } = choiceOf(paragraph, subject[locale]);
+    const choice = CHOICES[i];
+    if (!choice) throw new Error('case replica: more architectural choices than the adapter names');
+    const { title, body } = choiceOf(paragraph, choice.prefix[locale], choice.title[locale]);
     return { hue: (['a', 'b', 'c'] as const)[i % 3], title, lines: [body] };
   });
 

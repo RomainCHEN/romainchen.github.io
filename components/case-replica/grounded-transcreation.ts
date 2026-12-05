@@ -12,12 +12,12 @@ const CHAPTERS = {
   recall: { en: 'Recall', zh: '记忆探测' },
   corpus: { en: 'Corpus', zh: '语料' },
   harness: { en: 'Harness', zh: '框架' },
-  status: { en: 'Status', zh: '状态' },
+  status: { en: 'Status', zh: '进度' },
   refs: { en: 'References', zh: '参考文献' },
 } satisfies Record<string, L>;
 
 /** The two sides of the title slider. */
-const LITERAL: L = { en: 'Literal default', zh: '直译默认' };
+const LITERAL: L = { en: 'Literal default', zh: '默认直译' };
 const OFFICIAL: L = { en: 'Official title', zh: '官方译名' };
 
 /**

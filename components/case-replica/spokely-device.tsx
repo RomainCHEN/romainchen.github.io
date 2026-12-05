@@ -136,12 +136,12 @@ const COPY = {
   chunks: { en: 'Chunks', zh: '文本块' },
   tokens: STRINGS.pipeTokens,
   model: STRINGS.pipeModel,
-  normalised: { en: 'After the normaliser', zh: '规范化之后' },
-  audit: { en: 'Audit', zh: '审计' },
+  normalised: { en: 'After the normaliser', zh: '规范修复后' },
+  audit: { en: 'Audit', zh: '结构审计' },
   check: STRINGS.pipeCheck,
   pass: STRINGS.pipePass,
   repaired: { en: 'repaired', zh: '已修复' },
-  chunk: { en: 'chunk', zh: '块' },
+  chunk: { en: 'chunk', zh: '文本块' },
   token: { en: 'tokens', zh: '词元' },
 } satisfies Record<string, L>;
 

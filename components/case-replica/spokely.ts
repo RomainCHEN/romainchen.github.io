@@ -12,12 +12,12 @@ type FigureSection = Extract<Any, { kind: 'figure' }>;
 /** The pill's names for this page's chapters. */
 const CHAPTERS = {
   problem: { en: 'Problem', zh: '问题' },
-  notation: { en: 'Notation', zh: '标注' },
-  checks: { en: 'Checks', zh: '校验' },
+  notation: { en: 'Notation', zh: '记谱' },
+  checks: { en: 'Checks', zh: '核验' },
   pipeline: { en: 'Pipeline', zh: '流程' },
   audio: { en: 'Audio', zh: '示范音' },
   counter: { en: 'Counter-evidence', zh: '反证' },
-  status: { en: 'Status', zh: '状态' },
+  status: { en: 'Status', zh: '进度' },
   refs: { en: 'References', zh: '参考文献' },
 } satisfies Record<string, L>;
 

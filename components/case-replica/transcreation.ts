@@ -14,7 +14,7 @@ const CHAPTERS: Record<string, L> = {
   metrics: { en: 'Metrics', zh: '指标' },
   framework: { en: 'Framework', zh: '框架' },
   transcreation: { en: 'Transcreation', zh: '译创' },
-  status: { en: 'Status', zh: '状态' },
+  status: { en: 'Status', zh: '进度' },
   thesis: { en: 'Thesis', zh: '毕业论文' },
   refs: { en: 'References', zh: '参考文献' },
 };
