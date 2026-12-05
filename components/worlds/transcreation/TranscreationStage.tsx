@@ -91,7 +91,7 @@ function Played({ locale, run, still }: { locale: Locale; run: number; still: bo
   );
 }
 
-/** The case head: the page's scroll pushes in, then runs the line down the rows. */
+/** The case head: the page's scroll steps the line down the rows, then pulls back. */
 function Scan({ locale, still }: { locale: Locale; still: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
@@ -126,7 +126,7 @@ function Scan({ locale, still }: { locale: Locale; still: boolean }) {
   let line: number | null = null;
   if (!scanning) {
     row = FEATURED;
-    view = pushedIn((rowTop(row) + rowBottom(row)) / 2, LINE_AT);
+    view = scanView((rowTop(row) + rowBottom(row)) / 2, LINE_AT);
   } else {
     // The line steps from one row's top edge to the next, the frame holds it
     // at LINE_AT, and the card names the row under it: the ruled row is the
