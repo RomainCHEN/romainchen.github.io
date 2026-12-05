@@ -1,9 +1,181 @@
-import { genericCase } from './generic';
-import type { ReplicaCase } from './types';
-import type { Locale, Project } from '@/content/types';
+import { chaptersOf, nextOf, of } from './adapt';
+import type { Block, ReplicaCase, Section } from './types';
+import { UI, path } from '@/content/site';
+import { projectTitle } from '@/lib/locale';
+import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
+
+type Any = ContentSection;
+
+/** The chapter names of this page, one or two words each. */
+const CHAPTERS = {
+  problem: { en: 'Problem', zh: '问题' },
+  recall: { en: 'Recall', zh: '记忆探测' },
+  corpus: { en: 'Corpus', zh: '语料' },
+  harness: { en: 'Harness', zh: '框架' },
+  status: { en: 'Status', zh: '状态' },
+  refs: { en: 'References', zh: '参考文献' },
+} satisfies Record<string, L>;
+
+/** The two sides of the title slider. */
+const LITERAL: L = { en: 'Literal default', zh: '直译默认' };
+const OFFICIAL: L = { en: 'Official title', zh: '官方译名' };
 
 /**
- * Grounded Transcreation in the replica layout. Until its own adapter is written, the page is
- * mapped from its content alone.
+ * The titles whose literal default the approved proposal reports, each with
+ * the released title it is set against. Both sides of a row are the
+ * proposal's own words: *白日焰火* → *Fireworks in Broad Daylight* against
+ * *Black Coal, Thin Ice* (the lede of this page), and *南京照相馆* →
+ * *Nanjing Photo Studio* against *Dead To Rights* (proposal §1.1). No other
+ * title in the lede has a recorded literal output, so no other row is drawn.
  */
-export const groundedTranscreationCase = (project: Project, locale: Locale): ReplicaCase => genericCase(project, locale);
+const PAIRS: { source: string; literal: string; official: string }[] = [
+  { source: '白日焰火', literal: 'Fireworks in Broad Daylight', official: 'Black Coal, Thin Ice' },
+  { source: '南京照相馆', literal: 'Nanjing Photo Studio', official: 'Dead To Rights' },
+];
+
+function tableOf(section: Extract<Any, { kind: 'table' }>, locale: Locale): Block {
+  return {
+    kind: 'table',
+    title: section.heading?.[locale],
+    label: section.head.map((cell) => cell[locale]).join(' · '),
+    head: section.head.map((cell) => cell[locale]),
+    rows: section.rows.map((row) => row.map((cell) => cell[locale])),
+    caption: section.caption?.[locale],
+  };
+}
+
+/**
+ * The literal default against the released title, as the template's slider.
+ * A row is one title: the left board writes the Chinese title and what DeepL
+ * makes of it, the right board the title the work was released under.
+ */
+function titleCompare(locale: Locale): Block {
+  const sources = PAIRS.map((pair) => pair.source).join(locale === 'zh' ? '、' : ', ');
+  return {
+    kind: 'compare',
+    label: `${LITERAL[locale]} / ${OFFICIAL[locale]}: ${sources}`,
+    title: `${LITERAL[locale]} / ${OFFICIAL[locale]}`,
+    note: '',
+    beforeLabel: LITERAL[locale],
+    afterLabel: OFFICIAL[locale],
+    before: {
+      lit: 0,
+      total: PAIRS.length,
+      readout: 'DeepL',
+      unit: LITERAL[locale],
+      lines: PAIRS.map((pair) => `${pair.source} → ${pair.literal}`),
+    },
+    after: {
+      lit: 0,
+      total: PAIRS.length,
+      readout: '',
+      unit: OFFICIAL[locale],
+      lines: PAIRS.map((pair) => pair.official),
+    },
+  };
+}
+
+/**
+ * Grounded Transcreation in the replica layout. Every word, figure and number
+ * is the project's own, from `content/projects/grounded-transcreation.ts`; the
+ * slider's two rows are the title pairs the approved proposal reports. This
+ * only decides which section type holds which piece.
+ */
+export function groundedTranscreationCase(project: Project, locale: Locale): ReplicaCase {
+  const content = project.sections;
+  const lede = of(content, 'lede');
+  const recall = of(content, 'prose', 0);
+  const corpus = of(content, 'prose', 1);
+  const harness = of(content, 'prose', 2);
+  const harnessTable = of(content, 'table', 0);
+  const evidence = of(content, 'evidence');
+  const refs = of(content, 'refs');
+  const cover = project.hero;
+  if (!cover) throw new Error('case replica: Grounded Transcreation has lost its cover figure');
+
+  const label = (key: keyof typeof CHAPTERS) => CHAPTERS[key][locale];
+
+  const sections: Section[] = [
+    {
+      id: 'problem',
+      chapter: 'problem',
+      label: label('problem'),
+      statement: project.chapter.line[locale],
+      body: lede.body[locale],
+      bodyCols: 2,
+      blocks: [titleCompare(locale)],
+    },
+    {
+      id: 'recall',
+      chapter: 'recall',
+      tone: 'warm',
+      label: label('recall'),
+      title: recall.heading![locale],
+      body: recall.body[locale],
+      blocks: [],
+    },
+    {
+      id: 'corpus',
+      chapter: 'corpus',
+      label: label('corpus'),
+      statement: corpus.heading![locale],
+      body: corpus.body[locale],
+      bodyCols: 2,
+      blocks: [],
+    },
+    {
+      id: 'harness',
+      chapter: 'harness',
+      tone: 'warm',
+      label: label('harness'),
+      title: harness.heading![locale],
+      body: harness.body[locale],
+      blocks: [tableOf(harnessTable, locale)],
+    },
+    {
+      id: 'status',
+      chapter: 'status',
+      label: label('status'),
+      title: evidence.heading[locale],
+      lede: evidence.intro[locale][0],
+      blocks: [
+        {
+          kind: 'expand',
+          items: evidence.items.map((item) => ({
+            label: item.label[locale],
+            state: item.state,
+            stateWord: UI.evidenceStates[item.state][locale],
+            detail: item.detail[locale],
+          })),
+        },
+      ],
+    },
+    {
+      id: 'refs',
+      chapter: 'refs',
+      tone: 'warm',
+      label: label('refs'),
+      title: refs.heading[locale],
+      body: refs.note ? [refs.note[locale]] : [],
+      blocks: [{ kind: 'refs', items: refs.items }],
+    },
+  ];
+
+  return {
+    slug: project.slug,
+    title: projectTitle(project, locale),
+    lede: project.blurb[locale],
+    chips: [project.role[locale], project.period[locale], ...project.discipline[locale].split(' · ')],
+    hero: { src: cover.src, alt: cover.alt[locale], w: cover.w ?? 2400, h: cover.h ?? 920 },
+    back: { href: path(locale, 'work'), label: `← ${UI.allWork[locale]}` },
+    did: { label: UI.whatIDid[locale], items: project.did[locale] },
+    sections,
+    chapters: chaptersOf(sections, CHAPTERS, locale),
+    links: project.links.map((link) => ({
+      label: link.label[locale],
+      href: link.href,
+      primary: link.primary,
+    })),
+    next: nextOf(project, locale),
+  };
+}
