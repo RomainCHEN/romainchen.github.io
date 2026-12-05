@@ -195,12 +195,18 @@
 }
 
 /* The evidence limits and the references are text, not plates: they keep the
-   reading measure. */
-.pcb .field > .pcb-limits,
-.pcb .field > .pcb-refs {
+   reading measure, and the references, set at the small size, a little under
+   it, from the measure's own left edge. */
+.pcb .field > .pcb-limits {
   width: 100%;
   max-width: var(--measure);
   margin-inline: auto;
+}
+
+.pcb .field > .pcb-refs {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: max(0px, calc((100% - var(--measure)) / 2)) auto;
 }
 
 @media (min-width: 1024px) {

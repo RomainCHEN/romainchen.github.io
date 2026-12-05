@@ -74,7 +74,7 @@
 .pcb-badge-label {
   flex: 1;
   min-width: 0;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .pcb-badge-state {
