@@ -121,6 +121,7 @@
 }
 
 .case-subtitle {
+  margin-top: 0.75rem;
   font-size: var(--text-lg);
   line-height: 1.45;
 }
@@ -153,7 +154,7 @@
 .case-role {
   width: fit-content;
   max-width: 100%;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   padding: 0.5rem 1rem;
   font-family: var(--w-ui);
 }
@@ -233,7 +234,7 @@
 
 @media (min-width: 1024px) {
   .case-stage {
-    padding-top: 1.25rem;
+    padding-top: 0.75rem;
   }
 
   /* The stage lays out at its natural width and the zoom only scales what is

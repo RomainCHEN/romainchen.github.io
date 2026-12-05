@@ -227,7 +227,7 @@ export default async function CaseStudy({
          ------------------------------------------------------------------ */}
       <header>
         <div data-case-head data-world={worldOf(slug)} className={`case-head ${WORLD_FONTS[slug] ?? ''}`.trim()}>
-          <div className="canvas pt-6 sm:pt-8">
+          <div className="canvas pt-5 sm:pt-6">
             <div className="field">
               <div className="case-head-main">
                 <div className="case-head-text">
