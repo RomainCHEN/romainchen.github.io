@@ -1,23 +1,8 @@
 /* Section layouts for IELTS Coach's case body. Every band shares one left
-   edge (.ie-in); headings sit in the margin (.ie-spread), and nothing is set
-   in a size the case page does not already have. */
+   edge (.ie-in); grounds, surfaces, type and labels are the shared case-body
+   system (app/case-body.css), and this file arranges them. */
 
 /* ---------------------------------------------------------- the problem */
-
-.ie-lede {
-  max-width: 40rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-  font-family: var(--w-display, 'Segoe UI', system-ui, sans-serif);
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-
-:lang(zh) .ie-lede {
-  max-width: 34em;
-  line-height: 1.6;
-}
 
 .ie-contrast {
   display: grid;
@@ -26,8 +11,9 @@
 }
 
 @media (min-width: 900px) {
+  /* The label between the two panels sets the width of its own column. */
   .ie-contrast {
-    grid-template-columns: minmax(0, 1fr) 9.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
 }
 
@@ -36,15 +22,11 @@
   flex-direction: column;
   gap: 1.1rem;
   padding: clamp(1.25rem, 2.5vw, 1.9rem);
-  border: 1px solid var(--ie-line);
-  border-radius: 16px;
-  background: var(--ie-panel);
-  box-shadow: var(--ie-shadow);
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.65;
+  font-size: var(--cb-body);
+  line-height: 1.5;
 }
 
-.ie-panel > .ie-tag {
+.ie-panel > .cb-pill {
   align-self: flex-start;
 }
 
@@ -68,49 +50,21 @@
 .ie-draft li span {
   display: block;
   margin-top: 0.15em;
-  font-size: var(--t-small, 1rem);
-  color: var(--ie-soft);
+  font-size: var(--cb-small);
+  color: var(--cb-muted);
 }
 
 .ie-draft li span::before {
   content: '→ ';
-  color: var(--ie-gold);
-}
-
-.ie-own {
-  background-color: var(--ie-navy);
-  background-image: var(--ie-gradient);
-  border-color: transparent;
-  color: #fff;
-}
-
-.ie-own .ie-note {
-  color: rgb(255 255 255 / 0.78);
-}
-
-.ie-own-p {
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.7;
-}
-
-.ie-mark {
-  padding: 0 0.18em;
-  border-radius: 4px;
-  background: var(--ie-gold);
-  color: var(--ie-navy);
-  box-decoration-break: clone;
+  color: var(--w-accent-ink, var(--ie-indigo));
 }
 
 .ie-note {
   margin-top: auto;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
-  color: var(--ie-soft);
 }
 
 .ie-note code {
   margin-left: 0.35em;
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 .ie-arrow {
@@ -120,7 +74,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  color: var(--ie-indigo);
+  color: var(--w-accent-ink, var(--ie-indigo));
 }
 
 .ie-arrow svg {
@@ -147,7 +101,9 @@
 /* ---------------------------------------------------------- the architecture */
 
 /* The project's own diagram as three blocks: the stage's title and headline
-   on the left, what the stage holds on the right, at the page's own sizes. */
+   on the left, what the stage holds on the right, at the page's own sizes.
+   What the stage holds sits on the block's surface, ruled off from the rest
+   of the block rather than boxed inside it. */
 .ie-arch {
   display: grid;
   gap: 1.25rem;
@@ -158,15 +114,6 @@
   gap: 1.25rem;
   min-width: 0;
   padding: clamp(1.25rem, 2.5vw, 1.9rem);
-  border: 1px solid var(--ie-line);
-  border-radius: 16px;
-  background: var(--ie-panel);
-  box-shadow: var(--ie-shadow);
-}
-
-/* The diagram's own labels are long: on a phone they wrap inside the tag. */
-.ie-arch .ie-tag {
-  white-space: normal;
 }
 
 @media (min-width: 1024px) {
@@ -185,70 +132,59 @@
 }
 
 .ie-arch-h {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
-  font-size: var(--t-h3, 1.375rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--cb-lead);
+  font-weight: 600;
   line-height: 1.25;
+}
+
+.ie-arch-n {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .ie-arch-lede {
   margin-top: 0.85rem;
-  font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: 700;
-  line-height: 1.3;
-  text-wrap: balance;
+  font-weight: 600;
 }
 
 .ie-arch-line {
   margin-top: 0.4rem;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
-  color: var(--ie-soft);
+  color: var(--cb-muted);
 }
 
 .ie-arch-card {
+  display: grid;
+  gap: 0.75rem;
   max-width: 40rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--ie-line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--ie-ink) 4%, transparent);
 }
 
-.ie-arch-quote {
-  margin-top: 0.75rem;
-  font-family: var(--w-display, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
-  font-size: var(--t-lede, 1.5rem);
-  line-height: 1.35;
+.ie-arch-card > .cb-pill {
+  justify-self: start;
+}
+
+/* The diagram's own labels are long: on a phone they wrap inside the pill. */
+.ie-arch .cb-pill {
+  white-space: normal;
 }
 
 .ie-arch-note {
-  margin-top: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--ie-ink) 6%, transparent);
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
-  color: var(--ie-soft);
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--cb-line);
+  color: var(--cb-muted);
 }
 
 .ie-arch-bullets {
   display: grid;
   gap: 0.5rem;
-  margin: 0.75rem 0 0;
+  margin: 0;
   padding-left: 1.2rem;
   list-style: disc;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
 }
 
 .ie-arch-pairs {
   display: grid;
-  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -257,6 +193,7 @@
 @media (min-width: 640px) {
   .ie-arch-pairs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
   }
 }
 
@@ -265,12 +202,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--ie-line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--ie-ink) 4%, transparent);
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--cb-line);
 }
 
 .ie-arch-notes {
@@ -279,22 +212,12 @@
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
-  color: var(--ie-soft);
-}
-
-.ie-arch-cap {
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
-  color: var(--ie-soft);
 }
 
 /* ---------------------------------------------------------- the journey */
 
 .ie-journey-h {
   margin-bottom: 1.25rem;
-  align-self: flex-start;
 }
 
 .ie-journey {
@@ -394,11 +317,11 @@
   height: 1.6rem;
   border: 2px solid var(--ie-line-strong);
   border-radius: 999px;
-  background: var(--w-ground, #e8eaf6);
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
+  background: var(--cb-surface);
+  font-size: var(--cb-small);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--ie-soft);
+  color: var(--cb-muted);
   transition: background 0.4s var(--ie-ease), border-color 0.4s var(--ie-ease), color 0.4s var(--ie-ease);
 }
 
@@ -458,9 +381,6 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 1rem;
-  border: 1px solid var(--ie-line);
-  border-radius: 14px;
-  background: var(--ie-panel);
   transition: opacity 0.4s var(--ie-ease), border-color 0.4s var(--ie-ease);
 }
 
@@ -469,11 +389,17 @@
     gap: 0;
   }
 
+  /* A step the reader has not reached is text on the band; the one being
+     read is the card. */
   .ie-steps > li {
     margin-block: 9vh;
-    border-color: transparent;
-    background: transparent;
     transition: background 0.4s var(--ie-ease), border-color 0.4s var(--ie-ease);
+  }
+
+  .ie-body .ie-steps > li:not([data-on='true']) {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
   }
 
   .ie-steps > li .ie-step-name {
@@ -481,13 +407,8 @@
     transition: color 0.4s var(--ie-ease);
   }
 
-  .ie-steps > li[data-on='true'] {
-    border-color: color-mix(in srgb, var(--ie-gold) 70%, var(--ie-line));
-    background: var(--ie-panel);
-  }
-
   .ie-steps > li[data-on='true'] .ie-step-name {
-    color: var(--ie-ink);
+    color: var(--cb-ink);
   }
 }
 
@@ -499,32 +420,20 @@
   gap: 0.5rem;
 }
 
-/* The card being read has a filled tag and the others an outlined one. Both
-   are the same size, so a card does not change height as the reader moves. */
-.ie-steps .ie-tag[data-tone='gold'] {
-  border: 1px solid transparent;
-}
-
 .ie-step-time {
-  font-size: var(--t-small, 1rem);
   font-variant-numeric: tabular-nums;
-  color: var(--ie-soft);
 }
 
 .ie-step-did {
   flex: 1 1 100%;
   max-width: 40ch;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.55;
-  color: var(--ie-soft);
 }
 
 .ie-step-name {
   flex: 1 1 auto;
-  font-family: var(--w-display, 'Segoe UI', system-ui, sans-serif);
-  font-size: var(--t-h3, 1.375rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: var(--cb-lead);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .ie-step-screen {

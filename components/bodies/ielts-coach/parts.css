@@ -1,4 +1,8 @@
-/* The three choices: equal cards that turn over to name their file. */
+/* The parts of IELTS Coach's case body that are not plain prose: the three
+   choices, the topic bank and the study site. Surfaces, type and labels are
+   the shared case-body system (app/case-body.css). */
+
+/* ------------------------------------------------------- the three choices */
 
 .ie-choices {
   display: grid;
@@ -26,7 +30,7 @@
   text-align: left;
   color: inherit;
   cursor: pointer;
-  border-radius: 16px;
+  border-radius: var(--cb-radius);
   outline-offset: 4px;
 }
 
@@ -44,22 +48,13 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: 1.5rem 1.4rem;
-  border: 1px solid var(--ie-line);
-  border-radius: 16px;
-  background: var(--ie-panel);
-  box-shadow: var(--ie-shadow);
   transition: opacity 0.35s var(--ie-ease), visibility 0s linear 0.35s;
 }
 
 .ie-choice-front {
   position: relative;
-  color: var(--ie-ink);
   opacity: 1;
   visibility: visible;
-}
-
-.ie-choice-front:hover {
-  border-color: color-mix(in srgb, var(--ie-gold) 70%, var(--ie-line));
 }
 
 .ie-choice-back {
@@ -69,9 +64,6 @@
   overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
-  border-color: transparent;
-  background: var(--ie-navy);
-  color: #eceff9;
   text-align: left;
 }
 
@@ -100,31 +92,18 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--ie-gold) 38%, transparent);
-  color: var(--ie-navy);
+  color: var(--cb-ink);
 }
 
 .ie-choice-title {
   display: block;
-  font-family: var(--w-display, 'Segoe UI', system-ui, sans-serif);
-  font-size: var(--t-h3, 1.375rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: var(--cb-lead);
+  font-weight: 600;
   line-height: 1.25;
 }
 
-.ie-choice-said {
-  display: block;
-  font-size: var(--t-body, 1.1875rem);
-  line-height: 1.6;
-  color: var(--ie-soft);
-}
-
 .ie-choice-file {
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
-  color: var(--ie-gold);
+  font-weight: 600;
 }
 
 .ie-choice-paths {
@@ -132,24 +111,14 @@
   flex-direction: column;
   gap: 0.2rem;
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.4;
-  color: var(--ie-gold);
   overflow-wrap: break-word;
 }
 
 .ie-choice-code {
   display: block;
-  margin-top: 0.25rem;
   white-space: pre-wrap;
-  padding: 0.75rem 0.85rem;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.08);
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
   overflow-wrap: anywhere;
-  color: #dfe3f5;
 }
 
 /* ------------------------------------------------------------- the bank */
@@ -158,31 +127,29 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 @media (min-width: 1024px) {
-  /* The grid and its table take the first seven columns; the heading and
-     the copy take the last four, 24rem at 1440, and stay in view while the
-     grid scrolls. */
+  /* The grid and its table take the first seven columns; the copy takes the
+     last four, 24rem at 1440, and stays in view while the grid scrolls. */
   .ie-bank-split {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 2rem;
   }
 
-  .ie-bank-split > :first-child {
+  .ie-bank-split > .ie-bank {
+    grid-column: 1 / 8;
+    grid-row: 1;
+  }
+
+  .ie-bank-split > .ie-bank-copy {
     grid-column: 9 / 13;
+    grid-row: 1;
     position: sticky;
     top: 12vh;
     align-self: start;
   }
-
-  .ie-bank-split > .ie-bank {
-    grid-column: 1 / 8;
-  }
-}
-
-.ie-bank-copy {
-  margin-top: 1.25rem;
 }
 
 .ie-bank-head {
@@ -194,50 +161,32 @@
 }
 
 .ie-count-of {
-  font-size: var(--t-lede, 1.5rem);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--ie-soft);
 }
 
 .ie-bank-count-note {
   flex: 1 1 14rem;
-  font-size: var(--t-small, 1rem);
-  color: var(--ie-soft);
 }
 
 .ie-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.ie-filter {
-  padding: 0.32em 0.85em;
-  border: 1px solid var(--ie-line-strong);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
-  color: var(--ie-ink);
+/* A pill that is a button: the pressed one is filled, the rest outlined. */
+.ie-filter,
+.ie-tab {
+  padding-block: 0;
+  font-family: inherit;
   cursor: pointer;
-  transition: background 0.25s var(--ie-ease), color 0.25s var(--ie-ease), border-color 0.25s var(--ie-ease);
 }
 
-.ie-filter:hover {
-  border-color: var(--ie-indigo);
-  color: var(--ie-indigo);
-}
-
-.ie-filter[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--ie-navy);
-  color: #fff;
-}
-
-.ie-grid {
+/* The coverage map in the head names its own squares .ie-grid too, so the
+   bank's grid is named within the body. */
+.ie-body .ie-grid {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 5px;
@@ -270,8 +219,8 @@
   opacity: 0.18;
 }
 
-.ie-grid .ie-cell:hover,
-.ie-grid .ie-cell:focus-visible {
+.ie-body .ie-grid .ie-cell:hover,
+.ie-body .ie-grid .ie-cell:focus-visible {
   border-color: var(--ie-gold);
   background: var(--ie-gold);
   opacity: 1;
@@ -281,58 +230,59 @@
 .ie-readout {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.3rem 0.75rem;
   min-height: 3.2rem;
   margin-top: 0.9rem;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.45;
-  color: var(--ie-soft);
+}
+
+/* At the width where the bank has its full column, the readout holds two
+   rows of pills, so the table under it stays put as squares are read. */
+@media (min-width: 1200px) {
+  .ie-readout {
+    min-height: 6.5rem;
+    align-content: start;
+  }
 }
 
 .ie-readout b {
-  font-size: var(--t-body, 1.1875rem);
-  color: var(--ie-ink);
+  font-weight: 600;
+  color: var(--cb-ink);
 }
 
 .ie-readout em {
-  padding: 0.1em 0.6em;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ie-ink) 8%, transparent);
   font-style: normal;
 }
 
-.ie-readout .ie-done {
-  background: var(--ie-gold);
-  color: var(--ie-navy);
+.ie-table-wrap {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
 }
 
 .ie-table {
   width: 100%;
-  margin-top: 1.5rem;
   border-collapse: collapse;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.45;
 }
 
 .ie-table caption {
   margin-bottom: 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
-  color: var(--ie-ink);
+  color: var(--cb-ink);
 }
 
 .ie-table th,
 .ie-table td {
   padding: 0.45rem 0.5rem;
-  border-bottom: 1px solid var(--ie-line);
+  border-bottom: 1px solid var(--cb-line);
   text-align: left;
   vertical-align: top;
 }
 
 .ie-table thead th {
-  font-weight: 700;
-  color: var(--ie-soft);
+  font-weight: 600;
+  color: var(--cb-muted);
 }
 
 .ie-table td {
@@ -342,7 +292,9 @@
 
 /* ------------------------------------------------------- the built site */
 
-.ie-site {
+/* The head's session panel is an .ie-site too, so the body's is named
+   within the body. */
+.ie-body .ie-site {
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
@@ -357,39 +309,13 @@
 .ie-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.ie-tab {
-  padding: 0.3em 0.85em;
-  border: 1px solid var(--ie-line-strong);
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
-  color: var(--ie-ink);
-  cursor: pointer;
-  transition: background 0.25s var(--ie-ease), border-color 0.25s var(--ie-ease);
-}
-
-.ie-tab:hover {
-  border-color: var(--ie-indigo);
-}
-
-.ie-tab[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--ie-gold);
-  color: var(--ie-navy);
+  gap: 0.5rem;
 }
 
 .ie-devices {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
-  border-radius: 20px;
-  background-color: var(--ie-navy);
-  background-image: var(--ie-gradient);
   padding: clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -433,6 +359,7 @@
   width: 100%;
   max-width: calc(var(--shot-w) / 2 * 1px);
   height: auto;
+  border: 1px solid var(--cb-line);
   border-radius: 12px;
 }
 
@@ -447,7 +374,7 @@
 }
 
 .ie-phone-scroll:focus-visible {
-  outline: 2px solid var(--ie-gold);
+  outline: 2px solid var(--w-accent-ink, var(--ie-gold));
   outline-offset: -2px;
 }
 
@@ -460,21 +387,20 @@
 .ie-tablet figcaption,
 .ie-phone-site figcaption {
   margin-top: 0.9rem;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.4;
-  color: rgb(255 255 255 / 0.86);
 }
 
 .ie-site-note {
   margin-top: 0.9rem;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.5;
-  color: var(--ie-soft);
 }
 
+/* ------------------------------------------------------------ references */
+
+/* The fold is the shared one; in this body its heading is a section heading
+   like every other. */
 .ie-body .fold-summary h2 {
-  font-family: var(--w-display, 'Segoe UI', system-ui, sans-serif);
-  font-weight: 800;
+  font-size: var(--cb-h2);
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: -0.02em;
 }
 
@@ -484,9 +410,6 @@
   flex-direction: column;
   gap: 0.75rem;
   padding-left: 1.1rem;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.55;
-  color: var(--ie-soft);
 }
 
 .ie-refs a {
@@ -496,5 +419,5 @@
 }
 
 .ie-refs a:hover {
-  color: var(--ie-indigo);
+  color: var(--w-accent-ink, var(--ie-indigo));
 }

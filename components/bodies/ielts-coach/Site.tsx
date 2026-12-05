@@ -56,7 +56,8 @@ export function Site({ locale }: { locale: Locale }) {
             <button
               key={p.key}
               type="button"
-              className="ie-tab"
+              className="cb-pill ie-tab"
+              data-quiet={p.key === page ? undefined : 'true'}
               aria-pressed={p.key === page}
               onClick={() => setPage(p.key)}
             >
@@ -66,7 +67,7 @@ export function Site({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="ie-devices">
+      <div className="cb-card ie-devices">
         <figure className="ie-tablet" style={{ '--shot-w': SHOTS[shown.key].tablet[0] } as React.CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -75,7 +76,7 @@ export function Site({ locale }: { locale: Locale }) {
             width={SHOTS[shown.key].tablet[0]}
             height={SHOTS[shown.key].tablet[1]}
           />
-          <figcaption>
+          <figcaption className="cb-small">
             {shown.label[locale]} · {S.tablet[locale]}
           </figcaption>
         </figure>
@@ -84,13 +85,13 @@ export function Site({ locale }: { locale: Locale }) {
           <Device kind="iphone" width={252} tone="light">
             <PhonePage shown={shown} locale={locale} />
           </Device>
-          <figcaption>
+          <figcaption className="cb-small">
             {shown.label[locale]} · {S.phone[locale]}
           </figcaption>
         </figure>
       </div>
 
-      <p className="ie-site-note">{S.siteLive[locale]}</p>
+      <p className="cb-small ie-site-note">{S.siteLive[locale]}</p>
     </div>
   );
 }
