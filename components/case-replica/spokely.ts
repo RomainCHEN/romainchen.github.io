@@ -60,7 +60,7 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
   const counter = of(content, 'prose', 2);
   const marks = of(content, 'table', 0);
   const findings = of(content, 'table', 1);
-  const score = of(content, 'figure', 0);
+  // The first figure is the score panel, which the hero already shows live.
   const teleprompter = of(content, 'figure', 1);
   const panel = of(content, 'figure', 2);
 
@@ -89,7 +89,7 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       label: CHAPTERS.notation[locale],
       title: notation.heading![locale],
       body: notation.body[locale],
-      blocks: [{ kind: 'visual', figure: figureOf(score, locale) }, tableOf(marks, locale)],
+      blocks: [tableOf(marks, locale)],
     },
     {
       id: 'checks',
