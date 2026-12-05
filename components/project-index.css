@@ -34,7 +34,7 @@
   text-wrap: balance;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 700px) {
   .project-index td:nth-child(3) {
     white-space: nowrap;
   }

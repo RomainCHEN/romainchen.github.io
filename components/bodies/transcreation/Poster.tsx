@@ -9,10 +9,11 @@ type Figure = Extract<Section, { kind: 'figure' }>;
 
 /**
  * The course poster as an object on the page: the whole sheet, upright, at
- * the size the print can carry, with its caption underneath. Pressing it
- * opens the full-resolution scan over the page. On a phone the sheet is
- * too small to read whole, so the page shows one category at a size its
- * type can be read at, and the link under it opens the whole poster.
+ * the size the print can carry, with its title and note beside it. Pressing
+ * the sheet, or the link under the note, opens the full-resolution scan over
+ * the page. On a phone the sheet is too small to read whole, so the page
+ * shows one category at a size its type can be read at, and the link opens
+ * the whole poster.
  */
 export function Poster({ section, locale }: { section: Figure; locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,8 +35,9 @@ export function Poster({ section, locale }: { section: Figure; locale: Locale })
           />
         </span>
       </button>
-      <figcaption className="tcb-copy tcb-poster-cap">
-        <span>{section.caption[locale]}</span>
+      <figcaption className="tcb-poster-text">
+        {section.title ? <h3 className="tcb-poster-title">{section.title[locale]}</h3> : null}
+        <p className="tcb-poster-note">{section.caption[locale]}</p>
         <button type="button" onClick={() => dialog.current?.showModal()} className="tcb-poster-link">
           {STRINGS.openPoster[locale]}
         </button>
