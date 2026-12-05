@@ -81,7 +81,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <div
           className="ec-cards"
-          data-cols={block.cards.length === 3 ? '3' : undefined}
+          data-cols={block.cards.length === 3 ? '3' : block.cards.length === 4 ? '4' : undefined}
           data-road={block.road ? 'true' : undefined}
         >
           {block.cards.map((card, i) => (
