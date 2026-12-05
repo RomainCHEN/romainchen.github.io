@@ -155,8 +155,8 @@ const SKILL_MARKS: Record<string, { glyphs?: GlyphId[]; logos?: LogoId[] }> = {
   'LLM pipelines, RAG and agents': { glyphs: ['mcp'] },
   '大模型应用开发（RAG、Agent）': { glyphs: ['mcp'] },
   R: { glyphs: ['r'] },
-  'CAT tools: Trados, Déjà Vu': { logos: ['trados', 'dejaVu'] },
-  '计算机辅助翻译（CAT）：Trados、Déjà Vu': { logos: ['trados', 'dejaVu'] },
+  Trados: { logos: ['trados'] },
+  'Déjà Vu': { logos: ['dejaVu'] },
 };
 
 /** The marks set beside a skill item: single-colour glyphs and real logos. */
@@ -189,6 +189,18 @@ const ORG_LOGOS: [string, LogoId[]][] = [
 export function orgLogos(orgEn: string | undefined): Logo[] {
   if (!orgEn) return [];
   const hit = ORG_LOGOS.find(([needle]) => orgEn.includes(needle));
+  return hit ? hit[1].map((id) => LOGOS[id]) : [];
+}
+
+/**
+ * Projects whose org line names no institution, by a substring of the
+ * English title, to the institution the project belongs to.
+ */
+const PROJECT_LOGOS: [string, LogoId[]][] = [['PaperCraft', ['mpu']]];
+
+export function projectLogos(titleEn: string | undefined): Logo[] {
+  if (!titleEn) return [];
+  const hit = PROJECT_LOGOS.find(([needle]) => titleEn.includes(needle));
   return hit ? hit[1].map((id) => LOGOS[id]) : [];
 }
 

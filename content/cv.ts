@@ -422,8 +422,8 @@ export const SKILLS = {
     {
       label: { en: 'Translation tools', zh: '翻译工具' } as L,
       items: {
-        en: ['CAT tools: Trados, Déjà Vu'],
-        zh: ['计算机辅助翻译（CAT）：Trados、Déjà Vu'],
+        en: ['Trados', 'Déjà Vu'],
+        zh: ['Trados', 'Déjà Vu'],
       } as L<string[]>,
     },
   ],
