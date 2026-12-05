@@ -61,10 +61,6 @@ export const ieltsCoach: Project = {
       href: 'https://github.com/RomainCHEN/ielts-coach',
       primary: true,
     },
-    {
-      label: { en: 'Summary site demo', zh: '备考站点演示' },
-      href: 'https://ielts-sprint-puce.vercel.app',
-    },
   ],
   chapter: {
     line: {
