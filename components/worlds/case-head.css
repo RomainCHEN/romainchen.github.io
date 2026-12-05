@@ -1,31 +1,17 @@
 /* The case-study head, the same for every world: the name in the world's
    display face at 56 to 72px, the subtitle at 22px, one line with the role
-   and the period, the project's one number, and the stage, operable and
-   1.25 times the size of the stage in the project's chapter on the home page.
-   Everything starts on the reading column's left edge, where the body's text
-   starts: the title block and the stage run to the stage's right edge, and
-   the spec strip takes the width of its cells. The head stands on the world's
-   own ground, the same `--cb-band` the body's tinted bands use, and its
-   containers are the body system's: the role line and what I did are
-   `.cb-card`, the spec strip and the ledger are drawn in `--cb-line`. */
+   and the period, the project's one number, and the stage, 1.5 times the size
+   of the stage in the project's chapter on the home page. Everything starts
+   on the canvas's left edge, where the body's text starts: the title block
+   and the stage run to the stage's right edge, and the spec strip takes the
+   width of its cells. The head stands on the world's own ground
+   (app/worlds.css, `.case-head`), and its containers are the body system's:
+   the role line and what I did are `.cb-card`, the spec strip and the ledger
+   are drawn in `--cb-line`. */
 
-.case-head {
-  background-color: var(--cb-band);
-}
-
-/* The head's cards stand on the world's own ground, and for two of the five
-   worlds that ground is dark in both themes. The system's light surface is
-   white, so on those grounds, and in the dark theme, the head's cards take
-   the surface the dark theme uses: the ground raised toward the ink.
-   (app/case-body.css) */
-:is([data-world='grounded'], [data-world='transcreation']) :is(.case-role, .case-did),
-.dark :is(.case-role, .case-did) {
-  --cb-surface: color-mix(in oklab, var(--w-ground) 82%, var(--w-ink));
-}
-
-/* The body's reading column is the 40rem measure centred on the page, and the
-   head's text starts on its left edge. The title block and the stage start
-   there too and run on to the right, as far as the stage is wide. */
+/* Everything in the head starts on the canvas's left edge. The text under
+   the stage keeps the reading measure; the title block and the stage run on
+   to the right, as far as the stage is wide. */
 .case-head-main,
 .case-head-body,
 .case-stage-zoom {
@@ -36,7 +22,6 @@
 
 .case-head-body {
   max-width: 40rem;
-  margin-inline: auto;
 }
 
 .case-head-main {
@@ -56,23 +41,14 @@
     /* The stage at its natural width: the 7 of 12 columns of the chapter
        grid (app/worlds.css, .chapter-grid) times 1.15. */
     --case-natural: calc((min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
-    /* The room from the reading column's left edge to the window's right
-       edge, less a gutter. The column is centred, so this is half the window
-       plus half the measure. */
-    --case-room: calc((100vw + 40rem) / 2 - 1rem);
-    /* On screen: 1.25 times the natural width. From 1024 the window is always
-       wide enough for that; the room only caps the box the stage sits in, in
-       the few widths just under 1280 where the stage is a hair wider than the
-       window less its gutter. */
-    --case-stage-w: min(calc(1.25 * var(--case-natural)), var(--case-room));
-    /* Where the reading column starts inside the canvas. */
-    --case-inset: calc((100% - 40rem) / 2);
+    /* On screen: 1.5 times the natural width, 1167px at 1440. */
+    --case-stage-w: calc(1.5 * var(--case-natural));
+    --case-zoom: 1.5;
   }
 
   .case-head-main,
   .case-stage-zoom {
     width: var(--case-stage-w);
-    margin-left: var(--case-inset);
   }
 
   /* The title sets beside the number, which keeps to the right however long
@@ -238,35 +214,43 @@
   }
 
   /* The stage lays out at its natural width and the zoom only scales what is
-     drawn, so the stage never reflows for its size here. */
+     drawn, so the stage never reflows for its size here. The zoom is the box
+     it is given over that natural width, 1.5 at most; CaseStage.tsx reads
+     both and sets it, since CSS cannot state a ratio of two lengths. */
   .case-stage-scale {
     width: var(--case-natural);
-    zoom: 1.25;
+    zoom: var(--case-zoom);
   }
 
   /* The IELTS chips' flight is measured with getBoundingClientRect, which
      reports the zoomed length, and then set as CSS lengths inside the zoom,
      where they are zoomed a second time. The chips take the zoom off, so they
-     start and land where the stage measured them to.
-     (components/worlds/IeltsStage.tsx) */
+     start and land where the stage measured them to; their own type and
+     padding are then stated at the stage's scale, or they would fly at the
+     window's. (components/worlds/IeltsStage.tsx, components/worlds/ielts.css) */
   .case-stage-scale .ie-chip {
-    zoom: calc(1 / 1.25);
+    zoom: calc(1 / var(--case-zoom));
+    font-size: calc(14px * var(--case-zoom));
+    padding: calc(4px * var(--case-zoom)) calc(10px * var(--case-zoom));
   }
 
-  /* The transcreation stage pins itself under the masthead while its track
-     scrolls by, both sized to the window. Inside the zoom a viewport length
-     grows with it, so in the head they are stated at the window's size over
-     the zoom: on screen the pinned stage fits the window and the track is as
-     long as it was. (components/worlds/transcreation/transcreation.css) */
+  /* The transcreation stage pins itself while its track scrolls by, both
+     placed against the window. Inside the zoom a viewport length grows with
+     it, so in the head they are stated at the window's size over the zoom: on
+     screen the stage pins where the world puts it and the track is as long as
+     it was. (components/worlds/transcreation/transcreation.css) */
   .case-head .case-stage .tc-pinned {
-    top: calc((var(--masthead-h) + 1.5rem) / 1.25);
-    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / 1.25);
+    top: clamp(
+      calc((var(--masthead-h) + 1.5rem) / var(--case-zoom)),
+      calc(30vh / var(--case-zoom)),
+      calc((100vh - 36rem) / var(--case-zoom))
+    );
   }
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .case-head .case-stage .tc-track {
-    height: calc(280vh / 1.25);
+    height: calc(280vh / var(--case-zoom));
   }
 }
 
