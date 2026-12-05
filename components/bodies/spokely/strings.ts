@@ -10,8 +10,8 @@ export const STRINGS = {
   ledeLayers: { en: 'Layers drawn on this paragraph', zh: '这段话标出的图层' },
 
   /** The paper / spoken comparison. */
-  paper: { en: 'On paper', zh: '书面' },
-  spoken: { en: 'Spoken', zh: '口语' },
+  paper: { en: 'On paper', zh: '纸上' },
+  spoken: { en: 'Spoken', zh: '连贯读法' },
   compareLabel: { en: 'Divider between the written sentence and its score', zh: '原句与韵律谱之间的分隔线' },
   compareHint: { en: 'Drag the divider', zh: '拖动分隔线' },
 

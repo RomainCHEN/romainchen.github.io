@@ -20,6 +20,9 @@ import { STRINGS } from './strings';
  *
  * The divider is a range input over the whole plate: dragging, clicking and
  * the arrow keys all move it, and it carries the label a screen reader reads.
+ * Its thumb is the size of the handle drawn on the divider, so the line
+ * stands where the thumb's centre is: the stylesheet turns the value into
+ * that position, and the line stays under the pointer at both ends.
  */
 const ALL: Record<Layer, boolean> = { focus: true, weak: true, chunks: true, links: true, tones: true, pauses: true };
 
@@ -28,7 +31,7 @@ export function Compare({ locale }: { locale: Locale }) {
   const id = useId();
 
   return (
-    <figure className="spb-compare" style={{ '--at': `${at}%` } as React.CSSProperties}>
+    <figure className="spb-compare" style={{ '--v': at / 100 } as React.CSSProperties}>
       <div className="spb-compare-stage w-panel">
         <span className="spb-compare-tags" aria-hidden="true">
           <span data-side="paper">{STRINGS.paper[locale]}</span>
