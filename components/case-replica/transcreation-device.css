@@ -314,7 +314,8 @@
 }
 
 .ec .transcreation-reading {
-  max-width: 68ch;
+  /* 68ch in this face is 841px, which carries 95 characters a line. */
+  max-width: 50ch;
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--ec-line);
