@@ -1,6 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CaseReplica, genericCase, papercraftCase, type ReplicaCase } from '@/components/case-replica';
+import {
+  CaseReplica,
+  genericCase,
+  groundedTranscreationCase,
+  ieltsCoachCase,
+  papercraftCase,
+  spokelyCase,
+  transcreationCase,
+  type ReplicaCase,
+} from '@/components/case-replica';
 import { getProject, projectSlugs } from '@/content/projects';
 import { path } from '@/content/site';
 import { LOCALES, type Locale, type Project } from '@/content/types';
@@ -40,6 +49,10 @@ export async function generateMetadata({
  */
 const ADAPTERS: Record<string, (project: Project, locale: Locale) => ReplicaCase> = {
   papercraft: papercraftCase,
+  spokely: spokelyCase,
+  'grounded-transcreation': groundedTranscreationCase,
+  transcreation: transcreationCase,
+  'ielts-coach': ieltsCoachCase,
 };
 
 export default async function CaseStudy({
