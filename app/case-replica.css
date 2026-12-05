@@ -384,7 +384,7 @@
 }
 
 .ec-sec-lede {
-  max-width: 60ch;
+  max-width: 57ch;
   margin-bottom: 36px;
   color: var(--ec-muted);
   font-size: clamp(17px, 1.7vw, 20px);
@@ -820,11 +820,24 @@
   box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
 }
 
-/* A narrow screen has no room for a fixed figure beside the steps: each step
-   carries its own figure instead, so nothing depends on the scroll position. */
+/* Without scripting, and on a narrow screen, which has no room for a fixed
+   figure beside the steps, each step carries its own figure, so nothing
+   depends on the scroll position. */
 .ec-step-figure {
-  display: none;
+  display: block;
   margin-top: 16px;
+}
+
+.ec-steps-stage {
+  display: none;
+}
+
+.js .ec-step-figure {
+  display: none;
+}
+
+.js .ec-steps-stage {
+  display: block;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1123,6 +1136,7 @@
 
 .ec-refs li {
   position: relative;
+  max-width: 72ch;
   padding-left: 36px;
   color: var(--ec-muted);
   font-size: 15px;
@@ -1317,11 +1331,11 @@
     padding-block: 0;
   }
 
-  .ec-steps-stage {
+  .js .ec-steps-stage {
     display: none;
   }
 
-  .ec-step-figure {
+  .js .ec-step-figure {
     display: block;
   }
 
