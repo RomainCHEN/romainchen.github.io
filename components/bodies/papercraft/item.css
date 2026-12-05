@@ -11,6 +11,7 @@
   margin: 0 0 1rem;
   font-size: var(--t-small, 1rem);
   font-weight: 600;
+  text-wrap: pretty;
   color: var(--pc-soft);
 }
 
@@ -35,6 +36,7 @@
   margin: 0;
   font-size: var(--t-body, 1.1875rem);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .pcb-mark {
@@ -176,6 +178,7 @@
   font-family: var(--pc-display);
   font-size: var(--t-lede, clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem));
   line-height: 1.4;
+  text-wrap: pretty;
   color: var(--pc-ink);
   opacity: 1;
   transform: none;

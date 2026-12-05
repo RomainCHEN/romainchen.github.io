@@ -41,6 +41,7 @@
   font-size: var(--t-body, 1.1875rem);
   font-weight: 600;
   line-height: 1.4;
+  text-wrap: balance;
   color: var(--prod-ink);
 }
 
@@ -131,6 +132,7 @@
   margin: 0.6rem 0 0;
   font-size: var(--t-small, 1rem);
   line-height: 1.45;
+  text-wrap: pretty;
   color: var(--prod-mut);
 }
 
