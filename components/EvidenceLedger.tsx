@@ -53,7 +53,7 @@ export function EvidenceSummary({
   locale: Locale;
 }) {
   return (
-    <section aria-labelledby="evidence-summary" className="mt-8">
+    <section aria-labelledby="evidence-summary" className="case-evidence">
       <h2 id="evidence-summary" className="text-base text-ink-soft">
         <a href={href} className="link-draw">
           {heading}

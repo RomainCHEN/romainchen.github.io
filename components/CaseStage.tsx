@@ -5,34 +5,36 @@ import { GroundedStage } from './worlds/grounded-transcreation/GroundedStage';
 import { SpokelyStage } from './worlds/spokely/SpokelyStage';
 import { TranscreationStage } from './worlds/transcreation/TranscreationStage';
 import { UI } from '@/content/site';
-import { inline } from '@/lib/inline';
-import { natureAndRole } from '@/lib/project-meta';
 import type { Locale, Project } from '@/content/types';
 import './worlds/case-head.css';
 
 /**
- * The foot of a project's case-study head: the one line with the project's
- * nature, role and period, and the same stage as its chapter on the home page, 1.15
- * times larger and operable. It sits inside the case head, which carries the
- * project's world and ground. A world registers its stage here and in
- * ChapterStage.tsx; see components/worlds/README.md.
+ * The stage of a project's case-study head: the same stage as its chapter on
+ * the home page, 1.25 times larger and operable, from the canvas's left edge.
+ * It sits inside the case head, which carries the project's world and ground.
+ * A world registers its stage here and in ChapterStage.tsx; see
+ * components/worlds/README.md.
+ *
+ * The scale is CSS `zoom`, not a transform: zoom grows the box the stage
+ * takes in the layout, so the page around it stays as tall as what it shows.
+ * The width is set on the outer box, outside the zoom, so the stage's own
+ * viewport units and rem are untouched. A length a stage reads with
+ * getBoundingClientRect is the zoomed one; case-head.css takes the zoom off
+ * the IELTS chips, whose flight is set from those lengths.
  */
 export function CaseStage({ project, locale }: { project: Project; locale: Locale }) {
   return (
-    <>
+    <div className="case-stage">
       <div className="canvas field">
-        <p className="col-wide case-meta measure">
-          {inline(natureAndRole(project, locale))} · {inline(project.period[locale])}
-        </p>
-      </div>
-      <div className="case-stage">
-        <div className="canvas">
-          <div className="case-stage-inner" data-edge="canvas">
-            <Operable project={project} locale={locale} />
+        <div className="case-stage-zoom">
+          <div className="case-stage-scale">
+            <div className="case-stage-inner" data-edge="canvas">
+              <Operable project={project} locale={locale} />
+            </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

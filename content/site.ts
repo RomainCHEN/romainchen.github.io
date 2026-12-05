@@ -61,7 +61,10 @@ export const UI = {
   index: { en: 'Index', zh: '项目目录' },
   contents: { en: 'Contents', zh: '本页目录' },
   role: { en: 'Role', zh: '职责' },
+  /** The label of the role line in a case study's head. */
+  roleLabel: { en: 'Role', zh: '角色' },
   period: { en: 'Period', zh: '时间' },
+  whatIDid: { en: 'What I did', zh: '我做了什么' },
   facts: { en: 'At a glance', zh: '项目概览' },
   nextProject: { en: 'Next', zh: '下一篇' },
   prevProject: { en: 'Previous', zh: '上一篇' },

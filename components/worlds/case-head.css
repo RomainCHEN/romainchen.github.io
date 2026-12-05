@@ -1,18 +1,77 @@
 /* The case-study head, the same for every world: the name in the world's
-   display face at 72 to 88px, the subtitle at 20px, one line with the role
-   and the period at body size, and the stage, operable, 1.15 times the size
-   of the stage in the project's chapter on the home page. */
+   display face at 56 to 72px, the subtitle at 22px, one line with the role
+   and the period, the project's one number, and the stage, operable and
+   1.25 times the size of the stage in the project's chapter on the home page.
+   Everything starts on the canvas's left edge: text stops at 40rem, the
+   title block and the stage run to the stage's right edge, and the spec
+   strip takes the width of its cells. */
 
-.case-title,
-.case-title[data-long='true'] {
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
-  line-height: 1.02;
+.case-head-main,
+.case-head-body,
+.case-stage-zoom {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.case-head-main {
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+/* The title's column is the query container for the fitted size of a Chinese
+   title below. */
+.case-head-text {
+  container-type: inline-size;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
-  .case-title,
+  .case-head {
+    /* The stage on screen: its natural width, the 7 of 12 columns of the
+       chapter grid (app/worlds.css, .chapter-grid) times 1.15, at zoom 1.25.
+       Set here, outside the zoom, so the stage's own units are untouched. */
+    --case-stage-w: calc(1.25 * (min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+  }
+
+  /* The title sets beside the number, which keeps to the right however long
+     the title is: its column takes a quarter of the block, never less than
+     13rem. */
+  .case-head-main {
+    width: var(--case-stage-w);
+    grid-template-columns: minmax(0, 1fr) minmax(0, max(13rem, 25%));
+    column-gap: 2rem;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .case-head {
+    --case-stage-w: calc(1.25 * (min(100vw, 84rem) - 8rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Title
+   --------------------------------------------------------------------------- */
+.case-title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  line-height: 1.02;
+}
+
+/* A long name sets smaller rather than running to three lines: 56px beside
+   the number's column, where it sets in two. */
+.case-title[data-long='true'] {
+  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+}
+
+@media (min-width: 1024px) {
+  .case-title {
+    font-size: 4.5rem;
+  }
+
   .case-title[data-long='true'] {
-    font-size: clamp(4.5rem, 6vw, 5.5rem);
+    font-size: 3.5rem;
   }
 }
 
@@ -22,32 +81,262 @@
 }
 
 /* A thesis title in Chinese runs to forty characters; at the display size it
-   would fill the screen, so it sets as a heading. */
+   would fill the screen, so it sets as a heading, sized to its own length so
+   that it holds two lines in the title's column. */
 :lang(zh) .case-title[data-long='true'] {
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-size: 2.125rem;
+  font-size: min(3.25rem, max(1.5rem, calc(100cqi * 2 / (var(--title-chars) + 2))));
   line-height: 1.25;
 }
 
-.case-meta {
-  margin-top: 1.25rem;
-  font-family: var(--w-ui);
-  font-size: var(--text-base);
-  line-height: 1.5;
-  color: var(--w-ink-soft);
-  text-wrap: pretty;
-}
-
-/* The chapter's stage is the 7 of 12 columns after the copy (app/worlds.css,
-   .chapter-grid) inside the canvas (app/globals.css, .canvas); the head's
-   stage is 1.15 times that width, centred. */
+/* A short Chinese title that would break in two at the display size sets on
+   one line instead, down to the size every title starts from on a narrow
+   screen. */
 @media (min-width: 1024px) {
-  .case-stage-inner {
-    max-width: calc((min(100vw, 84rem) - 5rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+  :lang(zh) .case-title[data-long='false'] {
+    font-size: min(4.5rem, max(2.75rem, calc(100cqi * 1.15 / var(--title-chars))));
   }
 }
 
-@media (min-width: 1280px) {
-  .case-stage-inner {
-    max-width: calc((min(100vw, 84rem) - 8rem - clamp(2.5rem, 4vw, 4.5rem)) * 7 / 12 * 1.15);
+/* ---------------------------------------------------------------------------
+   Role line
+   --------------------------------------------------------------------------- */
+/* The label, the dash and the role run as one line of text, so on a narrow
+   screen the line wraps as a sentence does and the label never sits alone. */
+.case-role {
+  margin-top: 0.75rem;
+  font-family: var(--w-ui);
+}
+
+.case-role dt {
+  display: inline;
+  margin-right: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--w-ink-soft);
+}
+
+.case-role dd {
+  display: inline;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--w-ink);
+}
+
+.case-role-dash {
+  margin-right: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--w-ink-soft);
+}
+
+.case-role-period {
+  color: var(--w-ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   The one number
+   --------------------------------------------------------------------------- */
+.case-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.case-figure-num {
+  display: block;
+  font-family: var(--w-display);
+  font-weight: var(--w-display-weight);
+  letter-spacing: var(--w-display-track);
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--w-ink);
+  white-space: nowrap;
+}
+
+.case-figure-fact {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--w-ui);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--w-ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Stage
+   --------------------------------------------------------------------------- */
+.case-stage {
+  padding-block: clamp(1.5rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.case-stage-inner {
+  max-width: none;
+  margin-inline: 0;
+}
+
+@media (min-width: 1024px) {
+  .case-stage {
+    padding-top: 1.25rem;
+  }
+
+  .case-stage-zoom {
+    width: var(--case-stage-w);
+  }
+
+  .case-stage-scale {
+    zoom: 1.25;
+  }
+
+  /* The IELTS chips' flight is measured with getBoundingClientRect, which
+     reports the zoomed length, and then set as CSS lengths inside the zoom,
+     where they are zoomed a second time. The chips take the zoom off, so they
+     start and land where the stage measured them to.
+     (components/worlds/IeltsStage.tsx) */
+  .case-stage-scale .ie-chip {
+    zoom: calc(1 / 1.25);
+  }
+
+  /* The transcreation stage pins itself under the masthead while its track
+     scrolls by, both sized to the window. Inside the zoom a viewport length
+     grows with it, so in the head they are stated at the window's size over
+     the zoom: on screen the pinned stage fits the window and the track is as
+     long as it was. (components/worlds/transcreation/transcreation.css) */
+  .case-head .case-stage .tc-pinned {
+    top: calc((var(--masthead-h) + 1.5rem) / 1.25);
+    min-height: calc((100vh - var(--masthead-h) - 1.5rem) / 1.25);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .case-head .case-stage .tc-track {
+    height: calc(280vh / 1.25);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Under the stage: the lede, what I did, the spec strip, the evidence
+   --------------------------------------------------------------------------- */
+.case-head-lede,
+.case-did,
+.case-evidence {
+  max-width: 40rem;
+}
+
+.case-did {
+  margin-top: 2rem;
+}
+
+.case-did-h {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.case-did-list {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.case-did-list li + li {
+  margin-top: 0.5rem;
+}
+
+.case-did-list li::marker {
+  color: var(--muted);
+}
+
+:lang(zh) .case-did-list {
+  font-family: var(--font-sans);
+  line-height: 1.8;
+}
+
+/* The spec strip: one row, each cell as wide as its text, a hairline between
+   cells and above and below. */
+.fact-bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 2rem;
+  border-block: 1px solid var(--rule-strong);
+}
+
+.fact {
+  padding: 0.75rem 1.25rem;
+}
+
+.fact:first-child {
+  padding-left: 0;
+}
+
+.fact + .fact {
+  border-left: 1px solid var(--rule-strong);
+}
+
+.fact dt {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.fact dd {
+  margin-top: 0.125rem;
+  font-size: var(--text-aux);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 639px) {
+  .fact-bar {
+    grid-auto-flow: row;
+    grid-auto-columns: minmax(0, 1fr);
+    width: auto;
+  }
+
+  .fact {
+    padding-inline: 0;
+  }
+
+  .fact + .fact {
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+}
+
+.case-evidence,
+.case-links {
+  margin-top: 2rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Head to body
+   --------------------------------------------------------------------------- */
+
+/* A blank band that runs the head's ground into the body's, so the two never
+   meet at a hard edge. Where the body stands on the world's own ground the
+   two ends are one colour and the band is that colour. The band is the body
+   root's sibling, so it cannot read the body's variables: a body with a
+   ground of its own states it here. */
+.case-ground-band {
+  --body-ground: var(--w-ground);
+  height: 17.5rem;
+  background: linear-gradient(in oklab, var(--w-ground), var(--body-ground));
+}
+
+/* The transcreation body stands on its own paper: --c-body-ground in
+   components/bodies/transcreation/body.css. */
+[data-world='transcreation'] .case-ground-band {
+  --body-ground: color-mix(in oklab, #6e1d1b 30%, #f5efe7);
+}
+
+@media print {
+  .case-ground-band {
+    display: none;
   }
 }
