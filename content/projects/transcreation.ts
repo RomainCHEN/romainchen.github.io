@@ -66,6 +66,10 @@ export const transcreation: Project = {
       zh: '与模型同题对照，三层编码让译者的文化判断变得可观察。',
     },
     figure: '100',
+    stat: {
+      en: 'bidirectional film-title pairs',
+      zh: '中英双向片名对',
+    },
     fact: {
       en: 'bidirectional English–Chinese film-title pairs set beside DeepSeek R1 and Gemini 2.5 Pro renderings',
       zh: '对中英双向电影片名，逐一对照 DeepSeek R1 与 Gemini 2.5 Pro 译法',
