@@ -42,6 +42,13 @@
   inset: 0;
 }
 
+/* The space a row without a button keeps in its place. */
+.xp-toggle-gap {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
 .xp-head:hover .xp-toggle,
 .xp-toggle:focus-visible {
   border-color: var(--ink);

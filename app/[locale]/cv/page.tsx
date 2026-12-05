@@ -37,7 +37,8 @@ export async function generateMetadata({
  *
  * On screen it reads as a table of contents: section names stick in the
  * margin, each entry is one row (logo, role, dates and what it was) and opens
- * in place to its points. Only education starts open.
+ * in place to its points. Education and research start open; the rest are
+ * closed.
  *
  * This page is also the source of the PDF: scripts/build-cv.mjs prints it, and
  * the print rules in globals.css collapse it to A4. On paper every entry is
@@ -128,7 +129,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                 <Entry
                   key={entry.title.en}
                   className="cv-entry border-b border-rule py-6"
-                  defaultOpen={section.id === 'education'}
+                  defaultOpen={section.id === 'education' || section.id === 'research'}
                   label={`${details}: ${entry.title[locale]}`}
                   lead={<LogoTile org={entry.org} title={entry.title} locale={locale} />}
                   head={

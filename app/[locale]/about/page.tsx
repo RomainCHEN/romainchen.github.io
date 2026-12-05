@@ -12,7 +12,7 @@ import '@/components/cv/cv.css';
 import { Reveal } from '@/components/Reveal';
 import { ABOUT_BODY, ABOUT_LEDE } from '@/content/about';
 import { EDUCATION, EXPERIENCE, TEACHING, WRITING_MEDIA } from '@/content/cv';
-import { RESEARCH_INTERESTS, ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
+import { RESEARCH_INTERESTS, ROLE_LINE, SOCIAL, UI, path } from '@/content/site';
 import { LOGOS, platformMark } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
