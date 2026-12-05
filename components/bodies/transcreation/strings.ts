@@ -26,7 +26,8 @@ export const STRINGS = {
   literal: { en: 'Literal or model default', zh: '直译或模型默认' },
   same: { en: 'Same either way', zh: '人机译法相同' },
 
-  /** The coding manual, as a deck. */
+  /** The coding manual, as a deck: the four operations under tier three. */
+  operation: { en: 'Operation', zh: '操作' },
   previous: { en: 'Previous card', zh: '上一张' },
   next: { en: 'Next card', zh: '下一张' },
   of: { en: 'of', zh: '/' },

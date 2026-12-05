@@ -35,7 +35,7 @@ export function Manual({ section, locale }: { section: Table; locale: Locale }) 
         {cards.map((row, i) => (
           <article key={row[0].en} className="tcb-deck-card" data-on={i === at ? 'true' : 'false'} hidden={i !== at}>
             <p className="tcb-deck-k">
-              {locale === 'zh' ? `${STRINGS.tier.zh} ${i + 1} ${STRINGS.tierSuffix.zh}` : `${STRINGS.tier.en} ${i + 1}`}
+              {STRINGS.operation[locale]} {i + 1}
             </p>
             <h3 className="tcb-deck-title">{row[0][locale]}</h3>
             <p className="tcb-deck-load">{row[1][locale]}</p>
