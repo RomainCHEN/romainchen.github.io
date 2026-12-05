@@ -11,8 +11,8 @@ import { orgLogos, projectLogos } from '@/lib/brand';
 export function LogoTile({ org, title, locale }: { org?: L<string>; title?: L<string>; locale: Locale }) {
   // An award names its body in the title and has no org line; a project may
   // name no institution at all and be known by its title.
-  const byOrg = orgLogos(org?.en);
-  const logos = byOrg.length ? byOrg : projectLogos(title?.en);
+  const named = orgLogos(org?.en ?? title?.en);
+  const logos = named.length ? named : projectLogos(title?.en);
   if (!logos.length) return null;
   return (
     <span className="cv-tile" data-count={logos.length || undefined} data-print="hide" aria-hidden="true">
