@@ -13,17 +13,6 @@
    --------------------------------------------------------------------------- */
 
 .gt-body {
-  /* This world is night in both themes. The system keys its neutral ground,
-     surface, shadow and pills to the site theme, so the body sets them to
-     the dark theme's values: pale ink on a light ground would not read. */
-  --cb-ground: #11100d;
-  --cb-surface: color-mix(in oklab, var(--w-ground) 82%, var(--w-ink));
-  --cb-line: color-mix(in oklab, var(--w-ink) 16%, transparent);
-  --cb-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 36px -14px rgb(0 0 0 / 0.6);
-  --cb-muted: color-mix(in oklab, var(--w-ink-soft) 78%, var(--w-ink));
-  --cb-pill: var(--w-ink);
-  --cb-pill-ink: var(--w-ground);
-
   --gt-ink: var(--cb-ink);
   --gt-soft: var(--cb-muted);
   /* The reading column. Prose and headings take the measure from the
