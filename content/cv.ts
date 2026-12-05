@@ -90,7 +90,7 @@ export const EDUCATION: CvSection = {
 
 export const RESEARCH: CvSection = {
   id: 'research',
-  heading: { en: 'Research', zh: '研究经历' },
+  heading: { en: 'Projects', zh: '项目经历' },
   entries: [
     {
       when: { en: 'May to Nov 2026', zh: '2026.05 至 2026.11' },

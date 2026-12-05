@@ -129,7 +129,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                 <Entry
                   key={entry.title.en}
                   className="cv-entry border-b border-rule py-6"
-                  defaultOpen={section.id === 'education'}
+                  defaultOpen={false}
                   label={`${details}: ${entry.title[locale]}`}
                   lead={
                     entry.org ? <LogoTile org={entry.org} locale={locale} /> : undefined
