@@ -53,11 +53,11 @@ export async function generateMetadata({
 function FactBar({ project, locale }: { project: Project; locale: Locale }) {
   const facts = project.facts.map((f) => ({ label: f.label[locale], value: f.value[locale] }));
   return (
-    <dl className="fact-bar grid gap-x-10 gap-y-5 border-y border-rule py-6 sm:grid-cols-2 xl:grid-cols-3">
+    <dl className="fact-bar grid gap-2 border-y border-rule p-2 sm:grid-cols-2 xl:grid-cols-3">
       {facts.map((fact) => (
-        <div key={fact.label}>
-          <dt className="text-aux text-muted">{fact.label}</dt>
-          <dd className="mt-1 text-base leading-snug text-ink text-pretty">{inline(fact.value)}</dd>
+        <div key={fact.label} className="fact p-4">
+          <dt className="text-aux leading-normal text-muted">{fact.label}</dt>
+          <dd className="mt-1.5 text-base leading-relaxed text-ink text-pretty">{inline(fact.value)}</dd>
         </div>
       ))}
     </dl>
@@ -191,7 +191,7 @@ export default async function CaseStudy({
               </p>
             ) : null}
 
-            <div className="mt-10">
+            <div className="mt-5">
               <FactBar project={project} locale={locale} />
             </div>
 
