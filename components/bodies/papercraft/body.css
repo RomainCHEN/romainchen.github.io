@@ -6,6 +6,11 @@
 .pcb {
   --pc-ink: var(--w-ink, var(--ink));
   --pc-soft: var(--w-ink-soft, var(--ink-soft));
+  /* The reading column and the widest plate: prose stays on the measure in
+     the middle of the field, a table or a screen may break out of it, and
+     nothing is offset to one side. */
+  --measure: 40rem;
+  --spread: 64rem;
   /* Inactive text: the world's soft grey, 7:1 on the paper. */
   --pc-idle: var(--pc-soft);
   --pc-line: color-mix(in srgb, var(--pc-ink) 14%, transparent);
@@ -149,71 +154,59 @@
 
 /* --------------------------------------------------------------- grid */
 
-/* Every element keeps the body column's left edge: the page head sets it at
-   column 4, so the body starts there too and no band may hang left of it.
-   A band's two halves split that column, 7/5 or 5/7. */
+/* The body reads in one column centred on the page. A section's heading and
+   prose take the reading measure; a table, a screen or the six-step loop may
+   break out to the wider spread, still centred, so the space left and right
+   stays equal at every size. */
 .pcb-label {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
   min-width: 0;
 }
 
+.pcb .field {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
 .pcb .field > * {
+  grid-column: 1 / -1;
   min-width: 0;
 }
 
-.pcb .field > .col-wide {
-  grid-column: 1 / -1;
+.pcb .field > .pcb-label,
+.pcb .field > .pcb-lede {
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
-/* Below 1024 the grid is one column; above it the body keeps the head's
-   left edge, which the page head sets at column 4 (the site's .col-body). */
+/* Visual blocks: a plate, a table, a board, a loop, the pilot's cards, the
+   gallery. Each takes the spread width and centres on the same axis as the
+   reading column. */
+.pcb .field > div:not(.pcb-label),
+.pcb .field > .pcb-plate {
+  width: 100%;
+  max-width: var(--spread);
+  margin-inline: auto;
+}
+
+/* The evidence limits and the references are text, not plates: they keep the
+   reading measure. */
+.pcb .field > .pcb-limits,
+.pcb .field > .pcb-refs {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
 @media (min-width: 1024px) {
-  .pcb .field > .col-wide {
-    grid-column: 4 / 13;
-  }
-}
-
-/* Every band keeps the head's left edge, column 4, and splits that column:
-   a label or a narrow half, then the wide half. */
-.pcb .field > * {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 1024px) {
-  .pcb .field {
-    column-gap: 2rem;
-    row-gap: clamp(2rem, 4vw, 3rem);
-    align-items: start;
-  }
-
-  .pcb .field > * {
-    grid-column: 4 / 13;
-  }
-
   [data-band='problem'] .pcb-problem {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     gap: clamp(1.5rem, 3vw, 3rem);
     align-items: center;
-  }
-
-  [data-band='code'] .pcb-label,
-  [data-band='loops'] .pcb-label,
-  [data-band='pilot'] .pcb-label,
-  [data-band='evidence'] .pcb-label,
-  [data-band='rules'] .pcb-label {
-    grid-column: 4 / 10;
-  }
-
-  [data-band='refs'] .pcb-label {
-    grid-column: 4 / 8;
-  }
-
-  [data-band='refs'] .pcb-refs {
-    grid-column: 8 / 13;
-  }
-
-  [data-band='problem'] .pcb-label {
-    grid-column: 4 / 13;
   }
 }
 

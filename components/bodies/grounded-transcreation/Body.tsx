@@ -76,7 +76,7 @@ function References({ section, locale }: { section: Section; locale: Locale }) {
   return (
     <section className="gt-band gt-band-refs">
       <div className="canvas field">
-        <div className="col-wide">
+        <div className="col-wide gt-refs-col">
           <Fold id={sectionId(section, 6)} heading={section.heading[locale]}>
             <ol className="gt-refs">
               {section.items.map((item) => (

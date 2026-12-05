@@ -9,6 +9,11 @@
 .tcb {
   --c-ink: var(--w-ink, #f8efe0);
   --c-soft: var(--w-ink-soft, #efe3cf);
+  /* Prose reads on the measure in the middle of the field; a table, the
+     ladder or the poster may break out to the spread, centred on the same
+     axis. */
+  --measure: 40rem;
+  --spread: 64rem;
   --c-gold: var(--w-accent-ink, #e2c286);
   --c-red: var(--w-ground, #6e1d1b);
   --c-deep: #4a1311;
@@ -37,8 +42,74 @@
   padding-block: 0 clamp(3rem, 6vw, 5rem);
 }
 
+/* --------------------------------------------------------------- centre */
+/* The body reads down the middle of the page. Headings and prose take the
+   reading measure; a table, the ladder or the poster may break out to the
+   spread. Both centre on the page's axis, so the left edge is one edge. */
+.tcb .field > .col-wide,
+.tcb .field > .col-body {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.tcb .field > .col-wide {
+  max-width: var(--spread);
+}
+
+.tcb .field > .col-body {
+  max-width: var(--measure);
+}
+
+.tcb-lede,
+.tcb-copy {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.tcb-split,
+.tcb-tiers,
+.tcb-deck {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.tcb-split {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tcb-ladder {
+  max-width: var(--spread);
+  margin-inline: auto;
+}
+
+.tcb-ladder-intro,
+.tcb-ladder-read {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.tcb-markets-wrap {
+  max-width: var(--spread);
+  margin-inline: auto;
+}
+
+.tcb-markets-k,
+.tcb-markets-cap,
+.tcb-note {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.tcb-poster {
+  max-width: var(--spread);
+  margin-inline: auto;
+  justify-items: center;
+}
+
 .tcb h2 {
-  max-width: 24em;
+  max-width: var(--measure);
+  margin-inline: auto;
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   font-family: var(--font-display);
   font-size: var(--t-h2, 2.25rem);
@@ -56,7 +127,8 @@
 }
 
 .tcb-h-small {
-  max-width: 20em;
+  max-width: var(--measure);
+  margin-inline: auto;
   font-size: var(--t-h3, 1.375rem);
   font-weight: 500;
 }
@@ -80,7 +152,8 @@
 }
 
 .tcb-lede {
-  max-width: 24em;
+  max-width: var(--measure);
+  margin-inline: auto;
   font-family: var(--font-display);
   font-size: var(--t-lede, 1.5rem);
   font-weight: 300;
@@ -90,7 +163,8 @@
 }
 
 :lang(zh) .tcb-lede {
-  max-width: 20em;
+  max-width: var(--measure);
+  margin-inline: auto;
   font-family: var(--c-han);
   font-weight: 500;
   line-height: 1.6;
@@ -113,8 +187,8 @@
 
 @media (min-width: 1024px) {
   .tcb-split {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 }
 
@@ -225,8 +299,8 @@
 
 @media (min-width: 1024px) {
   .tcb-tiers {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
     align-items: start;
   }
 }
@@ -825,7 +899,7 @@
 
 .tcb-poster {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 1rem;
 }
 

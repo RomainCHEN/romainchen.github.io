@@ -13,6 +13,11 @@
 .gt-body {
   --gt-ink: var(--w-ink, #eef5f7);
   --gt-soft: var(--w-ink-soft, #cfe3ea);
+  /* The reading column and the widest plate. Prose sits on the measure in
+     the middle of the field; a corpus sheet, a split or a timeline may break
+     out to the spread, centred on the same axis. */
+  --measure: 40rem;
+  --spread: 64rem;
   /* Inactive text: the world's soft ice, 13:1 on the night ground. */
   --gt-idle: var(--gt-soft);
   --gt-ice: #cfe3ea;
@@ -91,6 +96,29 @@
   font-style: italic;
 }
 
+/* --------------------------------------------------------------- centre */
+/* The body reads down the middle of the page. A section's prose takes the
+   reading measure; a plate takes the spread. Both centre on the same axis,
+   so no band starts at a column of its own and the margins stay equal. */
+.gt-body .canvas.field > .col-body,
+.gt-body .canvas.field > .col-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.gt-body .canvas.field > .col-body {
+  max-width: var(--measure);
+}
+
+.gt-body .canvas.field > .col-wide {
+  max-width: var(--spread);
+}
+
+.gt-body .gt-band-refs .col-wide.gt-refs-col {
+  max-width: var(--measure);
+}
+
 /* --------------------------------------------------------------- panels */
 
 .gt-panel {
@@ -119,22 +147,22 @@
   }
 
   .gt-split > .gt-split-plate {
-    grid-column: 4 / 9;
+    grid-column: 2 / 7;
     grid-row: 1;
     margin-top: 0;
   }
 
   .gt-split > .gt-split-text {
-    grid-column: 9 / -1;
+    grid-column: 7 / 12;
     grid-row: 1;
   }
 
   .gt-split-flip > .gt-split-text {
-    grid-column: 4 / 8;
+    grid-column: 2 / 7;
   }
 
   .gt-split-flip > .gt-split-plate {
-    grid-column: 8 / -1;
+    grid-column: 7 / 12;
   }
 }
 
@@ -274,7 +302,7 @@
 
 @media (min-width: 1024px) {
   .gt-well-pin {
-    grid-column: 4 / 9;
+    grid-column: 2 / 7;
     grid-row: 1;
     align-self: start;
     position: sticky;
@@ -287,7 +315,7 @@
   }
 
   .gt-well-steps {
-    grid-column: 9 / -1;
+    grid-column: 7 / 12;
     grid-row: 1;
     padding-block: 14vh 38vh;
   }
