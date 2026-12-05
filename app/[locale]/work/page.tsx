@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
 import { EnterObserver } from '@/components/EnterObserver';
+import { ProjectIndexTable } from '@/components/ProjectIndexTable';
 import { Reveal } from '@/components/Reveal';
 import { WorkIndex } from '@/components/WorkIndex';
 import { PROJECTS } from '@/content/projects';
@@ -38,11 +39,11 @@ export async function generateMetadata({
 }
 
 /**
- * All the work: the same chapters as the home page, each project in its own
- * world, then the index by year. The chapters are the wall; the index is a
- * plain list of year and name (I13, I14), and how far each project's evidence
- * goes is stated in its case study, under its facts, rather than summed up in
- * a column here.
+ * All the work: an index of the five projects, then the same chapters as the
+ * home page, each project in its own world, then the index by year. The
+ * five-row table comes first so the five can be compared without reading
+ * any one of them; the chapters are the wall, and the year index closes the
+ * page (I13, I14).
  */
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
@@ -66,6 +67,8 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </header>
+
+      <ProjectIndexTable locale={locale} />
 
       <EnterObserver />
       {PROJECTS.map((project) => (

@@ -1,0 +1,104 @@
+/* The five-project index on the work page: a table while there is width for
+   five columns, and one stacked block per project on a phone. The whole row
+   is the link; the project title is the link text, so its accessible name
+   stays the title. */
+
+.project-index {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small, 1rem);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.project-index th {
+  padding: 0.65rem 1.25rem 0.65rem 0;
+  border-bottom: 1px solid var(--rule-strong, #d8d2c6);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted, #6b655c);
+  white-space: nowrap;
+}
+
+.project-index td {
+  padding: 0.9rem 1.25rem 0.9rem 0;
+  border-bottom: 1px solid var(--rule, #e6e1d8);
+  vertical-align: baseline;
+  color: var(--ink-soft, #4b463d);
+}
+
+.project-index tbody tr {
+  position: relative;
+  transition: background-color 180ms ease;
+}
+
+.project-index tbody tr:hover {
+  background: var(--raise, #f4efe6);
+}
+
+.project-index tbody tr:focus-within {
+  outline: 2px solid var(--mark-red, #a63a22);
+  outline-offset: -2px;
+}
+
+.project-index tbody td:first-child {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--ink, #1a1712);
+}
+
+.project-index a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The anchor covers the whole row, so a click anywhere follows the case. */
+.project-index tbody a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.project-index tbody td:last-child {
+  font-family: var(--font-mono);
+  color: var(--ink, #1a1712);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .project-index,
+  .project-index tbody,
+  .project-index tr,
+  .project-index td {
+    display: block;
+  }
+
+  .project-index thead {
+    display: none;
+  }
+
+  .project-index tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule, #e6e1d8);
+  }
+
+  .project-index td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.35rem 0.75rem;
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  .project-index td::before {
+    content: attr(data-label);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--muted, #6b655c);
+  }
+
+  .project-index td:first-child {
+    margin-bottom: 0.35rem;
+    font-size: 1.125rem;
+  }
+}
