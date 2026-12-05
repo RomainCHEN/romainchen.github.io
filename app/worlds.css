@@ -306,6 +306,12 @@
       z-index: 2;
     }
 
+    /* The shelf page lets its ghost show above its own top edge; the shelf
+       itself takes the rounded head. */
+    .page-slot:has(> .shelf) {
+      overflow: visible;
+    }
+
     @supports (animation-timeline: view()) {
       .page-slot,
       .page-slot::after {
@@ -336,6 +342,40 @@
       .page-slot:last-child::after {
         animation-name: none;
       }
+
+      /* The shelf is the last page, and it gathers the chapter before it:
+         that chapter neither settles back nor dims, because its copy lifts
+         off onto the shelf's fifth card while the shelf covers the rest. The
+         copy under it lets go at once, so there is never a second copy. */
+      .page-slot:has(+ .page-slot > .shelf),
+      .page-slot:has(+ .page-slot > .shelf)::after {
+        animation-name: none;
+      }
+
+      .page-slot:has(+ .page-slot > .shelf) .chapter-copy {
+        animation: shelf-release linear forwards;
+        animation-timeline: var(--next);
+        animation-range: entry 0% entry 12%;
+      }
+
+      .pages .shelf-ghost {
+        animation: shelf-gather forwards;
+        animation-timeline: var(--self);
+        animation-range: entry 0% entry 100%;
+      }
+
+      /* The first four cards start behind the fifth and slide out to their
+         places one after another, the nearest first. */
+      .pages .shelf-item .shelf-card {
+        animation: shelf-slide both;
+        animation-timeline: var(--self);
+        animation-range: entry calc(74% - var(--i) * 8%) entry calc(102% - var(--i) * 8%);
+      }
+
+      .pages .shelf-item:nth-child(5) .shelf-card {
+        animation-name: shelf-fade;
+        animation-range: entry 55% entry 92%;
+      }
     }
   }
 
@@ -354,6 +394,55 @@
     }
     to {
       opacity: 0.22;
+    }
+  }
+
+  @keyframes shelf-release {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* The last chapter's copy, from where it stood to the fifth card's text,
+     at the card's scale; it has arrived by 70% and fades as the card does
+     the same. The start and end are measured by the shelf. */
+  @keyframes shelf-gather {
+    from {
+      transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px)) scale(1);
+      opacity: 1;
+      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    }
+    70% {
+      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
+      opacity: 1;
+    }
+    to {
+      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
+      opacity: 0;
+    }
+  }
+
+  @keyframes shelf-slide {
+    from {
+      transform: translateX(calc((5 - var(--i)) * var(--card-step, 0px)));
+      opacity: 0;
+      animation-timing-function: var(--ease-out);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes shelf-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 
@@ -500,6 +589,217 @@
 
   [data-world] :focus-visible {
     outline-color: var(--w-accent);
+  }
+
+  /* -------------------------------------------------------------------------
+     The shelf
+
+     All five projects side by side after their chapters, each card on its
+     project's own ground. A card is one link: the project's stage as a
+     thumbnail, its name, its role and its figure. Pointing at a card or
+     tabbing to it opens it downward onto the project's line and the way in;
+     no other card moves. Below 1024px the cards are a list, with the line
+     showing and no stage.
+     ------------------------------------------------------------------------- */
+  .shelf {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 5rem;
+    background-color: var(--ground);
+    overflow-x: clip;
+  }
+
+  /* The shelf is the last page of the home page's stack: it takes the stack's
+     rounded head and clips to it. */
+  .page-slot > .shelf {
+    border-radius: 24px 24px 0 0;
+  }
+
+  .shelf-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.16;
+    color: var(--ink);
+  }
+
+  .shelf-row {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    list-style: none;
+  }
+
+  .shelf-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--panel-edge);
+    border-radius: 16px;
+    background-color: var(--w-ground);
+    box-shadow: var(--panel-lift);
+    color: var(--w-ink);
+  }
+
+  .shelf-card:focus-visible {
+    outline-color: var(--w-accent);
+  }
+
+  .shelf-name {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--w-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* A long name sets smaller rather than running to five lines. */
+  .shelf-name[data-long='true'] {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .shelf-role {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--w-ui);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--w-ink-soft);
+  }
+
+  .shelf-figure {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  .shelf-figure b {
+    display: block;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 1.625rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--w-ink);
+  }
+
+  .shelf-figure span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 0.375rem;
+    font-family: var(--w-ui);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--w-ink-soft);
+  }
+
+  .shelf-more-in {
+    display: block;
+  }
+
+  /* The list has no stage and no way in to name: the whole card is the way. */
+  .shelf-stage,
+  .shelf-go {
+    display: none;
+  }
+
+  .shelf-line {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--w-ink);
+  }
+
+  .shelf-go {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--w-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .shelf-row {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* The stage is drawn at its natural width and scaled to the card's; the
+       card shows its top 150px. */
+    .shelf-stage {
+      display: block;
+      height: 150px;
+      margin-bottom: 1rem;
+      clip-path: inset(0);
+      pointer-events: none;
+    }
+
+    .shelf-stage-fit {
+      display: block;
+      width: 43.5rem;
+    }
+
+    /* The figure sits at the card's foot, so the five line up. */
+    .shelf-figure {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    /* The line and the way in open downward on hover or focus. */
+    .shelf-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 360ms var(--ease-out);
+    }
+
+    .shelf-more-in {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .shelf-go {
+      display: block;
+    }
+
+    .shelf-card:hover .shelf-more,
+    .shelf-card:focus-visible .shelf-more {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-more {
+      transition: none;
+    }
+  }
+
+  /* The last chapter's copy on its way to the fifth card (see "Pages"). It
+     sits where the copy was, invisible, until the shelf starts to cover the
+     chapter. */
+  .shelf-ghost {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px));
+    transform-origin: 0 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .shelf-ghost .chapter-copy {
+    width: var(--ghost-w, auto);
+    max-width: none;
   }
 }
 

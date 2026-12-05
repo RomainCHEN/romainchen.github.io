@@ -16,7 +16,7 @@ import type { Locale, Project } from '@/content/types';
  * face, narrower in Spokely's. Calibrated against the rendered lines, and it
  * errs wide, so a line it overestimates sets a little smaller than it could.
  */
-function lineEm(text: string, slug: string): number {
+export function lineEm(text: string, slug: string): number {
   const latin = slug === 'spokely' ? 0.36 : 0.48;
   let em = 0;
   for (const ch of text) em += /[　-〿一-鿿＀-￯]/.test(ch) ? 1 : latin;
