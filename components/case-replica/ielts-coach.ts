@@ -1,10 +1,9 @@
 import { chaptersOf, nextOf, of } from './adapt';
-import type { Block, Card, Figure, ReplicaCase, Section, Step } from './types';
+import type { Block, Card, ReplicaCase, Section, Step } from './types';
 import { UI, path } from '@/content/site';
 import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
 
 type Any = ContentSection;
-type FigureSection = Extract<Any, { kind: 'figure' }>;
 type TableSection = Extract<Any, { kind: 'table' }>;
 
 /** IELTS Coach's chapter names, one word each. */
@@ -75,7 +74,9 @@ function choiceOf(paragraph: string, subject: string): { title: string; body: st
   if (!paragraph.startsWith(subject)) {
     throw new Error(`case replica: "${paragraph}" no longer opens on "${subject}"`);
   }
-  return { title: subject, body: paragraph.slice(subject.length).replace(/^[，,]\s*/, '') };
+  // What the paragraph goes on to say, as a sentence of its own.
+  const rest = paragraph.slice(subject.length).replace(/^[，,]\s*/, '');
+  return { title: subject, body: rest.charAt(0).toUpperCase() + rest.slice(1) };
 }
 
 /** The season's bank by section: the count as the card's figure, the section as its title. */
@@ -86,16 +87,6 @@ function bankCards(table: TableSection, locale: Locale): Card[] {
     unit: table.head[1][locale],
     title: row[0][locale],
   }));
-}
-
-function figureOf(section: FigureSection, locale: Locale): Figure {
-  return {
-    src: section.src,
-    alt: section.alt[locale],
-    w: section.w ?? 2400,
-    h: section.h ?? 1500,
-    caption: section.caption[locale],
-  };
 }
 
 /**
@@ -110,7 +101,6 @@ export function ieltsCoachCase(project: Project, locale: Locale): ReplicaCase {
   const choices = of(content, 'prose', 1);
   const parser = of(content, 'prose', 2);
   const site = of(content, 'prose', 3);
-  const answerCard = of(content, 'figure', 1);
   const bank = of(content, 'table');
   const refs = of(content, 'refs');
   const hero = project.hero;
@@ -133,12 +123,9 @@ export function ieltsCoachCase(project: Project, locale: Locale): ReplicaCase {
     return { hue: (['a', 'b', 'c'] as const)[i % 3], title, lines: [body] };
   });
 
-  // The answer card is 760 px wide; the window shows it at that width rather than stretching it.
-  const answerCardFigure: Figure = { ...figureOf(answerCard, locale), maxWidth: 760 };
-  const architecture: Block[] = [
-    { kind: 'cards', cards: choiceCards },
-    { kind: 'visual', figure: answerCardFigure },
-  ];
+  // The answer-card screenshot is left out: it is cut off at its right edge,
+  // and the three choices are the section's subject.
+  const architecture: Block[] = [{ kind: 'cards', cards: choiceCards }];
 
   const sections: Section[] = [
     {
