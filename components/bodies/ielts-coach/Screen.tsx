@@ -1,4 +1,4 @@
-import { IE_SESSION_CARD, IE_SESSION_FORM } from '@/lib/worlds/ielts-session';
+import { IE_SESSION_BEFORE_DIFF, IE_SESSION_CARD, IE_SESSION_FORM } from '@/lib/worlds/ielts-session';
 import type { Locale } from '@/content/types';
 import { S } from './strings';
 
@@ -56,7 +56,7 @@ export function Screen({ index, locale, where }: { index: number; locale: Locale
       ) : (
         <p className="ie-view-body">
           {close}
-          <s>{card.before}</s>
+          <s>{IE_SESSION_BEFORE_DIFF}</s>
           <mark>{card.after}</mark>
         </p>
       )}

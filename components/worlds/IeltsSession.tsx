@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  IE_SESSION_BEFORE_DIFF,
   IE_SESSION_CARD,
   IE_SESSION_FORM,
   IE_SESSION_MOMENTS,
@@ -305,7 +306,7 @@ function Panel({ kind, locale }: { kind: 'state' | 'form' | 'card' | 'revised'; 
             {i === c.paragraphs.length - 1 ? (
               kind === 'revised' ? (
                 <>
-                  <del>{c.before}</del>
+                  <del>{IE_SESSION_BEFORE_DIFF}</del>
                   <ins>{c.after}</ins>
                 </>
               ) : (

@@ -82,6 +82,16 @@ export const IE_SESSION_CARD = {
   ],
 } as const;
 
+/**
+ * The old closing sentence as a diff shows it. The recorded ending keeps its
+ * full stop, and the revision opens with one, so printing both side by side
+ * would put two stops together.
+ */
+export const IE_SESSION_BEFORE_DIFF =
+  IE_SESSION_CARD.before.endsWith('.') && IE_SESSION_CARD.after.startsWith('.')
+    ? IE_SESSION_CARD.before.slice(0, -1)
+    : IE_SESSION_CARD.before;
+
 /** Interface text around the replay. */
 export const IE_SESSION_UI = {
   tab: { en: 'Session', zh: '会话' },
