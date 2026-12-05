@@ -33,13 +33,13 @@ export function Manual({ section, locale }: { section: Table; locale: Locale }) 
           />
         ))}
         {cards.map((row, i) => (
-          <article key={row[0].en} className="tcb-deck-card" data-on={i === at ? 'true' : 'false'} hidden={i !== at}>
-            <p className="tcb-deck-k">
+          <article key={row[0].en} className="tcb-deck-card cb-card" data-on={i === at ? 'true' : 'false'} hidden={i !== at}>
+            <p className="tcb-deck-k cb-kicker">
               {STRINGS.operation[locale]} {i + 1}
             </p>
             <h3 className="tcb-deck-title">{row[0][locale]}</h3>
-            <p className="tcb-deck-load">{row[1][locale]}</p>
-            <p className="tcb-deck-codes">{inline(row[2][locale])}</p>
+            <p className="tcb-deck-load cb-prose">{row[1][locale]}</p>
+            <p className="tcb-deck-codes cb-small">{inline(row[2][locale])}</p>
           </article>
         ))}
       </div>
@@ -47,7 +47,7 @@ export function Manual({ section, locale }: { section: Table; locale: Locale }) 
         <button type="button" onClick={() => turn(-1)} aria-label={STRINGS.previous[locale]}>
           ←
         </button>
-        <ol className="tcb-deck-dots" aria-label={STRINGS.pickCard[locale]}>
+        <ol className="tcb-deck-dots cb-small" aria-label={STRINGS.pickCard[locale]}>
           {cards.map((row, i) => (
             <li key={row[0].en}>
               <button type="button" aria-pressed={i === at} aria-label={row[0][locale]} onClick={() => setAt(i)}>
@@ -59,7 +59,7 @@ export function Manual({ section, locale }: { section: Table; locale: Locale }) 
         <button type="button" onClick={() => turn(1)} aria-label={STRINGS.next[locale]}>
           →
         </button>
-        <p className="tcb-deck-count">
+        <p className="tcb-deck-count cb-small">
           {at + 1} {STRINGS.of[locale]} {cards.length}
         </p>
       </div>

@@ -8,12 +8,10 @@ import {
   COPY,
   FEATURED,
   ROWS,
-  SCAN,
   SHEET,
   TABLE,
   WHOLE,
   pushedIn,
-  rowAt,
   rowBottom,
   rowName,
   rowTop,
@@ -22,6 +20,7 @@ import {
   type Row,
   type View,
 } from './data';
+import { STRINGS } from './strings';
 import './transcreation.css';
 
 /**
@@ -32,10 +31,12 @@ import './transcreation.css';
  * come up on a card one after another: the official release title, DeepSeek
  * R1 and Gemini 2.5 Pro.
  *
- * In the case head the page's scroll drives it. The view pushes in from the
- * whole table, then a gold line runs down the sheet row by row, the row
- * under it ruled, and the card on the right shows that row's three
- * renderings. Scrolling back runs the line back up. With motion reduced it
+ * In the case head the page's scroll drives it. It opens pushed in on row
+ * 1, that row ruled in gold and its three renderings on the card beside it.
+ * A gold line then steps down the sheet row by row, always on a row's top
+ * edge, so the row it marks is the row that fills the frame and the row the
+ * card names. Once the line has reached row 9 the view pulls back to the
+ * whole table. Scrolling back runs the line back up. With motion reduced it
  * is the chapter's finished state.
  *
  * Only one image is ever rendered, the sheet, and the sheet keeps the
@@ -43,8 +44,8 @@ import './transcreation.css';
  */
 const DELAYS = [700, 1300, 520, 460, 460] as const;
 
-/** Share of the scroll spent pushing in before the line starts down. */
-const PUSH = 0.14;
+/** Share of the scroll the nine rows take; the rest pulls back to the whole table. */
+const ROWS_SHARE = 0.86;
 /** Where the line sits in the frame, as a share of its height. */
 const LINE_AT = 0.22;
 
@@ -90,7 +91,7 @@ function Played({ locale, run, still }: { locale: Locale; run: number; still: bo
   );
 }
 
-/** The case head: the page's scroll pushes in, then runs the line down the rows. */
+/** The case head: the page's scroll steps the line down the rows, then pulls back. */
 function Scan({ locale, still }: { locale: Locale; still: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
@@ -125,18 +126,18 @@ function Scan({ locale, still }: { locale: Locale; still: boolean }) {
   let line: number | null = null;
   if (!scanning) {
     row = FEATURED;
-    view = pushedIn((rowTop(row) + rowBottom(row)) / 2, LINE_AT);
-  } else if (progress < PUSH) {
-    // Push in from the whole table to the head of row 1.
-    row = ROWS[0];
-    view = mix(WHOLE, scanView(SCAN.from, LINE_AT), progress / PUSH);
+    view = scanView((rowTop(row) + rowBottom(row)) / 2, LINE_AT);
   } else {
-    // The line crosses the table; the frame holds it at LINE_AT and the
-    // sheet runs under it, so the card is always the row under the line.
-    const along = (progress - PUSH) / (1 - PUSH);
-    line = SCAN.from + along * (SCAN.to - SCAN.from);
-    row = rowAt(line);
+    // The line steps from one row's top edge to the next, the frame holds it
+    // at LINE_AT, and the card names the row under it: the ruled row is the
+    // row that fills the frame. After the last row the view pulls back.
+    const reached = Math.min(ROWS.length - 1, Math.floor((progress / ROWS_SHARE) * ROWS.length));
+    row = ROWS[reached];
+    line = rowTop(row);
     view = scanView(line, LINE_AT);
+    if (progress > ROWS_SHARE) {
+      view = mix(view, WHOLE, (progress - ROWS_SHARE) / (1 - ROWS_SHARE));
+    }
   }
 
   return (
@@ -187,13 +188,19 @@ function Sheet({
     width: `${((right - TABLE.source) / view.w) * 100}%`,
   };
   return (
-    <figure className="tc-frame" aria-hidden="true">
+    <figure className="tc-frame">
       <figcaption className="tc-tab">
         <span>{COPY.sheet[locale]}</span>
         {hint ? <span className="tc-hint">{hint}</span> : null}
+        {hint ? (
+          <a className="tc-full" href={SHEET.src}>
+            {STRINGS.fullSheet[locale]}
+          </a>
+        ) : null}
       </figcaption>
       <div
         className="tc-sheet"
+        aria-hidden="true"
         data-step={step}
         data-glide={glide ? 'true' : 'false'}
         style={
