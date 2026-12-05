@@ -29,6 +29,11 @@ export interface Glyph {
   /** Brand colour, shown on hover and focus. */
   hex: string;
   path: string;
+  /**
+   * How large the mark is drawn, where a set of marks has to read as one
+   * size. Absent means 1.
+   */
+  scale?: number;
 }
 
 /** An institution's logo, shown in its own colours. */
@@ -148,8 +153,33 @@ const SKILL_GLYPHS: Record<string, GlyphId[]> = {
   '计算机辅助翻译（CAT）：Trados、Déjà Vu': ['trados', 'dejavu'],
 };
 
+/**
+ * The size each mark is drawn at in the CV's skill grid, so that marks of
+ * very different weight read as one set: a solid square (TypeScript) is
+ * drawn smaller than a thin outline (PostgreSQL) that fills the same box.
+ *
+ * Each figure is 1 over the geometric mean of two properties measured once
+ * from the path itself: its extent (the longer side of its ink, over 24) and
+ * its weight (the square root of its ink area, over 16), held between 0.85
+ * and 1.3.
+ */
+const SKILL_SCALE: Partial<Record<GlyphId, number>> = {
+  typescript: 0.86,
+  react: 1.1,
+  nextjs: 0.89,
+  python: 0.92,
+  java: 1.3,
+  postgresql: 1.23,
+  supabase: 1.04,
+  r: 1,
+  mcp: 1.14,
+  sql: 1.15,
+  trados: 1.3,
+  dejavu: 1.23,
+};
+
 export function skillGlyphs(item: string): Glyph[] {
-  return (SKILL_GLYPHS[item] ?? []).map((id) => GLYPHS[id]);
+  return (SKILL_GLYPHS[item] ?? []).map((id) => ({ ...GLYPHS[id], scale: SKILL_SCALE[id] }));
 }
 
 /**
