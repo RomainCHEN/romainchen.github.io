@@ -383,6 +383,21 @@
     }
   }
 
+  /* From 1280px the stage is scaled up to about 800px (components/StageZoom
+     in ChapterStage.tsx). It starts one gap to the left of its column, so
+     that at 1440 it runs from 600 to 1400, and the copy stops 48px short of
+     it. */
+  @media (min-width: 1280px) {
+    .chapter-copy {
+      max-width: 27.5rem;
+    }
+
+    .chapter-grid > .stage-zoom {
+      width: 100%;
+      margin-left: -2rem;
+    }
+  }
+
   .chapter-copy {
     min-width: 0;
   }
@@ -406,43 +421,64 @@
     hyphens: auto;
   }
 
-  /* The line is the chapter's main statement: a step larger, in full ink.
-     The fact under it is the second voice: a step smaller, in the soft ink,
-     a different face, and its figure carries the weight. */
+  /* The line is the chapter's main statement, in the world's own display
+     face and full ink. Under it the role says who did the work, and the
+     figure stands on its own: the number in the display face, the words that
+     say what it counts in the interface face and the soft ink. */
   .chapter-line {
-    max-width: 30em;
     margin-top: 1.4rem;
-    font-family: var(--font-display);
-    font-variation-settings: 'opsz' 24;
-    font-size: var(--text-lg);
-    line-height: 1.5;
+    font-family: var(--w-display);
+    font-weight: 400;
+    letter-spacing: var(--w-display-track);
+    font-size: 1.6875rem;
+    line-height: 1.32;
     color: var(--w-ink);
     text-wrap: pretty;
   }
 
-  :lang(zh) .chapter-line {
-    font-family: var(--font-sans);
-    font-size: var(--t-h3);
-    line-height: 1.8;
-  }
-
-  .chapter-fact {
-    max-width: 32em;
+  .chapter-role {
     margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--w-rule);
     font-family: var(--w-ui);
-    font-size: var(--text-base);
+    font-size: 1rem;
     line-height: 1.5;
     color: var(--w-ink-soft);
   }
 
-  .chapter-fact b {
-    font-weight: 600;
-    font-size: 1.25em;
-    color: var(--w-ink);
-    font-variant-numeric: tabular-nums;
+  .chapter-figure {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--w-rule);
+  }
+
+  .chapter-figure b {
+    display: block;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 3.25rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
     white-space: nowrap;
+    color: var(--w-ink);
+  }
+
+  .chapter-figure span {
+    display: block;
+    max-width: 27.5rem;
+    margin-top: 0.625rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+  }
+
+  /* The line is 27px, and from 1280px it sets smaller where its words would
+     run past two lines of the copy's 27.5rem: the size at which the sentence
+     is twice that width. */
+  @media (min-width: 1280px) {
+    .chapter-line {
+      font-size: min(1.6875rem, calc(55rem / var(--line-em, 1)));
+    }
   }
 
   .chapter-link {

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { StageFit } from './StageFit';
+import { StageZoom } from './ChapterStage';
 import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
@@ -9,8 +10,23 @@ import { UI, path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
 /**
+ * How wide a chapter's line is, in em, estimated from its characters so that
+ * CSS can set it to fit two lines before any font has loaded. A Han character
+ * or full-width mark is one em; Latin is an average for the world's display
+ * face, narrower in Spokely's. Calibrated against the rendered lines, and it
+ * errs wide, so a line it overestimates sets a little smaller than it could.
+ */
+function lineEm(text: string, slug: string): number {
+  const latin = slug === 'spokely' ? 0.36 : 0.48;
+  let em = 0;
+  for (const ch of text) em += /[　-〿一-鿿＀-￯]/.test(ch) ? 1 : latin;
+  return em;
+}
+
+/**
  * One project's chapter on the home page: its world, its name in its own
- * face, one sentence, one fact, the way in, and its stage.
+ * face, the one sentence that says where the person decides, the figure that
+ * backs it, the way in, and its stage.
  *
  * The chapter declares its world on itself, so the project's tokens and faces
  * apply inside it and nowhere else. Its ground fills the whole chapter and
@@ -55,19 +71,25 @@ export function Chapter({
             >
               {title}
             </Heading>
-            <p className="chapter-line">{inline(project.blurb[locale])}</p>
-            <p className="mt-6 font-[family-name:var(--w-ui)] text-aux leading-normal text-[var(--w-ink-soft)]">
-              {natureAndRole(project, locale)}
+            <p
+              className="chapter-line"
+              style={{ '--line-em': lineEm(project.chapter.line[locale], project.slug).toFixed(2) } as React.CSSProperties}
+            >
+              {inline(project.chapter.line[locale])}
             </p>
-            <p className="chapter-fact">
-              <b>{project.chapter.figure}</b> {project.chapter.fact[locale]}
+            <p className="chapter-role">{natureAndRole(project, locale)}</p>
+            <p className="chapter-figure">
+              <b>{project.chapter.figure}</b>
+              <span>{project.chapter.fact[locale]}</span>
             </p>
             <Link href={href} className="chapter-link">
               {UI.readCase[locale]}
               <span className="sr-only">: {title}</span>
             </Link>
           </div>
-          <StageFit>{stage}</StageFit>
+          <StageZoom>
+            <StageFit>{stage}</StageFit>
+          </StageZoom>
         </div>
       </div>
     </section>
