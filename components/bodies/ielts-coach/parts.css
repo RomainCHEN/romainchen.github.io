@@ -354,12 +354,6 @@
   margin-bottom: 1.5rem;
 }
 
-.ie-site-label {
-  font-size: var(--t-small, 1rem);
-  font-weight: 700;
-  color: var(--ie-soft);
-}
-
 .ie-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -399,9 +393,10 @@
   padding: clamp(1.5rem, 4vw, 3rem);
 }
 
-/* Below the wide layout the tablet is a thumbnail; the phone keeps the page.
-   The phone is drawn at one width per layout, since a Device's screen is
-   measured from the width it is given, not from a CSS override. */
+/* The tablet's stat tiles sit beside the phone. Each is shown at the size
+   its shot has pixels for: the card at half its source pixels, the phone at
+   252. Below the wide layout there is no room for the card at that size, so
+   the phone carries the page. */
 .ie-tablet,
 .ie-phone-site {
   margin: 0;
@@ -412,10 +407,6 @@
   display: none;
 }
 
-.ie-phone-wide {
-  display: none;
-}
-
 .ie-phone-site {
   width: 252px;
   margin-inline: auto;
@@ -423,64 +414,26 @@
 
 @media (min-width: 1200px) {
   .ie-devices {
-    --device-h: clamp(18rem, 24vw, 24rem);
-    grid-template-columns: auto auto;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) 252px;
     gap: 3rem;
-    align-items: end;
+    align-items: center;
   }
 
-  /* The frame takes its width from the shared height and its own aspect
-     ratio; the figure must be that wide, or it overflows into the phone. */
   .ie-tablet {
-    display: block;
-    width: calc(var(--device-h) * 1180 / 820);
-  }
-
-  .ie-tablet-frame {
-    width: 100%;
-    height: var(--device-h);
-  }
-
-  .ie-phone-narrow {
-    display: none;
-  }
-
-  .ie-phone-wide {
     display: block;
   }
 
   .ie-phone-site {
-    width: 200px;
     margin-inline: 0;
   }
 }
 
-.ie-tablet-frame {
-  display: flex;
-  aspect-ratio: 1180 / 820;
-  padding: 0.9rem;
-  border-radius: 26px;
-  background: #1c1c1e;
-  box-shadow: 0 24px 60px rgb(10 12 40 / 0.35);
-}
-
-.ie-tablet-screen {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #f5f6fa;
-}
-
-.ie-tablet-screen img {
-  position: absolute;
-  inset: 0;
+.ie-tablet img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  max-width: calc(var(--shot-w) / 2 * 1px);
+  height: auto;
+  border-radius: 12px;
 }
 
 /* The device clips its own screen; the shot inside it scrolls. */
