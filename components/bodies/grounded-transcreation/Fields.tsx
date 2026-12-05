@@ -51,7 +51,7 @@ export function Fields({
         <ul className="col-wide gt-legend" aria-hidden="true">
           {TIERS.map((tier) => (
             <li key={tier} data-tier={tier}>
-              {inline(STRINGS.field[tier][locale])}
+              <span>{inline(STRINGS.field[tier][locale])}</span>
             </li>
           ))}
         </ul>
