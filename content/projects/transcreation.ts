@@ -25,6 +25,18 @@ export const transcreation: Project = {
     en: 'Co-author, framework and coding',
     zh: '合著者（框架与编码）',
   },
+  did: {
+    en: [
+      'Drafted the selection criteria, cultural-schema strategy table, and integrated discussion draft.',
+      'Compiled two 50-row bidirectional datasets covering 100 English–Chinese film-title pairs.',
+      'Revised the V1 framework discussion draft.',
+    ],
+    zh: [
+      '起草选片标准、文化图式层级分类表及讨论与融合稿。',
+      '整理中英双向各 50 行数据表，共 100 对片名。',
+      '修订了项目的框架讨论稿 V1。',
+    ],
+  },
   discipline: {
     en: 'Translation studies · Cognitive linguistics · LLM evaluation',
     zh: '翻译研究 · 认知语言学 · 大模型评估',
@@ -49,6 +61,10 @@ export const transcreation: Project = {
   },
   links: [],
   chapter: {
+    line: {
+      en: 'Set beside model outputs, three-tier coding makes the translator’s cultural judgement observable.',
+      zh: '与模型同题对照，三层编码让译者的文化判断变得可观察。',
+    },
     figure: '100',
     fact: {
       en: 'bidirectional English–Chinese film-title pairs set beside DeepSeek R1 and Gemini 2.5 Pro renderings',
@@ -238,9 +254,10 @@ export const transcreation: Project = {
         en: 'The original course poster on Chinese-English film title translation, laid out as a scrapbook: ten numbered strategy categories, each with its strategy, theoretical basis, examples, and a comparison with machine translation.',
         zh: '最初那张课程海报《电影标题的中英翻译》，以剪贴簿版式列出十类策略、理论依据、片例与机器翻译对照。',
       },
+      title: { en: 'Original course poster', zh: '早期课程海报' },
       caption: {
-        en: 'Original course poster: ten title categories beside MT outputs.',
-        zh: '早期课程海报，按十类标签对照机器翻译。',
+        en: 'Ten title categories beside MT outputs.',
+        zh: '按十类标签对照机器翻译。',
       },
     },
     {

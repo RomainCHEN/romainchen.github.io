@@ -33,6 +33,18 @@ export const groundedTranscreation: Project = {
     en: 'Sole author',
     zh: '独立作者',
   },
+  did: {
+    en: [
+      'Narrowed the study design on supervisor feedback and ran two AI mock reviews.',
+      'Compiled a 175-entry project bibliography with 162 local full texts.',
+      'Planned to blind-code a random subsample and report Cohen’s κ.',
+    ],
+    zh: [
+      '采纳导师反馈收窄设计，用 AI 做了两轮模拟审稿。',
+      '整理 175 条书目，162 条备有本地全文。',
+      '计划先盲编随机子样本并报告 Cohen’s κ。',
+    ],
+  },
   discipline: {
     en: 'Multimodal translation · Cognitive translation studies · LLM harness',
     zh: '多模态翻译 · 认知翻译学 · 大模型约束框架',
@@ -57,6 +69,10 @@ export const groundedTranscreation: Project = {
   },
   links: [],
   chapter: {
+    line: {
+      en: 'The base model stays fixed. Official precedents and co-text constrain drafts; readers judge them.',
+      zh: '不换模型，靠官方先例与伴随文本约束，由受众盲评把关。',
+    },
     figure: '~55%',
     fact: {
       en: 'of 3,240 films and 1,464 series on English Wikipedia share zero literal content words with their Chinese title',

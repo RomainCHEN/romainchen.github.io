@@ -74,6 +74,13 @@
 /* One sentence, twice, in the same place: the two layers share every
    typographic value, so each word sits under itself across the divider. */
 .spb-compare {
+  /* The handle, and the range input's thumb with it. The thumb's centre, not
+     the raw percentage, is where the divider stands, so the line stays under
+     the pointer from one end of the plate to the other. */
+  --thumb: 2.75rem;
+  /* Where the sentence starts and ends inside the plate. */
+  --inset: clamp(1.1rem, 3vw, 2rem);
+  --at: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--v));
   margin: 0;
 }
 
@@ -93,9 +100,12 @@
 .spb-compare-layer {
   position: absolute;
   top: 50%;
-  left: clamp(1.1rem, 3vw, 2rem);
-  right: clamp(1.1rem, 3vw, 2rem);
+  left: 0;
+  right: 0;
   translate: 0 -50%;
+  /* The box is the whole plate, so a percentage here and on the divider
+     below mean the same width; the inset is padding, not an offset. */
+  padding-inline: var(--inset);
   margin: 0;
 }
 
@@ -122,6 +132,7 @@
 
 .spb-compare-spoken {
   z-index: 2;
+  /* Only this layer is cut, at the divider: the paper below is whole. */
   clip-path: inset(0 0 0 var(--at));
   background: var(--spb-panel);
   pointer-events: none;
@@ -152,34 +163,50 @@
   background: var(--spb-line-strong);
 }
 
+/* The handle: a round grip on the divider, at the height of the sentence. */
 .spb-compare-knob {
   position: absolute;
-  top: 0.55rem;
-  right: 0.35rem;
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 1px solid var(--spb-line-strong);
+  top: 50%;
+  left: 50%;
+  width: var(--thumb);
+  height: var(--thumb);
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  border: 1px solid var(--spb-ink);
   border-radius: 50%;
   background: var(--spb-panel);
+  box-shadow: var(--spb-shadow);
   pointer-events: none;
+  transition: scale 160ms var(--spb-pop), background 160ms var(--spb-ease), color 160ms var(--spb-ease);
 }
 
+/* A chevron each way: the handle moves sideways and nothing else. */
 .spb-compare-knob::before,
 .spb-compare-knob::after {
   content: '';
-  position: absolute;
-  top: 50%;
-  width: 0.28rem;
-  height: 1px;
-  background: var(--spb-ink);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 1.5px 0 0 1.5px;
 }
 
 .spb-compare-knob::before {
-  left: 0.2rem;
+  translate: 0.1rem 0;
+  rotate: -45deg;
 }
 
 .spb-compare-knob::after {
-  right: 0.2rem;
+  border-width: 1.5px 1.5px 0 0;
+  translate: -0.1rem 0;
+  rotate: 45deg;
+}
+
+.spb-compare-stage:has(.spb-compare-range:active) .spb-compare-knob {
+  scale: 1.08;
+  color: var(--spb-panel);
+  background: var(--spb-ink);
 }
 
 .spb-compare-range {
@@ -191,6 +218,28 @@
   margin: 0;
   opacity: 0;
   cursor: col-resize;
+}
+
+/* Invisible, like the rest of the input: only its size matters, and that
+   has to match the handle for the divider to sit under the pointer. */
+.spb-compare-range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.spb-compare-range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spb-compare-knob {
+    transition: none;
+  }
 }
 
 .spb-compare-stage:has(.spb-compare-range:focus-visible) {
