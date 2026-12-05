@@ -1,4 +1,4 @@
-import { chaptersOf, headed, nextOf, of } from './adapt';
+import { chaptersOf, nextOf, of } from './adapt';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
 import { UI, path } from '@/content/site';
@@ -117,11 +117,11 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
   const diagram = project.hero;
   if (!diagram) throw new Error('case replica: PaperCraft has lost its system diagram');
 
-  const code = headed(content, 'prose', 'Code settles fixed specs so the teacher settles teaching');
-  const bugs = headed(content, 'prose', 'Structural checks miss answer bugs, so two guards were added');
-  const prompt = headed(content, 'prose', 'Prompt rules lift countable compliance, not per-gap judgement');
-  const setLevel = headed(content, 'prose', 'Set-level constraints fail in prompts and belong in code checks');
-  const teachers = headed(content, 'prose', 'Two teachers asked for editing control, not accept or refuse');
+  const code = of(content, 'prose', 0);
+  const bugs = of(content, 'prose', 1);
+  const prompt = of(content, 'prose', 2);
+  const setLevel = of(content, 'prose', 3);
+  const teachers = of(content, 'prose', 4);
 
   const label = (key: keyof typeof EC.chapters) => EC.chapters[key][locale];
 
