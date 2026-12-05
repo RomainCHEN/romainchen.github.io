@@ -83,6 +83,10 @@ export const papercraft: Project = {
       zh: '模型出初稿，教师决定哪些修改成为规则。',
     },
     figure: '360 / 373',
+    stat: {
+      en: 'drafts passed checks first time',
+      zh: '初稿首次通过校验',
+    },
     fact: {
       en: 'drafts passed specification checks first time (as of 16 October, across 14 text-based item types)',
       zh: '份初稿首次通过规格检查（截至 10 月 16 日，统计 14 种文本题型）',

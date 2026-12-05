@@ -91,6 +91,10 @@ export const spokely: Project = {
       zh: '模型只标韵律，不改一字；用词与开口表达都留给讲者。',
     },
     figure: '6 / 6',
+    stat: {
+      en: 'live runs reconstructed scripts verbatim',
+      zh: '实模原文精确还原',
+    },
     fact: {
       en: 'live-model runs across three scripts and two presets returned the script word for word',
       zh: '轮实模核验全部一字不差地还原原稿（3 篇讲稿 × 2 套预设）',
