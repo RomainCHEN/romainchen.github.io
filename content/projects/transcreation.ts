@@ -25,6 +25,18 @@ export const transcreation: Project = {
     en: 'Co-author, framework and coding',
     zh: '合著者（框架与编码）',
   },
+  did: {
+    en: [
+      'Drafted the selection criteria, cultural-schema strategy table, and integrated discussion draft.',
+      'Compiled two 50-row bidirectional datasets covering 100 English–Chinese film-title pairs.',
+      'Revised the V1 framework discussion draft.',
+    ],
+    zh: [
+      '起草选片标准、文化图式层级分类表及讨论与融合稿。',
+      '整理中英双向各 50 行数据表，共 100 对片名。',
+      '修订了项目的框架讨论稿 V1。',
+    ],
+  },
   discipline: {
     en: 'Translation studies · Cognitive linguistics · LLM evaluation',
     zh: '翻译研究 · 认知语言学 · 大模型评估',

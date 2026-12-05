@@ -21,6 +21,18 @@ export const ieltsCoach: Project = {
   },
   period: { en: 'July 2026', zh: '2026 年 7 月' },
   role: { en: 'Sole developer', zh: '独立开发' },
+  did: {
+    en: [
+      'Wrote scripts to parse and validate seasonal PDFs and build the summary site.',
+      'Built the topic discovery form and vision MCP bridge as sole open-source author.',
+      'Compiled and validated the Sep–Dec 2026 bank of 100 speaking topics.',
+    ],
+    zh: [
+      '编写脚本，解析校验当季 PDF，一键生成备考站点。',
+      '搭建话题发现表单与视觉 MCP 桥接，并独立开源。',
+      '整理并校验 9–12 月季 100 个口语话题。',
+    ],
+  },
   discipline: {
     en: 'Instructional design · Agent architecture · Language assessment',
     zh: '教学设计 · Agent 架构 · 语言测评',

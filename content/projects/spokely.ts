@@ -26,6 +26,18 @@ export const spokely: Project = {
     en: 'Sole developer and notation design',
     zh: '独立开发与记谱设计',
   },
+  did: {
+    en: [
+      'Built the open-source repository and authored all 116 commits.',
+      'Maintain the hosted beta and serve as its data controller.',
+      'Wrote the research notes, verified every reference DOI, and completed the recency audit.',
+    ],
+    zh: [
+      '开发开源仓库，独立完成全部 116 次代码提交。',
+      '担任线上托管测试版的维护者与数据控制者。',
+      '撰写研究笔记，核对全部文献 DOI，完成时效审计。',
+    ],
+  },
   discipline: {
     en: 'Computer-assisted pronunciation · Visual prosody · LLM harness',
     zh: '计算机辅助发音训练 · 视觉韵律 · 大模型约束框架',

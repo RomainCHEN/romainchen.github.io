@@ -33,6 +33,18 @@ export const groundedTranscreation: Project = {
     en: 'Sole author',
     zh: '独立作者',
   },
+  did: {
+    en: [
+      'Narrowed the study design on supervisor feedback and ran two AI mock reviews.',
+      'Compiled a 175-entry project bibliography with 162 local full texts.',
+      'Planned to blind-code a random subsample and report Cohen’s κ.',
+    ],
+    zh: [
+      '采纳导师反馈收窄设计，用 AI 做了两轮模拟审稿。',
+      '整理 175 条书目，162 条备有本地全文。',
+      '计划先盲编随机子样本并报告 Cohen’s κ。',
+    ],
+  },
   discipline: {
     en: 'Multimodal translation · Cognitive translation studies · LLM harness',
     zh: '多模态翻译 · 认知翻译学 · 大模型约束框架',

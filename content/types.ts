@@ -188,6 +188,8 @@ export interface Project {
   blurb: L;
   period: L;
   role: L;
+  /** Short verb-led list of concrete work I carried out on the project. */
+  did: L<string[]>;
   /** Short kicker describing the kind of work. */
   discipline: L;
   /**

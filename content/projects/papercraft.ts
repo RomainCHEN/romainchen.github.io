@@ -28,6 +28,18 @@ export const papercraft: Project = {
     en: 'Sole developer and research design',
     zh: '独立开发与研究设计',
   },
+  did: {
+    en: [
+      'Designed the architecture, transcribed Cambridge specs, wrote prompt rules, and ran regression checks.',
+      'Designed metrics, wrote run and stats scripts, and verified counts against saved outputs.',
+      'Wrote the final report, design trade-offs, and submission manuscript as sole author.',
+    ],
+    zh: [
+      '设计架构，转写剑桥规格与出题规则，跑回归脚本核验。',
+      '设计指标，编写运行与统计脚本，对照留存输出核对计数。',
+      '撰写结题报告、设计取舍与结果解读，并执笔投稿手稿。',
+    ],
+  },
   discipline: {
     en: 'Learning engineering · Human–AI interaction · Language assessment',
     zh: '学习工程 · 人机交互 · 语言测评',
