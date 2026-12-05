@@ -53,18 +53,15 @@ export function EvidenceSummary({
   locale: Locale;
 }) {
   return (
-    <section aria-labelledby="evidence-summary" className="mt-8">
+    <section aria-labelledby="evidence-summary" className="case-evidence">
       <h2 id="evidence-summary" className="text-base text-ink-soft">
         <a href={href} className="link-draw">
           {heading}
         </a>
       </h2>
-      <ul className="mt-3 border-t border-rule">
+      <ul className="case-evidence-list">
         {items.map((item) => (
-          <li
-            key={item.label.en}
-            className="flex flex-col gap-1 border-b border-rule py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-          >
+          <li key={item.label.en} className="case-evidence-item">
             <span className="text-base leading-snug text-ink text-pretty">{item.label[locale]}</span>
             <EvidenceMark state={item.state} label={UI.evidenceStates[item.state][locale]} />
           </li>

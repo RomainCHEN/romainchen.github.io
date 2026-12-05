@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { CSSProperties } from 'react';
 import { CaseNav } from '@/components/CaseNav';
 import { CaseStage } from '@/components/CaseStage';
 import { EvidenceSummary } from '@/components/EvidenceLedger';
@@ -11,11 +12,12 @@ import { BODIES, BODY_ORDER } from '@/components/bodies';
 import { SectionRenderer, sectionId } from '@/components/SectionRenderer';
 import { getProject, projectNeighbours, projectSlugs } from '@/content/projects';
 import { UI, path } from '@/content/site';
-import { LOCALES, type Locale, type Project } from '@/content/types';
+import { LOCALES, type L, type Locale, type Project } from '@/content/types';
 import { figureBox } from '@/lib/figure';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { inline } from '@/lib/inline';
 import { asLocale, projectTitle } from '@/lib/locale';
+import { headFacts } from '@/lib/project-meta';
 import { worldOf } from '@/lib/worlds';
 
 export function generateStaticParams() {
@@ -45,22 +47,76 @@ export async function generateMetadata({
 }
 
 /**
- * The fact bar: a project's headline facts. Its role and period are the one
- * line in the case head (CaseStage). Set as a definition list, so each fact
- * is a term and a value, and the terms are ordinary text rather than small
- * capitals.
+ * The spec strip: a project's headline facts in one row, each cell as wide
+ * as its text and a hairline between cells. `lib/project-meta.ts` says which
+ * facts a page keeps. Set as a definition list, so each fact is a term and a
+ * value, and the terms are ordinary text rather than small capitals.
  */
 function FactBar({ project, locale }: { project: Project; locale: Locale }) {
-  const facts = project.facts.map((f) => ({ label: f.label[locale], value: f.value[locale] }));
+  const facts = headFacts(project);
+  if (facts.length === 0) return null;
   return (
-    <dl className="fact-bar grid gap-2 border-y border-rule p-2 sm:grid-cols-2 xl:grid-cols-3">
+    <dl className="fact-bar">
       {facts.map((fact) => (
-        <div key={fact.label} className="fact p-4">
-          <dt className="text-aux leading-normal text-muted">{fact.label}</dt>
-          <dd className="mt-1.5 text-base leading-relaxed text-ink text-pretty">{inline(fact.value)}</dd>
+        <div key={fact.label.en} className="fact">
+          <dt>{fact.label[locale]}</dt>
+          <dd>{inline(fact.value[locale])}</dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * The role line: what I was on the project, named in the head's own voice,
+ * with the period after it in the soft ink.
+ */
+function RoleLine({ project, locale }: { project: Project; locale: Locale }) {
+  return (
+    <dl className="case-role cb-card">
+      <dt>{UI.roleLabel[locale]}</dt>
+      <dd>
+        <span aria-hidden="true" className="case-role-dash">
+          —
+        </span>
+        {inline(project.role[locale])}
+        <span className="case-role-period"> · {inline(project.period[locale])}</span>
+      </dd>
+    </dl>
+  );
+}
+
+/**
+ * The one number the head carries: the project's strongest piece of
+ * evidence, with the words that say what it counts. The chapter's `stat` is
+ * the short caption; where a project has none, the chapter's own sentence
+ * stands in, held to two lines.
+ */
+function HeadFigure({ project, locale }: { project: Project; locale: Locale }) {
+  const stat = project.chapter.stat?.[locale] ?? project.chapter.fact[locale];
+  return (
+    <p className="case-figure">
+      <span className="case-figure-num tnum">{project.chapter.figure}</span>
+      <span className="case-figure-fact">{inline(stat)}</span>
+    </p>
+  );
+}
+
+/** What I did on the project, one sentence a line. A project without the field shows no block. */
+function WhatIDid({ project, locale }: { project: Project; locale: Locale }) {
+  const did = (project as { did?: L<string[]> }).did?.[locale];
+  if (!did || did.length === 0) return null;
+  return (
+    <section aria-labelledby="what-i-did" className="case-did cb-card">
+      <h2 id="what-i-did" className="case-did-h">
+        {UI.whatIDid[locale]}
+      </h2>
+      <ul className="case-did-list">
+        {did.map((line) => (
+          <li key={line}>{inline(line)}</li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -165,18 +221,27 @@ export default async function CaseStudy({
 
       {/* ------------------------------------------------------------------
           Head, in the project's world: its name in its own face, the one
-          line, and its stage, larger and operable. Then the lede, the facts
-          once, and the evidence in brief.
+          line, what I was on it, its one number, and its stage, larger and
+          operable. Then the lede, what I did, the facts once, and the
+          evidence in brief.
          ------------------------------------------------------------------ */}
       <header>
         <div data-case-head data-world={worldOf(slug)} className={`case-head ${WORLD_FONTS[slug] ?? ''}`.trim()}>
-          <div className="canvas pt-12 sm:pt-16">
+          <div className="canvas pt-5 sm:pt-6">
             <div className="field">
-              <div className="col-wide">
-                <h1 className="case-title" data-long={title.length > 24 ? 'true' : 'false'}>
-                  {title}
-                </h1>
-                <p className="case-subtitle measure-display">{inline(project.subtitle[locale])}</p>
+              <div className="case-head-main">
+                <div className="case-head-text">
+                  <h1
+                    className="case-title"
+                    data-long={title.length > 24 ? 'true' : 'false'}
+                    style={{ '--title-chars': title.length } as CSSProperties}
+                  >
+                    {title}
+                  </h1>
+                  <p className="case-subtitle measure-display">{inline(project.subtitle[locale])}</p>
+                  <RoleLine project={project} locale={locale} />
+                </div>
+                <HeadFigure project={project} locale={locale} />
               </div>
             </div>
           </div>
@@ -184,16 +249,16 @@ export default async function CaseStudy({
         </div>
 
         <div className="canvas field mt-12">
-          <div className="col-body">
+          <div className="case-head-body">
             {lede && lede.kind === 'lede' ? (
-              <p className="measure font-display text-lg font-light leading-relaxed text-ink text-pretty sm:text-xl sm:leading-[1.42]">
+              <p className="case-head-lede font-display text-lg font-light leading-relaxed text-ink text-pretty sm:text-xl sm:leading-[1.42]">
                 {inline(lede.body[locale][0])}
               </p>
             ) : null}
 
-            <div className="mt-5">
-              <FactBar project={project} locale={locale} />
-            </div>
+            <WhatIDid project={project} locale={locale} />
+
+            <FactBar project={project} locale={locale} />
 
             {ledger && ledger.section.kind === 'evidence' && ledger.id ? (
               <EvidenceSummary
@@ -205,7 +270,7 @@ export default async function CaseStudy({
             ) : null}
 
             {project.links.length > 0 ? (
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
+              <div className="case-links flex flex-wrap items-center gap-x-6 gap-y-3" data-print="hide">
                 {project.links.map((link) => (
                   <a
                     key={link.href}
@@ -224,7 +289,7 @@ export default async function CaseStudy({
         </div>
       </header>
 
-      <div className="mt-10">
+      <div>
         {Body ? (
           <Body project={project} locale={locale} />
         ) : (
