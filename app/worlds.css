@@ -228,7 +228,10 @@
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: 5rem;
+    /* On a phone the bar is two rows tall: a block's heading starts clear of
+       it, so a block scrolled to the top of the screen is not clipped by the
+       bar coming back. */
+    padding-block: max(5rem, calc(var(--masthead-h) + 0.5rem)) 5rem;
     overflow-x: clip;
   }
 
@@ -625,7 +628,7 @@
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: 5rem;
+    padding-block: max(5rem, calc(var(--masthead-h) + 0.5rem)) 5rem;
     background-color: var(--ground);
     overflow-x: clip;
   }

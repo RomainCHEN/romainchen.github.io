@@ -56,6 +56,8 @@ function useTucked(): boolean {
  * page it is the world of the chapter whose ground is under the bar: a thin
  * observer line at the bar's lower edge, and of the chapters crossing it, the
  * last in the document, since the stack lays each chapter over the one before.
+ * The shelf is the last page and is plain paper, so over it the bar takes the
+ * shell's own ground.
  */
 function useWorld(pathname: string): string | undefined {
   const parts = pathname.split('/').filter(Boolean);
@@ -65,7 +67,8 @@ function useWorld(pathname: string): string | undefined {
 
   useEffect(() => {
     if (!home) return;
-    const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
+    // In document order: the five chapters, then the shelf.
+    const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter], .shelf')];
     if (chapters.length === 0) return;
     const crossing = new Set<HTMLElement>();
     let observer: IntersectionObserver | undefined;
@@ -81,7 +84,7 @@ function useWorld(pathname: string): string | undefined {
             else crossing.delete(entry.target as HTMLElement);
           }
           const top = chapters.filter((c) => crossing.has(c)).at(-1);
-          setChapterWorld(top?.dataset.world);
+          setChapterWorld(top?.classList.contains('shelf') ? undefined : top?.dataset.world);
         },
         { rootMargin: `-${bar - 1}px 0px -${window.innerHeight - bar}px 0px` },
       );
