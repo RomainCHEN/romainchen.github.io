@@ -374,7 +374,14 @@
 
       .pages .shelf-item:nth-child(5) .shelf-card {
         animation-name: shelf-fade;
-        animation-range: entry 55% entry 92%;
+        animation-range: entry 42% entry 70%;
+      }
+
+      /* The heading waits for the copy to land. */
+      .pages .shelf-title {
+        animation: shelf-fade both;
+        animation-timeline: var(--self);
+        animation-range: entry 40% entry 68%;
       }
     }
   }
@@ -410,11 +417,17 @@
     from {
       transform: translate(var(--ghost-x0, 0px), var(--ghost-y0, 0px)) scale(1);
       opacity: 1;
-      animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
     }
-    70% {
+    /* On the fifth card before the shelf's own heading and cards arrive, so
+       the copy never crosses them. */
+    38% {
       transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
       opacity: 1;
+    }
+    55% {
+      transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
+      opacity: 0;
     }
     to {
       transform: translate(var(--ghost-x1, 0px), var(--ghost-y1, 0px)) scale(var(--ghost-k, 1));
