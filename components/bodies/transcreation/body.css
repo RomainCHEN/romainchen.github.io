@@ -7,27 +7,33 @@
    italic. Every band opens at the same left edge, col 4 of the page grid.
    --------------------------------------------------------------------------- */
 .tcb {
-  --c-ink: var(--w-ink, #f8efe0);
-  --c-soft: var(--w-ink-soft, #efe3cf);
+  /* The body stands on a light warm-grey red paper, not the poster's deep
+     red: long reading needs the lower saturation. The deep red stays on the
+     page head, the stage and the emphases. */
+  --c-body-ground: color-mix(in oklab, #6e1d1b 30%, #f5efe7);
   /* Prose reads on the measure in the middle of the field; a table, the
      ladder or the poster may break out to the spread, centred on the same
      axis. */
   --measure: 40rem;
   --spread: 64rem;
-  --c-gold: var(--w-accent-ink, #e2c286);
-  --c-red: var(--w-ground, #6e1d1b);
+  --c-ink: #24100d;
+  --c-soft: #3a1d18;
+  /* Accent text on the paper: the deep red, 7.36:1 here. */
+  --c-gold: #4a1311;
+  --c-red: #6e1d1b;
   --c-deep: #4a1311;
   --c-paper: #f8efe0;
   --c-cream: #efe3cf;
-  --c-rule: color-mix(in srgb, var(--w-ink, #f8efe0) 22%, transparent);
+  --c-rule: color-mix(in srgb, #24100d 18%, transparent);
   --c-han: var(--font-tcb-han), var(--font-han, 'Songti SC', serif);
   --c-latin: var(--font-newsreader), Georgia, serif;
   --c-ui: var(--w-ui, var(--font-sans));
   --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --c-rule-paper: #d5c3a6;
+  --c-rule-paper: #c4a99a;
   color: var(--c-ink);
   font-family: var(--c-latin);
   font-variation-settings: 'opsz' 19;
+  background-color: var(--c-body-ground);
 }
 
 :lang(zh) .tcb {
@@ -207,7 +213,7 @@
 .tcb-diagram-k {
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-diagram-rows {
@@ -243,7 +249,7 @@
 }
 
 .tcb-diagram-row[data-tone='ref'] .tcb-diagram-out {
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-diagram-out span {
@@ -261,14 +267,14 @@
   right: 0;
   bottom: -0.06em;
   height: 0.08em;
-  background: #8a5a12;
+  background: #6b3f08;
 }
 
 .tcb-diagram-sub {
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
   text-align: right;
-  color: #7a4a3c;
+  color: #4f2c22;
   font-variant-numeric: tabular-nums;
 }
 
@@ -282,7 +288,7 @@
   border-top: 1px solid var(--c-rule-paper);
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-diagram-cap span:nth-child(3) {
@@ -365,7 +371,7 @@
 }
 
 .tcb-tier details[open] .tcb-tier-n {
-  color: #8a5a12;
+  color: #6b3f08;
 }
 
 .tcb-tier-body {
@@ -398,7 +404,7 @@
   gap: 0.5rem 0.75rem;
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-tier-example b {
@@ -479,7 +485,7 @@
 }
 
 .tcb-ladder-step[data-on='true'] .tcb-ladder-load {
-  color: #8a5a12;
+  color: #6b3f08;
 }
 
 .tcb-ladder-source {
@@ -490,7 +496,7 @@
 }
 
 .tcb-ladder-step[data-on='true'] .tcb-ladder-source {
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-ladder-human {
@@ -508,7 +514,7 @@
 }
 
 .tcb-ladder-step[data-on='true'] .tcb-ladder-literal {
-  color: #7a4a3c;
+  color: #4f2c22;
 }
 
 .tcb-ladder-literal s {
@@ -577,7 +583,7 @@
   margin-bottom: 0.6rem;
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
-  color: #8a5a12;
+  color: #6b3f08;
 }
 
 .tcb-ladder-read .tcb-copy p {
@@ -644,7 +650,7 @@
 .tcb-deck-k {
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
-  color: #8a5a12;
+  color: #6b3f08;
 }
 
 .tcb-deck-title {
@@ -734,7 +740,7 @@
 .tcb-deck-dots button[aria-pressed='true'] {
   border-color: var(--c-gold);
   background: var(--c-gold);
-  color: var(--c-deep);
+  color: var(--c-paper);
 }
 
 .tcb-deck-count {
@@ -799,7 +805,7 @@
   font-family: var(--c-ui);
   font-size: var(--t-small, 1rem);
   font-style: normal;
-  color: #7a4a3c;
+  color: #4f2c22;
   font-variant-numeric: tabular-nums;
 }
 
@@ -888,7 +894,7 @@
     font-family: var(--c-ui);
     font-size: var(--t-small, 1rem);
     font-weight: 400;
-    color: #7a4a3c;
+    color: #4f2c22;
   }
 }
 
