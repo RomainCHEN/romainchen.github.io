@@ -26,10 +26,10 @@ export function Timeline({
   return (
     <section className="cb-band">
       <div className="canvas field gt-split">
+        <h2 id={id ?? undefined} className="cb-h2 gt-split-h">
+          {words(section.heading[locale])}
+        </h2>
         <div className="gt-split-text">
-          <h2 id={id ?? undefined} className="cb-h2">
-            {words(section.heading[locale])}
-          </h2>
           <div className="cb-prose gt-prose">
             {section.intro[locale].map((p, i) => (
               <p key={i}>{words(inline(p))}</p>

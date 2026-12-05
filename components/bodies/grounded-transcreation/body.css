@@ -113,9 +113,10 @@
 }
 
 /* --------------------------------------------------------------- split */
-/* Split sections: the plate on the first seven columns of the field, the
-   text on the last four. A heading with paragraphs under it starts level
-   with the plate's top edge. */
+/* Split sections: the heading across the whole field, then the plate on the
+   first seven columns and the text on the last four, the text level with
+   the plate's top edge. */
+.gt-split > .gt-split-h,
 .gt-split > .gt-split-text,
 .gt-split > .gt-split-plate {
   grid-column: 1 / -1;
@@ -132,13 +133,13 @@
 
   .gt-split > .gt-split-plate {
     grid-column: 1 / 8;
-    grid-row: 1;
+    grid-row: 2;
     margin-top: 0;
   }
 
   .gt-split > .gt-split-text {
     grid-column: 9 / -1;
-    grid-row: 1;
+    grid-row: 2;
   }
 }
 

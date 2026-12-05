@@ -29,12 +29,12 @@ export function Probe({
   return (
     <section className="cb-band">
       <div className="canvas field gt-split">
+        {section.heading ? (
+          <h2 id={id ?? undefined} className="cb-h2 gt-split-h">
+            {words(section.heading[locale])}
+          </h2>
+        ) : null}
         <div className="gt-split-text">
-          {section.heading ? (
-            <h2 id={id ?? undefined} className="cb-h2">
-              {words(section.heading[locale])}
-            </h2>
-          ) : null}
           <div className="cb-prose gt-prose">
             <p>{words(inline(finding))}</p>
             <p className="cb-small gt-caption">{words(inline(context))}</p>

@@ -37,7 +37,7 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       {lede.kind === 'lede' && table.kind === 'table' ? (
         <Well
           id={sectionId(lede, 0)}
-          heading={words(firstSentence(lede.body[locale][0]))}
+          heading={words(STRINGS.well.heading[locale])}
           steps={wellSteps(lede, table, locale)}
           locale={locale}
         />
@@ -64,16 +64,6 @@ export function Body({ project, locale }: { project: Project; locale: Locale }) 
       <References section={refs} locale={locale} />
     </div>
   );
-}
-
-/**
- * The well's heading: the first sentence of the section's own opening
- * paragraph, which the head shows in full. The sentence stands as the
- * heading without its full stop.
- */
-function firstSentence(paragraph: string): string {
-  const [sentence] = paragraph.match(/^[^.。]*[.。]/u) ?? [paragraph];
-  return sentence.replace(/[.。]$/u, '');
 }
 
 /** The four step cards: the film's title, DeepL's literal rendering, the self-check, the release title. */
