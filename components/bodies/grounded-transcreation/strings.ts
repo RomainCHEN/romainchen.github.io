@@ -6,6 +6,7 @@ import type { L } from '@/content/types';
  */
 export const STRINGS = {
   well: {
+    heading: { en: 'The well', zh: '井' },
     aria: {
       en: 'The title 白日焰火 falls towards the literal rendering Fireworks in Broad Daylight, monitoring flags the mismatch, and it climbs out to the release title Black Coal, Thin Ice.',
       zh: '片名《白日焰火》先落向直译 Fireworks in Broad Daylight，监控发现偏差后跳出直译，最终定为官方译名 Black Coal, Thin Ice。',
@@ -34,7 +35,6 @@ export const STRINGS = {
   harness: {
     input: { en: 'Text-free poster · synopsis', zh: '去字海报 · 简介' },
     output: { en: 'Candidate title', zh: '候选译名' },
-    full: { en: 'Full harness', zh: '完整框架' },
     hint: { en: 'Remove a module to see which habit drops out.', zh: '移除任意模块，看看候选译名少了哪项依据。' },
     remove: { en: 'Remove', zh: '移除' },
     restore: { en: 'Restore', zh: '恢复' },
