@@ -15,33 +15,33 @@ const HUMAN = '人鬼情未了';
 export function Diagram({ locale }: { locale: Locale }) {
   const shared = [...HUMAN].filter((ch) => LITERAL.includes(ch)).length;
   return (
-    <figure className="tcb-diagram">
-      <figcaption className="tcb-diagram-k">{STRINGS.metricKicker[locale]}</figcaption>
+    <figure className="tcb-diagram cb-card">
+      <figcaption className="tcb-diagram-k cb-kicker">{STRINGS.metricKicker[locale]}</figcaption>
       <div className="tcb-diagram-rows">
         <div className="tcb-diagram-row" data-tone="ref">
-          <p className="tcb-diagram-k">{STRINGS.reference[locale]}</p>
-          <p className="tcb-diagram-out" lang="zh-Hans">
+          <p className="tcb-diagram-k cb-small">{STRINGS.reference[locale]}</p>
+          <p className="tcb-diagram-out cb-num" lang="zh-Hans">
             <b>{LITERAL}</b>
           </p>
-          <p className="tcb-diagram-sub" lang="en">
+          <p className="tcb-diagram-sub cb-small" lang="en">
             {SOURCE} → <span lang="zh-Hans">{LITERAL}</span>
           </p>
         </div>
         <div className="tcb-diagram-row" data-tone="cand">
-          <p className="tcb-diagram-k">{STRINGS.humanRendering[locale]}</p>
-          <p className="tcb-diagram-out" lang="zh-Hans">
+          <p className="tcb-diagram-k cb-small">{STRINGS.humanRendering[locale]}</p>
+          <p className="tcb-diagram-out cb-num" lang="zh-Hans">
             {[...HUMAN].map((ch, i) => (
               <span key={i} data-shared={LITERAL.includes(ch) ? 'true' : 'false'}>
                 {ch}
               </span>
             ))}
           </p>
-          <p className="tcb-diagram-sub">
+          <p className="tcb-diagram-sub cb-small">
             {shared} / {[...HUMAN].length} {STRINGS.charsShared[locale]}
           </p>
         </div>
       </div>
-      <p className="tcb-diagram-cap">
+      <p className="tcb-diagram-cap cb-small">
         <span>{SOURCE}</span>
         <span aria-hidden="true">→</span>
         <span lang="zh-Hans">{HUMAN}</span>

@@ -12,45 +12,47 @@ import { STRINGS } from './strings';
 export function Markets({ locale }: { locale: Locale }) {
   return (
     <div className="tcb-markets-wrap">
-      <table className="tcb-markets">
-        <caption className="sr-only">{STRINGS.marketsTitle[locale]}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{STRINGS.source[locale]}</th>
-            <th scope="col">{STRINGS.mainland[locale]}</th>
-            <th scope="col">{STRINGS.hongKong[locale]}</th>
-            <th scope="col">{STRINGS.taiwan[locale]}</th>
-            <th scope="col">Gemini 2.5 Pro</th>
-            <th scope="col">DeepSeek</th>
-          </tr>
-        </thead>
-        <tbody>
-          {MARKETS.map((m) => (
-            <tr key={m.source}>
-              <th scope="row" lang="en">
-                <span className="tcb-markets-source">{m.source}</span>
-                <span className="tcb-markets-year">{m.year}</span>
-              </th>
-              <td lang="zh-Hans" data-k={STRINGS.mainland[locale]}>
-                {m.mainland}
-              </td>
-              <td lang="zh-Hant" data-k={STRINGS.hongKong[locale]}>
-                {m.hongKong}
-              </td>
-              <td lang="zh-Hant" data-k={STRINGS.taiwan[locale]}>
-                {m.taiwan}
-              </td>
-              <td lang="zh-Hans" data-k="Gemini 2.5 Pro">
-                {m.gemini}
-              </td>
-              <td lang="zh-Hans" data-k="DeepSeek">
-                {m.deepseek}
-              </td>
+      <div className="tcb-markets-card cb-card">
+        <table className="tcb-markets">
+          <caption className="sr-only">{STRINGS.marketsTitle[locale]}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{STRINGS.source[locale]}</th>
+              <th scope="col">{STRINGS.mainland[locale]}</th>
+              <th scope="col">{STRINGS.hongKong[locale]}</th>
+              <th scope="col">{STRINGS.taiwan[locale]}</th>
+              <th scope="col">Gemini 2.5 Pro</th>
+              <th scope="col">DeepSeek</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="tcb-markets-cap">{STRINGS.marketsCaption[locale]}</p>
+          </thead>
+          <tbody>
+            {MARKETS.map((m) => (
+              <tr key={m.source} className="cb-card">
+                <th scope="row" lang="en">
+                  <span className="tcb-markets-source">{m.source}</span>
+                  <span className="tcb-markets-year">{m.year}</span>
+                </th>
+                <td lang="zh-Hans" data-k={STRINGS.mainland[locale]}>
+                  {m.mainland}
+                </td>
+                <td lang="zh-Hant" data-k={STRINGS.hongKong[locale]}>
+                  {m.hongKong}
+                </td>
+                <td lang="zh-Hant" data-k={STRINGS.taiwan[locale]}>
+                  {m.taiwan}
+                </td>
+                <td lang="zh-Hans" data-k="Gemini 2.5 Pro">
+                  {m.gemini}
+                </td>
+                <td lang="zh-Hans" data-k="DeepSeek">
+                  {m.deepseek}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="tcb-markets-cap cb-small">{STRINGS.marketsCaption[locale]}</p>
     </div>
   );
 }

@@ -22,8 +22,8 @@ export function Ladder({ cases, intro, locale }: { cases: Case[]; intro: string[
 
   return (
     <div className="tcb-ladder">
-      <p className="tcb-ladder-k">{STRINGS.ladder[locale]}</p>
-      <div className="tcb-copy tcb-ladder-intro">
+      <p className="tcb-ladder-k cb-kicker">{STRINGS.ladder[locale]}</p>
+      <div className="cb-prose tcb-ladder-intro">
         {intro.map((paragraph, i) => (
           <p key={i}>{inline(paragraph)}</p>
         ))}
@@ -35,22 +35,23 @@ export function Ladder({ cases, intro, locale }: { cases: Case[]; intro: string[
             <div key={step.source} className="tcb-ladder-step" data-on={on ? 'true' : 'false'} style={{ '--i': i, '--load': step.load } as React.CSSProperties}>
               <button
                 type="button"
-                className="tcb-ladder-head"
+                className="tcb-ladder-head cb-card"
                 aria-expanded={on}
+                data-accent={on ? 'top' : undefined}
                 onClick={() => setChosen(i)}
               >
                 <span className="tcb-ladder-op">{step.operation[locale]}</span>
-                <span className="tcb-ladder-load">
+                <span className="tcb-ladder-load cb-pill" data-quiet="true">
                   {STRINGS.load[locale]} {step.load}/4
                 </span>
-                <span className="tcb-ladder-source" lang={han(step.source) ? 'zh-Hans' : 'en'}>
+                <span className="tcb-ladder-source cb-small" lang={han(step.source) ? 'zh-Hans' : 'en'}>
                   {step.source}
                 </span>
                 <span className="tcb-ladder-human" lang={han(step.human) ? 'zh-Hans' : 'en'}>
                   <span className="sr-only">{STRINGS.human[locale]}: </span>
                   {step.human}
                 </span>
-                <span className="tcb-ladder-literal">
+                <span className="tcb-ladder-literal cb-small">
                   {step.human === step.machine ? (
                     STRINGS.same[locale]
                   ) : (
@@ -66,11 +67,11 @@ export function Ladder({ cases, intro, locale }: { cases: Case[]; intro: string[
           );
         })}
       </div>
-      <div className="tcb-ladder-read" aria-live="polite">
-        <p className="tcb-ladder-read-k">
+      <div className="tcb-ladder-read cb-card" aria-live="polite">
+        <p className="tcb-ladder-read-k cb-kicker">
           {steps[chosen].operation[locale]} · {steps[chosen].source}
         </p>
-        <p className="tcb-copy">{inline(steps[chosen].reading[locale])}</p>
+        <p className="cb-prose">{inline(steps[chosen].reading[locale])}</p>
       </div>
     </div>
   );

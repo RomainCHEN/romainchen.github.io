@@ -21,7 +21,7 @@ export function Poster({ section, locale }: { section: Figure; locale: Locale })
     <figure className="tcb-poster">
       <button
         type="button"
-        className="tcb-poster-open"
+        className="tcb-poster-open cb-card"
         onClick={() => dialog.current?.showModal()}
         aria-label={STRINGS.openPoster[locale]}
       >
@@ -37,14 +37,14 @@ export function Poster({ section, locale }: { section: Figure; locale: Locale })
       </button>
       <figcaption className="tcb-poster-text">
         {section.title ? <h3 className="tcb-poster-title">{section.title[locale]}</h3> : null}
-        <p className="tcb-poster-note">{section.caption[locale]}</p>
-        <button type="button" onClick={() => dialog.current?.showModal()} className="tcb-poster-link">
+        <p className="tcb-poster-note cb-small">{section.caption[locale]}</p>
+        <button type="button" onClick={() => dialog.current?.showModal()} className="tcb-poster-link cb-small">
           {STRINGS.openPoster[locale]}
         </button>
       </figcaption>
       <dialog ref={dialog} className="tcb-poster-dialog" aria-label={section.alt[locale]}>
         <form method="dialog">
-          <button type="submit" className="tcb-poster-close">
+          <button type="submit" className="tcb-poster-close cb-small">
             {STRINGS.close[locale]}
           </button>
         </form>
