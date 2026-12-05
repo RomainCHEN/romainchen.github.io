@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
+import { OrgLogo } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
 import { Disclosure } from '@/components/about/Disclosure';
-import { InterestIcon } from '@/components/about/InterestIcon';
 import { Passages } from '@/components/about/Passages';
 import { Entry } from '@/components/cv/Entry';
-import { LogoTile } from '@/components/cv/LogoTile';
 import '@/components/cv/cv.css';
 import { Reveal } from '@/components/Reveal';
 import { ABOUT_BODY, ABOUT_LEDE } from '@/content/about';
 import { EDUCATION, EXPERIENCE, TEACHING, WRITING_MEDIA } from '@/content/cv';
 import { RESEARCH_INTERESTS, ROLE_LINE, SOCIAL, UI, path } from '@/content/site';
-import { LOGOS, platformMark } from '@/lib/brand';
+import { LOGOS } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
 import type { CvEntry } from '@/content/cv';
@@ -126,8 +124,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <ul className="about-chips mt-8" aria-label={UI.interests[locale]}>
               {RESEARCH_INTERESTS.map((interest) => (
                 <li key={interest.en} className="about-chip">
-                  <InterestIcon interest={interest.en} />
-                  <span>{interest[locale]}</span>
+                  {interest[locale]}
                 </li>
               ))}
             </ul>
@@ -188,7 +185,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 <Entry
                   className="cv-entry about-tl-entry"
                   label={`${T.details[locale]}: ${entry.title[locale]}`}
-                  lead={<LogoTile org={entry.org} title={entry.title} locale={locale} />}
                   head={
                     <>
                       <h3 className="font-display text-lg leading-snug text-ink text-pretty">
@@ -221,18 +217,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <h2 className="about-label">{WRITING_MEDIA.heading[locale]}</h2>
           <ul className="about-cards">
             {WRITING_MEDIA.entries.map((entry) => {
-              const mark = platformMark(entry.title.en, entry.org?.en);
               const reads = readership(entry, locale);
               return (
-                <li key={entry.title.en} className="about-card brand-item">
-                  <div className="about-card-mark">
-                    {mark.logo ? <OrgLogo logo={mark.logo} locale={locale} size={32} /> : null}
-                    {mark.glyph ? <BrandGlyph glyph={mark.glyph} /> : null}
-                    {!mark.logo && !mark.glyph ? (
-                      <LogoTile org={entry.org} title={entry.title} locale={locale} />
-                    ) : null}
-                  </div>
-                  <h3 className="mt-4 font-display text-lg leading-snug text-ink text-pretty">
+                <li key={entry.title.en} className="about-card">
+                  <h3 className="font-display text-lg leading-snug text-ink text-pretty">
                     {entry.title[locale]}
                   </h3>
                   <p className="mt-1 font-mono text-data text-muted tnum">{entry.when[locale]}</p>
