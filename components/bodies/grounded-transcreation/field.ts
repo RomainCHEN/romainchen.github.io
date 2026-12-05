@@ -6,8 +6,10 @@ import { OVERLAP } from '@/components/worlds/grounded-transcreation/data';
  * Films: GDUFS_FYP/corpus/pilot/literal_overlap.csv, the shares the stage
  * already uses (OVERLAP). Series: GDUFS_FYP/workflow/findings.jsonl F019,
  * 1,453 scoreable series from the same CC-CEDICT check, 55.5% / 32.2% /
- * 12.3%. Micro-dramas have not been screened for literal overlap, so their
- * field is drawn empty.
+ * 12.3%. In both, a tier is the share of the English release title's content
+ * words traceable to the Chinese title's literal gloss: none, some, all.
+ * Micro-dramas have not been screened for literal overlap, so their field is
+ * drawn empty.
  */
 
 export const COLS = 20;

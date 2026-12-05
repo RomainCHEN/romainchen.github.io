@@ -14,15 +14,15 @@ export const STRINGS = {
   },
   field: {
     aria: {
-      en: 'Literal overlap between Chinese titles and their English Wikipedia titles, one dot per half percent. Films: 55.0% no word in common, 30.4% some words, 14.6% every word. Series: 55.5%, 32.2%, 12.3%. Micro-dramas: not yet screened.',
-      zh: '中文片名与英文维基译名的字面重合度，每个点代表 0.5%。电影零重合 55.0%，部分重合 30.4%，完全重合 14.6%；剧集依次为 55.5%、32.2%、12.3%；微短剧尚未初筛。',
+      en: 'Literal overlap between Chinese titles and their English Wikipedia titles: the share of the English release title’s content words traceable to the Chinese title’s literal gloss, one dot per half percent. Films: 55.0% no word shared, 30.4% some words shared, 14.6% all words shared. Series: 55.5%, 32.2%, 12.3%. Micro-dramas: not yet screened.',
+      zh: '中文片名与英文维基译名的字面重合度：英文发行名中可追溯到中文片名直译释义的实词比例，每个点代表 0.5%。电影无共同词 55.0%，部分共同词 30.4%，全部共同词 14.6%；剧集依次为 55.5%、32.2%、12.3%；微短剧尚未初筛。',
     },
     films: { en: 'Films', zh: '电影' },
     series: { en: 'Series', zh: '剧集' },
     micro: { en: 'Micro-dramas', zh: '微短剧' },
-    none: { en: 'No word in common', zh: '零重合' },
-    some: { en: 'Some words', zh: '部分重合' },
-    all: { en: 'Every word', zh: '完全重合' },
+    none: { en: 'No word shared', zh: '无共同词' },
+    some: { en: 'Some words shared', zh: '部分共同词' },
+    all: { en: 'All words shared', zh: '全部共同词' },
     unscreened: { en: 'Not yet screened', zh: '尚未初筛' },
   },
   probe: {

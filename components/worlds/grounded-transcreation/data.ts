@@ -32,9 +32,12 @@ export const TITLES: Title[] = [
  * titles, as shares of the screened films.
  *
  * Source: GDUFS_FYP/corpus/pilot/literal_overlap.csv (the `overlap` column,
- * English Wikipedia release titles checked word by word against CC-CEDICT):
- * 1,749 rows at 0 (55.0%), 464 at 1 (14.6%), the rest in between. Only the
- * shares are used here; the stage names no film from the file.
+ * English Wikipedia release titles checked word by word against CC-CEDICT).
+ * The column is the share of the English release title's content words
+ * traceable to the Chinese title's literal gloss: 1,749 rows at 0 (55.0%),
+ * 464 at 1.0 (14.6%, every English content word traceable), the rest in
+ * between. Only the shares are used here; the stage names no film from the
+ * file.
  */
 export const OVERLAP = { none: 0.55, some: 0.304, all: 0.146 } as const;
 
@@ -75,8 +78,8 @@ export const COPY = {
   struck: { en: 'struck out', zh: '已划掉' },
   released: { en: 'Release title', zh: '官方译名' },
   tiers: {
-    none: { en: 'no word in common', zh: '零重合' },
-    some: { en: 'some words', zh: '部分重合' },
-    all: { en: 'every word', zh: '完全重合' },
+    none: { en: 'no word shared', zh: '无共同词' },
+    some: { en: 'some words shared', zh: '部分共同词' },
+    all: { en: 'all words shared', zh: '全部共同词' },
   },
 } satisfies Record<string, L | Record<Tier, L>>;
