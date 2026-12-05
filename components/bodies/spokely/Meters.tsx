@@ -2,6 +2,7 @@
 
 import { RollingValue } from '@/components/case/RollingValue';
 import type { Locale } from '@/content/types';
+import { STRINGS } from './strings';
 
 /**
  * The four measured checks as the channels of a mixing desk: each figure
@@ -41,7 +42,7 @@ export function Meters({ items, locale }: { items: Item[]; locale: Locale }) {
       {rest.map((item) => (
         <div key={item.value} className="spb-meter w-panel">
           <Value item={item} locale={locale} />
-          <Meter value={item.value} />
+          <Meter value={item.value} locale={locale} />
           <p className="spb-meter-label">{item.label[locale]}</p>
           {item.note ? <p className="spb-meter-note">{item.note[locale]}</p> : null}
         </div>
@@ -60,7 +61,7 @@ function Value({ item, locale, lead = false }: { item: Item; locale: Locale; lea
 }
 
 /** The meter under a figure other than the lead's. */
-function Meter({ value }: { value: string }) {
+function Meter({ value, locale }: { value: string; locale: Locale }) {
   const span = value.match(/^([\d.]+)[–—]([\d.]+)$/);
   const pair = value.match(/^(\d+)\s*\+\s*(\d+)$/);
   if (span) {
@@ -70,7 +71,9 @@ function Meter({ value }: { value: string }) {
       <span className="spb-meter-axis" aria-hidden="true">
         <i style={{ '--from': `${from}%`, '--to': `${to}%` } as React.CSSProperties} />
         <b style={{ '--at': '0%' } as React.CSSProperties}>0</b>
-        <b style={{ '--at': '100%' } as React.CSSProperties}>{AXIS} s</b>
+        <b style={{ '--at': '100%' } as React.CSSProperties}>
+          {AXIS} {STRINGS.seconds[locale]}
+        </b>
       </span>
     );
   }

@@ -40,4 +40,7 @@ export const STRINGS = {
 
   /** The evidence staff. */
   staffLabel: { en: 'Evidence, one bar per item', zh: '实证进度，每项一小节' },
+
+  /** The latency meter's axis. */
+  seconds: { en: 's', zh: '秒' },
 } satisfies Record<string, Record<Locale, string>>;
