@@ -42,6 +42,7 @@ export function ScrubScene({
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     el.width = Math.round(w * ratio);
     el.height = Math.round(h * ratio);
+    const host = el.parentElement;
 
     const frames: (HTMLImageElement | undefined)[] = new Array(count);
     let shown = -1;
@@ -59,6 +60,9 @@ export function ScrubScene({
       shown = i;
       ctx.clearRect(0, 0, el.width, el.height);
       ctx.drawImage(frames[i]!, 0, 0, el.width, el.height);
+      // From the first frame drawn the canvas is the scene, and the still
+      // under it would show through wherever the two poses differ.
+      if (host) host.dataset.on = 'true';
     };
 
     const load = () => {
@@ -95,7 +99,6 @@ export function ScrubScene({
       raf = requestAnimationFrame(tick);
     };
 
-    const host = el.parentElement;
     const enter = () => run(1);
     const leave = () => run(0);
     host?.addEventListener('pointerenter', enter);

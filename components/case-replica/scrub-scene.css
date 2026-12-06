@@ -11,6 +11,11 @@
   height: auto;
 }
 
+/* Once the canvas has drawn a frame, the still under it is out of sight. */
+.ec .ec-scrub[data-on='true'] img {
+  opacity: 0;
+}
+
 .ec .ec-scrub canvas {
   position: absolute;
   inset: 0;
