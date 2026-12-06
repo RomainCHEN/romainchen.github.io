@@ -20,7 +20,7 @@
  * several rebuilds, and the second one would keep the first one's URL and be
  * served from cache. The footer prints only the date part.
  */
-export const UPDATED = '2026-12-05T03:11';
+export const UPDATED = '2026-12-06T15:45';
 
 export const HEADER = {
   name: '陈泽铭',
@@ -128,7 +128,7 @@ export const SECTIONS = [
       {
         title: 'IELTS Coach：个性化雅思口语与写作备考 agent skill（开源）',
         meta: '独立完成教学设计与开发',
-        when: '2026.07',
+        when: '2026.07 – 2026.09',
         where: '',
         points: [
           '**核心设计**：跨考季持久化 Agent Skill，支持自适应计划调度，先访谈采集素材再生成范文，含 MCP 视觉代理与复盘站点。',

@@ -14,7 +14,7 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 - Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English; in progress: data mining and B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (Prof. Chen Lang).
 - Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.
 
-## Research
+## Projects
 
 ### PaperCraft: a teacher-in-the-loop LLM authoring tool for Cambridge KET/PET
 *Final year project · sole developer and research design · completed · May to Nov 2026*
@@ -35,7 +35,7 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 - Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.
 
 ### IELTS Coach: agent skill for customised IELTS Speaking and Writing preparation
-*Open-source learning tool (MIT) · sole developer · Jul 2026*
+*Open-source learning tool (MIT) · sole developer · Jul to Sep 2026*
 
 - Released an MIT-licensed agent skill that interviews learners via a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank), with JSON cross-season state, a validated parser, a sprint-site generator and an MCP vision proxy.
 
@@ -83,8 +83,8 @@ contact@z-chen.dev · romain.is-a.dev · GitHub: github.com/RomainCHEN · Linked
 
 **Measurement**, Classical item analysis · SUS, NASA-TLX and rubric design · SQL · R
 
-**Translation tools**, CAT tools: Trados, Déjà Vu
+**Translation tools**, Trados · Déjà Vu
 
 ---
 
-*Last updated 2026-12-05.*
+*Last updated 2026-12-06.*

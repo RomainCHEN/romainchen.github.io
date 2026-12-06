@@ -256,6 +256,12 @@
     display: block !important;
   }
 
+  .cv-skill-group + .cv-skill-group {
+    margin-top: 0.5pt !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
   .cv-skill-group > dt {
     margin-bottom: 0 !important;
     letter-spacing: 0.06em !important;
@@ -268,5 +274,10 @@
 
   .cv-skills .skill-cell {
     padding: 0 !important;
+  }
+
+  .cv-skills .skill-name {
+    font-size: inherit !important;
+    line-height: inherit !important;
   }
 }

@@ -19,7 +19,7 @@ export const ieltsCoach: Project = {
     en: 'An open-source agent skill for IELTS Speaking and Writing with one rule: interview the learner first, draft only from their real memories, and compile everything into a local study site.',
     zh: '面向雅思口语与写作的开源 Agent Skill，只守一条规矩：动笔前先访谈学习者，只用本人真实经历起草范文，最后编译成可随时翻阅的本地备考站。',
   },
-  period: { en: 'July 2026', zh: '2026 年 7 月' },
+  period: { en: 'July–September 2026', zh: '2026 年 7–9 月' },
   role: { en: 'Sole developer', zh: '独立开发' },
   did: {
     en: [
@@ -30,7 +30,7 @@ export const ieltsCoach: Project = {
     zh: [
       '编写脚本，解析校验当季 PDF，一键生成备考站点。',
       '搭建话题发现表单与视觉 MCP 桥接，并独立开源。',
-      '整理并校验 9–12 月季 100 个口语话题。',
+      '整理并校验 9–12 月考季 100 个口语话题。',
     ],
   },
   discipline: {
@@ -74,7 +74,7 @@ export const ieltsCoach: Project = {
     },
     fact: {
       en: 'speaking topics in the Sep–Dec 2026 bank apply to mainland candidates (cut-off 24 Sep; 48 carried over)',
-      zh: '个 2026 年 9–12 月季口语话题适用于内地考生（截至 9 月 24 日，48 个沿用上季）',
+      zh: '个 2026 年 9–12 月考季口语话题适用于内地考生（截至 9 月 24 日，48 个沿用上季）',
     },
   },
   facts: [
@@ -178,7 +178,7 @@ export const ieltsCoach: Project = {
           'On each season rollover, the script refuses to write if any section count disagrees with the source PDF, catching silent parser drift before migrating prepared topics.',
         ],
         zh: [
-          '当前题库解析自 2026 年 9 至 12 月季 PDF（截至 9 月 24 日），共 100 个口语话题。其中 88 个适用内地考生，48 个沿用自上一季。',
+          '当前题库解析自 2026 年 9 至 12 月考季 PDF（截至 9 月 24 日），共 100 个口语话题。其中 88 个适用内地考生，48 个沿用自上一季。',
           '换季重解析时，只要任一部分题数与原 PDF 不符，脚本就拒绝写入，挡住静默出错后再自动迁移已有进度。',
         ],
       },
