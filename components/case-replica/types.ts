@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Evidence } from '@/content/types';
+import type { Evidence, Locale } from '@/content/types';
 
 /**
  * The data a case page hands the replica layout. One shape for every
@@ -48,6 +48,8 @@ export interface Step {
   body: string;
   /** Names the figure the fixed frame shows while this step is current. */
   view?: string;
+  /** Locale for a `view` device that adapts its interface chrome. */
+  locale?: Locale;
   /** An image of the step's own, shown in place of a `view`. */
   figure?: Figure;
 }

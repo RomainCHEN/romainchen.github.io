@@ -7,7 +7,7 @@ import { StepFigure } from './views';
 
 /** What a step shows: its own image in a window frame, or the device its `view` names. */
 function StepPicture({ step }: { step: Step }) {
-  if (!step.figure) return <StepFigure view={step.view} />;
+  if (!step.figure) return <StepFigure view={step.view} locale={step.locale} />;
   return (
     <div
       className="ec-window"

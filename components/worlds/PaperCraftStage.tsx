@@ -71,15 +71,17 @@ function Workspace({
   const declined = decided?.accept === false;
   const inForce = accepted;
   const awaiting = !accepted && !declined;
-  const title = accepted
-    ? operable
-      ? PC_RULE.accepted
-      : PC_RULE.pilot
-    : declined
-      ? PC_RULE.declined
-      : operable
-        ? PC_RULE.awaiting
-        : PC_RULE.pending;
+  const title = (
+    accepted
+      ? operable
+        ? PC_RULE.accepted
+        : PC_RULE.pilot
+      : declined
+        ? PC_RULE.declined
+        : operable
+          ? PC_RULE.awaiting
+          : PC_RULE.pending
+  )[locale];
   // Inside a still image nothing is reachable; on the operable stage the controls are.
   const hidden = operable ? {} : ({ 'aria-hidden': true } as const);
 
@@ -101,28 +103,28 @@ function Workspace({
             <i />
             <i />
             <i />
-            <span data-truncate title={PC_DRAFT.window}>
-              {PC_DRAFT.window}
+            <span data-truncate title={PC_DRAFT.window[locale]}>
+              {PC_DRAFT.window[locale]}
             </span>
           </div>
           <div className="pc-body">
             <article className="pc-card pc-draft">
-              <PcBadges draft={PC_DRAFT.draft} />
+              <PcBadges draft={PC_DRAFT.draft[locale]} locale={locale} />
               <PcPassage />
-              <PcOptions edited={step >= 5} />
+              <PcOptions edited={step >= 5} locale={locale} />
               <p className="pc-log">
-                <span>{PC_DRAFT.editLog.when}</span>
-                {PC_DRAFT.editLog.what} {PC_DRAFT.editLog.from} → {PC_DRAFT.editLog.to}
+                <span>{PC_DRAFT.editLog.when[locale]}</span>
+                {PC_DRAFT.editLog.what[locale]} {PC_DRAFT.editLog.from} → {PC_DRAFT.editLog.to}
               </p>
             </article>
             <aside className="pc-card pc-trace">
-              <p className="pc-trace-h">{PC_TRACE}</p>
+              <p className="pc-trace-h">{PC_TRACE[locale]}</p>
               <ul>
                 {PC_CHECKS.map((check, i) => (
-                  <li key={check.name} data-ok={step >= i + 1 ? 'true' : 'false'}>
+                  <li key={check.name.en} data-ok={step >= i + 1 ? 'true' : 'false'}>
                     <PcTick />
-                    <b>{check.name}</b>
-                    <em>{check.detail}</em>
+                    <b>{check.name[locale]}</b>
+                    <em>{check.detail[locale]}</em>
                   </li>
                 ))}
               </ul>
@@ -130,10 +132,10 @@ function Workspace({
           </div>
           <div className="pc-rule">
             <p className="pc-rule-h" aria-live={operable ? 'polite' : undefined}>
-              {PC_RULE.lead} · {title}
+              {PC_RULE.lead[locale]} · {title}
             </p>
-            <p className="pc-rule-t">{PC_RULE.text}</p>
-            {inForce ? <p className="pc-rule-s">{PC_RULE.source}</p> : null}
+            <p className="pc-rule-t">{PC_RULE.text[locale]}</p>
+            {inForce ? <p className="pc-rule-s">{PC_RULE.source[locale]}</p> : null}
             {operable ? (
               <div className="pc-rule-a">
                 {awaiting ? (
@@ -145,7 +147,7 @@ function Workspace({
                       disabled={step < 6}
                       onClick={() => setDecision({ run, accept: true })}
                     >
-                      {PC_RULE.accept}
+                      {PC_RULE.accept[locale]}
                     </button>
                     <button
                       type="button"
@@ -154,12 +156,12 @@ function Workspace({
                       disabled={step < 6}
                       onClick={() => setDecision({ run, accept: false })}
                     >
-                      {PC_RULE.refuse}
+                      {PC_RULE.refuse[locale]}
                     </button>
                   </>
                 ) : (
                   <button type="button" className="pc-btn" onClick={() => setDecision(null)}>
-                    {PC_RULE.change}
+                    {PC_RULE.change[locale]}
                   </button>
                 )}
               </div>

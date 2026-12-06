@@ -133,6 +133,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
     title: step.title[locale],
     body: step.body[locale],
     view: step.view,
+    locale,
   }));
 
   const metricCards: Card[] = metrics.items.map((item, i) => ({

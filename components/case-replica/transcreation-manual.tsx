@@ -24,7 +24,15 @@ const COPY = {
   loadUnit: { en: 'Cognitive load', zh: '认知负荷' },
 } satisfies Record<string, L>;
 
-/** Parse "`LT` literal · `T` transliteration" into structured code + gloss items. */
+/** Short uppercase strategy codes such as LT, T/S, E/PARA, MRK, ADD. */
+const CODE_RE = /^[A-Z][A-Z/]{0,6}$/;
+
+/**
+ * Parse "`LT` literal · `T` transliteration · `Cultural Substitution`" into
+ * structured items. Only genuine short uppercase codes receive a `code` badge;
+ * full strategy names that carry no abbreviation in the paper render as plain
+ * label chips without inventing a code or leaving an empty badge slot.
+ */
 function parseCodes(raw: string): { code: string; gloss: string }[] {
   return raw
     .split(/\s*·\s*/)
@@ -32,8 +40,15 @@ function parseCodes(raw: string): { code: string; gloss: string }[] {
     .filter(Boolean)
     .map((part) => {
       const match = part.match(/^`([^`]+)`\s*(.*)$/);
-      if (match) return { code: match[1].trim(), gloss: match[2].trim() };
-      return { code: part, gloss: '' };
+      if (match) {
+        const token = match[1].trim();
+        const rest = match[2].trim();
+        if (CODE_RE.test(token)) return { code: token, gloss: rest };
+        return { code: '', gloss: rest || token };
+      }
+      const plain = part.match(/^([A-Z][A-Z/]{0,6})\s+(.+)$/);
+      if (plain) return { code: plain[1], gloss: plain[2].trim() };
+      return { code: '', gloss: part };
     });
 }
 
@@ -149,8 +164,12 @@ export function TranscreationManual({
                 <span className="tm-codes-label">{head[2]}</span>
                 <ul className="tm-codes">
                   {codes.map((item) => (
-                    <li key={`${item.code}-${item.gloss}`} className="tm-code-chip">
-                      <code lang="en">{item.code}</code>
+                    <li
+                      key={`${item.code}-${item.gloss}`}
+                      className="tm-code-chip"
+                      data-coded={item.code ? 'true' : 'false'}
+                    >
+                      {item.code ? <code lang="en">{item.code}</code> : null}
                       {item.gloss ? <span>{item.gloss}</span> : null}
                     </li>
                   ))}

@@ -95,7 +95,7 @@ export function Loop({ steps, locale }: { steps: Step[]; locale: Locale }) {
           <div className="pcb-loop-stack cb-card" ref={stack}>
             {steps.map((step, i) => (
               <div key={step.view} className="pcb-loop-frame" data-on={i === current ? 'true' : 'false'}>
-                <PaperCraftLoopDevice view={step.view} />
+                <PaperCraftLoopDevice view={step.view} locale={locale} />
               </div>
             ))}
           </div>
@@ -130,7 +130,7 @@ export function Loop({ steps, locale }: { steps: Step[]; locale: Locale }) {
               </div>
               <i className="pcb-loop-link" aria-hidden="true" />
               <div className="pcb-loop-inline pc-stage">
-                <PaperCraftLoopDevice view={step.view} />
+                <PaperCraftLoopDevice view={step.view} locale={locale} />
               </div>
             </li>
           );

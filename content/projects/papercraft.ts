@@ -305,7 +305,7 @@ export const papercraft: Project = {
           tag: { en: 'Teacher', zh: '教师' },
           tone: 'teacher',
           view: 'decide',
-          title: { en: 'Decide', zh: '教师确认' },
+          title: { en: 'Decide', zh: '确认规则' },
           body: {
             en: 'Teacher inspects source edits to accept, reword, rank or refuse.',
             zh: '回看原始改动，决定采纳、改写、排序或拒绝。',

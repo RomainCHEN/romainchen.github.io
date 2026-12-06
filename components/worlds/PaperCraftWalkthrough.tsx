@@ -83,7 +83,7 @@ export function PaperCraftWalkthrough({
             <h3 className="pc-walk-title">{step.title[locale]}</h3>
             <p className="pc-walk-body">{inline(step.body[locale])}</p>
             <div className="pc-walk-inline">
-              <PaperCraftLoopDevice view={step.view} />
+              <PaperCraftLoopDevice view={step.view} locale={locale} />
             </div>
           </li>
         ))}
@@ -93,7 +93,7 @@ export function PaperCraftWalkthrough({
           <div className="pc-walk-stack" aria-hidden="true">
             {steps.map((step, i) => (
               <div key={step.view} className="pc-walk-frame" data-on={i === current ? 'true' : 'false'}>
-                <PaperCraftLoopDevice view={step.view} />
+                <PaperCraftLoopDevice view={step.view} locale={locale} />
               </div>
             ))}
           </div>
