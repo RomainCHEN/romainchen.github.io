@@ -244,8 +244,12 @@ const AUDIT = async (HEIGHT) => {
         if (x >= t.left && x <= t.right && y >= t.top && y <= t.bottom) return true;
       }
     }
-    // A border paints only along the edge.
+    // A border paints only along the edge, and only where the element's own
+    // box is. An overlay pseudo-element can put the element in the hit stack
+    // far outside that box (a row-wide click target), where its border is
+    // nowhere near the point.
     const r = n.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return false;
     const near = (a, b, w) => w > 0 && Math.abs(a - b) <= w;
     return (
       near(x, r.left, parseFloat(s.borderLeftWidth)) ||
