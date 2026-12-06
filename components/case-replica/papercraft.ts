@@ -223,7 +223,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       aside: {
         node: createElement(ScrubScene, {
           base: '/work/papercraft/scene/',
-          count: 28,
+          count: 30,
           label:
             locale === 'zh'
               ? '立体插画：书桌前，戴耳机的机器人把一叠出好的练习递给老师，老师正用红笔在第一张上圈出一处。'
