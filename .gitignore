@@ -39,5 +39,18 @@ site-copy.md
 scripts/*.local.*
 resume-zh-private.pdf
 
+# working files: tools, tests, asset sources and notes. They stay on the
+# machine they are used on; the repository holds what the site runs on.
+AGENTS.md
+CV.md
+assets-src/
+scripts/
+tests/
+vitest.config.mts
+eslint.config.mjs
+components/worlds/README.md
+public/brand/SOURCES.md
+public/devices/SOURCES.md
+
 # scratch
 .scratch/
