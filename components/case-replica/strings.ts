@@ -25,6 +25,10 @@ export const EC = {
   promptBar: { en: 'Rule in the prompt', zh: '规则写进 prompt' } as L,
   codeBar: { en: 'Rule in a code check', zh: '规则改由程序校验' } as L,
 
+  /** The references list's show/hide control. */
+  refsMore: { en: 'Show all references', zh: '展开全部参考文献' } as L,
+  refsLess: { en: 'Show fewer references', zh: '收起参考文献' } as L,
+
   /** A pilot session card. */
   session: { en: 'Session', zh: '第' } as L,
   sessionTail: { en: '', zh: ' 轮' } as L,

@@ -1707,3 +1707,47 @@
 .ec > .ec-wrap:last-child .ec-next {
   margin-bottom: 0;
 }
+
+/* The references list keeps the first few open and folds the rest, so the
+   foot of a case page ends on its argument rather than on a bibliography. */
+.ec-refs-block {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.ec-refs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--ec-ink);
+  font-size: 15px;
+  text-align: left;
+}
+
+.ec-refs-more span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  color: var(--ec-muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ec-refs-more:hover span {
+  border-color: var(--ec-ink);
+}
+
+@media (max-width: 640px) {
+  /* The interview screenshots are wide strips; at phone width their type is
+     too small to read, and each step's question and answer are already set
+     as text above the image. */
+  .ec[data-ec='ielts-coach'] .ec-step-figure {
+    display: none;
+  }
+}

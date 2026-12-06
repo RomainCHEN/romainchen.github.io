@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Chapters } from './Chapters';
 import { Compare } from './Compare';
 import { ExpandList } from './ExpandList';
+import { Refs } from './Refs';
 import { Reveal } from './Reveal';
 import { Steps } from './Steps';
 import { EC } from './strings';
@@ -66,7 +67,7 @@ function CardView({ card, index }: { card: Card; index: number }) {
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, locale }: { block: Block; locale: Locale }) {
   switch (block.kind) {
     case 'visual':
       return (
@@ -163,21 +164,7 @@ function BlockView({ block }: { block: Block }) {
         </div>
       );
     case 'refs':
-      return (
-        <ol className="ec-refs" data-reveal>
-          {block.items.map((item) => (
-            <li key={item.text}>
-              {item.href ? (
-                <a href={item.href} target="_blank" rel="noopener noreferrer">
-                  {item.text}
-                </a>
-              ) : (
-                item.text
-              )}
-            </li>
-          ))}
-        </ol>
-      );
+      return <Refs items={block.items} locale={locale} />;
     case 'custom':
       return (
         <div className="ec-block" data-reveal>
@@ -228,7 +215,7 @@ function Head({ section }: { section: Section }) {
   );
 }
 
-function SectionView({ section }: { section: Section }) {
+function SectionView({ section, locale }: { section: Section; locale: Locale }) {
   return (
     <section
       id={section.id}
@@ -252,7 +239,7 @@ function SectionView({ section }: { section: Section }) {
             {section.blocks.length > 0 ? (
               <div className="ec-blocks">
                 {section.blocks.map((block, i) => (
-                  <BlockView key={i} block={block} />
+                  <BlockView key={i} block={block} locale={locale} />
                 ))}
               </div>
             ) : null}
@@ -318,7 +305,7 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
       ) : null}
 
       {data.sections.map((section) => (
-        <SectionView key={section.id} section={section} />
+        <SectionView key={section.id} section={section} locale={locale} />
       ))}
 
       <div className="ec-wrap canvas">
