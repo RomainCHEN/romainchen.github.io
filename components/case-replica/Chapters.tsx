@@ -20,7 +20,11 @@ export function Chapters({ chapters, label }: { chapters: Chapter[]; label: stri
     const update = () => {
       frame = 0;
       const hero = document.querySelector<HTMLElement>('.ec-hero');
-      setShow(hero !== null && hero.getBoundingClientRect().bottom < window.innerHeight * 0.6);
+      // At the foot of the page the pill would sit over the footer's own
+      // line; it steps aside once the footer is in view.
+      const footer = document.querySelector<HTMLElement>('footer');
+      const atEnd = footer !== null && footer.getBoundingClientRect().top < window.innerHeight - 32;
+      setShow(hero !== null && hero.getBoundingClientRect().bottom < window.innerHeight * 0.6 && !atEnd);
       const sections = document.querySelectorAll<HTMLElement>('.ec [data-chapter]');
       let active: string | null = null;
       for (const section of sections) {
