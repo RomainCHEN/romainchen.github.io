@@ -172,7 +172,9 @@ export function transcreationCase(project: Project, locale: Locale): ReplicaCase
     title: projectTitle(project, locale),
     lede: project.blurb[locale],
     chips: [project.role[locale], project.period[locale], ...project.discipline[locale].split(' · ')],
-    hero: { src: hero.src, alt: hero.alt[locale], w: hero.w ?? 2400, h: hero.h ?? 1500 },
+    // The corpus sheet is dense; the hero uses the 2600 px rendering so it
+    // stays sharp at the window's full width.
+    hero: { src: '/work/transcreation/corpus-dataset-2600.webp', alt: hero.alt[locale], w: 2600, h: 1838 },
     back: { href: path(locale, 'work'), label: `← ${UI.allWork[locale]}` },
     did: { label: UI.whatIDid[locale], items: project.did[locale] },
     sections,

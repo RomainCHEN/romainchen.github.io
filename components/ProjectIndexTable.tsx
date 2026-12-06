@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { PROJECTS } from '@/content/projects';
 import { UI, path } from '@/content/site';
+import { inline } from '@/lib/inline';
+import { WORLD_FONTS } from '@/lib/fonts';
+import { worldOf } from '@/lib/worlds';
 import type { Evidence, Locale } from '@/content/types';
 import { projectTitle } from '@/lib/locale';
 import './project-index.css';
@@ -45,7 +48,7 @@ function figure(text: string): string {
 
 export function ProjectIndexTable({ locale }: { locale: Locale }) {
   return (
-    <section className="canvas pt-2 pb-14 sm:pb-20">
+    <section className="canvas project-index-section">
       <table className="project-index">
         <caption className="sr-only">{UI.facts[locale]}</caption>
         <thead>
@@ -58,22 +61,42 @@ export function ProjectIndexTable({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody>
-          {PROJECTS.map((project) => {
+          {PROJECTS.map((project, i) => {
             const state = STATUS[project.slug];
             if (!state) throw new Error(`No index status for project "${project.slug}"`);
             const title = projectTitle(project, locale);
             return (
-              <tr key={project.slug}>
+              <tr
+                key={project.slug}
+                data-world={worldOf(project.slug)}
+                className={WORLD_FONTS[project.slug] ?? ''}
+              >
                 <td data-label={HEAD.project[locale]}>
                   <Link href={path(locale, 'work', project.slug)}>
-                    {title}
-                    <span className="sr-only">: {UI.readCase[locale]}</span>
+                    {/* The project's own ground as a swatch, with its place in the
+                        list on it; the title is set in the project's display face. */}
+                    <span className="pi-no" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="pi-main">
+                      <span className="pi-title">
+                        {title}
+                        <span className="sr-only">: {UI.readCase[locale]}</span>
+                      </span>
+                      <span className="pi-line">{inline(project.chapter.line[locale])}</span>
+                    </span>
                   </Link>
                 </td>
                 <td data-label={UI.role[locale]}>{project.role[locale]}</td>
-                <td data-label={UI.evidence[locale]}>{UI.evidenceStates[state][locale]}</td>
-                <td data-label={UI.period[locale]}>{project.period[locale]}</td>
-                <td data-label={HEAD.figure[locale]} className="tnum">
+                <td data-label={UI.evidence[locale]}>
+                  <span className="pi-state" data-state={state}>
+                    {UI.evidenceStates[state][locale]}
+                  </span>
+                </td>
+                <td data-label={UI.period[locale]} className="pi-period">
+                  {project.period[locale]}
+                </td>
+                <td data-label={HEAD.figure[locale]} className="pi-figure tnum">
                   {figure(project.chapter.figure)}
                 </td>
               </tr>

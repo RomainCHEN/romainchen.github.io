@@ -1,7 +1,19 @@
-/* The five-project index on the work page: a table while there is width for
-   five columns, and one stacked block per project on a phone. The whole row
-   is the link; the project title is the link text, so its accessible name
-   stays the title. */
+/* The five-project index on the work page: a comparison table whose rows are
+   also small title cards. Each row carries its project's own ground as a
+   swatch and its title in the project's display face, so the index belongs to
+   the five worlds below it without leaving the shell's paper. The whole row
+   is the link; the title is the link text, so its accessible name stays the
+   title. */
+
+.project-index-section {
+  padding-bottom: 3.5rem;
+}
+
+@media (min-width: 640px) {
+  .project-index-section {
+    padding-bottom: 5rem;
+  }
+}
 
 .project-index {
   width: 100%;
@@ -14,39 +26,48 @@
 .project-index th {
   padding: 0.65rem 1.25rem 0.65rem 0;
   border-bottom: 1px solid var(--rule-strong, #d8d2c6);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted, #6b655c);
   white-space: nowrap;
 }
 
+.project-index th:nth-child(2) {
+  width: 18%;
+}
+
+.project-index th:nth-child(3) {
+  width: 15%;
+}
+
+.project-index th:nth-child(4) {
+  width: 15%;
+}
+
+.project-index th:nth-child(5) {
+  width: 10%;
+  text-align: right;
+}
+
 .project-index td {
-  padding: 0.9rem 1.25rem 0.9rem 0;
+  padding: 1.35rem 1.25rem 1.35rem 0;
   border-bottom: 1px solid var(--rule, #e6e1d8);
-  vertical-align: baseline;
+  vertical-align: middle;
   color: var(--ink-soft, #4b463d);
-}
-
-/* The evidence state is a label: cut in two, it leaves a word alone on its
-   second line. While the table has the width for it the label stays on one
-   line; where it has to wrap, it wraps evenly. */
-.project-index td:nth-child(3) {
-  text-wrap: balance;
-}
-
-@media (min-width: 700px) {
-  .project-index td:nth-child(3) {
-    white-space: nowrap;
-  }
 }
 
 .project-index tbody tr {
   position: relative;
-  transition: background-color 180ms ease;
+  transition: background-color 200ms var(--ease-flow, ease);
 }
 
+/* A faint wash of the project's own ground, so pointing at a row says which
+   world it opens into. */
 .project-index tbody tr:hover {
-  background: var(--raise, #f4efe6);
+  background: color-mix(in oklab, var(--w-ground, var(--raise)) 9%, transparent);
 }
 
 .project-index tbody tr:focus-within {
@@ -54,15 +75,108 @@
   outline-offset: -2px;
 }
 
-.project-index tbody td:first-child {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  color: var(--ink, #1a1712);
-}
-
 .project-index a {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   color: inherit;
   text-decoration: none;
+}
+
+/* The swatch: the project's ground, with its place in the list set on it. */
+.pi-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 0.1rem;
+  border-radius: 10px;
+  background: var(--w-ground, var(--raise));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--w-ink, var(--ink)) 14%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--w-ink, var(--ink));
+  transition: transform 200ms var(--ease-spring, ease);
+}
+
+.project-index tbody tr:hover .pi-no,
+.project-index tbody tr:focus-within .pi-no {
+  transform: scale(1.05);
+}
+
+.pi-main {
+  display: block;
+  min-width: 0;
+}
+
+.pi-title {
+  display: block;
+  font-family: var(--w-display, var(--font-display));
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--ink, #1a1712);
+  text-wrap: balance;
+}
+
+.pi-line {
+  display: block;
+  max-width: 44ch;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #4b463d);
+  text-wrap: pretty;
+}
+
+/* The evidence state as a quiet pill with one mark of colour. */
+.pi-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--rule, #e6e1d8);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-soft, #4b463d);
+  white-space: nowrap;
+}
+
+.pi-state::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--muted, #6b655c);
+}
+
+.pi-state[data-state='shipped']::before {
+  background: var(--mark-green, #2b705b);
+}
+
+.pi-state[data-state='piloted']::before,
+.pi-state[data-state='instrumented']::before {
+  background: var(--mark-ochre, #8c5f10);
+}
+
+.pi-period {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted, #6b655c);
+}
+
+.project-index td.pi-figure {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.1;
+  color: var(--ink, #1a1712);
+  white-space: nowrap;
+  text-align: right;
 }
 
 /* The anchor covers the whole row, so a click anywhere follows the case. */
@@ -72,13 +186,7 @@
   inset: 0;
 }
 
-.project-index tbody td:last-child {
-  font-family: var(--font-mono);
-  color: var(--ink, #1a1712);
-  white-space: nowrap;
-}
-
-@media (max-width: 639px) {
+@media (max-width: 899px) {
   .project-index,
   .project-index tbody,
   .project-index tr,
@@ -91,7 +199,7 @@
   }
 
   .project-index tr {
-    padding: 0.9rem 0;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--rule, #e6e1d8);
   }
 
@@ -99,19 +207,51 @@
     display: grid;
     grid-template-columns: 6.5rem minmax(0, 1fr);
     gap: 0.35rem 0.75rem;
-    padding: 0.15rem 0;
+    padding: 0.2rem 0;
     border: 0;
   }
 
   .project-index td::before {
     content: attr(data-label);
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--muted, #6b655c);
   }
 
   .project-index td:first-child {
+    display: block;
     margin-bottom: 0.35rem;
+  }
+
+  .project-index td:first-child::before {
+    display: none;
+  }
+
+  .project-index td:nth-child(3)::before {
+    align-self: center;
+  }
+
+  /* A grid item stretches to its cell; the pill keeps its own width. */
+  .project-index .pi-state {
+    justify-self: start;
+  }
+
+  .project-index td.pi-figure {
+    font-size: 1.125rem;
+    text-align: left;
+  }
+
+  .project-index a {
+    gap: 0.75rem;
+  }
+
+  .pi-no {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+  }
+
+  .pi-title {
     font-size: 1.125rem;
   }
 }
