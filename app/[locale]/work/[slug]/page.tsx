@@ -31,8 +31,9 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
   const title = projectTitle(project, locale);
+  const sep = locale === 'zh' ? (title.includes('：') ? ' · ' : '：') : ': ';
   return {
-    title: `${title}: ${project.subtitle[locale]}`,
+    title: `${title}${sep}${project.subtitle[locale]}`,
     description: project.blurb[locale],
     alternates: { canonical: path(locale, 'work', slug) },
     openGraph: {

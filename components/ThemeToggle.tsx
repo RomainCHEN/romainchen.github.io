@@ -40,12 +40,17 @@ function apply(mode: Mode) {
 }
 
 const GLYPH: Record<Mode, string> = { system: '◐', light: '○', dark: '●' };
-const READABLE: Record<Mode, string> = { system: 'auto', light: 'light', dark: 'dark' };
+const READABLE: Record<Mode, Record<Locale, string>> = {
+  system: { en: 'auto', zh: '跟随系统' },
+  light: { en: 'light', zh: '浅色' },
+  dark: { en: 'dark', zh: '深色' },
+};
 
 export function ThemeToggle({ locale }: { locale: Locale }) {
   const stored = useSyncExternalStore(subscribe, readStored, () => 'system' as Mode);
   const [override, setOverride] = useState<Mode | null>(null);
   const mode = override ?? stored;
+  const label = `${UI.toggleTheme[locale]}${locale === 'zh' ? '：' : ': '}${READABLE[mode][locale]}`;
 
   const cycle = useCallback(() => {
     const isDark = document.documentElement.classList.contains('dark');
@@ -60,8 +65,8 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
     <button
       type="button"
       onClick={cycle}
-      aria-label={`${UI.toggleTheme[locale]}: ${READABLE[mode]}`}
-      title={`${UI.toggleTheme[locale]}: ${READABLE[mode]}`}
+      aria-label={label}
+      title={label}
       className="press tint flex h-8 w-8 items-center justify-center rounded-full border border-rule-strong text-ink-soft hover:text-ink"
     >
       <span aria-hidden="true" className="text-base leading-none">

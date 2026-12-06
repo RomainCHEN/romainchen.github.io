@@ -30,7 +30,7 @@ export const ieltsCoach: Project = {
     zh: [
       '编写脚本，解析校验当季 PDF，一键生成备考站点。',
       '搭建话题发现表单与视觉 MCP 桥接，并独立开源。',
-      '整理并校验 9–12 月考季 100 个口语话题。',
+      '整理并校验 2026 年 9–12 月考季 100 个口语话题。',
     ],
   },
   discipline: {
@@ -178,7 +178,7 @@ export const ieltsCoach: Project = {
           'On each season rollover, the script refuses to write if any section count disagrees with the source PDF, catching silent parser drift before migrating prepared topics.',
         ],
         zh: [
-          '当前题库解析自 2026 年 9 至 12 月考季 PDF（截至 9 月 24 日），共 100 个口语话题。其中 88 个适用内地考生，48 个沿用自上一季。',
+          '当前题库解析自 2026 年 9–12 月考季 PDF（截至 9 月 24 日），共 100 个口语话题。其中 88 个适用内地考生，48 个沿用自上一季。',
           '换季重解析时，只要任一部分题数与原 PDF 不符，脚本就拒绝写入，挡住静默出错后再自动迁移已有进度。',
         ],
       },

@@ -84,7 +84,7 @@ function titleCompare(locale: Locale): Block {
     after: {
       lit: 0,
       total: PAIRS.length,
-      readout: '',
+      readout: locale === 'zh' ? '官方' : 'Official',
       unit: OFFICIAL[locale],
       lines: PAIRS.map((pair) => pair.official),
     },
