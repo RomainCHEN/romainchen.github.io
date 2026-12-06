@@ -591,6 +591,10 @@
   font-size: 19px;
 }
 
+.ec-card > p {
+  max-width: min(48ch, 34em);
+}
+
 .ec-card {
   --c: var(--ec-c1);
   --t: var(--ec-t1);
@@ -1526,6 +1530,71 @@
   }
 }
 
+@media (max-width: 900px) {
+  /* A comparison of sentences has nothing to gain from a handle that cuts
+     them in half. On a narrow screen the two states stand one above the
+     other, each under its own label, with no handle and no slider. */
+  .ec-ba[data-lines='true'] {
+    display: grid;
+    grid-template-areas:
+      'label-before'
+      'before'
+      'label-after'
+      'after';
+    gap: 8px;
+    padding: 16px;
+    aspect-ratio: auto;
+    user-select: auto;
+    touch-action: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-layer {
+    position: static;
+    grid-area: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-before {
+    grid-area: before;
+    clip-path: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-after {
+    grid-area: after;
+  }
+
+  /* Both labels stay: the rules that hide the smaller side's label are
+     written for the slider, and these outrank them. */
+  .ec-ba[data-lines='true'] .ec-ba-label.l,
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    position: static;
+    justify-self: start;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.l {
+    grid-area: label-before;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    grid-area: label-after;
+    margin-top: 8px;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-handle,
+  .ec-ba[data-lines='true'] .ec-ba-range {
+    display: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines {
+    padding: 0;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines[data-side='r'] li {
+    text-align: left;
+  }
+}
+
 @media (max-width: 640px) {
   /* A table too narrow for its columns: each row becomes a small block. The
      row's first cell is the block's title, and every other cell is labelled
@@ -1597,68 +1666,6 @@
     line-height: 1.5;
   }
 
-  /* A comparison of sentences has nothing to gain from a handle that cuts
-     them in half. On a narrow screen the two states stand one above the
-     other, each under its own label, with no handle and no slider. */
-  .ec-ba[data-lines='true'] {
-    display: grid;
-    grid-template-areas:
-      'label-before'
-      'before'
-      'label-after'
-      'after';
-    gap: 8px;
-    padding: 16px;
-    aspect-ratio: auto;
-    user-select: auto;
-    touch-action: auto;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-layer {
-    position: static;
-    grid-area: auto;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-before {
-    grid-area: before;
-    clip-path: none;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-after {
-    grid-area: after;
-  }
-
-  /* Both labels stay: the rules that hide the smaller side's label are
-     written for the slider, and these outrank them. */
-  .ec-ba[data-lines='true'] .ec-ba-label.l,
-  .ec-ba[data-lines='true'] .ec-ba-label.r {
-    position: static;
-    justify-self: start;
-    opacity: 1;
-    transform: none;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-label.l {
-    grid-area: label-before;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-label.r {
-    grid-area: label-after;
-    margin-top: 8px;
-  }
-
-  .ec-ba[data-lines='true'] .ec-ba-handle,
-  .ec-ba[data-lines='true'] .ec-ba-range {
-    display: none;
-  }
-
-  .ec-ba[data-lines='true'] .ec-board-lines {
-    padding: 0;
-  }
-
-  .ec-ba[data-lines='true'] .ec-board-lines[data-side='r'] li {
-    text-align: left;
-  }
 
   .ec-ba-handle::after {
     width: 36px;
