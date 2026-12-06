@@ -1757,6 +1757,14 @@ main:has(.ec) + .site-footer {
   cursor: zoom-in;
 }
 
+/* A recording of the product at work, in place of a still of it. */
+.ec .ec-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0b0d;
+}
+
 .ec-zoom {
   width: 100vw;
   height: 100dvh;

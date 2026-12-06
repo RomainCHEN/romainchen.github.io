@@ -1,10 +1,14 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { FigureVideo } from './FigureVideo';
 import { SpokelyCounterCards } from './spokely-counter';
 import { SpokelyLegend } from './spokely-legend';
 import { SpokelyPipeline } from './spokely-device';
 import type { Card, Figure, ReplicaCase, Section } from './types';
 import { SpokelyStage } from '@/components/worlds/spokely/SpokelyStage';
+
+/** The teleprompter at work, recorded from the app itself. */
+const TELEPROMPTER_RECORDING = '/work/spokely/teleprompter.mp4';
 import { UI, path } from '@/content/site';
 import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
 
@@ -126,7 +130,12 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       label: CHAPTERS.audio[locale],
       title: audio.heading![locale],
       body: audio.body[locale],
-      aside: { figure: figureOf(teleprompter, locale), hue: 'c', flip: true },
+      aside: {
+        figure: figureOf(teleprompter, locale),
+        node: createElement(FigureVideo, { src: TELEPROMPTER_RECORDING, label: teleprompter.alt[locale] }),
+        hue: 'c',
+        flip: true,
+      },
       blocks: [],
     },
     {
