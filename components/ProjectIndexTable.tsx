@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { PROJECTS } from '@/content/projects';
 import { UI, path } from '@/content/site';
@@ -12,7 +13,8 @@ import './project-index.css';
  * One row per project, for the reader who wants to compare the five before
  * reading any one of them. Every cell is already on the case study: the role
  * and period from its head, one figure from its chapter, and an evidence
- * state from its ledger.
+ * state from its ledger. The thumbnail is the project's own cover, so the
+ * index is visual before a case is opened.
  *
  * The state is the furthest stage the project's own evidence section has
  * completed, not a new judgement:
@@ -32,11 +34,6 @@ const STATUS: Record<string, Evidence> = {
   'ielts-coach': 'instrumented',
 };
 
-const HEAD = {
-  project: { en: 'Project', zh: '项目' },
-  figure: { en: 'One figure', zh: '一个数字' },
-} as const;
-
 /**
  * A figure's two numbers read as one: the spaces around the slash are narrow
  * no-break spaces (U+202F), so "360 / 373" is a single quantity rather than
@@ -49,61 +46,55 @@ function figure(text: string): string {
 export function ProjectIndexTable({ locale }: { locale: Locale }) {
   return (
     <section className="canvas project-index-section">
-      <table className="project-index">
-        <caption className="sr-only">{UI.facts[locale]}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{HEAD.project[locale]}</th>
-            <th scope="col">{UI.role[locale]}</th>
-            <th scope="col">{UI.evidence[locale]}</th>
-            <th scope="col">{UI.period[locale]}</th>
-            <th scope="col">{HEAD.figure[locale]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {PROJECTS.map((project, i) => {
-            const state = STATUS[project.slug];
-            if (!state) throw new Error(`No index status for project "${project.slug}"`);
-            const title = projectTitle(project, locale);
-            return (
-              <tr
-                key={project.slug}
-                data-world={worldOf(project.slug)}
-                className={WORLD_FONTS[project.slug] ?? ''}
-              >
-                <td data-label={HEAD.project[locale]}>
-                  <Link href={path(locale, 'work', project.slug)}>
-                    {/* The project's own ground as a swatch, with its place in the
-                        list on it; the title is set in the project's display face. */}
-                    <span className="pi-no" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="pi-main">
-                      <span className="pi-title">
-                        {title}
-                        <span className="sr-only">: {UI.readCase[locale]}</span>
-                      </span>
-                      <span className="pi-line">{inline(project.chapter.line[locale])}</span>
-                    </span>
-                  </Link>
-                </td>
-                <td data-label={UI.role[locale]}>{project.role[locale]}</td>
-                <td data-label={UI.evidence[locale]}>
+      <ol className="work-list">
+        {PROJECTS.map((project, i) => {
+          const state = STATUS[project.slug];
+          if (!state) throw new Error(`No index status for project "${project.slug}"`);
+          const title = projectTitle(project, locale);
+          const thumb = project.hero?.thumb ?? project.hero;
+          return (
+            <li
+              key={project.slug}
+              className={`work-list-item ${WORLD_FONTS[project.slug] ?? ''}`.trim()}
+              data-world={worldOf(project.slug)}
+            >
+              <Link href={path(locale, 'work', project.slug)} className="work-list-link">
+                <span className="wl-no" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {thumb ? (
+                  <span className="wl-thumb" aria-hidden="true">
+                    <Image
+                      src={thumb.src}
+                      alt=""
+                      width={thumb.w ?? 1248}
+                      height={thumb.h ?? 936}
+                      sizes="(min-width: 900px) 150px, 72px"
+                    />
+                  </span>
+                ) : null}
+                <span className="wl-main">
+                  <span className="wl-title">
+                    {title}
+                    <span className="sr-only">: {UI.readCase[locale]}</span>
+                  </span>
+                  <span className="wl-line">{inline(project.chapter.line[locale])}</span>
+                </span>
+                <span className="wl-meta">
+                  <span>{project.role[locale]}</span>
+                  <span className="wl-when">{project.period[locale]}</span>
+                </span>
+                <span className="wl-state">
                   <span className="pi-state" data-state={state}>
                     {UI.evidenceStates[state][locale]}
                   </span>
-                </td>
-                <td data-label={UI.period[locale]} className="pi-period">
-                  {project.period[locale]}
-                </td>
-                <td data-label={HEAD.figure[locale]} className="pi-figure tnum">
-                  {figure(project.chapter.figure)}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                </span>
+                <span className="wl-figure tnum">{figure(project.chapter.figure)}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

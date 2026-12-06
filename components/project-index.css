@@ -1,9 +1,7 @@
-/* The five-project index on the work page: a comparison table whose rows are
-   also small title cards. Each row carries its project's own ground as a
-   swatch and its title in the project's display face, so the index belongs to
-   the five worlds below it without leaving the shell's paper. The whole row
-   is the link; the title is the link text, so its accessible name stays the
-   title. */
+/* The five-project index on the work page: a contents list, not a table.
+   Each row carries the project's cover as a small window, its title in the
+   project's display face, the chapter line, its role and period, the
+   evidence state and one figure. The whole row is the link. */
 
 .project-index-section {
   padding-bottom: 3.5rem;
@@ -15,127 +13,113 @@
   }
 }
 
-.project-index {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--t-small, 1rem);
-  line-height: 1.45;
-  text-align: left;
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.project-index th {
-  padding: 0.65rem 1.25rem 0.65rem 0;
-  border-bottom: 1px solid var(--rule-strong, #d8d2c6);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted, #6b655c);
-  white-space: nowrap;
-}
-
-.project-index th:nth-child(2) {
-  width: 18%;
-}
-
-.project-index th:nth-child(3) {
-  width: 15%;
-}
-
-.project-index th:nth-child(4) {
-  width: 15%;
-}
-
-.project-index th:nth-child(5) {
-  width: 10%;
-  text-align: right;
-}
-
-.project-index td {
-  padding: 1.35rem 1.25rem 1.35rem 0;
+.work-list-item {
   border-bottom: 1px solid var(--rule, #e6e1d8);
-  vertical-align: middle;
-  color: var(--ink-soft, #4b463d);
 }
 
-.project-index tbody tr {
-  position: relative;
+.work-list-item:first-child {
+  border-top: 1px solid var(--rule-strong, #d8d2c6);
+}
+
+.work-list-link {
+  display: grid;
+  grid-template-columns: 2.25rem 9.5rem minmax(0, 1fr) 11.5rem 8.75rem 5.25rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin-inline: -1rem;
+  padding: 1.35rem 1rem;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
   transition: background-color 200ms var(--ease-flow, ease);
 }
 
 /* A faint wash of the project's own ground, so pointing at a row says which
    world it opens into. */
-.project-index tbody tr:hover {
+.work-list-link:hover {
   background: color-mix(in oklab, var(--w-ground, var(--raise)) 9%, transparent);
 }
 
-.project-index tbody tr:focus-within {
+.work-list-link:focus-visible {
   outline: 2px solid var(--mark-red, #a63a22);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.project-index a {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-/* The row carries the focus ring; the link inside it does not draw a second. */
-.project-index tbody a:focus-visible {
-  outline: none;
-}
-
-/* The swatch: the project's ground, with its place in the list set on it. */
-.pi-no {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-top: 0.1rem;
-  border-radius: 10px;
-  background: var(--w-ground, var(--raise));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--w-ink, var(--ink)) 14%, transparent),
-    0 1px 2px rgb(0 0 0 / 0.05);
+.wl-no {
+  align-self: start;
+  padding-top: 0.15rem;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
-  color: var(--w-ink, var(--ink));
-  transition: transform 200ms var(--ease-spring, ease);
+  color: var(--muted, #6b655c);
 }
 
-.project-index tbody tr:hover .pi-no,
-.project-index tbody tr:focus-within .pi-no {
-  transform: scale(1.05);
+/* The project's own cover, in a small window. */
+.wl-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--rule, #e6e1d8);
+  border-radius: 10px;
+  background: var(--raise, #f4efe6);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
-.pi-main {
+.wl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease-flow, ease);
+}
+
+.work-list-link:hover .wl-thumb img {
+  transform: scale(1.04);
+}
+
+.wl-main {
   display: block;
   min-width: 0;
 }
 
-.pi-title {
+.wl-title {
   display: block;
   font-family: var(--w-display, var(--font-display));
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-  line-height: 1.16;
+  font-size: clamp(1.3rem, 1.65vw, 1.55rem);
+  line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink, #1a1712);
   text-wrap: balance;
 }
 
-.pi-line {
+.wl-line {
   display: block;
-  max-width: 44ch;
+  max-width: 48ch;
   margin-top: 0.4rem;
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--ink-soft, #4b463d);
   text-wrap: pretty;
+}
+
+.wl-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #4b463d);
+}
+
+.wl-when {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted, #6b655c);
 }
 
 /* The evidence state as a quiet pill with one mark of colour. */
@@ -169,94 +153,86 @@
   background: var(--mark-ochre, #8c5f10);
 }
 
-.pi-period {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--muted, #6b655c);
-}
-
-.project-index td.pi-figure {
+.wl-figure {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
   line-height: 1.1;
+  text-align: right;
   color: var(--ink, #1a1712);
   white-space: nowrap;
-  text-align: right;
 }
 
-/* The anchor covers the whole row, so a click anywhere follows the case. */
-.project-index tbody a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+@media (max-width: 1099px) {
+  .work-list-link {
+    grid-template-columns: 2.25rem 6rem minmax(0, 1fr) 10.5rem 5rem;
+    gap: 1rem;
+  }
+
+  .wl-state {
+    display: none;
+  }
 }
 
 @media (max-width: 899px) {
-  .project-index,
-  .project-index tbody,
-  .project-index tr,
-  .project-index td {
+  .work-list-link {
+    grid-template-columns: 2rem 5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'no thumb main figure'
+      '. thumb meta meta'
+      '. thumb state state';
+    align-items: start;
+    gap: 0.7rem 1rem;
+  }
+
+  .wl-no {
+    grid-area: no;
+    padding-top: 0.2rem;
+  }
+
+  .wl-thumb {
+    grid-area: thumb;
+  }
+
+  .wl-main {
+    grid-area: main;
+  }
+
+  .wl-meta {
+    grid-area: meta;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+  }
+
+  .wl-state {
     display: block;
+    grid-area: state;
   }
 
-  .project-index thead {
-    display: none;
-  }
-
-  .project-index tr {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--rule, #e6e1d8);
-  }
-
-  .project-index td {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    gap: 0.35rem 0.75rem;
-    padding: 0.2rem 0;
-    border: 0;
-  }
-
-  .project-index td::before {
-    content: attr(data-label);
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    color: var(--muted, #6b655c);
-  }
-
-  .project-index td:first-child {
-    display: block;
-    margin-bottom: 0.35rem;
-  }
-
-  .project-index td:first-child::before {
-    display: none;
-  }
-
-  .project-index td:nth-child(3)::before {
-    align-self: center;
-  }
-
-  /* A grid item stretches to its cell; the pill keeps its own width. */
-  .project-index .pi-state {
-    justify-self: start;
-  }
-
-  .project-index td.pi-figure {
+  .wl-figure {
+    grid-area: figure;
     font-size: 1.125rem;
-    text-align: left;
   }
 
-  .project-index a {
-    gap: 0.75rem;
+  .wl-title {
+    font-size: 1.25rem;
   }
 
-  .pi-no {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 8px;
+  .wl-line {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .work-list-link {
+    grid-template-columns: 1.6rem 3.75rem minmax(0, 1fr) auto;
+    margin-inline: -0.5rem;
+    padding: 1rem 0.5rem;
+    gap: 0.55rem 0.75rem;
   }
 
-  .pi-title {
-    font-size: 1.125rem;
+  .wl-meta {
+    flex-direction: column;
+    gap: 0.15rem;
   }
 }

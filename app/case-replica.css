@@ -843,7 +843,9 @@
 .ec-steps-list {
   display: grid;
   gap: clamp(32px, 5vw, 56px);
-  padding-block: 4vh 30vh;
+  /* Enough room after the last step for the sticky panel to stay pinned
+     while that step is read; it leaves only once the step is off screen. */
+  padding-block: 4vh 60vh;
 }
 
 .ec-step {
