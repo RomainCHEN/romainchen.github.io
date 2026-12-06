@@ -1,10 +1,11 @@
+import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { GroundedHarness } from './grounded-harness';
 import type { Block, ReplicaCase, Section } from './types';
 import { UI, path } from '@/content/site';
 import { projectTitle } from '@/lib/locale';
-import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
+import type { L, Locale, Project } from '@/content/types';
 
-type Any = ContentSection;
 
 /** The chapter names of this page, one or two words each. */
 const CHAPTERS = {
@@ -32,17 +33,6 @@ const PAIRS: { source: string; literal: string; official: string }[] = [
   { source: '白日焰火', literal: 'Fireworks in Broad Daylight', official: 'Black Coal, Thin Ice' },
   { source: '南京照相馆', literal: 'Nanjing Photo Studio', official: 'Dead To Rights' },
 ];
-
-function tableOf(section: Extract<Any, { kind: 'table' }>, locale: Locale): Block {
-  return {
-    kind: 'table',
-    title: section.heading?.[locale],
-    label: section.head.map((cell) => cell[locale]).join(' · '),
-    head: section.head.map((cell) => cell[locale]),
-    rows: section.rows.map((row) => row.map((cell) => cell[locale])),
-    caption: section.caption?.[locale],
-  };
-}
 
 /**
  * The literal default against the released title, as the template's slider.
@@ -130,7 +120,16 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
       label: label('harness'),
       title: harness.heading![locale],
       body: harness.body[locale],
-      blocks: [tableOf(harnessTable, locale)],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(GroundedHarness, {
+            title: harnessTable.heading?.[locale],
+            head: harnessTable.head.map((cell) => cell[locale]),
+            rows: harnessTable.rows.map((row) => row.map((cell) => cell[locale])),
+          }),
+        },
+      ],
     },
     {
       id: 'status',

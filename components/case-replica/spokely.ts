@@ -1,8 +1,9 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
 import { SpokelyCounterCards } from './spokely-counter';
+import { SpokelyLegend } from './spokely-legend';
 import { SpokelyPipeline } from './spokely-device';
-import type { Block, Card, Figure, ReplicaCase, Section } from './types';
+import type { Card, Figure, ReplicaCase, Section } from './types';
 import { SpokelyStage } from '@/components/worlds/spokely/SpokelyStage';
 import { UI, path } from '@/content/site';
 import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
@@ -29,17 +30,6 @@ function figureOf(section: FigureSection, locale: Locale): Figure {
     w: section.w ?? 2400,
     h: section.h ?? 1500,
     caption: section.caption[locale],
-  };
-}
-
-function tableOf(section: Extract<Any, { kind: 'table' }>, locale: Locale): Block {
-  return {
-    kind: 'table',
-    title: section.heading?.[locale],
-    label: section.head.map((cell) => cell[locale]).join(' · '),
-    head: section.head.map((cell) => cell[locale]),
-    rows: section.rows.map((row) => row.map((cell) => cell[locale])),
-    caption: section.caption?.[locale],
   };
 }
 
@@ -90,7 +80,16 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       label: CHAPTERS.notation[locale],
       title: notation.heading![locale],
       body: notation.body[locale],
-      blocks: [tableOf(marks, locale)],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(SpokelyLegend, {
+            title: marks.heading?.[locale],
+            head: marks.head.map((cell) => cell[locale]),
+            rows: marks.rows.map((row) => row.map((cell) => cell[locale])),
+          }),
+        },
+      ],
     },
     {
       id: 'checks',

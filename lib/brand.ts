@@ -138,6 +138,18 @@ export const LOGOS = {
     h: 24,
     alt: { en: 'Linux mark', zh: 'Linux 标志' },
   },
+  spokely: {
+    src: '/brand/spokely.svg',
+    w: 64,
+    h: 64,
+    alt: { en: 'Spokely logo', zh: 'Spokely 标志' },
+  },
+  ieltsCoach: {
+    src: '/brand/ielts-coach.svg',
+    w: 64,
+    h: 64,
+    alt: { en: 'IELTS Coach logo', zh: 'IELTS Coach 标志' },
+  },
 } satisfies Record<string, Logo>;
 
 export type LogoId = keyof typeof LOGOS;
@@ -199,6 +211,8 @@ export function orgLogos(orgEn: string | undefined): Logo[] {
 const PROJECT_LOGOS: [string, LogoId[]][] = [
   ['PaperCraft', ['mpu']],
   ['Transcreation in the age of', ['gdufs']],
+  ['Spokely', ['spokely']],
+  ['IELTS Coach', ['ieltsCoach']],
 ];
 
 export function projectLogos(titleEn: string | undefined): Logo[] {

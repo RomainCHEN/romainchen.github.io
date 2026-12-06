@@ -19,6 +19,8 @@ Logos identify the institutions and tools named on the site. None is modified.
 | `trados.png` | Trados logo, supplied by the site owner | Trademark of RWS, used to identify the tool. |
 | `deja-vu.png` | Déjà Vu logo, supplied by the site owner (Atril's mark) | Trademark of Atril Solutions, used to identify the tool. |
 | `linux.svg` | Linux mark, from the npm package `simple-icons` 16.38.0 (`icons/linux.svg`) | CC0 1.0 (simple-icons). Trademark of The Linux Foundation, used to identify the subject of the certificate. |
+| `spokely.svg` | Spokely app icon, from the project's own repository (`src/app/icon.svg`) | The owner's own project; used to identify it. |
+| `ielts-coach.svg` | Drawn for this site at the owner's request: a speech bubble with the learner's lines and the drafted line set apart | Original mark for the owner's own project. |
 
 ## Technology marks (`lib/brand.ts`, inlined at build time)
 
