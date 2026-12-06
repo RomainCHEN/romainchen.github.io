@@ -93,7 +93,7 @@ export const RESEARCH: CvSection = {
   heading: { en: 'Projects', zh: '项目经历' },
   entries: [
     {
-      when: { en: 'May to Nov 2026', zh: '2026.05 至 2026.11' },
+      when: { en: 'May to Nov 2026', zh: '2026.05 – 2026.11' },
       title: {
         en: 'PaperCraft: a teacher-in-the-loop LLM authoring tool for Cambridge KET/PET',
         zh: 'PaperCraft：剑桥 KET / PET 教师在环智能出题系统',
@@ -114,7 +114,7 @@ export const RESEARCH: CvSection = {
       },
     },
     {
-      when: { en: 'Nov to Dec 2026', zh: '2026.11 至 2026.12' },
+      when: { en: 'Nov to Dec 2026', zh: '2026.11 – 2026.12' },
       title: {
         en: 'Spokely: open-source English prosody score studio (spokely.z-chen.dev)',
         zh: 'Spokely：开源英语韵律乐谱工作室（spokely.z-chen.dev）',
@@ -135,7 +135,7 @@ export const RESEARCH: CvSection = {
       },
     },
     {
-      when: { en: 'Oct 2026 to Apr 2027', zh: '2026.10 至 2027.04' },
+      when: { en: 'Oct 2026 to Apr 2027', zh: '2026.10 – 2027.04' },
       title: {
         en: 'Grounded Transcreation of Chinese Audiovisual Titles: Corpus Evidence, Multimodal Co-text and an LLM Harness',
         zh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
@@ -156,7 +156,7 @@ export const RESEARCH: CvSection = {
       },
     },
     {
-      when: { en: 'Jul to Sep 2026', zh: '2026.07 至 2026.09' },
+      when: { en: 'Jul to Sep 2026', zh: '2026.07 – 2026.09' },
       title: {
         en: 'IELTS Coach: agent skill for customised IELTS Speaking and Writing preparation',
         zh: 'IELTS Coach：个性化雅思口语与写作备考 agent skill',
@@ -170,7 +170,7 @@ export const RESEARCH: CvSection = {
           'Released an MIT-licensed agent skill that interviews learners via a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank), with JSON cross-season state, a validated parser, a sprint-site generator and an MCP vision proxy.',
         ],
         zh: [
-          '开源发布 MIT 许可的备考 agent skill，先以多步表单采集学习者个人经历再对照四项评分标准生成范文（覆盖 2026 年 9–12 月 100 个话题）。支持 JSON 跨季持久化、校验式题库解析、一键生成复盘站点与 MCP 视觉代理。',
+          '开源发布 MIT 许可的备考 agent skill，先以多步表单采集学习者个人经历再对照四项评分标准生成范文（覆盖 2026 年 9–12 月考季 100 个话题）。支持 JSON 跨季持久化、校验式题库解析、一键生成复盘站点与 MCP 视觉代理。',
         ],
       },
     },

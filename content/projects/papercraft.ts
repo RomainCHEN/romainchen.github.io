@@ -146,13 +146,13 @@ export const papercraft: Project = {
         {
           value: '30 → 0',
           unit: { en: 'of 32', zh: '/ 32' },
-          label: { en: 'simulated edits on a countable rule (refused vs accepted)', zh: '份模拟教师需改初稿（可计数规则，拒 → 采）' },
+          label: { en: 'simulated edits on a countable rule (refused vs accepted)', zh: '模拟教师需改初稿（可计数规则，拒 → 采）' },
           note: { en: '30 / 31 refused → 0 / 32 accepted', zh: '基线拒绝 30 / 31，采纳规则后 0 / 32' },
         },
         {
           value: '31 → 17',
           unit: { en: 'of 84', zh: '/ 84' },
-          label: { en: 'length-cued items, prompt vs code check', zh: '道带长度线索的题（prompt → 程序阻断）' },
+          label: { en: 'length-cued items, prompt vs code check', zh: '带长度线索的题（prompt → 程序阻断）' },
           note: { en: '2.81 vs 1.06 calls / draft', zh: '2.81 vs 1.06 次 / 份' },
         },
       ],
@@ -510,7 +510,7 @@ export const papercraft: Project = {
           state: 'piloted',
           detail: {
             en: 'Prompt rules closed countable loops (30 / 31 → 0 / 32); set cues needed code (31 → 17 / 84).',
-            zh: 'prompt 规则闭环计数标准（30 / 31 → 0 / 32），跨选项线索须交代码（31 → 17 / 84）。',
+            zh: 'prompt 规则能管住可计数标准（30 / 31 → 0 / 32），跨选项线索须交代码（31 → 17 / 84）。',
           },
         },
         {

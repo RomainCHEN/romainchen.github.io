@@ -394,7 +394,7 @@ export const spokely: Project = {
       title: { en: 'Counter-evidence panel on spokely.z-chen.dev/research', zh: '线上研究页反证板块，每条附论文 DOI' },
       caption: {
         en: 'Five counter-findings constrained the studio directly instead of sitting in footnotes.',
-        zh: '其中五项反证直接改写了界面与主张，没有藏进脚注。',
+        zh: '五项反证直接改写了界面与主张，没有藏进脚注。',
       },
     },
     {
