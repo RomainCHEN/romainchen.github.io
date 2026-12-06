@@ -151,10 +151,18 @@
   border-bottom-color: transparent;
 }
 
-/* Skills: each group a label in the tab style over a grid of marks. */
+/* Skills: three named groups, each a row of pills. A pill carries the real
+   mark where one exists and is text alone where none does; the marks sit on
+   the pill rather than on a plate of their own, so a group reads as one line
+   of names instead of a grid of empty boxes. */
 .cv-skills {
-  display: grid;
-  gap: 2rem;
+  display: block;
+}
+
+.cv-skill-group + .cv-skill-group {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
 }
 
 .cv-skill-group > dt {
@@ -162,18 +170,27 @@
 }
 
 .cv-skills .skill-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .cv-skills .skill-cell {
-  gap: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
   min-height: 0;
-  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
-  border-radius: 12px;
+  padding: 0.42rem 0.85rem 0.42rem 0.55rem;
+  border-radius: 999px;
+  background: var(--raise);
   transition:
     border-color 160ms var(--ease-flow),
     transform 160ms var(--ease-spring);
+}
+
+.cv-skills .skill-cell[data-bare='true'] {
+  padding-left: 0.85rem;
 }
 
 .cv-skills .skill-cell:hover {
@@ -184,37 +201,37 @@
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.25rem;
-  min-width: 2.5rem;
-  height: 2.5rem;
-  padding-inline: 0.5rem;
-  border-radius: 8px;
-  background: var(--ground);
-  box-shadow: inset 0 0 0 1px var(--rule);
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .cv-skills .skill-marks[data-empty='true'] {
-  visibility: hidden;
+  display: none;
 }
 
-/* The marks box is the plate already. */
 .cv-skills .skill-marks .brand-logo {
   padding: 0;
   background: none;
   width: auto;
-  max-height: 1.4rem;
+  max-height: 1.1rem;
 }
 
 .cv-skills .skill-marks .brand-glyph {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1rem;
+  height: 1rem;
   min-width: 0;
   min-height: 0;
 }
 
-.skill-name {
-  line-height: 1.35;
+.cv-skills .skill-name {
+  min-width: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 @media print {

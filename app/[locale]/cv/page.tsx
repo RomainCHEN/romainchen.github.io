@@ -180,9 +180,9 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           </h2>
         </div>
         <div className="col-body cv-body border-t border-rule pt-6">
-          {/* On screen each group is a grid of marks, each with its name; on
-              paper the cells run inline and brand.css restores the " · "
-              joins. */}
+          {/* On screen each group is a row of pills: the mark where a real one
+              exists, the name always. On paper the marks drop out and the
+              names run inline with " · " between them (brand.css). */}
           <dl data-skills className="cv-skills">
             {SKILLS.groups.filter((group) => group.label.en !== 'Languages').map((group) => (
               <div key={group.label.en} className="cv-skill-group">
@@ -195,7 +195,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                       const marks = skillMarks(item);
                       const count = marks.glyphs.length + marks.logos.length;
                       return (
-                        <li key={item} className="skill-cell brand-item">
+                        <li key={item} className="skill-cell brand-item" data-bare={count ? undefined : 'true'}>
                           {count ? (
                             <span className="skill-marks" data-count={count}>
                               {marks.logos.map((logo) => (
