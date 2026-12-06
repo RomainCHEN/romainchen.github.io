@@ -20,7 +20,7 @@
  * several rebuilds, and the second one would keep the first one's URL and be
  * served from cache. The footer prints only the date part.
  */
-export const UPDATED = '2026-12-06T15:45';
+export const UPDATED = '2026-12-06T19:00';
 
 export const HEADER = {
   name: '陈泽铭',
@@ -111,7 +111,7 @@ export const SECTIONS = [
         when: '2026.05 – 2026.11',
         where: '',
         points: [
-          '**Human-in-the-loop 与定制 Harness**：固定调用顺序、确定性校验与失败重试覆盖 15 种剑桥题型；教师批改留痕并经离线闭环归纳规则，由另一厂商模型审计、教师采纳后生效。',
+          '**教师在环与定制 Harness**：固定调用顺序、确定性校验与失败重试覆盖 15 种剑桥题型；教师批改留痕并经离线闭环归纳规则，由另一厂商模型审计、教师采纳后生效。',
           '**落地与试点**：已上线用于真实课堂，2 位一线教师完成试点并提交结题报告，正准备投稿 IEEE TLT。',
         ],
       },

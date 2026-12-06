@@ -159,7 +159,7 @@ export const transcreation: Project = {
           },
         },
         {
-          operation: { en: 'Schema adaptation', zh: '图式调适' },
+          operation: { en: 'Schema adjustment', zh: '图式调适' },
           load: 2,
           source: 'Ghost',
           human: '人鬼情未了',

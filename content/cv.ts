@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-06T15:45';
+export const RESUME_UPDATED = '2026-12-06T19:00';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -178,7 +178,7 @@ export const RESEARCH: CvSection = {
       when: { en: 'Oct 2025 to present', zh: '2025.10 至今' },
       title: {
         en: 'Transcreation in the age of generative AI: human translators versus LLMs in film title translation',
-        zh: '生成式 AI 时代的译创研究：电影片名翻译中的人工译者与大语言模型对比',
+        zh: '生成式 AI 时代的译创：电影片名翻译中的人工译者与大语言模型',
       },
       org: {
         en: 'Co-authored paper in preparation · three-person faculty-advised team',

@@ -49,7 +49,7 @@ export const papercraft: Project = {
     'TypeScript',
     'Supabase',
     { en: 'LLM pipeline', zh: '大模型管线' },
-    { en: 'Human-in-the-loop', zh: '教师在环' },
+    { en: 'Teacher-in-the-loop', zh: '教师在环' },
     'CEFR',
   ],
   hero: {
@@ -140,13 +140,14 @@ export const papercraft: Project = {
         {
           value: '7 → 36',
           unit: { en: 'of 40', zh: '/ 40' },
-          label: { en: 'Drafts following Teacher A’s word-class rule', zh: '遵循教师 A 词类规则的初稿' },
+          label: { en: 'drafts following Teacher A’s word-class rule', zh: '遵循教师 A 词类规则的初稿' },
           note: { en: 'Holm; POS tagger agrees', zh: 'Holm 校正；词性标注器复核' },
         },
         {
           value: '30 → 0',
           unit: { en: 'of 32', zh: '/ 32' },
           label: { en: 'simulated edits on a countable rule (refused vs accepted)', zh: '份模拟教师需改初稿（可计数规则，拒 → 采）' },
+          note: { en: '30 / 31 refused → 0 / 32 accepted', zh: '基线拒绝 30 / 31，采纳规则后 0 / 32' },
         },
         {
           value: '31 → 17',
@@ -508,8 +509,8 @@ export const papercraft: Project = {
           label: { en: 'Prompt rule versus code check', zh: 'prompt 规则对照程序校验' },
           state: 'piloted',
           detail: {
-            en: 'Prompt rules closed countable loops (30 → 0 / 32); set cues needed code (31 → 17 / 84).',
-            zh: 'prompt 规则闭环计数标准（30 → 0 / 32），跨选项线索须交代码（31 → 17 / 84）。',
+            en: 'Prompt rules closed countable loops (30 / 31 → 0 / 32); set cues needed code (31 → 17 / 84).',
+            zh: 'prompt 规则闭环计数标准（30 / 31 → 0 / 32），跨选项线索须交代码（31 → 17 / 84）。',
           },
         },
         {

@@ -162,7 +162,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       unit: length.unit![locale],
       note: length.note?.[locale],
       afterLabel: EC.codeBar[locale],
-      onlyBeforeLabel: locale === 'zh' ? '仅提示词规则' : 'Prompt only',
+      onlyBeforeLabel: locale === 'zh' ? '仅 prompt 规则' : 'Prompt only',
       neitherLabel: locale === 'zh' ? '两者都未触发' : 'Neither',
     }),
   };
