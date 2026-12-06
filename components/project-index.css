@@ -83,6 +83,11 @@
   text-decoration: none;
 }
 
+/* The row carries the focus ring; the link inside it does not draw a second. */
+.project-index tbody a:focus-visible {
+  outline: none;
+}
+
 /* The swatch: the project's ground, with its place in the list set on it. */
 .pi-no {
   flex: none;
