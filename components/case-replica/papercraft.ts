@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
 import { PaperCraftCount } from './papercraft-count';
-import { TiltScene } from './TiltScene';
 import { PaperCraftChecksLedger, PaperCraftRulesScoreboard } from './papercraft-device';
+import { ScrubScene } from './ScrubScene';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
 import { UI, path } from '@/content/site';
@@ -217,17 +217,19 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       label: label('problem'),
       statement: project.chapter.line[locale],
       body: lede.body[locale],
-      // An illustration made for this page (MiniMax H3 through mmx, 2026-12-06),
-      // cut out so that it sits on the page as an object, not in a frame.
+      // A scene made for this page (MiniMax H3 through mmx, 2026-12-06), keyed
+      // frame by frame so that it sits on the page as an object, not in a
+      // frame, and plays under the pointer.
       aside: {
-        node: createElement(TiltScene, {
-          src: '/work/papercraft/problem-scene.webp',
+        node: createElement(ScrubScene, {
+          base: '/work/papercraft/scene/',
+          count: 28,
           label:
             locale === 'zh'
               ? '立体插画：书桌前，戴耳机的机器人把一叠出好的练习递给老师，老师正用红笔在第一张上圈出一处。'
               : 'An illustration of a robot with headphones at a desk, handing a stack of drafted exercises to a teacher, who is circling one on the top sheet with a red pen.',
-          w: 1400,
-          h: 935,
+          w: 900,
+          h: 605,
         }),
         bare: true,
       },
