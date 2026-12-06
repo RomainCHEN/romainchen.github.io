@@ -18,7 +18,7 @@ function StepPicture({ step }: { step: Step }) {
         alt={step.figure.alt}
         width={step.figure.w}
         height={step.figure.h}
-        sizes="(min-width: 861px) 720px, 100vw"
+        sizes="(min-width: 861px) calc((100vw - 8rem) * 0.6), 100vw"
       />
     </div>
   );

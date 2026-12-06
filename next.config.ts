@@ -6,8 +6,16 @@ const nextConfig: NextConfig = {
   // Emit /about/index.html rather than /about.html so URLs work without a rewrite layer.
   trailingSlash: true,
   images: {
-    // next/image's optimizer needs a server; static export has none.
-    unoptimized: true,
+    // A static export has no server to resize an image, so the smaller copies
+    // kept beside the large ones in public/ (listed in lib/image-variants.json)
+    // are offered to the browser through lib/image-loader.ts: a phone takes a
+    // phone-sized file.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
+    // The widths copies are written at, and the widest original: above the
+    // last copy the loader answers with the original, so a large screen at
+    // twice its density still gets the whole file.
+    deviceSizes: [640, 960, 1280, 1920, 2880],
   },
   experimental: {
     // The site has three root layouts (the language gate, [locale], and this

@@ -1,0 +1,86 @@
+{
+  "/portrait.jpg": [
+    640
+  ],
+  "/work/grounded-transcreation/cover-thumb.webp": [
+    640,
+    960
+  ],
+  "/work/grounded-transcreation/cover.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/ielts-coach/cover-thumb.webp": [
+    640,
+    960
+  ],
+  "/work/ielts-coach/cover.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/ielts-coach/question-1.webp": [
+    640,
+    960,
+    1280
+  ],
+  "/work/ielts-coach/question-2.webp": [
+    640,
+    960,
+    1280
+  ],
+  "/work/ielts-coach/session-form.webp": [
+    640
+  ],
+  "/work/papercraft/draft-key-spread.webp": [
+    640,
+    960,
+    1280
+  ],
+  "/work/papercraft/system-loop.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/papercraft/workspace-generate.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/papercraft/workspace-review.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/spokely/cover-thumb.webp": [
+    640,
+    960
+  ],
+  "/work/spokely/research-counter.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/transcreation/corpus-dataset-2600.webp": [
+    640,
+    960,
+    1280,
+    1920
+  ],
+  "/work/transcreation/corpus-dataset.webp": [
+    640,
+    960,
+    1280
+  ],
+  "/work/transcreation/course-poster-1500.webp": [
+    640,
+    960
+  ]
+}

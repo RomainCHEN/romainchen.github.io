@@ -14,14 +14,26 @@ import { UI } from '@/content/site';
 import { inline } from '@/lib/inline';
 import type { Locale } from '@/content/types';
 
-/** How wide a figure is drawn, for the browser's choice of source file. */
-const SIZES = '(min-width: 1280px) 1312px, 100vw';
+/**
+ * How wide a figure is drawn, for the browser's choice of source file: the
+ * page's content column, which is the viewport less the canvas's side padding
+ * (4rem a side from 1280px up, 2.5rem from 768px, 1.5rem below that).
+ */
+const SIZES = '(min-width: 1280px) calc(100vw - 8rem), (min-width: 768px) calc(100vw - 5rem), calc(100vw - 3rem)';
+
+/**
+ * The same for a figure that shares its row with prose: the wider column,
+ * seven twelfths of the content. Below 861px the row is a single column and
+ * the figure sits inside the column's own padding.
+ */
+const SIZES_ASIDE =
+  '(min-width: 1280px) calc((100vw - 8rem) * 0.6), (min-width: 861px) calc((100vw - 5rem) * 0.6), (min-width: 768px) calc(100vw - 5rem), calc(100vw - 5.5rem)';
 
 /** A figure that opens at full size; the button makes it reachable from the keyboard. */
-function Shot({ figure }: { figure: Figure }) {
+function Shot({ figure, sizes = SIZES, priority = false }: { figure: Figure; sizes?: string; priority?: boolean }) {
   return (
     <button type="button" className="ec-zoom-open" data-zoom>
-      <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} />
+      <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={sizes} priority={priority} />
     </button>
   );
 }
@@ -36,11 +48,11 @@ function Frame({ figure, children }: { figure?: Figure; children: ReactNode }) {
 }
 
 /** A figure in the reference's window frame, with its caption under it. */
-function Window({ figure }: { figure: Figure }) {
+function Window({ figure, sizes }: { figure: Figure; sizes?: string }) {
   return (
     <figure>
       <Frame figure={figure}>
-        <Shot figure={figure} />
+        <Shot figure={figure} sizes={sizes} />
       </Frame>
       {figure.caption ? <figcaption className="ec-caption">{inline(figure.caption)}</figcaption> : null}
     </figure>
@@ -253,7 +265,7 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
                   <Frame figure={section.aside.figure}>{section.aside.node}</Frame>
                 )
               ) : section.aside.figure ? (
-                <Window figure={section.aside.figure} />
+                <Window figure={section.aside.figure} sizes={SIZES_ASIDE} />
               ) : null}
             </div>
           </div>
@@ -307,7 +319,8 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
           {data.hero || data.heroNode ? (
             <div className="ec-hero-stage">
               <Frame figure={data.hero}>
-                {data.heroNode ?? (data.hero ? <Shot figure={data.hero} /> : null)}
+                {/* The page's first picture: fetched with the page, not after it. */}
+                {data.heroNode ?? (data.hero ? <Shot figure={data.hero} priority /> : null)}
               </Frame>
             </div>
           ) : null}
