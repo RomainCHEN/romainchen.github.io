@@ -7,8 +7,9 @@ import { SpokelyPipeline } from './spokely-device';
 import type { Card, Figure, ReplicaCase, Section } from './types';
 import { SpokelyStage } from '@/components/worlds/spokely/SpokelyStage';
 
-/** The teleprompter at work, recorded from the app itself. */
+/** The teleprompter at work, recorded from the app itself, and its first frame. */
 const TELEPROMPTER_RECORDING = '/work/spokely/teleprompter.mp4';
+const TELEPROMPTER_POSTER = '/work/spokely/teleprompter-poster.jpg';
 import { UI, path } from '@/content/site';
 import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
 
@@ -132,7 +133,11 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       body: audio.body[locale],
       aside: {
         figure: figureOf(teleprompter, locale),
-        node: createElement(FigureVideo, { src: TELEPROMPTER_RECORDING, label: teleprompter.alt[locale] }),
+        node: createElement(FigureVideo, {
+          src: TELEPROMPTER_RECORDING,
+          poster: TELEPROMPTER_POSTER,
+          label: teleprompter.alt[locale],
+        }),
         hue: 'c',
         flip: true,
       },
