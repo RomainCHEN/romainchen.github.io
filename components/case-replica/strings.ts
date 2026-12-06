@@ -17,7 +17,7 @@ export const EC = {
     results: { en: 'Results', zh: '结果' },
     rules: { en: 'Rules', zh: '规则' },
     pilot: { en: 'Pilot', zh: '试点' },
-    evidence: { en: 'Evidence', zh: '证据' },
+    evidence: { en: 'Status', zh: '进度' },
     refs: { en: 'References', zh: '参考文献' },
   } satisfies Record<string, L>,
 
@@ -26,8 +26,8 @@ export const EC = {
   codeBar: { en: 'Rule in a code check', zh: '规则改由程序校验' } as L,
 
   /** The references list's show/hide control. */
-  refsMore: { en: 'Show all references', zh: '展开全部参考文献' } as L,
-  refsLess: { en: 'Show fewer references', zh: '收起参考文献' } as L,
+  refsMore: { en: 'Show more references', zh: '展开其余文献' } as L,
+  refsLess: { en: 'Show fewer references', zh: '收起其余文献' } as L,
 
   /** A pilot session card. */
   session: { en: 'Session', zh: '第' } as L,
