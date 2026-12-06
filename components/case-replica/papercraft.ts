@@ -1,4 +1,6 @@
+import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { PaperCraftChecksLedger, PaperCraftRulesScoreboard } from './papercraft-device';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
 import { UI, path } from '@/content/site';
@@ -165,6 +167,42 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
     lines: [round.date[locale], round.part[locale]],
   }));
 
+  const checkKinds: ('code' | 'model')[] = ['code', 'code', 'code', 'model', 'code', 'code', 'model'];
+  if (checks.rows.length !== checkKinds.length) {
+    throw new Error(`case replica: PaperCraft checks table has ${checks.rows.length} rows, expected ${checkKinds.length}`);
+  }
+  const checksBlock: Block = {
+    kind: 'custom',
+    node: createElement(PaperCraftChecksLedger, {
+      title: checks.heading?.[locale],
+      head: [checks.head[0][locale], checks.head[1][locale], checks.head[2][locale]],
+      rows: checks.rows.map((row, i) => ({
+        check: row[0][locale],
+        auto: row[1][locale],
+        teacher: row[2][locale],
+        kind: checkKinds[i],
+      })),
+      locale,
+    }),
+  };
+
+  const rulesBlock: Block = {
+    kind: 'custom',
+    node: createElement(PaperCraftRulesScoreboard, {
+      title: rules.heading?.[locale],
+      head: rules.head.map((cell) => cell[locale]),
+      rows: rules.rows.map((row) => ({
+        teacher: (row[0].en === 'A' ? 'A' : 'B') as 'A' | 'B',
+        rule: row[1][locale],
+        off: row[2][locale],
+        on: row[3][locale],
+        p: row[4][locale],
+      })),
+      caption: rules.caption?.[locale],
+      locale,
+    }),
+  };
+
   const sections: Section[] = [
     {
       id: 'problem',
@@ -181,7 +219,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       label: label('checks'),
       title: code.heading![locale],
       body: code.body[locale],
-      blocks: [tableOf(checks, locale), { kind: 'visual', figure: figureOf(review, locale) }],
+      blocks: [checksBlock, { kind: 'visual', figure: figureOf(review, locale) }],
     },
     {
       id: 'loop',
@@ -243,7 +281,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       label: label('rules'),
       title: prompt.heading![locale],
       body: prompt.body[locale],
-      blocks: [tableOf(rules, locale)],
+      blocks: [rulesBlock],
     },
     {
       id: 'set-level',

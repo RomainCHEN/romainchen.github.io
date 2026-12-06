@@ -1,7 +1,8 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
 import { TranscreationAxis } from './transcreation-device';
-import type { Block, Figure, ReplicaCase, Section } from './types';
+import { TranscreationManual } from './transcreation-manual';
+import type { Figure, ReplicaCase, Section } from './types';
 import { UI, path } from '@/content/site';
 import { projectTitle } from '@/lib/locale';
 import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
@@ -26,17 +27,6 @@ function figureOf(section: Extract<Any, { kind: 'figure' }>, locale: Locale): Fi
     w: section.w ?? 2400,
     h: section.h ?? 1500,
     caption: section.caption[locale],
-  };
-}
-
-function tableOf(section: Extract<Any, { kind: 'table' }>, locale: Locale): Block {
-  return {
-    kind: 'table',
-    title: section.heading?.[locale],
-    label: section.head.map((cell) => cell[locale]).join(' · '),
-    head: section.head.map((cell) => cell[locale]),
-    rows: section.rows.map((row) => row.map((cell) => cell[locale])),
-    caption: section.caption?.[locale],
   };
 }
 
@@ -116,7 +106,21 @@ export function transcreationCase(project: Project, locale: Locale): ReplicaCase
             locale,
           }),
         },
-        tableOf(manual, locale),
+        {
+          kind: 'custom',
+          node: createElement(TranscreationManual, {
+            title: manual.heading?.[locale],
+            head: [manual.head[0][locale], manual.head[1][locale], manual.head[2][locale]],
+            tiers: manual.rows.map((row, i) => ({
+              roman: (['I', 'II', 'III', 'IV'] as const)[i] ?? String(i + 1),
+              operation: row[0][locale],
+              demand: row[1][locale],
+              codes: row[2][locale],
+              load: ([1, 2, 4, 3] as const)[i] ?? 1,
+            })),
+            locale,
+          }),
+        },
       ],
     },
     {

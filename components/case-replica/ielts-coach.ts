@@ -1,10 +1,9 @@
+import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { IeltsBankMatrix } from './ielts-device';
 import type { Block, Card, ReplicaCase, Section, Step } from './types';
 import { UI, path } from '@/content/site';
-import type { L, Locale, Project, Section as ContentSection } from '@/content/types';
-
-type Any = ContentSection;
-type TableSection = Extract<Any, { kind: 'table' }>;
+import type { L, Locale, Project } from '@/content/types';
 
 /** IELTS Coach's chapter names, one word each. */
 const CHAPTERS: Record<string, L> = {
@@ -89,16 +88,6 @@ function choiceOf(paragraph: string, prefix: string, title: string): { title: st
   return { title, body: rest.charAt(0).toUpperCase() + rest.slice(1) };
 }
 
-/** The season's bank by section: the count as the card's figure, the section as its title. */
-function bankCards(table: TableSection, locale: Locale): Card[] {
-  return table.rows.map((row, i) => ({
-    hue: (['a', 'b', 'c'] as const)[i % 3],
-    value: row[1][locale],
-    unit: table.head[1][locale],
-    title: row[0][locale],
-  }));
-}
-
 /**
  * IELTS Coach in the replica layout. Every sentence, figure and number is the
  * project's own, from `content/projects/ielts-coach.ts` and from the interview
@@ -170,7 +159,20 @@ export function ieltsCoachCase(project: Project, locale: Locale): ReplicaCase {
       label: label('bank'),
       title: parser.heading![locale],
       body: parser.body[locale],
-      blocks: [{ kind: 'cards', cards: bankCards(bank, locale) }],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(IeltsBankMatrix, {
+            title: bank.heading?.[locale],
+            head: [bank.head[0][locale], bank.head[1][locale]],
+            rows: bank.rows.map((row) => ({
+              section: row[0][locale],
+              topics: row[1][locale],
+            })),
+            locale,
+          }),
+        },
+      ],
     },
     {
       id: 'site',
