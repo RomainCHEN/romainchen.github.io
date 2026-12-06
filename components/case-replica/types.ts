@@ -126,9 +126,10 @@ export interface Section {
   /**
    * 图文分栏: the head and body sit in one column and this figure in the
    * other. `node` replaces the figure's picture with something the page
-   * builds, such as a running demo; the figure still gives the caption.
+   * builds, such as a running demo; the figure, when there is one, still
+   * gives the caption.
    */
-  aside?: { figure: Figure; node?: ReactNode; hue?: Hue; flip?: boolean };
+  aside?: { figure?: Figure; node?: ReactNode; hue?: Hue; flip?: boolean };
   blocks: Block[];
 }
 

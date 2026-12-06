@@ -15,12 +15,14 @@ export function GroundedHarness({
   rows,
   full,
   ablations,
+  removed: removedWord,
 }: {
   title?: string;
   head: string[];
   rows: string[][];
   full: string;
   ablations: string[];
+  removed: string;
 }) {
   const [ablation, setAblation] = useState<number | null>(null);
   const removed = ablation === null ? null : rows[ablation - 1];
@@ -56,7 +58,9 @@ export function GroundedHarness({
               <span className="ec-harness-dot" aria-hidden="true">
                 {i + 1}
               </span>
-              <h4>{row[0]}</h4>
+              <h4 data-removed-label={removedWord}>
+                <span className="ec-harness-name">{row[0]}</span>
+              </h4>
               <p>
                 <span>{head[1]}</span>
                 {row[1]}

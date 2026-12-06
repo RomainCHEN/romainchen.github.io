@@ -232,15 +232,17 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
             </div>
             <div className="ec-split-media" data-hue={section.aside.hue} data-reveal>
               {section.aside.node ? (
-                <figure>
-                  <Frame figure={section.aside.figure}>{section.aside.node}</Frame>
-                  {section.aside.figure.caption ? (
+                section.aside.figure?.caption ? (
+                  <figure>
+                    <Frame figure={section.aside.figure}>{section.aside.node}</Frame>
                     <figcaption className="ec-caption">{inline(section.aside.figure.caption)}</figcaption>
-                  ) : null}
-                </figure>
-              ) : (
+                  </figure>
+                ) : (
+                  <Frame figure={section.aside.figure}>{section.aside.node}</Frame>
+                )
+              ) : section.aside.figure ? (
                 <Window figure={section.aside.figure} />
-              )}
+              ) : null}
             </div>
           </div>
         ) : (

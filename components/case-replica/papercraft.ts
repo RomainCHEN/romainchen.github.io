@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
 import { PaperCraftCount } from './papercraft-count';
+import { PaperCraftSlips } from './papercraft-slips';
 import { PaperCraftChecksLedger, PaperCraftRulesScoreboard } from './papercraft-device';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
@@ -216,6 +217,17 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       label: label('problem'),
       statement: project.chapter.line[locale],
       body: lede.body[locale],
+      aside: {
+        node: createElement(PaperCraftSlips, {
+          weeks: locale === 'zh' ? ['第 1 周', '第 2 周', '第 3 周'] : ['Week 1', 'Week 2', 'Week 3'],
+          caption: locale === 'zh' ? '同一处疏漏，每周重改。' : 'The same slip, every week.',
+          label:
+            locale === 'zh'
+              ? '三周的草稿，同一处答案分布疏漏被反复标红。'
+              : 'Three weekly drafts, each with the same answer-key slip marked in red.',
+        }),
+        hue: 'a',
+      },
       blocks: [],
     },
     {

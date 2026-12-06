@@ -33,6 +33,7 @@ function StepPicture({ step }: { step: Step }) {
 export function Steps({ steps, label }: { steps: Step[]; label: string }) {
   const [current, setCurrent] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
+  const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -66,6 +67,18 @@ export function Steps({ steps, label }: { steps: Step[]; label: string }) {
     };
   }, []);
 
+  // The panel's own height, so the stylesheet can hold it on the reading line
+  // without shifting it out of its column.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const measure = () => el.style.setProperty('--stage-h', `${el.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="ec-steps">
       <ol className="ec-steps-list" aria-label={label}>
@@ -93,7 +106,7 @@ export function Steps({ steps, label }: { steps: Step[]; label: string }) {
           </li>
         ))}
       </ol>
-      <div className="ec-steps-stage pc-stage" aria-hidden="true">
+      <div className="ec-steps-stage pc-stage" aria-hidden="true" ref={stage}>
         <div className="ec-steps-stack">
           {steps.map((step, i) => (
             <div

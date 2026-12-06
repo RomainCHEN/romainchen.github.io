@@ -44,7 +44,8 @@ const SCREENING = {
 const ABLATIONS = {
   full: { en: 'Full harness', zh: '完整框架' },
   runs: { en: ['Ablation 1', 'Ablation 2', 'Ablation 3'], zh: ['消融 1', '消融 2', '消融 3'] },
-} satisfies { full: L; runs: Record<Locale, string[]> };
+  removed: { en: 'removed', zh: '已移除' },
+} satisfies { full: L; runs: Record<Locale, string[]>; removed: L };
 
 /**
  * The titles whose literal default the approved proposal reports, each with
@@ -181,6 +182,7 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
             rows: harnessTable.rows.map((row) => row.map((cell) => cell[locale])),
             full: ABLATIONS.full[locale],
             ablations: ABLATIONS.runs[locale],
+            removed: ABLATIONS.removed[locale],
           }),
         },
       ],

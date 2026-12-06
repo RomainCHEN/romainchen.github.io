@@ -546,6 +546,13 @@
   break-inside: avoid;
 }
 
+/* The three tiers, marked where the model is set out. */
+.ec [data-chapter='framework'] .ec-body strong {
+  color: var(--ec-ink);
+  font-weight: 600;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ec-c1) 34%, transparent) 58%);
+}
+
 .ec-h3 {
   margin-bottom: 8px;
   font-size: clamp(21px, 2.2vw, 26px);
@@ -871,7 +878,7 @@
   gap: clamp(32px, 5vw, 56px);
   /* A little room after the last step, so it can come up to the reading line
      before the panel leaves with the section. */
-  padding-block: 4vh 20vh;
+  padding-block: 4vh 12vh;
 }
 
 .ec-step {
@@ -944,12 +951,13 @@
 /* The panel sits at the height of the reading line, the middle of the window,
    for as long as the section is on screen: the step being read and its
    picture are side by side, and the switch happens in the middle of the
-   window rather than at its top. It is its own height, so even a short list
-   of steps keeps it in view from the first step to the last. */
+   window rather than at its top. Its height is set on the element by Steps,
+   so the offset is half the window less half the panel; at the end of the
+   list the panel then leaves with the last step instead of being pushed out
+   early, and before the list it never reaches up into the text above. */
 .ec-steps-stage {
   position: sticky;
-  top: 50vh;
-  transform: translateY(-50%);
+  top: calc(50vh - var(--stage-h, 0px) / 2);
 }
 
 .ec-steps-stack {

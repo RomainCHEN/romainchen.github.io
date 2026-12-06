@@ -130,12 +130,12 @@ export const transcreation: Project = {
       heading: { en: 'A three-tier cultural-schema framework', zh: '策略、认知与文化图式的三层模型' },
       body: {
         en: [
-          'Our model connects three directed tiers. Tier 1 logs surface strategy (literal, domestication, transcreation); Tier 2 traces cognitive moves such as metaphor mapping and conceptual blending; Tier 3 names the cultural schema that decides whether the blend holds.',
-          'Most papers stop at Tier 1 and catalogue surfaces. Reading Tier 1 as a *means* for Tier 2 aimed at Tier 3 explains why one title lands and another collapses.',
+          'Our model connects three directed tiers. **Tier 1** logs surface strategy (literal, domestication, transcreation); **Tier 2** traces cognitive moves such as metaphor mapping and conceptual blending; **Tier 3** names the cultural schema that decides whether the blend holds.',
+          'Most papers stop at **Tier 1** and catalogue surfaces. Reading **Tier 1** as a *means* for **Tier 2** aimed at **Tier 3** explains why one title lands and another collapses.',
         ],
         zh: [
-          '我们搭起有方向的三层模型。第一层记表面策略，如直译、归化和译创；第二层看隐喻映射与概念整合等认知动作；第三层落到决定译法能否成立的文化图式。',
-          '多数研究停在第一层贴标签。把策略看成服务于认知动作、最终处理文化图式的手段，才讲得清为何有的译名立得住、有的会垮掉。',
+          '我们搭起有方向的三层模型。**第一层**记表面策略，如直译、归化和译创；**第二层**看隐喻映射与概念整合等认知动作；**第三层**落到决定译法能否成立的文化图式。',
+          '多数研究停在**第一层**贴标签。把**第一层**看成服务于**第二层**、最终处理**第三层**的手段，才讲得清为何有的译名立得住、有的会垮掉。',
         ],
       },
     },

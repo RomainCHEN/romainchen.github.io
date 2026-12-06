@@ -1,0 +1,105 @@
+/* The same slip, every week: three drafts, each with the same answer key and
+   the same red mark, drawn one after the other. */
+.ec .pc-slips {
+  margin: 0;
+}
+
+.ec .pc-slips-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.ec .pc-slip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--ec-line);
+  border-radius: 14px;
+  background: var(--ec-surface);
+  box-shadow: var(--ec-shadow);
+}
+
+.ec .pc-slip:nth-child(2) {
+  margin-left: 14px;
+}
+
+.ec .pc-slip:nth-child(3) {
+  margin-left: 28px;
+}
+
+.ec .pc-slip-week {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.ec .pc-slip-key {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.ec .pc-slip-key i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ec-ink) 7%, transparent);
+  color: var(--ec-ink);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* The teacher's underline, under the six answers. */
+.ec .pc-slip-mark {
+  position: absolute;
+  top: 100%;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 16px;
+  margin-top: -4px;
+  overflow: visible;
+}
+
+.ec .pc-slip-mark path {
+  fill: none;
+  stroke: #d8402b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: pc-slip-mark 6.6s ease both infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+@keyframes pc-slip-mark {
+  0%,
+  6% {
+    stroke-dashoffset: 260;
+    opacity: 1;
+  }
+
+  20%,
+  84% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec .pc-slip-mark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
