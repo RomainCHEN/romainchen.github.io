@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { Locale } from '@/content/types';
 import './spokely-prompter.css';
 
 /** One pass over the script, in seconds: the target duration the prompter is set to. */
@@ -66,7 +65,7 @@ function Script() {
  * line, and the clock and bar under it count the same pass. It is the
  * product's own timed scroll, so what the figure shows is what the tool does.
  */
-export function SpokelyPrompter({ alt, locale }: { alt: string; locale: Locale }) {
+export function SpokelyPrompter({ alt }: { alt: string }) {
   const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
@@ -128,7 +127,8 @@ export function SpokelyPrompter({ alt, locale }: { alt: string; locale: Locale }
 
   return (
     <div className="spp-view" role="img" aria-label={alt} ref={view}>
-      <div className="spp-lines">
+      {/* The script is the picture's own content: the view names it as one image. */}
+      <div className="spp-lines" aria-hidden="true">
         <div className="spp-track" ref={track}>
           <div className="spp-pad" />
           <Script />
@@ -143,7 +143,6 @@ export function SpokelyPrompter({ alt, locale }: { alt: string; locale: Locale }
           <span ref={clock}>{time(0)}</span> / {time(PASS)}
         </span>
       </div>
-      <span className="sr-only">{locale === 'zh' ? '提词器按目标时长滚动。' : 'The teleprompter scrolls to its target duration.'}</span>
     </div>
   );
 }

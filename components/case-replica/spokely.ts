@@ -129,7 +129,7 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       body: audio.body[locale],
       aside: {
         figure: figureOf(teleprompter, locale),
-        node: createElement(SpokelyPrompter, { alt: teleprompter.alt[locale], locale }),
+        node: createElement(SpokelyPrompter, { alt: teleprompter.alt[locale] }),
         hue: 'c',
         flip: true,
       },
