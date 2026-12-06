@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-06T19:00';
+export const RESUME_UPDATED = '2026-12-06T23:20';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
