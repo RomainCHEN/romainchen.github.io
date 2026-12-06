@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
 import { Disclosure } from '@/components/about/Disclosure';
-import { InterestIcon } from '@/components/about/InterestIcon';
 import { PassageTabs } from '@/components/about/PassageTabs';
 import { Entry } from '@/components/cv/Entry';
 import { LogoTile } from '@/components/cv/LogoTile';
@@ -131,7 +130,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <ul className="about-chips mt-8" aria-label={UI.interests[locale]}>
               {RESEARCH_INTERESTS.map((interest) => (
                 <li key={interest.en} className="about-chip">
-                  <InterestIcon interest={interest.en} />
                   <span>{interest[locale]}</span>
                 </li>
               ))}
