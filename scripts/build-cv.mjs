@@ -74,11 +74,11 @@ await page.pdf({
   path: target,
   format: 'a4',
   printBackground: false,
-  margin: { top: '11mm', bottom: '9mm', left: '13mm', right: '13mm' },
+  margin: { top: '15.5mm', bottom: '16.5mm', left: '16mm', right: '16mm' },
   displayHeaderFooter: true,
   headerTemplate: '<div></div>',
   footerTemplate:
-    `<div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7pt;color:#777;padding:0 13mm;display:flex;justify-content:space-between;"><span>Zeming (Romain) Chen · romain.is-a.dev</span><span>Updated ${CV_UPDATED_ON}</span></div>`,
+    `<div style="width:100%;font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#666;padding:0 16mm 4mm;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;"><span>Zeming (Romain) Chen · romain.is-a.dev</span><span>Updated ${CV_UPDATED_ON} · Page <span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
 });
 
 const { size } = fs.statSync(target);

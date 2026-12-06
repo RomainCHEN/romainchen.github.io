@@ -135,6 +135,14 @@
   .cv-entry:has(.cv-tile[data-count='2']) .xp-panel-inner {
     padding-left: 0;
   }
+
+  /* The address and the links under the name: 44px high on a phone, so a
+     finger can hit them. The type keeps its size. */
+  .cv-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
 }
 
 .cv-entry .xp-head:hover h3 {
@@ -239,8 +247,8 @@
     position: static !important;
     text-align: left !important;
     padding-top: 0 !important;
-    font-weight: 400 !important;
-    letter-spacing: 0.1em !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
   }
 
   h2.cv-label {
@@ -252,20 +260,214 @@
     padding-left: 0 !important;
   }
 
-  .cv-skills {
-    display: block !important;
+  /* Two-page A4 print layout for the academic CV (/en/cv/). Scoped to
+     .cv-page so screen layout and other pages (e.g. /about) are untouched. */
+  .cv-page {
+    font-size: 9.2pt !important;
+    line-height: 1.45 !important;
   }
 
-  .cv-skill-group + .cv-skill-group {
-    margin-top: 0.5pt !important;
+  .cv-page > header {
+    padding-block: 0 4pt !important;
+    margin-bottom: 2pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-page > header h1 {
+    font-size: 20.5pt !important;
+    line-height: 1.08 !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--ink) !important;
+  }
+
+  /* Chinese name directly under the English display name. */
+  .cv-page > header h1 + p {
+    font-size: 10pt !important;
+    line-height: 1.32 !important;
+    margin-top: 2.5pt !important;
+    color: var(--muted) !important;
+  }
+
+  /* Role / summary line. */
+  .cv-page > header h1 + p + p {
+    font-size: 9.4pt !important;
+    line-height: 1.44 !important;
+    margin-top: 6pt !important;
+    color: var(--ink-soft) !important;
+  }
+
+  /* Contact links row. */
+  .cv-page > header [data-print-muted] {
+    margin-top: 6pt !important;
+    gap: 2pt 18pt !important;
+    font-size: 8.1pt !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* Sections: comfortable vertical cadence; allow multi-entry sections to
+     flow across pages while keeping each heading attached to its first row. */
+  .cv-page > section {
+    padding-block: 0 !important;
+    margin-top: 14pt !important;
+    break-inside: auto;
+  }
+
+  .cv-page .col-margin {
+    margin-bottom: 6.5pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-page .col-margin h2.cv-label {
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.12em !important;
+    margin-top: 0 !important;
+    padding-bottom: 3pt !important;
+    border-bottom: 0.6pt solid var(--rule-strong) !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Individual entries: never split one entry across a page break. Separate
+     entries with clean whitespace rather than per-row rules, so section
+     headings stay the sole structural dividers and page breaks never strand a
+     border line. */
+  .cv-page section .cv-entry {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .cv-page section .cv-entry + .cv-entry {
+    margin-top: 10pt !important;
+    padding-top: 0 !important;
+  }
+
+  /* Compact single-line entries (e.g. Awards & certifications) sit closer
+     together as a unified list. */
+  .cv-page section .cv-entry:not(:has(.xp-panel)) + .cv-entry:not(:has(.xp-panel)) {
+    margin-top: 7.5pt !important;
+  }
+
+  .cv-page .xp-head {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-page .cv-titlerow {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 14pt !important;
+  }
+
+  .cv-page .cv-entry h3 {
+    font-size: 10.3pt !important;
+    line-height: 1.3 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--ink) !important;
+    text-wrap: balance !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .cv-page .cv-when {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+    font-size: 7.7pt !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.05em !important;
+    color: var(--muted) !important;
+  }
+
+  .cv-page .cv-org {
+    font-size: 8.7pt !important;
+    line-height: 1.38 !important;
+    margin-top: 2pt !important;
+    color: var(--muted) !important;
+  }
+
+  .cv-page ul.cv-points {
+    margin-top: 3.5pt !important;
+  }
+
+  .cv-page .cv-points > li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 6.5pt !important;
+    font-size: 9pt !important;
+    line-height: 1.44 !important;
+    color: var(--ink-soft) !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .cv-page .cv-points > li + li {
+    margin-top: 2.8pt !important;
+  }
+
+  /* Render bullet dash as a border so it prints cleanly even with
+     printBackground: false. */
+  .cv-page .cv-points > li > span:first-child {
+    display: block !important;
+    width: 5.5pt !important;
+    height: 0 !important;
+    margin-top: 0.68em !important;
+    border-top: 0.7pt solid var(--rule-strong) !important;
+    background: none !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Skills block: keep together and give each row clear visual alignment. */
+  .cv-page .cv-body:has(.cv-skills) {
+    padding-top: 2pt !important;
+  }
+
+  .cv-page .cv-skills {
+    display: block !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .cv-page .cv-skills > .cv-skill-group {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 12pt !important;
+    margin-top: 0 !important;
     padding-top: 0 !important;
     border-top: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  .cv-skill-group > dt {
+  .cv-page .cv-skills > .cv-skill-group + .cv-skill-group {
+    margin-top: 6pt !important;
+  }
+
+  .cv-page .cv-skills .cv-skill-group > dt {
+    flex: 0 0 106pt !important;
     margin-bottom: 0 !important;
+    font-size: 7.7pt !important;
+    line-height: 1.48 !important;
+    font-weight: 400 !important;
     letter-spacing: 0.06em !important;
     color: var(--muted) !important;
+  }
+
+  .cv-page .cv-skills .cv-skill-group > dd {
+    font-size: 9pt !important;
+    line-height: 1.48 !important;
+    color: var(--ink-soft) !important;
   }
 
   .cv-skills .skill-marks {
