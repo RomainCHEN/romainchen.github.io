@@ -250,9 +250,9 @@ export const transcreation: Project = {
     },
     {
       kind: 'figure',
-      src: '/work/transcreation/course-poster.webp',
-      w: 1200,
-      h: 1697,
+      src: '/work/transcreation/course-poster-1500.webp',
+      w: 1500,
+      h: 2121,
       full: '/work/transcreation/course-poster-full.webp',
       alt: {
         en: 'The original course poster on Chinese-English film title translation, laid out as a scrapbook: ten numbered strategy categories, each with its strategy, theoretical basis, examples, and a comparison with machine translation.',

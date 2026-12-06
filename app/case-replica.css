@@ -1452,6 +1452,13 @@
 
   .ec-body[data-cols='2'] {
     columns: 1;
+    /* One column at this width runs to a 96-character line; hold it to a
+       reading measure. */
+    max-width: min(48ch, 34em);
+  }
+
+  .ec-notes p {
+    max-width: min(48ch, 34em);
   }
 
   .ec-hero-head,
