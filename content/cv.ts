@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-06T15:45';
+export const CV_UPDATED = '2026-12-06T22:40';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -239,7 +239,7 @@ export const TEACHING: CvSection = {
 
 export const EXPERIENCE: CvSection = {
   id: 'experience',
-  heading: { en: 'Technical experience', zh: '实习经历' },
+  heading: { en: 'Professional experience', zh: '实习经历' },
   entries: [
     {
       when: { en: 'Jun 2026 to Aug 2026', zh: '2026.06 – 2026.08' },
@@ -257,6 +257,25 @@ export const EXPERIENCE: CvSection = {
         zh: [
           '基于 Ollama 在企业内网部署并测试量化开源大模型，对比不同配置下的推理吞吐表现，为模型选型提供实测数据。',
           '参与搭建基于检索增强生成（RAG）的企业内部知识库，负责业务文档的预处理与入库，并协助维护与测试 ERP、WMS 系统。',
+        ],
+      },
+    },
+    {
+      when: { en: 'Apr 2025 to May 2025', zh: '2025.04 – 2025.05' },
+      title: { en: 'Intern, Overseas Buyer Vlog Team', zh: '实习生 · 境外采购商 Vlog 工作组' },
+      org: {
+        en: 'External Liaison Department, China Foreign Trade Centre (Canton Fair)',
+        zh: '中国对外贸易中心集团有限公司（广交会）对外联络部',
+      },
+      place: { en: 'Guangzhou', zh: '广州' },
+      points: {
+        en: [
+          'Led a three-person team and set up a standard workflow from planning to on-site execution, interviewing overseas buyers at the fair and delivering more than 20 promotional videos.',
+          'One video passed 100,000 views on the Canton Fair’s official overseas accounts. Also helped run the awards ceremony and two cultural-experience activities.',
+        ],
+        zh: [
+          '带领三人小组建立从策划到现场执行的标准化流程，在展会期间采访境外采购商，累计交付 20 余条宣传视频。',
+          '其中一条视频在广交会官方海外账号播放量破 10 万。另协助筹办颁奖典礼及两项传统文化体验活动。',
         ],
       },
     },
@@ -304,28 +323,6 @@ export const WRITING_MEDIA: CvSection = {
   id: 'communication',
   heading: { en: 'Writing & communication', zh: '写作与传播' },
   entries: [
-    {
-      when: { en: 'Apr 2025 to May 2025', zh: '2025.04 – 2025.05' },
-      title: {
-        en: 'Overseas Buyer Vlog Team, External Liaison Department',
-        zh: '对外联络部 境外采购商 Vlog 工作组',
-      },
-      org: {
-        en: 'China Foreign Trade Centre (Canton Fair)',
-        zh: '中国对外贸易中心集团有限公司（广交会）',
-      },
-      place: { en: 'Guangzhou', zh: '广州' },
-      points: {
-        en: [
-          'Led a three-person team and set up a standard workflow from planning to on-site execution, interviewing overseas buyers at the fair and delivering more than 20 promotional videos.',
-          'One video passed 100,000 views on the Canton Fair’s official overseas accounts. Also helped run the awards ceremony and two cultural-experience activities.',
-        ],
-        zh: [
-          '带领三人小组建立从策划到现场执行的标准化流程，在展会期间采访境外采购商，累计交付 20 余条宣传视频。',
-          '其中一条视频在广交会官方海外账号播放量破 10 万。另协助筹办颁奖典礼及两项传统文化体验活动。',
-        ],
-      },
-    },
     {
       when: { en: 'Ongoing', zh: '持续进行' },
       title: { en: 'Contracted author, sspai Matrix', zh: '少数派 Matrix 签约作者' },
