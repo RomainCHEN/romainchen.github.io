@@ -397,7 +397,7 @@
   display: flex;
   gap: 2px;
   max-width: calc(100vw - 24px);
-  padding: 5px;
+  padding: 5px 8px;
   border: 1px solid var(--ec-line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--ec-surface) 72%, transparent);
@@ -546,11 +546,19 @@
   break-inside: avoid;
 }
 
-/* The three tiers, marked where the model is set out. */
+/* The three tiers, marked where the model is set out: the band where each is
+   defined, the weight alone where it is referred back to. */
 .ec [data-chapter='framework'] .ec-body strong {
   color: var(--ec-ink);
   font-weight: 600;
+}
+
+.ec [data-chapter='framework'] .ec-body p:first-child strong {
   background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ec-c1) 34%, transparent) 58%);
+}
+
+.ec [data-chapter='framework'] .ec-body p + p strong {
+  background: none;
 }
 
 .ec-h3 {
@@ -812,6 +820,17 @@
   padding: clamp(20px, 3vw, 40px);
   border-radius: 28px;
   background: color-mix(in srgb, var(--c) 12%, var(--ec-paper));
+}
+
+/* A bare node brings its own ground, or none: nothing is drawn around it. */
+.ec-split-media[data-bare='true'] {
+  padding: 0;
+  background: none;
+}
+
+.ec-split-media[data-bare='true'] img {
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .ec-split-media[data-hue='b'] {

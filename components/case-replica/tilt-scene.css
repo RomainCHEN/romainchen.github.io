@@ -1,0 +1,25 @@
+/* A scene as an object on the page: no frame and no ground, a soft shadow
+   under it, and a few degrees of turn toward the pointer. */
+.ec .ec-scene {
+  padding: 4% 2% 6%;
+  perspective: 1200px;
+}
+
+.ec .ec-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  filter: drop-shadow(0 20px 22px rgba(70, 45, 20, 0.2));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.6s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec .ec-scene img {
+    transform: none;
+    transition: none;
+  }
+}

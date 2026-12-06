@@ -230,8 +230,15 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
             <div className="ec-split-text">
               <Head section={section} />
             </div>
-            <div className="ec-split-media" data-hue={section.aside.hue} data-reveal>
-              {section.aside.node ? (
+            <div
+              className="ec-split-media"
+              data-hue={section.aside.hue}
+              data-bare={section.aside.bare ? 'true' : undefined}
+              data-reveal
+            >
+              {section.aside.bare ? (
+                section.aside.node
+              ) : section.aside.node ? (
                 section.aside.figure?.caption ? (
                   <figure>
                     <Frame figure={section.aside.figure}>{section.aside.node}</Frame>

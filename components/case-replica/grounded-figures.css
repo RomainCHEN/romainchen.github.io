@@ -12,9 +12,14 @@
   font-weight: 600;
 }
 
-/* Recall probes: one row per layer of titles. */
+/* Recall probes: one row per layer of titles, on a surface of their own. */
 .ec .gt-probes {
-  border-top: 1px solid var(--ec-line);
+  overflow: hidden;
+  padding: 4px 28px;
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+  box-shadow: var(--ec-shadow);
 }
 
 .ec .gt-probe {
@@ -22,8 +27,38 @@
   grid-template-columns: minmax(0, 15rem) 7.5rem minmax(0, 1fr);
   gap: 24px;
   align-items: center;
-  padding: 22px 0;
+  margin-inline: -28px;
+  padding: 22px 28px;
   border-bottom: 1px solid var(--ec-line);
+  transition: background-color 0.2s ease;
+}
+
+.ec .gt-probe:last-child {
+  border-bottom: 0;
+}
+
+/* A row under the pointer: its titles stir in turn, the recalled ones ring. */
+.ec .gt-probe:hover {
+  background: color-mix(in srgb, var(--ec-c1) 8%, transparent);
+}
+
+.ec .gt-probe:hover .gt-dot {
+  animation: gt-ripple 0.6s ease both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+
+.ec .gt-probe:hover .gt-dot[data-lit='true'] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ec-c1) 24%, transparent);
+}
+
+.ec .gt-probe:hover .gt-probe-count b {
+  color: var(--ec-t1);
+}
+
+@keyframes gt-ripple {
+  40% {
+    transform: scale(1.4);
+  }
 }
 
 .ec .gt-probe-label {
@@ -55,6 +90,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
+  transition: color 0.2s ease;
 }
 
 .ec .gt-dots {
@@ -204,9 +240,15 @@
 }
 
 @media (max-width: 860px) {
+  .ec .gt-probes {
+    padding: 4px 20px;
+  }
+
   .ec .gt-probe {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px 16px;
+    margin-inline: -20px;
+    padding: 20px;
   }
 
   .ec .gt-dots {
@@ -222,7 +264,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ec .gt-fig[data-on='true'] .gt-dot[data-lit='true'],
   .ec .gt-fig[data-on='true'] .gt-bar-track i,
-  .ec .gt-fig[data-on='true'] .gt-waffle i[data-lit='true'] {
+  .ec .gt-fig[data-on='true'] .gt-waffle i[data-lit='true'],
+  .ec .gt-probe:hover .gt-dot {
     animation: none;
   }
 }

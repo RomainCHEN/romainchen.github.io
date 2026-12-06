@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
 import { PaperCraftCount } from './papercraft-count';
-import { PaperCraftSlips } from './papercraft-slips';
+import { TiltScene } from './TiltScene';
 import { PaperCraftChecksLedger, PaperCraftRulesScoreboard } from './papercraft-device';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
@@ -217,16 +217,19 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       label: label('problem'),
       statement: project.chapter.line[locale],
       body: lede.body[locale],
+      // An illustration made for this page (MiniMax H3 through mmx, 2026-12-06),
+      // cut out so that it sits on the page as an object, not in a frame.
       aside: {
-        node: createElement(PaperCraftSlips, {
-          weeks: locale === 'zh' ? ['第 1 周', '第 2 周', '第 3 周'] : ['Week 1', 'Week 2', 'Week 3'],
-          caption: locale === 'zh' ? '同一处疏漏，每周重改。' : 'The same slip, every week.',
+        node: createElement(TiltScene, {
+          src: '/work/papercraft/problem-scene.webp',
           label:
             locale === 'zh'
-              ? '三周的草稿，同一处答案分布疏漏被反复标红。'
-              : 'Three weekly drafts, each with the same answer-key slip marked in red.',
+              ? '立体插画：书桌前，戴耳机的机器人把一叠出好的练习递给老师，老师正用红笔在第一张上圈出一处。'
+              : 'An illustration of a robot with headphones at a desk, handing a stack of drafted exercises to a teacher, who is circling one on the top sheet with a red pen.',
+          w: 1400,
+          h: 935,
         }),
-        hue: 'a',
+        bare: true,
       },
       blocks: [],
     },

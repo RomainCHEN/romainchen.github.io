@@ -28,6 +28,8 @@ export interface Glyph {
   title: string;
   /** Brand colour, shown on hover and focus. */
   hex: string;
+  /** What the mark takes on the dark ground, for a brand colour that is black. */
+  darkHex?: string;
   path: string;
 }
 
@@ -40,24 +42,28 @@ export interface Logo {
   alt: { en: string; zh: string };
 }
 
-const glyph = (icon: { title: string; hex: string; path: string }): Glyph => ({
+/** The colour a black mark takes on the dark ground, where black would vanish. */
+const ON_DARK = '#f2f2f0';
+
+const glyph = (icon: { title: string; hex: string; path: string }, darkHex?: string): Glyph => ({
   title: icon.title,
   hex: `#${icon.hex}`,
+  darkHex,
   path: icon.path,
 });
 
 export const GLYPHS = {
   typescript: glyph(siTypescript),
   react: glyph(siReact),
-  nextjs: glyph(siNextdotjs),
+  nextjs: glyph(siNextdotjs, ON_DARK),
   python: glyph(siPython),
-  java: glyph(siOpenjdk),
+  java: glyph(siOpenjdk, ON_DARK),
   postgresql: glyph(siPostgresql),
   supabase: glyph(siSupabase),
   r: glyph(siR),
   ollama: glyph(siOllama),
   vitest: glyph(siVitest),
-  mcp: glyph(siModelcontextprotocol),
+  mcp: glyph(siModelcontextprotocol, ON_DARK),
   ieee: glyph(siIeee),
   mimo: glyph(siXiaomi),
   wechat: glyph(siWechat),

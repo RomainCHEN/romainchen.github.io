@@ -127,9 +127,10 @@ export interface Section {
    * 图文分栏: the head and body sit in one column and this figure in the
    * other. `node` replaces the figure's picture with something the page
    * builds, such as a running demo; the figure, when there is one, still
-   * gives the caption.
+   * gives the caption. `bare` drops the tinted panel, for a node that brings
+   * its own ground or none at all.
    */
-  aside?: { figure?: Figure; node?: ReactNode; hue?: Hue; flip?: boolean };
+  aside?: { figure?: Figure; node?: ReactNode; hue?: Hue; flip?: boolean; bare?: boolean };
   blocks: Block[];
 }
 

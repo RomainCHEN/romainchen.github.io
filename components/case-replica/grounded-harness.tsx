@@ -76,8 +76,7 @@ export function GroundedHarness({
       <p className="ec-harness-state" aria-live="polite">
         {removed ? (
           <>
-            <b>{removed[0]}</b>
-            {removed[1]} · {removed[2]}
+            <b>{removed[0]}</b> {removed[1]} · {removed[2]}
           </>
         ) : null}
       </p>

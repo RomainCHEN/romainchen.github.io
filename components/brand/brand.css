@@ -16,6 +16,13 @@
   fill: var(--brand);
 }
 
+/* A brand colour that is black would vanish on the dark ground. */
+.dark .brand-item:hover .brand-glyph,
+.dark .brand-item:focus-within .brand-glyph,
+.dark .brand-item:focus .brand-glyph {
+  fill: var(--brand-dark, var(--brand));
+}
+
 .brand-logo {
   flex: none;
   object-fit: contain;

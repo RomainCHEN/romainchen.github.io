@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { SITE, UI, otherLocale, path } from '@/content/site';
 import type { Locale } from '@/content/types';
-import { WORLD_OF } from '@/lib/worlds';
 import { ThemeToggle } from './ThemeToggle';
 
 /**
@@ -52,8 +51,9 @@ function useTucked(): boolean {
 
 /**
  * The world the masthead sits on, so the bar and the page under it read as
- * one sheet. A case study is in its project's world from the top. On the home
- * page it is the world of the chapter whose ground is under the bar: a thin
+ * one sheet. A case study keeps the shell's own ground; its page has one of
+ * its own. On the home page it is the world of the chapter whose ground is
+ * under the bar: a thin
  * observer line at the bar's lower edge, and of the chapters crossing it, the
  * last in the document, since the stack lays each chapter over the one before.
  * The shelf is the last page and is plain paper, so over it the bar takes the
@@ -61,7 +61,6 @@ function useTucked(): boolean {
  */
 function useWorld(pathname: string): string | undefined {
   const parts = pathname.split('/').filter(Boolean);
-  const caseWorld = parts[1] === 'work' && parts[2] ? WORLD_OF[parts[2]] : undefined;
   const home = parts.length <= 1;
   const [chapterWorld, setChapterWorld] = useState<string | undefined>(undefined);
 
@@ -76,7 +75,9 @@ function useWorld(pathname: string): string | undefined {
     const watch = () => {
       observer?.disconnect();
       crossing.clear();
-      const bar = document.querySelector<HTMLElement>('.masthead')?.offsetHeight ?? 64;
+      // `||`, not `??`: a bar that is not laid out yet measures 0, and a
+      // negative margin would throw.
+      const bar = document.querySelector<HTMLElement>('.masthead')?.offsetHeight || 64;
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -86,7 +87,7 @@ function useWorld(pathname: string): string | undefined {
           const top = chapters.filter((c) => crossing.has(c)).at(-1);
           setChapterWorld(top?.classList.contains('shelf') ? undefined : top?.dataset.world);
         },
-        { rootMargin: `-${bar - 1}px 0px -${window.innerHeight - bar}px 0px` },
+        { rootMargin: `-${Math.max(0, bar - 1)}px 0px -${Math.max(0, window.innerHeight - bar)}px 0px` },
       );
       chapters.forEach((c) => observer!.observe(c));
     };
@@ -99,7 +100,7 @@ function useWorld(pathname: string): string | undefined {
     };
   }, [home]);
 
-  return caseWorld ?? (home ? chapterWorld : undefined);
+  return home ? chapterWorld : undefined;
 }
 
 /**
