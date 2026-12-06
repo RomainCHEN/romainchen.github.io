@@ -28,9 +28,12 @@ export function Zoom({ locale }: { locale: Locale }) {
       const source = trigger?.querySelector('img');
       const image = picture.current;
       if (!source || !image) return;
-      image.src = source.currentSrc || source.src;
+      // Use the original file and its full width, not the responsive copy the
+      // page drew for a narrow column.
+      const fullWidth = Number(trigger?.dataset.zoomW || source.getAttribute('width')) || source.naturalWidth;
+      image.src = trigger?.dataset.zoomSrc || source.getAttribute('src') || source.src || source.currentSrc;
       image.alt = source.alt;
-      image.style.width = `${viewerWidth(source.naturalWidth, window.innerWidth)}px`;
+      image.style.width = `${viewerWidth(fullWidth, window.innerWidth)}px`;
       view.showModal();
     };
     document.addEventListener('click', onClick);

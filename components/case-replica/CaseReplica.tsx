@@ -32,7 +32,7 @@ const SIZES_ASIDE =
 /** A figure that opens at full size; the button makes it reachable from the keyboard. */
 function Shot({ figure, sizes = SIZES, priority = false }: { figure: Figure; sizes?: string; priority?: boolean }) {
   return (
-    <button type="button" className="ec-zoom-open" data-zoom>
+    <button type="button" className="ec-zoom-open" data-zoom data-zoom-src={figure.src} data-zoom-w={figure.w}>
       <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={sizes} priority={priority} />
     </button>
   );
