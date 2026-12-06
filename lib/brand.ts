@@ -196,7 +196,10 @@ export function orgLogos(orgEn: string | undefined): Logo[] {
  * Projects whose org line names no institution, by a substring of the
  * English title, to the institution the project belongs to.
  */
-const PROJECT_LOGOS: [string, LogoId[]][] = [['PaperCraft', ['mpu']]];
+const PROJECT_LOGOS: [string, LogoId[]][] = [
+  ['PaperCraft', ['mpu']],
+  ['Transcreation in the age of', ['gdufs']],
+];
 
 export function projectLogos(titleEn: string | undefined): Logo[] {
   if (!titleEn) return [];
