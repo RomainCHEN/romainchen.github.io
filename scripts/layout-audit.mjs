@@ -210,8 +210,11 @@ const AUDIT = (SOFT) => {
     // Margin notes are narrow by design, and label rows are flex containers of
     // spans rather than running prose. The same goes for the product
     // replicas a case study shows and the cards in a scrolling strip: they
-    // are composed at a fixed width, not set as a column of text.
-    if (el.closest('.col-margin, aside, nav, header, footer, .stage, .pc-walk, .frame-browser, .device, .about-cards, .stack-card, .scrolly-step')) continue;
+    // are composed at a fixed width, not set as a column of text. A case
+    // study's own body (.ec) and the rows of the work index are composed
+    // the same way: a row is several columns side by side, not one column
+    // of prose.
+    if (el.closest('.col-margin, aside, nav, header, footer, .stage, .pc-walk, .frame-browser, .device, .about-cards, .stack-card, .scrolly-step, .ec, .work-list-item')) continue;
     // A list item that wraps a heading and a paragraph is a container, and its
     // concatenated text is not a line of prose.
     if (el.querySelector('p, h1, h2, h3, h4, ul, ol, dl')) continue;
@@ -269,7 +272,9 @@ const AUDIT = (SOFT) => {
   for (const el of document.querySelectorAll('main p, main li, main dt, main dd, main figcaption')) {
     const text = (el.textContent ?? '').trim();
     if (!text || el.children.length) continue;
-    if (el.closest('.stage, .pc-walk, .frame-browser, .device, .sr-only')) continue;
+    // A case study's body (.ec) keeps its own six-step scale, the way a
+    // product replica does.
+    if (el.closest('.stage, .pc-walk, .frame-browser, .device, .sr-only, .ec')) continue;
     const size = Math.round(parseFloat(getComputedStyle(el).fontSize) * 2) / 2;
     if (size >= 40) {
       display.add(size);
