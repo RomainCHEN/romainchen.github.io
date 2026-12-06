@@ -14,8 +14,10 @@ const nextConfig: NextConfig = {
     loaderFile: './lib/image-loader.ts',
     // The widths copies are written at, and the widest original: above the
     // last copy the loader answers with the original, so a large screen at
-    // twice its density still gets the whole file.
+    // twice its density still gets the whole file. No smaller sizes: the
+    // smallest copy is 640px, and a hint below that would only repeat it.
     deviceSizes: [640, 960, 1280, 1920, 2880],
+    imageSizes: [],
   },
   experimental: {
     // The site has three root layouts (the language gate, [locale], and this
