@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { SpokelyCounterCards } from './spokely-counter';
 import { SpokelyPipeline } from './spokely-device';
 import type { Block, Card, Figure, ReplicaCase, Section } from './types';
 import { SpokelyStage } from '@/components/worlds/spokely/SpokelyStage';
@@ -16,7 +17,7 @@ const CHAPTERS = {
   checks: { en: 'Checks', zh: '核验' },
   pipeline: { en: 'Pipeline', zh: '流程' },
   audio: { en: 'Audio', zh: '示范音' },
-  counter: { en: 'Counter-evidence', zh: '反证' },
+  counter: { en: 'Limits', zh: '反证' },
   status: { en: 'Status', zh: '进度' },
   refs: { en: 'References', zh: '参考文献' },
 } satisfies Record<string, L>;
@@ -136,7 +137,20 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       label: CHAPTERS.counter[locale],
       title: counter.heading![locale],
       body: counter.body[locale],
-      blocks: [tableOf(findings, locale), { kind: 'visual', figure: figureOf(panel, locale) }],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(SpokelyCounterCards, {
+            title: findings.heading?.[locale],
+            head: [findings.head[0][locale], findings.head[1][locale]],
+            rows: findings.rows.map((row) => ({
+              finding: row[0][locale],
+              change: row[1][locale],
+            })),
+          }),
+        },
+        { kind: 'visual', figure: figureOf(panel, locale) },
+      ],
     },
     {
       id: 'status',
