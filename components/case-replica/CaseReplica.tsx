@@ -7,6 +7,7 @@ import { ExpandList } from './ExpandList';
 import { Refs } from './Refs';
 import { Reveal } from './Reveal';
 import { Steps } from './Steps';
+import { Zoom } from './Zoom';
 import { EC } from './strings';
 import type { Block, Card, Figure, ReplicaCase, Section } from './types';
 import { UI } from '@/content/site';
@@ -17,7 +18,7 @@ import type { Locale } from '@/content/types';
 const SIZES = '(min-width: 1280px) 1312px, 100vw';
 
 function Shot({ figure }: { figure: Figure }) {
-  return <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} />;
+  return <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} data-zoom />;
 }
 
 /** The window frame a figure sits in, capped where the figure asks for it. */
@@ -230,7 +231,16 @@ function SectionView({ section, locale }: { section: Section; locale: Locale }) 
               <Head section={section} />
             </div>
             <div className="ec-split-media" data-hue={section.aside.hue} data-reveal>
-              <Window figure={section.aside.figure} />
+              {section.aside.node ? (
+                <figure>
+                  <Frame figure={section.aside.figure}>{section.aside.node}</Frame>
+                  {section.aside.figure.caption ? (
+                    <figcaption className="ec-caption">{inline(section.aside.figure.caption)}</figcaption>
+                  ) : null}
+                </figure>
+              ) : (
+                <Window figure={section.aside.figure} />
+              )}
             </div>
           </div>
         ) : (
@@ -259,6 +269,7 @@ export function CaseReplica({ data, locale }: { data: ReplicaCase; locale: Local
   return (
     <article className="ec" data-ec={data.slug}>
       <Reveal />
+      <Zoom locale={locale} />
       {data.chapters.length > 0 ? <Chapters chapters={data.chapters} label={UI.contents[locale]} /> : null}
 
       <header className="ec-hero">

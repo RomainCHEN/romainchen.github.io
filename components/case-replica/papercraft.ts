@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { PaperCraftCount } from './papercraft-count';
 import { PaperCraftChecksLedger, PaperCraftRulesScoreboard } from './papercraft-device';
 import { EC } from './strings';
 import type { Block, Card, Figure, Hue, ReplicaCase, Section, Step } from './types';
@@ -150,15 +151,19 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
   const [cued, guarded] = pair(length.value);
   const total = Number(length.unit?.[locale].match(/\d+/)?.[0]);
   if (!total) throw new Error('case replica: the length-cue metric does not say how many items it counts');
-  const compare: Block = {
-    kind: 'compare',
-    label: `${length.label[locale]}: ${EC.promptBar[locale]} ${cued} ${length.unit?.[locale]}, ${EC.codeBar[locale]} ${guarded} ${length.unit?.[locale]}`,
-    title: length.label[locale],
-    note: [length.unit?.[locale], length.note?.[locale]].filter(Boolean).join(' · '),
-    beforeLabel: EC.promptBar[locale],
-    afterLabel: EC.codeBar[locale],
-    before: { lit: cued, total, readout: String(cued), unit: length.unit![locale] },
-    after: { lit: guarded, total, readout: String(guarded), unit: length.unit![locale] },
+  const count: Block = {
+    kind: 'custom',
+    node: createElement(PaperCraftCount, {
+      title: length.label[locale],
+      before: cued,
+      after: guarded,
+      total,
+      unit: length.unit![locale],
+      note: length.note?.[locale],
+      afterLabel: EC.codeBar[locale],
+      onlyBeforeLabel: locale === 'zh' ? '仅提示词规则' : 'Prompt only',
+      neitherLabel: locale === 'zh' ? '两者都未触发' : 'Neither',
+    }),
   };
 
   const rounds: Card[] = ROUNDS.map((round, i) => ({
@@ -290,7 +295,7 @@ export function papercraftCase(project: Project, locale: Locale): ReplicaCase {
       tone: 'warm',
       title: setLevel.heading![locale],
       body: setLevel.body[locale],
-      blocks: [compare],
+      blocks: [count],
     },
     {
       id: 'pilot',

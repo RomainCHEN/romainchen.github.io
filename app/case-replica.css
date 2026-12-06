@@ -360,7 +360,7 @@
    --------------------------------------------------------------------------- */
 .ec-did {
   padding-bottom: clamp(40px, 5vw, 64px);
-  background: var(--ec-paper);
+  background: linear-gradient(180deg, var(--ec-paper) 0%, var(--ec-paper) 55%, var(--ec-bg) 100%);
 }
 
 .ec-did .ec-wrap {
@@ -404,6 +404,10 @@
   box-shadow: var(--ec-shadow);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
+  /* Where the row is wider than the window it scrolls sideways, without a bar. */
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
   transform: translate(-50%, 8px);
   opacity: 0;
   pointer-events: none;
@@ -412,13 +416,25 @@
     transform 0.3s ease;
 }
 
+.ec-chapters::-webkit-scrollbar {
+  display: none;
+}
+
 .ec-chapters[data-show='true'] {
   transform: translate(-50%, 0);
   opacity: 1;
   pointer-events: auto;
 }
 
+/* The reader has stopped scrolling: the pill steps aside so the text under it can be read. */
+.ec-chapters[data-show='true'][data-rest='true'] {
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .ec-chapters a {
+  flex: 0 0 auto;
   padding: 7px 12px;
   border-radius: 999px;
   color: var(--ec-muted);
@@ -446,13 +462,23 @@
   /* The ground a section's own elements sit on, for the ring a road's dot
      cuts out of the dashed line. */
   --ec-ground: var(--ec-bg);
+  --ec-fade: clamp(72px, 10vw, 128px);
   padding-block: clamp(72px, 10vw, 128px);
   scroll-margin-top: 72px;
 }
 
+/* A warm section is a pool of the project's tint, not a band: its ground
+   comes up from the canvas over the section's own padding and goes back down
+   to it over the padding at its foot, so no edge of colour crosses the page. */
 .ec-sec[data-tone='warm'] {
   --ec-ground: var(--ec-paper);
-  background: var(--ec-paper);
+  background: linear-gradient(
+    180deg,
+    var(--ec-bg) 0,
+    var(--ec-paper) var(--ec-fade),
+    var(--ec-paper) calc(100% - var(--ec-fade)),
+    var(--ec-bg) 100%
+  );
 }
 
 .ec-label {
@@ -843,9 +869,9 @@
 .ec-steps-list {
   display: grid;
   gap: clamp(32px, 5vw, 56px);
-  /* Enough room after the last step for the sticky panel to stay pinned
-     while that step is read; it leaves only once the step is off screen. */
-  padding-block: 4vh 60vh;
+  /* A little room after the last step, so it can come up to the reading line
+     before the panel leaves with the section. */
+  padding-block: 4vh 20vh;
 }
 
 .ec-step {
@@ -915,16 +941,22 @@
   border-top-color: var(--c);
 }
 
+/* The panel sits at the height of the reading line, the middle of the window,
+   for as long as the section is on screen: the step being read and its
+   picture are side by side, and the switch happens in the middle of the
+   window rather than at its top. It is its own height, so even a short list
+   of steps keeps it in view from the first step to the last. */
 .ec-steps-stage {
   position: sticky;
-  top: calc(var(--masthead-h) + 24px);
-  padding: clamp(16px, 2.4vw, 32px);
-  border-radius: 28px;
-  background: color-mix(in srgb, var(--ec-c1) 12%, var(--ec-paper));
+  top: 50vh;
+  transform: translateY(-50%);
 }
 
 .ec-steps-stack {
   display: grid;
+  padding: clamp(16px, 2.4vw, 32px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ec-c1) 12%, var(--ec-paper));
 }
 
 .ec-steps-frame {
@@ -1482,8 +1514,8 @@
     order: 0;
   }
 
-  .ec-chapters {
-    display: none;
+  .ec-chapters a {
+    padding: 10px 12px;
   }
 
   /* The road turns: the dashed line runs down the left edge. */
@@ -1704,6 +1736,82 @@
    --------------------------------------------------------------------------- */
 .ec > .ec-wrap:last-child {
   padding-bottom: clamp(72px, 9vw, 128px);
+}
+
+/* The footer goes on from the page's own ground: no band of the site's canvas
+   and no rule between the last block and it. */
+main:has(.ec) + .site-footer {
+  margin-top: 0;
+  border-top: 0;
+  background: #f7f7f5;
+}
+
+.dark main:has(.ec) + .site-footer {
+  background: #141416;
+}
+
+/* ---------------------------------------------------------------------------
+   A figure at full size: the viewer it opens in.
+   --------------------------------------------------------------------------- */
+.ec img[data-zoom] {
+  cursor: zoom-in;
+}
+
+.ec-zoom {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(14, 14, 18, 0.94);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ec-zoom::backdrop {
+  background: transparent;
+}
+
+.ec-zoom img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  cursor: zoom-out;
+}
+
+.ec-zoom-close {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.72);
+  cursor: pointer;
+}
+
+.ec-zoom-close::before,
+.ec-zoom-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background: #ffffff;
+}
+
+.ec-zoom-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ec-zoom-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .ec > .ec-wrap:last-child .ec-next {

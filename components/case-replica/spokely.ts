@@ -3,6 +3,7 @@ import { chaptersOf, nextOf, of } from './adapt';
 import { SpokelyCounterCards } from './spokely-counter';
 import { SpokelyLegend } from './spokely-legend';
 import { SpokelyPipeline } from './spokely-device';
+import { SpokelyPrompter } from './spokely-prompter';
 import type { Card, Figure, ReplicaCase, Section } from './types';
 import { SpokelyStage } from '@/components/worlds/spokely/SpokelyStage';
 import { UI, path } from '@/content/site';
@@ -126,7 +127,12 @@ export function spokelyCase(project: Project, locale: Locale): ReplicaCase {
       label: CHAPTERS.audio[locale],
       title: audio.heading![locale],
       body: audio.body[locale],
-      aside: { figure: figureOf(teleprompter, locale), hue: 'c', flip: true },
+      aside: {
+        figure: figureOf(teleprompter, locale),
+        node: createElement(SpokelyPrompter, { alt: teleprompter.alt[locale], locale }),
+        hue: 'c',
+        flip: true,
+      },
       blocks: [],
     },
     {

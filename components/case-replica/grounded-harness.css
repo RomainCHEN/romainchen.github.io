@@ -102,3 +102,66 @@
     left: -31px;
   }
 }
+
+/* The ablations, as a switch: one is taken out of the chain at a time. */
+.ec .ec-harness-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 28px;
+  padding: 4px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+}
+
+.ec .ec-harness-modes button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ec-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ec .ec-harness-modes button[aria-pressed='true'] {
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+.ec .ec-harness-step[data-removed='true'] {
+  border-style: dashed;
+  background: none;
+}
+
+.ec .ec-harness-step[data-removed='true'] > * {
+  opacity: 0.36;
+}
+
+.ec .ec-harness-step[data-removed='true'] .ec-harness-dot {
+  opacity: 1;
+  border-style: dashed;
+  border-color: var(--ec-t1);
+  background: var(--ec-bg);
+  color: var(--ec-t1);
+}
+
+/* What the chosen ablation takes away, in the table's own words. */
+.ec .ec-harness-state {
+  margin: 18px 0 0;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .ec-harness-state:empty {
+  display: none;
+}
+
+.ec .ec-harness-state b {
+  margin-right: 10px;
+  color: var(--ec-ink);
+  font-weight: 600;
+}

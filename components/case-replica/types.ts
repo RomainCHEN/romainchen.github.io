@@ -123,8 +123,12 @@ export interface Section {
    * shape, so the option is never silently ignored.
    */
   bodyCols?: 2;
-  /** 图文分栏: the head and body sit in one column and this figure in the other. */
-  aside?: { figure: Figure; hue?: Hue; flip?: boolean };
+  /**
+   * 图文分栏: the head and body sit in one column and this figure in the
+   * other. `node` replaces the figure's picture with something the page
+   * builds, such as a running demo; the figure still gives the caption.
+   */
+  aside?: { figure: Figure; node?: ReactNode; hue?: Hue; flip?: boolean };
   blocks: Block[];
 }
 

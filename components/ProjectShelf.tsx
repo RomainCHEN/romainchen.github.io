@@ -71,9 +71,7 @@ function ShelfCard({ project, locale, index }: { project: Project; locale: Local
         <span className="shelf-role">{natureAndRole(project, locale)}</span>
         <span className="shelf-figure">
           <b>{project.chapter.figure}</b>
-          <span data-truncate title={project.chapter.fact[locale]}>
-            {project.chapter.fact[locale]}
-          </span>
+          <span>{project.chapter.fact[locale]}</span>
         </span>
         <span className="shelf-more">
           <span className="shelf-more-in">

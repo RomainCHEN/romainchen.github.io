@@ -1,27 +1,58 @@
+'use client';
+
+import { useState } from 'react';
 import './grounded-harness.css';
 
 /**
  * The four-step monitor harness as a chain: each module sits on one line with
  * the translation practice it stands for and the ablation that removes it.
- * The last module is retained, so its mark stays lit.
+ * The last module is retained, so its mark stays lit. Picking an ablation
+ * takes its module out of the chain, which is what the study does to it.
  */
 export function GroundedHarness({
   title,
   head,
   rows,
+  full,
+  ablations,
 }: {
   title?: string;
   head: string[];
   rows: string[][];
+  full: string;
+  ablations: string[];
 }) {
+  const [ablation, setAblation] = useState<number | null>(null);
+  const removed = ablation === null ? null : rows[ablation - 1];
+
   return (
     <div className="ec-harness-block">
       {title ? <h3 className="ec-h3">{title}</h3> : null}
-      <ol className="ec-harness" aria-label={head.join(' · ')}>
+      <div className="ec-harness-modes" role="group" aria-label={title}>
+        <button type="button" aria-pressed={ablation === null} onClick={() => setAblation(null)}>
+          {full}
+        </button>
+        {ablations.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={ablation === i + 1}
+            onClick={() => setAblation(ablation === i + 1 ? null : i + 1)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <ol className="ec-harness" aria-label={head.join(' · ')} data-ablation={ablation ?? undefined}>
         {rows.map((row, i) => {
           const retained = /retained|保留/i.test(row[2] ?? '');
           return (
-            <li key={row[0]} className="ec-harness-step" data-retained={retained ? 'true' : undefined}>
+            <li
+              key={row[0]}
+              className="ec-harness-step"
+              data-retained={retained ? 'true' : undefined}
+              data-removed={ablation === i + 1 ? 'true' : undefined}
+            >
               <span className="ec-harness-dot" aria-hidden="true">
                 {i + 1}
               </span>
@@ -38,6 +69,14 @@ export function GroundedHarness({
           );
         })}
       </ol>
+      <p className="ec-harness-state" aria-live="polite">
+        {removed ? (
+          <>
+            <b>{removed[0]}</b>
+            {removed[1]} · {removed[2]}
+          </>
+        ) : null}
+      </p>
     </div>
   );
 }

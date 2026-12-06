@@ -1,5 +1,6 @@
 import { createElement } from 'react';
 import { chaptersOf, nextOf, of } from './adapt';
+import { CorpusLayers, RecallProbes } from './grounded-figures';
 import { GroundedHarness } from './grounded-harness';
 import type { Block, ReplicaCase, Section } from './types';
 import { UI, path } from '@/content/site';
@@ -20,6 +21,30 @@ const CHAPTERS = {
 /** The two sides of the title slider. */
 const LITERAL: L = { en: 'Literal default', zh: '默认直译' };
 const OFFICIAL: L = { en: 'Official title', zh: '官方译名' };
+
+/** What the memorisation probes found, as the proposal reports it. */
+const PROBES = {
+  title: { en: 'What the models recalled', zh: '模型背出了多少' },
+  famous: { en: 'Famous films', zh: '知名电影' },
+  releases: { en: '2025 releases', zh: '2025 年新作' },
+  micros: { en: 'Micro-dramas', zh: '微短剧' },
+  recalled: { en: 'recalled', zh: '背出' },
+  missed: { en: 'not recalled', zh: '未背出' },
+} satisfies Record<string, L>;
+
+/** What the preliminary screening found, as the proposal reports it. */
+const SCREENING = {
+  title: { en: 'What the screening found', zh: '初筛得到了什么' },
+  films: { en: 'Films', zh: '电影' },
+  series: { en: 'Series', zh: '剧集' },
+  overlap: { en: 'zero content-word overlap (CC-CEDICT)', zh: '零实词重合（CC-CEDICT）' },
+} satisfies Record<string, L>;
+
+/** The harness as the ablations run it. */
+const ABLATIONS = {
+  full: { en: 'Full harness', zh: '完整框架' },
+  runs: { en: ['Ablation 1', 'Ablation 2', 'Ablation 3'], zh: ['消融 1', '消融 2', '消融 3'] },
+} satisfies { full: L; runs: Record<Locale, string[]> };
 
 /**
  * The titles whose literal default the approved proposal reports, each with
@@ -102,7 +127,21 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
       label: label('recall'),
       title: recall.heading![locale],
       body: recall.body[locale],
-      blocks: [],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(RecallProbes, {
+            title: PROBES.title[locale],
+            rows: [
+              { label: PROBES.famous[locale], model: 'deepseek-flash', recalled: 8, total: 8 },
+              { label: PROBES.releases[locale], model: 'deepseek-flash', recalled: 5, total: 12 },
+              { label: PROBES.micros[locale], model: 'deepseek-flash · claude-opus-5.5', recalled: 0, total: 30 },
+            ],
+            recalled: PROBES.recalled[locale],
+            missed: PROBES.missed[locale],
+          }),
+        },
+      ],
     },
     {
       id: 'corpus',
@@ -111,7 +150,20 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
       statement: corpus.heading![locale],
       body: corpus.body[locale],
       bodyCols: 2,
-      blocks: [],
+      blocks: [
+        {
+          kind: 'custom',
+          node: createElement(CorpusLayers, {
+            title: SCREENING.title[locale],
+            bars: [
+              { label: SCREENING.films[locale], value: 3240, text: '3,240' },
+              { label: SCREENING.series[locale], value: 1464, text: '1,464' },
+            ],
+            overlap: 55,
+            overlapLabel: SCREENING.overlap[locale],
+          }),
+        },
+      ],
     },
     {
       id: 'harness',
@@ -127,6 +179,8 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
             title: harnessTable.heading?.[locale],
             head: harnessTable.head.map((cell) => cell[locale]),
             rows: harnessTable.rows.map((row) => row.map((cell) => cell[locale])),
+            full: ABLATIONS.full[locale],
+            ablations: ABLATIONS.runs[locale],
           }),
         },
       ],

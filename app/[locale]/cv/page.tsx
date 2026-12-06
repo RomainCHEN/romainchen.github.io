@@ -76,10 +76,10 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
 
           <div
             data-print-muted
-            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-data text-ink-soft"
+            className="cv-contact mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-data text-ink-soft"
           >
-            <a href={`mailto:${SITE.email}`} className="link-draw tint hover:text-ink">
-              {SITE.email}
+            <a href={`mailto:${SITE.email}`} className="tint hover:text-ink">
+              <span className="link-draw">{SITE.email}</span>
             </a>
             {/* Printed as the visible URL: a PDF that says only "LinkedIn" is
                 useless on paper. */}
@@ -92,9 +92,9 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                 /* On paper, keep the two links an admissions reader may
                    actually open. sspai and Instagram are on /about. */
                 data-print={s.label === 'sspai' || s.label === 'Instagram' ? 'hide' : undefined}
-                className="link-draw tint hover:text-ink"
+                className="tint hover:text-ink"
               >
-                {s.href.replace('https://', '').replace('www.', '')}
+                <span className="link-draw">{s.href.replace('https://', '').replace('www.', '')}</span>
               </a>
             ))}
           </div>

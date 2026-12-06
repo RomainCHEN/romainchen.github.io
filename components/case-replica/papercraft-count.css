@@ -1,0 +1,113 @@
+/* PaperCraft's length-cue figure: the 84 items under two checks, one cell each. */
+.ec .pc-count {
+  margin: 0;
+}
+
+.ec .pc-count-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 28px;
+}
+
+.ec .pc-count-title {
+  margin: 0;
+  max-width: 22ch;
+  color: var(--ec-ink);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ec .pc-count-num {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  color: var(--ec-t1);
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .pc-count-num b {
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.ec .pc-count-num span {
+  color: var(--ec-muted);
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.ec .pc-count-num small {
+  color: var(--ec-muted);
+  font-size: 16px;
+}
+
+.ec .pc-count-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(4px, 0.6vw, 8px);
+}
+
+.ec .pc-count-grid i,
+.ec .pc-count-legend i {
+  box-sizing: border-box;
+  border-radius: clamp(4px, 0.6vw, 8px);
+  background: color-mix(in srgb, var(--ec-ink) 7%, transparent);
+}
+
+.ec .pc-count-grid i {
+  aspect-ratio: 1;
+}
+
+.ec .pc-count-grid i[data-state='kept'],
+.ec .pc-count-legend i[data-state='kept'] {
+  background: var(--ec-c1);
+}
+
+.ec .pc-count-grid i[data-state='cleared'],
+.ec .pc-count-legend i[data-state='cleared'] {
+  border: 2px solid var(--ec-c1);
+  background: color-mix(in srgb, var(--ec-c1) 14%, transparent);
+}
+
+.ec .pc-count-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .pc-count-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ec .pc-count-legend i {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.ec .pc-count-legend b {
+  color: var(--ec-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .pc-count-note {
+  margin: 10px 0 0;
+  color: var(--ec-muted);
+  font-size: 15px;
+}

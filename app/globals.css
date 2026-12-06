@@ -15,8 +15,10 @@
 :root {
   color-scheme: light;
   /* Two rows on phones, one row from sm up. Everything that sticks below the
-     masthead offsets from this so the two never disagree. */
-  --masthead-h: 5.5rem;
+     masthead offsets from this so the two never disagree. On a phone each row
+     holds controls a finger aims at (see "Touch targets on a phone"), so the
+     bar is tall enough for two 44px rows and the gap between them. */
+  --masthead-h: 6rem;
 
   --ground: #f4efe6;
   --raise: #fbf8f2;
@@ -556,7 +558,9 @@
 
   .gloss-over-rest,
   .gloss-over-turn {
-    bottom: calc(100% + 0.12em);
+    /* --tap is the padding a phone gives the word so a finger can hit it
+       (see "Touch targets on a phone"); the slot takes it back here. */
+    bottom: calc(100% + 0.12em - var(--tap, 0px));
   }
 
   /* At rest the gloss is a quiet note above the word. The red belongs to the
@@ -592,7 +596,7 @@
   /* The base slot: bottom-aligned with the resting word's box, so the
      baselines of the two readings coincide. */
   .gloss-base-turn {
-    bottom: 0;
+    bottom: var(--tap, 0px);
     transform-origin: center bottom;
     transform: translate(-50%, -0.3em) scale(var(--fit));
     font-family: var(--font-han);
@@ -1655,6 +1659,61 @@ main:has([data-coda]) + .site-footer .footer-invite {
 
 main:has([data-coda]) + .site-footer .footer-links {
   margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Touch targets on a phone
+
+   Below sm, every control a finger aims at is at least 44px high. Type and
+   drawn shapes keep their size: links grow by their padding, the theme
+   toggle keeps its 32px ring inside a 44px button, and a glossed word's box
+   grows into the line's own leading. Unlayered, so these win over the
+   utilities on the elements.
+   --------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  /* The bar's destinations. The row is as tall as the links. */
+  .masthead nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* The theme toggle, the bar's only button: the button is 44px and its ring
+     is drawn 6px inside it. */
+  .masthead button {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-color: transparent;
+  }
+
+  .masthead button::before {
+    content: '';
+    position: absolute;
+    inset: 0.375rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+  }
+
+  /* The links out, at the foot of every page. */
+  .site-footer .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  /* A glossed word in the opening statement. The padding makes its box 44px
+     high at the smallest size the statement sets at, and the negative margin
+     gives the line back its own height, so the statement is set as it was;
+     the two placed slots are set against the padding box and take the padding
+     back through --tap. The box reaches 0.6rem into the gloss's room above
+     the word and the same into the gap below it, which is as far as it goes
+     before the boxes of two lines' words would meet. */
+  .gloss-swap {
+    --tap: 0.6rem;
+    padding-block: var(--tap);
+    margin-block: calc(var(--tap) * -1);
+  }
 }
 
 /* ---------------------------------------------------------------------------

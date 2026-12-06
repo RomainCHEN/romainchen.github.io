@@ -174,6 +174,21 @@
   color: var(--sp-muted);
 }
 
+/* On a phone the layer switches are 44px high, the size of a touch target. A
+   recorded stage's switches take no pointer (see below), so this is the box
+   only: the negative margin keeps each switch as tall as it was drawn, and
+   the row gap grows by the same 12px so the boxes of two rows do not meet. */
+@media (max-width: 639px) {
+  .sp-stage[data-operable='false'] .sp-layers {
+    row-gap: 18px;
+  }
+
+  .sp-stage[data-operable='false'] .sp-layers button {
+    height: 44px;
+    margin-block: -6px;
+  }
+}
+
 .sp-layers button[aria-pressed='true'] {
   border-color: var(--sp-ink);
   background: var(--sp-ink);

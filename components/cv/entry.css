@@ -109,6 +109,15 @@
   overflow: hidden;
 }
 
+/* On a phone the + is a 44px target, the size of the tile beside it. */
+@media (max-width: 639px) {
+  .xp-toggle,
+  .xp-toggle-gap {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xp-plus,
   .xp-panel {

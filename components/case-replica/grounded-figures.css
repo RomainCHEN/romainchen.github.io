@@ -1,0 +1,228 @@
+/* Two figures of the Grounded Transcreation page: the recall probes and the
+   corpus screening. Every selector carries `.ec` so the template's own resets
+   do not reach them. */
+.ec .gt-fig {
+  margin: 0;
+}
+
+.ec .gt-fig-title {
+  margin-bottom: 20px;
+  color: var(--ec-ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Recall probes: one row per layer of titles. */
+.ec .gt-probes {
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec .gt-probe {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) 7.5rem minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--ec-line);
+}
+
+.ec .gt-probe-label {
+  display: block;
+  color: var(--ec-ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ec .gt-probe-model {
+  display: block;
+  margin-top: 2px;
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+}
+
+.ec .gt-probe-count {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ec .gt-probe-count b {
+  color: var(--ec-ink);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ec .gt-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ec .gt-dot {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--ec-muted) 45%, transparent);
+  border-radius: 999px;
+}
+
+.ec .gt-dot[data-lit='true'] {
+  border-color: var(--ec-c1);
+  background: var(--ec-c1);
+}
+
+.ec .gt-fig[data-on='true'] .gt-dot[data-lit='true'] {
+  animation: gt-recall 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes gt-recall {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+.ec .gt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 14px 0 0;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+.ec .gt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Corpus screening: two bars, then one cell per percent. */
+.ec .gt-bars {
+  display: grid;
+  gap: 14px;
+}
+
+.ec .gt-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 5.5rem;
+  gap: 20px;
+  align-items: center;
+}
+
+.ec .gt-bar-label {
+  color: var(--ec-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ec .gt-bar-track {
+  display: block;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ec-ink) 8%, transparent);
+}
+
+.ec .gt-bar-track i {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ec-ink);
+  transform-origin: left;
+}
+
+.ec .gt-fig[data-on='true'] .gt-bar-track i {
+  animation: gt-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gt-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.ec .gt-bar-value {
+  color: var(--ec-ink);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ec .gt-overlap {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec .gt-overlap-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 16px;
+  color: var(--ec-muted);
+  font-size: 16px;
+}
+
+.ec .gt-overlap-count b {
+  color: var(--ec-t1);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ec .gt-waffle {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 560px;
+}
+
+.ec .gt-waffle i {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ec-ink) 8%, transparent);
+}
+
+.ec .gt-waffle i[data-lit='true'] {
+  background: var(--ec-c1);
+}
+
+.ec .gt-fig[data-on='true'] .gt-waffle i[data-lit='true'] {
+  animation: gt-recall 0.4s ease both;
+  animation-delay: calc(var(--i) * 28ms);
+}
+
+@media (max-width: 860px) {
+  .ec .gt-probe {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+  }
+
+  .ec .gt-dots {
+    grid-column: 1 / -1;
+  }
+
+  .ec .gt-bar {
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) 4.5rem;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec .gt-fig[data-on='true'] .gt-dot[data-lit='true'],
+  .ec .gt-fig[data-on='true'] .gt-bar-track i,
+  .ec .gt-fig[data-on='true'] .gt-waffle i[data-lit='true'] {
+    animation: none;
+  }
+}
