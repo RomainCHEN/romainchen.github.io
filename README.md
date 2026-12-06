@@ -47,5 +47,7 @@ out, so content files stay free of markup.
 
 ## Privacy
 
-No analytics, no cookies, no third-party requests. Fonts are self-hosted at build
-time by `next/font`.
+The site sets no analytics and no cookies and makes no third-party requests of
+its own. Fonts are self-hosted at build time by `next/font`. The `is-a.dev`
+domain is served through Cloudflare, which adds its own Web Analytics beacon to
+the pages it serves.
