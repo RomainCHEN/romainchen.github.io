@@ -203,11 +203,13 @@
   color: var(--ec-t1);
 }
 
-/* The sample's four chunks, as wide as each one's token count. */
+/* The sample's four chunks, as wide as each one's token count. Where the
+   label and the cells cannot share a line, the cells take the next one. */
 .ec .spokely-device-chunks {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .ec .spokely-device-chunks > span {
@@ -220,7 +222,8 @@
 
 .ec .spokely-device-chunks ol {
   display: flex;
-  flex: 1;
+  flex: 1 1 12rem;
+  min-width: 0;
   gap: 4px;
 }
 
@@ -408,28 +411,21 @@
 }
 
 /* ---------------------------------------------------------------------------
-   A phone: the stations become one row the reader scrolls sideways, and each
-   group's meta line moves under its tokens.
+   A phone: five stations in a row would leave three of them off the screen
+   with nothing to say so, so the line folds into two columns and the last
+   station takes its row. Each group's meta line moves under its tokens.
    --------------------------------------------------------------------------- */
 @media (max-width: 767px) {
   .ec .spokely-device-stations {
-    display: flex;
-    gap: 8px;
-    margin-inline: -1.5rem;
-    padding-inline: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .ec .spokely-device-stations::-webkit-scrollbar {
-    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ec .spokely-device-station {
-    flex: 0 0 44%;
     min-height: 76px;
-    scroll-snap-align: start;
+  }
+
+  .ec .spokely-device-station:last-child {
+    grid-column: 1 / -1;
   }
 
   .ec .spokely-device-passage {

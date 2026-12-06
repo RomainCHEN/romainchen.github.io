@@ -16,6 +16,7 @@ import { ABOUT_LEDE, CURRENTLY } from '@/content/about';
 import { IDENTITY_LINE, SITE, UI, path } from '@/content/site';
 import type { Locale } from '@/content/types';
 import { asLocale, localeParams } from '@/lib/locale';
+import { alternates, social } from '@/lib/meta';
 import { statementText } from '@/lib/statement';
 
 export function generateStaticParams() {
@@ -58,15 +59,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const locale = asLocale((await params).locale);
+  const title = `${SITE.name} · ${locale === 'en' ? 'learning tools as research objects' : '把学习工具做成研究对象'}`;
   return {
     // Absolute, or the root layout's template appends the name a second time.
-    title: {
-      absolute: `${SITE.name} · ${
-        locale === 'en' ? 'learning tools as research objects' : '把学习工具做成研究对象'
-      }`,
-    },
+    title: { absolute: title },
     description: statementText(locale),
-    alternates: { canonical: path(locale) },
+    alternates: alternates(locale),
+    openGraph: social(locale, title, statementText(locale)),
   };
 }
 

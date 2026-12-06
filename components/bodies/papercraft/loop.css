@@ -392,11 +392,15 @@
     line-height: 1.35;
   }
 
-  .pcb-loop-window .pc-retry,
   .pcb-loop-window .pc-distil-note,
   .pcb-loop-window .pc-audit,
   .pcb-loop-window .pc-decide-a {
     margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  .pcb-loop-window .pc-retry {
+    margin-top: 10px;
     line-height: 1.35;
   }
 

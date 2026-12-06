@@ -116,8 +116,16 @@
   grid-row: span 2;
 }
 
-.pc-retry {
-  margin-top: 10px;
+/* The failure the previous attempt sent back. It is a line from a log, not a
+   fifth check, so it sits in a strip of its own under the list. A case page
+   resets the margins and padding of everything it holds, so the strip's are
+   restated under `.ec`. */
+.pc-retry,
+.ec .pc-retry {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--div);
+  background: var(--surface);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 14px;
   line-height: 1.45;

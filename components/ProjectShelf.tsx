@@ -105,7 +105,8 @@ function ShelfStage({ project, locale, replay }: { project: Project; locale: Loc
     const observer = new ResizeObserver(place);
     observer.observe(slotEl);
     return () => observer.disconnect();
-  }, []);
+    // Each replay mounts a new stage, and the new one has to be scaled too.
+  }, [replay]);
 
   return (
     <span ref={slot} className="shelf-stage" aria-hidden="true">

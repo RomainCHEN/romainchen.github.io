@@ -23,12 +23,14 @@ export function Zoom({ locale }: { locale: Locale }) {
     if (!view) return;
     const onClick = (event: MouseEvent) => {
       const target = event.target;
-      if (!(target instanceof HTMLImageElement) || !target.dataset.zoom) return;
+      if (!(target instanceof Element)) return;
+      const trigger = target.closest<HTMLElement>('[data-zoom]');
+      const source = trigger?.querySelector('img');
       const image = picture.current;
-      if (!image) return;
-      image.src = target.currentSrc || target.src;
-      image.alt = target.alt;
-      image.style.width = `${viewerWidth(target.naturalWidth, window.innerWidth)}px`;
+      if (!source || !image) return;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      image.style.width = `${viewerWidth(source.naturalWidth, window.innerWidth)}px`;
       view.showModal();
     };
     document.addEventListener('click', onClick);

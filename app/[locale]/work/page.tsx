@@ -5,8 +5,9 @@ import { EnterObserver } from '@/components/EnterObserver';
 import { ProjectIndexTable } from '@/components/ProjectIndexTable';
 import { ProjectShelf } from '@/components/ProjectShelf';
 import { PROJECTS } from '@/content/projects';
-import { SITE, UI, path } from '@/content/site';
+import { SITE, UI } from '@/content/site';
 import { asLocale, localeParams } from '@/lib/locale';
+import { alternates, social } from '@/lib/meta';
 import type { L } from '@/content/types';
 
 export function generateStaticParams() {
@@ -27,7 +28,8 @@ export async function generateMetadata({
   return {
     title: UI.nav.work[locale],
     description: INTRO[locale],
-    alternates: { canonical: path(locale, 'work') },
+    alternates: alternates(locale, 'work'),
+    openGraph: social(locale, `${UI.nav.work[locale]} · ${SITE.name}`, INTRO[locale]),
   };
 }
 

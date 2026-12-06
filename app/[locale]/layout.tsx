@@ -38,7 +38,11 @@ export default async function LocaleLayout({
         {UI.skipToContent[locale]}
       </a>
       <Masthead locale={locale} />
-      <main id="main">{children}</main>
+      {/* Focusable, so the skip link's move to the content is one a keyboard
+          and a screen reader both follow. */}
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <Footer locale={locale} />
     </Document>
   );

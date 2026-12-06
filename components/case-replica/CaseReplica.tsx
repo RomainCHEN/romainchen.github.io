@@ -17,8 +17,13 @@ import type { Locale } from '@/content/types';
 /** How wide a figure is drawn, for the browser's choice of source file. */
 const SIZES = '(min-width: 1280px) 1312px, 100vw';
 
+/** A figure that opens at full size; the button makes it reachable from the keyboard. */
 function Shot({ figure }: { figure: Figure }) {
-  return <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} data-zoom />;
+  return (
+    <button type="button" className="ec-zoom-open" data-zoom>
+      <Image src={figure.src} alt={figure.alt} width={figure.w} height={figure.h} sizes={SIZES} />
+    </button>
+  );
 }
 
 /** The window frame a figure sits in, capped where the figure asks for it. */

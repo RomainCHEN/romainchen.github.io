@@ -7,10 +7,11 @@ import { Entry } from '@/components/cv/Entry';
 import { LogoTile } from '@/components/cv/LogoTile';
 import '@/components/cv/cv.css';
 import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, SKILLS } from '@/content/cv';
-import { ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content/site';
+import { ROLE_LINE, SITE, SOCIAL, UI } from '@/content/site';
 import { skillMarks } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
+import { alternates, social } from '@/lib/meta';
 
 export function generateStaticParams() {
   return localeParams();
@@ -22,13 +23,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const locale = asLocale((await params).locale);
+  const description =
+    locale === 'en'
+      ? `Curriculum vitae of ${SITE.name}: dual degree in translation and computer science, research on human–AI complementarity in education, teaching, and writing.`
+      : `${SITE.nameZh}的学术简历，含翻译与计算机科学双学位、人机互补方向的研究、教学与写作经历，以及技能和获奖。`;
   return {
     title: UI.nav.cv[locale],
-    description:
-      locale === 'en'
-        ? `Curriculum vitae of ${SITE.name}: dual degree in translation and computer science, research on human–AI complementarity in education, teaching, and writing.`
-        : `${SITE.nameZh}的学术简历，含翻译与计算机科学双学位、人机互补方向的研究、教学与写作经历，以及技能和获奖。`,
-    alternates: { canonical: path(locale, 'cv') },
+    description,
+    alternates: alternates(locale, 'cv'),
+    openGraph: social(locale, `${UI.nav.cv[locale]} · ${SITE.name}`, description),
   };
 }
 

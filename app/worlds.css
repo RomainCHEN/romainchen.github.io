@@ -438,12 +438,17 @@
      (the link's own 0.3rem underline padding counts toward it). */
   .chapter-grid {
     display: grid;
+    /* One column that may shrink: a stage is laid out in its own pixels and
+       its widest line would otherwise set the column's least width, pushing
+       the copy past the edge of a 360px screen. */
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     gap: calc(2rem - 0.3rem);
     align-items: center;
   }
 
-  .chapter-copy {
+  .chapter-copy,
+  .stage-zoom {
     min-width: 0;
   }
 

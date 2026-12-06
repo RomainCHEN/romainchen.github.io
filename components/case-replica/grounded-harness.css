@@ -47,10 +47,12 @@
   line-height: 1;
 }
 
+/* The retained step's dot is filled with a light colour in both themes, so
+   its number is always dark ink: white on it comes to 2.6:1. */
 .ec .ec-harness-step[data-retained='true'] .ec-harness-dot {
   border-color: var(--ec-c3);
   background: var(--ec-c3);
-  color: var(--ec-surface);
+  color: #1d1d1f;
 }
 
 .ec .ec-harness-step h4 {
@@ -192,17 +194,21 @@
   color: var(--ec-t1);
 }
 
-/* The chain goes over the empty slot. */
-.ec .ec-harness-step[data-removed='true']::before {
-  content: '';
-  position: absolute;
-  top: -42px;
-  right: -10px;
-  left: -10px;
-  height: 22px;
-  border: 1.5px dashed var(--ec-t1);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
+/* The chain goes over the empty slot, where the chain runs across the page.
+   In the narrow layout it runs down the side, and the arch would reach into
+   the switch above the first card and into the card above the others. */
+@media (min-width: 901px) {
+  .ec .ec-harness-step[data-removed='true']::before {
+    content: '';
+    position: absolute;
+    top: -42px;
+    right: -10px;
+    left: -10px;
+    height: 22px;
+    border: 1.5px dashed var(--ec-t1);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+  }
 }
 
 /* What the chosen ablation takes away, in the table's own words. */

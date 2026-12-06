@@ -52,7 +52,7 @@ export const UI = {
   skipToContent: { en: 'Skip to content', zh: '跳到正文' },
   toggleTheme: { en: 'Colour scheme', zh: '明暗模式' },
   switchLang: { en: '中文', zh: 'EN' },
-  switchLangLabel: { en: 'Switch to Chinese', zh: 'Switch to English' },
+  switchLangLabel: { en: 'Switch to Chinese', zh: '切换到英文' },
   menu: { en: 'Menu', zh: '菜单' },
   selectedWork: { en: 'Selected work', zh: '精选作品' },
   allWork: { en: 'All work', zh: '全部作品' },

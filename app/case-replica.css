@@ -13,7 +13,7 @@
    work: `--ec-c*` fills, `--ec-t*` the text-safe versions of the same hues.
    --------------------------------------------------------------------------- */
 .ec {
-  --ec-bg: #f7f7f5;
+  --ec-bg: var(--case-ground);
   --ec-surface: #ffffff;
   --ec-ink: #1d1d1f;
   --ec-muted: #6e6e73;
@@ -111,7 +111,7 @@
 }
 
 .dark .ec {
-  --ec-bg: #141416;
+  --ec-bg: var(--case-ground);
   --ec-surface: #1d1d20;
   --ec-ink: #f2f2f0;
   --ec-muted: #a0a0a6;
@@ -395,7 +395,6 @@
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   z-index: 8;
   display: flex;
-  gap: 2px;
   max-width: calc(100vw - 24px);
   padding: 5px 8px;
   border: 1px solid var(--ec-line);
@@ -404,10 +403,6 @@
   box-shadow: var(--ec-shadow);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  /* Where the row is wider than the window it scrolls sideways, without a bar. */
-  overflow-x: auto;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
   transform: translate(-50%, 8px);
   opacity: 0;
   pointer-events: none;
@@ -416,8 +411,37 @@
     transform 0.3s ease;
 }
 
-.ec-chapters::-webkit-scrollbar {
+/* The chips, in a row that scrolls sideways where it is wider than the pill,
+   without a bar. */
+.ec-chapters-row {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.ec-chapters-row::-webkit-scrollbar {
   display: none;
+}
+
+/* Where the row is wider than the pill, the end with more beyond it fades,
+   so a chip cut by the pill's round end reads as more to come. */
+.ec-chapters[data-edge='end'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+
+.ec-chapters[data-edge='start'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+
+.ec-chapters[data-edge='both'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 
 .ec-chapters[data-show='true'] {
@@ -1770,18 +1794,36 @@
 main:has(.ec) + .site-footer {
   margin-top: 0;
   border-top: 0;
-  background: #f7f7f5;
-}
-
-.dark main:has(.ec) + .site-footer {
-  background: #141416;
+  background: var(--case-ground);
 }
 
 /* ---------------------------------------------------------------------------
    A figure at full size: the viewer it opens in.
    --------------------------------------------------------------------------- */
-.ec img[data-zoom] {
+/* A figure opens at full size when it is clicked, tapped or keyed. The
+   button is the figure's own box and shows nothing of a button; its focus
+   ring is drawn inside the picture, since the window around it clips. */
+.ec .ec-zoom-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
   cursor: zoom-in;
+}
+
+.ec .ec-zoom-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ec .ec-zoom-open:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--ec-t1);
 }
 
 /* A recording of the product at work, in place of a still of it. */

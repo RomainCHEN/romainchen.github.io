@@ -11,10 +11,10 @@ import {
   type ReplicaCase,
 } from '@/components/case-replica';
 import { getProject, projectSlugs } from '@/content/projects';
-import { path } from '@/content/site';
 import { LOCALES, type Locale, type Project } from '@/content/types';
 import { ecMono, ecSans } from '@/lib/fonts';
 import { asLocale, projectTitle } from '@/lib/locale';
+import { alternates, social } from '@/lib/meta';
 import '@/app/case-replica.css';
 
 export function generateStaticParams() {
@@ -35,12 +35,13 @@ export async function generateMetadata({
   return {
     title: `${title}${sep}${project.subtitle[locale]}`,
     description: project.blurb[locale],
-    alternates: { canonical: path(locale, 'work', slug) },
-    openGraph: {
+    alternates: alternates(locale, 'work', slug),
+    openGraph: social(
+      locale,
       title,
-      description: project.blurb[locale],
-      images: project.hero ? [{ url: project.hero.src }] : undefined,
-    },
+      project.blurb[locale],
+      project.hero ? { url: project.hero.src, alt: project.hero.alt[locale] } : undefined,
+    ),
   };
 }
 

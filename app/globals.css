@@ -21,6 +21,9 @@
   --masthead-h: 6rem;
 
   --ground: #f4efe6;
+  /* A case study's own ground, which its page, the bar over it and the
+     footer under it all take (see app/case-replica.css). */
+  --case-ground: #f7f7f5;
   --raise: #fbf8f2;
   --ink: #17150f;
   --ink-soft: #4a453c;
@@ -50,6 +53,7 @@
 .dark {
   color-scheme: dark;
   --ground: #11100d;
+  --case-ground: #141416;
   --raise: #1a1814;
   --ink: #efe8db;
   --ink-soft: #b9b1a3;
@@ -1359,6 +1363,12 @@
       color 240ms var(--ease-flow) 120ms,
       background-color 240ms var(--ease-flow) 120ms,
       border-color 240ms var(--ease-flow) 120ms;
+  }
+
+  /* Over a case study the bar takes that page's own ground, which is cooler
+     than the shell's paper, so the two read as one sheet. */
+  body:has(.ec) .masthead {
+    --ground: var(--case-ground);
   }
 
   .masthead[data-tucked='true'] {

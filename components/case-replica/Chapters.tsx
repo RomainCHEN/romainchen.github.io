@@ -21,7 +21,9 @@ export function Chapters({ chapters, label }: { chapters: Chapter[]; label: stri
   const [show, setShow] = useState(false);
   const [resting, setResting] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
+  const [edge, setEdge] = useState<'none' | 'start' | 'end' | 'both'>('none');
   const nav = useRef<HTMLElement>(null);
+  const row = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -61,11 +63,33 @@ export function Chapters({ chapters, label }: { chapters: Chapter[]; label: stri
   // Where the row is wider than the window (a phone), the current chapter is
   // brought into view along the row.
   useEffect(() => {
-    const row = nav.current;
-    const chip = row?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
+    const el = row.current;
+    const chip = el?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!el || !chip || el.scrollWidth <= el.clientWidth) return;
+    el.scrollTo({ left: chip.offsetLeft - el.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
   }, [current]);
+
+  // Which end of the row has more beyond it, so the stylesheet can fade that
+  // end: a chip cut by the pill's round end would otherwise look like a chip
+  // cut by a bug.
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const measure = () => {
+      const room = el.scrollWidth - el.clientWidth;
+      setEdge(room <= 1 ? 'none' : el.scrollLeft <= 1 ? 'end' : el.scrollLeft >= room - 1 ? 'start' : 'both');
+    };
+    measure();
+    el.addEventListener('scroll', measure, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    // The chips are as wide as the fonts that draw them.
+    void document.fonts.ready.then(measure);
+    return () => {
+      el.removeEventListener('scroll', measure);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <nav
@@ -74,20 +98,23 @@ export function Chapters({ chapters, label }: { chapters: Chapter[]; label: stri
       aria-label={label}
       data-show={show ? 'true' : 'false'}
       data-rest={resting ? 'true' : 'false'}
+      data-edge={edge}
       onFocusCapture={() => setResting(false)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setResting(true);
       }}
     >
-      {chapters.map((chapter) => (
-        <a
-          key={chapter.id}
-          href={`#${chapter.id}`}
-          aria-current={chapter.id === current ? 'true' : undefined}
-        >
-          {chapter.label}
-        </a>
-      ))}
+      <div ref={row} className="ec-chapters-row">
+        {chapters.map((chapter) => (
+          <a
+            key={chapter.id}
+            href={`#${chapter.id}`}
+            aria-current={chapter.id === current ? 'true' : undefined}
+          >
+            {chapter.label}
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }

@@ -15,6 +15,7 @@ import { RESEARCH_INTERESTS, ROLE_LINE, SITE, SOCIAL, UI, path } from '@/content
 import { LOGOS, platformMark } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
+import { alternates, social } from '@/lib/meta';
 import type { CvEntry } from '@/content/cv';
 import type { Locale } from '@/content/types';
 import './about.css';
@@ -29,10 +30,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const locale = asLocale((await params).locale);
+  const description = ABOUT_LEDE[locale].join(locale === 'zh' ? '' : ' ');
   return {
     title: UI.nav.about[locale],
-    description: ABOUT_LEDE[locale].join(locale === 'zh' ? '' : ' '),
-    alternates: { canonical: path(locale, 'about') },
+    description,
+    alternates: alternates(locale, 'about'),
+    openGraph: social(locale, `${UI.nav.about[locale]} · ${SITE.name}`, description),
   };
 }
 
