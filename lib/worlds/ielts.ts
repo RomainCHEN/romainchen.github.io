@@ -73,12 +73,3 @@ export const IE_BANK = bank as { season: string; cutoff: string; sections: { key
  * marks them (review.html, class "ok"): Music, Hometown, An Interesting Video.
  */
 export const IE_DONE = new Set(['part1_retained:retained-1', 'part1_essential:essential-3', 'part23_retained:retained-2']);
-
-/** The generated study site's pages, screenshotted at 1280 wide (public/work/ielts-coach/site-*.webp). */
-export const IE_SITE_PAGES = [
-  { key: 'index', src: '/work/ielts-coach/site-index.webp', title: 'IELTS 冲刺中心', label: { en: 'Sprint hub', zh: '冲刺中心' } },
-  { key: 'sprint', src: '/work/ielts-coach/site-sprint.webp', title: 'IELTS 口语最后冲刺', label: { en: 'Speaking sprint', zh: '口语冲刺' } },
-  { key: 'review', src: '/work/ielts-coach/site-review.webp', title: 'IELTS 备考复盘', label: { en: 'Coverage review', zh: '备考复盘' } },
-  { key: 'task2', src: '/work/ielts-coach/site-task2.webp', title: 'IELTS Writing Task 2 模板速查', label: { en: 'Task 2 templates', zh: 'Task 2 模板' } },
-] as const;
-export const IE_SITE_SIZE = { w: 1280, h: 820 } as const;

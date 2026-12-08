@@ -1,7 +1,6 @@
 'use client';
 
 import { Fragment, useRef, useState, type KeyboardEvent } from 'react';
-import { STRINGS } from '@/components/bodies/spokely/strings';
 import { UI } from '@/content/site';
 import type { L, Locale } from '@/content/types';
 import './spokely-device.css';
@@ -132,14 +131,14 @@ if (FLAT.length !== TOKENS.length || FLAT.some((text, i) => text !== TOKENS[i]))
 }
 
 const COPY = {
-  stages: STRINGS.pipeLabel,
+  stages: { en: 'The five stages of an index-only pass', zh: '只返回词下标的五个阶段' },
   chunks: { en: 'Chunks', zh: '文本块' },
-  tokens: STRINGS.pipeTokens,
-  model: STRINGS.pipeModel,
+  tokens: { en: 'Frozen tokens', zh: '锁定的词元' },
+  model: { en: 'The model returns', zh: '模型返回' },
   normalised: { en: 'After the normaliser', zh: '规范修复后' },
   audit: { en: 'Audit', zh: '结构审计' },
-  check: STRINGS.pipeCheck,
-  pass: STRINGS.pipePass,
+  check: { en: 'Fresh tokenisation of the script', zh: '原稿重新分词' },
+  pass: { en: 'Every token matches the script', zh: '每个词元都与原稿一致' },
   repaired: { en: 'repaired', zh: '已修复' },
   passage: { en: 'talk', zh: '讲稿' },
   chunk: { en: 'chunk', zh: '文本块' },
