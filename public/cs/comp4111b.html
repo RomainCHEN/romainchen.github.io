@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>COMP4111 Computer Security — Final Exam 速记清单 & 满分攻略</title>
+<style>
+  :root {
+    --primary: #0f6a4a;
+    --primary-dark: #094932;
+    --primary-light: #e6f4ee;
+    --accent: #d97706;
+    --accent-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --info: #1d4ed8;
+    --info-bg: #eff6ff;
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 0.3px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.88;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .toolbar input[type="search"] {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 0.85rem;
+    width: 210px;
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+  }
+  .btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .btn:hover { background: rgba(255,255,255,0.26); }
+  .btn.active {
+    background: #fbbf24;
+    color: #1f2937;
+    border-color: #fbbf24;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 22px;
+    padding: 20px;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .progress-box {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #22c55e);
+    transition: width 0.25s ease;
+  }
+  .nav-group-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 12px 0 6px;
+  }
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.84rem;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  /* Main content */
+  main { min-width: 0; }
+  section.module {
+    margin-bottom: 28px;
+    scroll-margin-top: 84px;
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+  }
+  .module-header h2 {
+    margin: 0;
+    font-size: 1.28rem;
+    color: var(--primary-dark);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .badge-hot { background: var(--danger-bg); color: var(--danger); }
+  .badge-booklet { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-practice { background: var(--info-bg); color: var(--info); }
+  .badge-quiz { background: var(--accent-bg); color: #92400e; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .card.mastered {
+    border-left: 5px solid #16a34a;
+    background: #fbfffd;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.03rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .check-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-wrap input { cursor: pointer; accent-color: var(--primary); width: 15px; height: 15px; }
+
+  /* English Answer Block */
+  .en-box {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 8px 0 10px;
+    font-size: 0.93rem;
+    transition: filter 0.2s;
+  }
+  .en-box-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+  }
+  .en-box ul, .en-box ol {
+    margin: 4px 0 0;
+    padding-left: 20px;
+  }
+  .en-box li { margin-bottom: 5px; }
+  .en-box strong { color: #0f172a; }
+
+  /* Blur / Self-Test Mode */
+  body.blur-mode .en-box .blur-target {
+    filter: blur(6px);
+    user-select: none;
+    cursor: pointer;
+  }
+  body.blur-mode .en-box.revealed .blur-target {
+    filter: none;
+    user-select: auto;
+  }
+  .peek-hint {
+    display: none;
+    font-size: 0.74rem;
+    color: var(--accent);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  body.blur-mode .en-box:not(.revealed) .peek-hint { display: block; }
+
+  /* Chinese Explanation & Memory Tip */
+  .cn-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 0.87rem;
+    color: #451a03;
+  }
+  .cn-note b { color: #92400e; }
+  .trap-note {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 9px 13px;
+    margin-top: 8px;
+    font-size: 0.86rem;
+    color: #7f1d1d;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 0.86rem;
+  }
+  th, td {
+    border: 1px solid #d1d5db;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Code / Math / Grids */
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #eef2f7;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.86em;
+  }
+  .formula-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #111827;
+    color: #f9fafb;
+    padding: 12px 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin: 8px 0;
+  }
+  .grid-5x5 {
+    width: auto;
+    margin: 8px 0;
+    border-collapse: collapse;
+  }
+  .grid-5x5 td {
+    width: 38px;
+    height: 36px;
+    text-align: center;
+    vertical-align: middle;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: #fff !important;
+  }
+  .grid-5x5 td.key-cell { background: #dcfce7 !important; color: #166534; }
+
+  .alpha-strip {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 3px;
+    margin: 8px 0;
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+  }
+  .alpha-strip div {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    text-align: center;
+    padding: 3px 2px;
+  }
+  .alpha-strip div span { display: block; color: var(--primary); font-weight: 700; }
+
+  /* Interactive Calculator */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .calc-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .calc-card h4 { margin: 0 0 8px; color: var(--primary-dark); }
+  .calc-card label { display: block; font-size: 0.8rem; font-weight: 600; margin-top: 6px; }
+  .calc-card input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-top: 2px;
+    font-size: 0.86rem;
+  }
+  .calc-btn {
+    margin-top: 10px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.84rem;
+  }
+  .calc-btn:hover { background: var(--primary-dark); }
+  .calc-out {
+    margin-top: 8px;
+    padding: 8px;
+    background: #111827;
+    color: #a7f3d0;
+    border-radius: 6px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.8rem;
+    word-break: break-all;
+    min-height: 36px;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; padding: 12px; }
+    aside.sidebar { position: static; max-height: none; }
+    .alpha-strip { grid-template-columns: repeat(7, 1fr); }
+  }
+  @media print {
+    header.topbar, aside.sidebar, .check-wrap, #interactive-lab { display: none !important; }
+    .layout { display: block; padding: 0; }
+    .card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body.blur-mode .en-box .blur-target { filter: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>COMP4111 Computer Security — Final Exam 速记清单 &amp; 满分攻略</h1>
+    <p>Macao Polytechnic University · Dr. Kim, Song-Kyoo (Amang) · 英文参考答案 + 中文思路速记</p>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="🔍 搜索考点 (如 X.800, TKIP, RSA)..." />
+    <button class="btn" id="btnBlur" title="遮住英文答案测试背诵">🙈 背诵遮罩模式</button>
+    <button class="btn" id="btnBooklet" title="只看 Final Exam Booklet 明确点名的核心">⭐ 只看核心必考</button>
+    <button class="btn" onclick="window.print()">🖨️ 打印 / 存PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>复习掌握进度</span>
+        <span id="progressText">0 / 0</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="nav-group-title">考纲总览</div>
+    <a href="#m0">0. 考纲全景 &amp; 满分答题技巧</a>
+
+    <div class="nav-group-title">Part I: Knowledge-Based (概念简答)</div>
+    <a href="#m1">1. Security Basics / CIA / X.800</a>
+    <a href="#m2">2. Authentication / Biometrics / ECG &amp; EEG</a>
+    <a href="#m3">3. Public Key Encryption (RSA &amp; DH)</a>
+    <a href="#m4">4. Key Management / X.509 / SSL / Kerberos</a>
+    <a href="#m5">5. PGP / IPsec / Wireless (WEP &amp; WPA)</a>
+    <a href="#m6">6. Disaster Recovery / BGG / Society</a>
+
+    <div class="nav-group-title">Part II: Practice-Based (手算实操)</div>
+    <a href="#m7">7. Classical Ciphers (Vigenère &amp; Playfair)</a>
+    <a href="#m8">8. Modern Ciphers (DES / S-DES / AES / Modes)</a>
+    <a href="#m9">9. Asymmetric Practice (RSA &amp; DH 计算)</a>
+    <a href="#interactive-lab">🧮 考前自测小计算器</a>
+  </aside>
+
+  <main>
+
+    <!-- MODULE 0 -->
+    <section class="module" id="m0">
+      <div class="module-header">
+        <h2>0. 考纲全景 &amp; 满分答题法则 (Exam Roadmap)</h2>
+        <span class="badge badge-hot">先看再背 · 精准踩分</span>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">Final Exam Coverage (源自 Final Exam Booklet)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m0-1"> 已掌握</label>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">题型分类</th>
+              <th>Final Exam Booklet 划定范围</th>
+              <th style="width:30%">拿满分策略 (中文建议)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Knowledge-Based</strong><br><span class="badge badge-booklet">概念 / 简答 / 对比</span></td>
+              <td>
+                1. Security Basics (CIA, X.800, Attacks, Models, Standards)<br>
+                2. Public Key Encryption (RSA, DH-Key)<br>
+                3. Authentication / Biometric / EEG / ECG<br>
+                4. Key Management (X.509, SSL, Kerberos) / PGP / IPsec / Wireless (WEP, WPA)<br>
+                5. Cybersecurity and Society &amp; Disaster Recovery / BGG<br>
+                6. <strong>Final Exam Booklet Core Summary</strong> (老师特意放进 Booklet 的几页PPT属于超高频必考！)
+              </td>
+              <td>
+                <strong>踩点给分制：</strong>用英文<strong>分点写 (Bullet Points)</strong>，先亮核心术语，再用1句精炼定义解释。千万别写一大段散文，老师扫不到关键词容易扣分。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Practice-Based</strong><br><span class="badge badge-practice">手算 / 推导 / 加密解密</span></td>
+              <td>
+                1. Classical Ciphers: <strong>Vigenère Cipher, Playfair Cipher</strong><br>
+                2. Modern Ciphers: <strong>DES (含 S-DES 密钥/轮结构), AES (4个步骤), Modes (ECB/CBC/CFB/OFB)</strong><br>
+                3. Asymmetric Cryptography: <strong>RSA, Diffie-Hellman (DH) Key Exchange</strong>
+              </td>
+              <td>
+                <strong>步骤分极重要：</strong>必须写出公式、矩阵、中间值（如 Playfair 的 5×5 表和分组，RSA 的 <span class="mono">n, φ(n), e, d</span> 和快速幂过程），就算最后算错1位也能拿大部分分。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 1 -->
+    <section class="module" id="m1">
+      <div class="module-header">
+        <h2>1. Security Basics: CIA Triad, X.800, Attacks &amp; Exercises</h2>
+        <span class="badge badge-booklet">Booklet 核心必考</span>
+      </div>
+
+      <!-- Card 1.1 CIA -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">1.1 Objectives of Computer Security — The CIA Triad <span class="badge badge-hot">Booklet 原文</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer (必背得分点)</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Confidentiality:</strong>
+                <ul>
+                  <li><strong>Data Confidentiality:</strong> Assures that private or confidential information is not made available or disclosed to unauthorized individuals.</li>
+                  <li><strong>Privacy:</strong> Assures that individuals control or influence what information related to them may be collected and stored, and by whom and to whom that information may be disclosed.</li>
+                </ul>
+              </li>
+              <li><strong>Integrity:</strong>
+                <ul>
+                  <li><strong>Data Integrity:</strong> Assures that information and programs are changed only in a specified and authorized manner.</li>
+                  <li><strong>System Integrity:</strong> Assures that a system performs its intended function in an unimpaired manner, free from deliberate or inadvertent unauthorized manipulation of the system.</li>
+                </ul>
+              </li>
+              <li><strong>Availability:</strong> Assures that systems work promptly and service is not denied to authorized users.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>中文速记：</b>老师在 Booklet 里专门把 <b>C</b> 拆成 <i>Data Confidentiality + Privacy</i>，把 <b>I</b> 拆成 <i>Data Integrity + System Integrity</i>。答大题时千万别只写三句话，把这 <b>5个细分小点</b>全写上才能稳拿满分！口诀：<b>C不泄密管隐私，I不篡改保系统，A不宕机随叫随到</b>。
+        </div>
+      </div>
+
+      <!-- Card 1.2 X.800 -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">1.2 OSI Security Architecture (ITU-T X.800) &amp; 5 Security Services <span class="badge badge-hot">Booklet 原文 + Exercise</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer (必背得分点)</div>
+          <div class="blur-target">
+            <p style="margin:0 0 6px"><strong>3 Core Aspects of OSI Security Architecture (X.800):</strong></p>
+            <ul>
+              <li><strong>Security Attack:</strong> Any action that compromises the security of information owned by an organization.</li>
+              <li><strong>Security Mechanism:</strong> A process (or a device incorporating such a process) designed to detect, prevent, or recover from a security attack.</li>
+              <li><strong>Security Service:</strong> A processing or communication service that enhances the security of the data processing systems and information transfers of an organization (defined in X.800 &amp; RFC 2828).</li>
+            </ul>
+            <p style="margin:8px 0 6px"><strong>5 Major Categories of X.800 Security Services:</strong></p>
+            <ol>
+              <li><strong>Confidentiality:</strong> Protection of data from unauthorized disclosure.</li>
+              <li><strong>Integrity:</strong> Assurance that data received is as sent by an authorized entity (no unauthorized modification, insertion, deletion, or replay).</li>
+              <li><strong>Authentication:</strong> Assurance that the communicating entity is the one claimed (peer entity &amp; data origin authentication).</li>
+              <li><strong>Access Control:</strong> Prevention of the unauthorized use of a resource.</li>
+              <li><strong>Non-Repudiation:</strong> Protection against denial by one of the parties in a communication (origin or destination).</li>
+            </ol>
+            <p style="margin:6px 0 0"><em>(Note: X.800 also treats <strong>Availability</strong> as a related service/property protecting against Denial of Service.)</em></p>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>记忆口诀：</b>X.800 五大服务记作 <b>“CI-AAN”</b>（C保密、I完整、A认证、A访问控制、N不可抵赖）。三大架构要素记作 <b>“攻-机-服”</b>（Attack / Mechanism / Service）。
+        </div>
+      </div>
+
+      <!-- Card 1.3 Passive vs Active Attacks -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">1.3 Passive Attacks vs. Active Attacks <span class="badge badge-quiz">Exercise 2/3 原题</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Passive Attacks:</strong> Eavesdropping on or monitoring transmissions to obtain information <em>without altering system resources</em>. Hard to detect → focus is on <strong>prevention</strong> (via encryption).
+                <ul>
+                  <li><strong>Release of message contents:</strong> Reading sensitive emails, files, or telephone conversations.</li>
+                  <li><strong>Traffic analysis:</strong> Observing patterns, frequency, and length of encrypted messages to deduce communication nature.</li>
+                </ul>
+              </li>
+              <li><strong>Active Attacks:</strong> Involve <em>modification of the data stream or creation of a false stream</em>. Hard to prevent completely → focus is on <strong>detection and recovery</strong>.
+                <ul>
+                  <li><strong>Masquerade:</strong> One entity pretends to be a different authorized entity.</li>
+                  <li><strong>Replay:</strong> Passive capture of a data unit and its subsequent retransmission to produce an unauthorized effect.</li>
+                  <li><strong>Modification of messages:</strong> Altering, delaying, or reordering a legitimate message.</li>
+                  <li><strong>Denial of Service (DoS):</strong> Preventing or inhibiting the normal use or management of communication facilities.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>答题思路：</b>被动攻击“只看不改”所以<b>防(Prevention)</b>为主（2类：偷看内容 + 流量分析）；主动攻击“动手篡改/冒充”所以<b>查+恢复(Detection &amp; Recovery)</b>为主（4类：<b>M-R-M-D</b>：假冒、重放、篡改、拒绝服务）。
+        </div>
+      </div>
+
+      <!-- Card 1.4 Crypto Terms, 4 Tasks & Cryptanalytic Attacks -->
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">1.4 Cryptography Terms, 4 Design Tasks &amp; Cryptanalytic Attacks <span class="badge badge-quiz">Exercise 2/3 原题</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-4"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <p style="margin:0 0 5px"><strong>Basic Cryptography Terms:</strong></p>
+            <ul>
+              <li><strong>Plaintext:</strong> The original intelligible message or data fed into the encryption algorithm.</li>
+              <li><strong>Ciphertext:</strong> The scrambled, unintelligible message produced as output by encryption.</li>
+              <li><strong>Key:</strong> Secret information (parameter) used by the encryption/decryption algorithm to control the transformation.</li>
+              <li><strong>Key Space:</strong> The total set of all possible keys that can be used by a cryptographic algorithm (e.g., 2<sup>56</sup> for DES). A larger key space resists brute-force attacks.</li>
+            </ul>
+            <p style="margin:8px 0 5px"><strong>Four Basic Tasks in Designing a Security Service (Model of Network Security):</strong></p>
+            <ol>
+              <li>Design an <strong>algorithm</strong> for performing the security-related transformation (cannot be defeated by an opponent).</li>
+              <li>Generate the <strong>secret information (key)</strong> to be used with the algorithm.</li>
+              <li>Develop methods for the <strong>distribution and sharing</strong> of the secret information.</li>
+              <li>Specify a <strong>protocol</strong> to be used by the two principals that makes use of the security algorithm and secret information to achieve a particular security service.</li>
+            </ol>
+            <p style="margin:8px 0 5px"><strong>Types of Cryptanalytic Attacks (from least to most attacker knowledge):</strong></p>
+            <ul>
+              <li><strong>Ciphertext-only attack:</strong> Attacker only knows the encryption algorithm and ciphertext.</li>
+              <li><strong>Known-plaintext attack:</strong> Attacker has one or more plaintext–ciphertext pairs formed with the secret key.</li>
+              <li><strong>Chosen-plaintext attack:</strong> Attacker can choose specific plaintexts and obtain their corresponding ciphertexts.</li>
+              <li><strong>Chosen-ciphertext attack:</strong> Attacker can choose ciphertexts and obtain their decrypted plaintexts.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>速记：</b>4个设计任务记作<b>“算-生-分-协”</b>：Algorithm（算法）→ Secret info（生成密钥）→ Distribution（分发密钥）→ Protocol（通信协议）。
+        </div>
+      </div>
+
+      <!-- Card 1.5 Standards & Security Models -->
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">1.5 International Standards Organizations &amp; Two Security Models <span class="badge badge-quiz">Slide 必考概念</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-5"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <p style="margin:0 0 5px"><strong>Key Standards Organizations:</strong></p>
+            <ul>
+              <li><strong>NIST (National Institute of Standards and Technology):</strong> U.S. federal agency; publishes <strong>FIPS</strong> (Federal Information Processing Standards) and <strong>SP</strong> (Special Publications) with global impact (e.g., DES, AES, SHA).</li>
+              <li><strong>ISOC (Internet Society):</strong> Professional society hosting <strong>IETF</strong> and <strong>IAB</strong>; publishes Internet standards as <strong>RFCs</strong> (Requests for Comments).</li>
+              <li><strong>ITU-T:</strong> UN telecom standardization body; publishes telecom technical standards known as <strong>Recommendations</strong> (e.g., X.800, X.509).</li>
+              <li><strong>ISO (International Organization for Standardization):</strong> Nongovernmental worldwide federation of >140 national bodies; publishes <strong>International Standards</strong>.</li>
+            </ul>
+            <p style="margin:8px 0 5px"><strong>Two Security Models:</strong></p>
+            <ul>
+              <li><strong>Model for Network Security:</strong> Protects <em>information in transit</em> across an insecure channel between Sender and Receiver via security transformation + secret info + trusted third party.</li>
+              <li><strong>Model for Network Access Security:</strong> Protects an <em>information system (data/computing resources)</em> from unauthorized access/malware using a <strong>Gatekeeper function</strong> (authentication/firewall) and <strong>Internal security controls</strong> (access control, antivirus, monitoring).</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>区分技巧：</b>标准组织抓产出文件后缀：NIST→<b>FIPS/SP</b>，ISOC/IETF→<b>RFC</b>，ITU-T→<b>Recommendation</b>，ISO→<b>International Standards</b>。两个模型：传消息用 <b>Network Security Model</b>，保护服务器/系统本身用 <b>Network Access Security Model</b>。
+        </div>
+      </div>
+
+      <!-- Card 1.6 Exercises 1/3 & 2/3 Model Solutions -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">1.6 课堂原题参考答案：Exercises (1/3) &amp; (2/3) 场景分析 <span class="badge badge-quiz">高概率原题变体</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m1-6"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answers — Scenarios (Service + Why + Model + Parties)</div>
+          <div class="blur-target">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:22%">Scenario</th>
+                  <th style="width:22%">Required Services</th>
+                  <th>Why (2-Sentence Model Answer)</th>
+                  <th style="width:20%">Model &amp; Parties</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Purchase order to online merchant</strong></td>
+                  <td>Confidentiality, Integrity, Authentication, Non-Repudiation</td>
+                  <td>Confidentiality protects payment details from eavesdroppers, while integrity ensures the order items and price are not altered in transit. Authentication verifies both buyer and merchant identities, and non-repudiation prevents either party from later denying the order.</td>
+                  <td>Network Security Model (Buyer, Merchant, Payment Gateway/CA)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Confidential email to a friend</strong></td>
+                  <td>Confidentiality, Integrity, Authentication</td>
+                  <td>Confidentiality prevents unauthorized parties from reading private message content during transmission. Integrity and authentication assure the friend that the email truly came from you and was not tampered with.</td>
+                  <td>Network Security Model (Sender, Friend, Email Servers)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Door alarm sensor to control panel</strong></td>
+                  <td>Integrity, Authentication, Availability</td>
+                  <td>Integrity and authentication prevent an intruder from spoofing or modifying the sensor status to falsely show "closed". Availability ensures alarm alerts reach the control panel immediately without being blocked (DoS).</td>
+                  <td>Network Security Model (Door Sensor, Central Control Panel)</td>
+                </tr>
+                <tr>
+                  <td><strong>4. System controlling chemical plant</strong></td>
+                  <td>Availability, Integrity, Access Control, Authentication</td>
+                  <td>Availability and system integrity are safety-critical because downtime or altered commands could cause physical explosions or toxic leaks. Access control and authentication restrict plant controls strictly to authorized operators.</td>
+                  <td>Network Access Security Model (Operators, Control System/Gatekeeper)</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Managing sensitive personal records</strong></td>
+                  <td>Confidentiality (Privacy), Access Control, Integrity, Availability</td>
+                  <td>Confidentiality and access control ensure sensitive employee/personal data is only accessed by authorized HR staff. Integrity prevents unauthorized alteration of records while availability guarantees access when needed.</td>
+                  <td>Network Access Security Model (HR/Users, Database System/Gatekeeper)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin:8px 0 4px"><strong>Exercise (2/3) — Cryptanalytic Attack Scenarios:</strong></p>
+            <ul>
+              <li><strong>Network dump of a secure web credit card order:</strong> Primarily <strong>Ciphertext-only attack</strong> (attacker only intercepts encrypted packets); can become a <strong>Known-plaintext attack</strong> if predictable protocol headers (e.g., HTTP/TLS headers or standard order templates) are known.</li>
+              <li><strong>Photocopy of a scrambled message:</strong> <strong>Ciphertext-only attack</strong>, because the attacker only possesses the ciphertext without any corresponding plaintext or oracle access.</li>
+              <li><strong>Interaction with a smart card in attacker's custom reader:</strong> <strong>Chosen-plaintext attack</strong> (or <strong>Chosen-ciphertext attack</strong>), because the attacker can feed arbitrary chosen inputs into the card and observe the resulting encrypted/decrypted outputs.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>答题万能公式：</b>碰到场景分析题，先看是“传数据”还是“管系统”：传数据 → Network Security Model；管系统/数据库 → Network Access Security Model。涉及交易/合同必加 <b>Non-Repudiation</b>；涉及传感器/工厂控制必加 <b>Availability + Integrity</b>。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module" id="m2">
+      <div class="module-header">
+        <h2>2. Authentication, Biometrics, ECG &amp; EEG</h2>
+        <span class="badge badge-booklet">Booklet 考纲模块</span>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">2.1 Authentication Factors &amp; Biometric Basics</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m2-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Three Authentication Factors:</strong>
+                <ol>
+                  <li><strong>Something You Know:</strong> Password, PIN, passphrase (can be forgotten or guessed).</li>
+                  <li><strong>Something You Have:</strong> Smart card, hardware token, smartphone (can be lost or stolen).</li>
+                  <li><strong>Something You Are (Biometrics — "You are your key"):</strong> Unique physical or behavioral traits (cannot be forgotten or easily shared).</li>
+                </ol>
+              </li>
+              <li><strong>Two Categories of Biometrics:</strong>
+                <ul>
+                  <li><strong>Physiological (Static/Biological):</strong> Fingerprint, iris, retina, facial recognition, hand geometry, odor ("digital doggie").</li>
+                  <li><strong>Behavioral:</strong> Handwritten signature, speech/voice recognition, gait (walking) recognition, keystroke dynamics.</li>
+                </ul>
+              </li>
+              <li><strong>Operating Modes:</strong>
+                <ul>
+                  <li><strong>Enrollment:</strong> Capturing biometric traits and storing a reference template in the database.</li>
+                  <li><strong>Verification (1:1 matching):</strong> Confirming a claimed identity ("Are you who you say you are?").</li>
+                  <li><strong>Identification (1:N matching):</strong> Searching a database to determine identity ("Who are you?").</li>
+                </ul>
+              </li>
+              <li><strong>Accuracy Metrics:</strong>
+                <ul>
+                  <li><strong>FAR (False Acceptance Rate):</strong> Probability that an unauthorized impostor is falsely accepted (security risk).</li>
+                  <li><strong>FRR (False Rejection Rate):</strong> Probability that a legitimate user is falsely rejected (usability issue).</li>
+                  <li><strong>EER / CER (Equal / Crossover Error Rate):</strong> Point where FAR = FRR; <strong>lower EER = better system accuracy</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>速记：</b>老师 PPT 引用了名言 <b>"You are your key"</b>，并列举了 Fingerprint, Signature, Facial, Speech, Gait, Digital doggie。记住 <b>Verification = 1:1（验证你是你）</b>，<b>Identification = 1:N（大海捞针找你是谁）</b>；<b>EER 越低系统越准</b>。
+        </div>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">2.2 Dynamic Biometric Authentication: ECG &amp; EEG <span class="badge badge-hot">考纲明确点名</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m2-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <p style="margin:0 0 6px"><strong>Why Dynamic Biometrics (ECG / EEG) over Traditional Static Biometrics?</strong> Traditional static biometrics (e.g., fingerprints, face) are exposed externally, can be spoofed (fake molds/photos), and cannot be revoked once compromised.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:16%">Modality</th>
+                  <th>Mechanism &amp; Characteristics</th>
+                  <th>Key Security Advantages</th>
+                  <th>Limitations / Challenges</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ECG</strong><br>(Electrocardiography)</td>
+                  <td>Measures unique electrical activity of the heart (<strong>P-QRS-T</strong> waveform determined by heart geometry, size, and position).</td>
+                  <td>
+                    • <strong>Inherent liveness detection</strong> (requires a living person).<br>
+                    • Internal signal → very hard to secretly capture or forge/spoof.<br>
+                    • Supports <strong>continuous authentication</strong> (via wearables).
+                  </td>
+                  <td>
+                    • Affected by heart rate variability, exercise, stress, caffeine, or heart disease.<br>
+                    • Requires physical contact with sensors/electrodes.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>EEG</strong><br>(Electroencephalography)</td>
+                  <td>Measures brainwave electrical signals recorded from the scalp during specific cognitive tasks or stimuli (pass-thought).</td>
+                  <td>
+                    • <strong>Inherent liveness</strong> &amp; invisible internal trait.<br>
+                    • <strong>Cancellable / Revocable:</strong> User can change the mental task/stimulus to generate a new biometric key.<br>
+                    • Resistant to coercion/duress (stress alters brainwave pattern).
+                  </td>
+                  <td>
+                    • Low signal-to-noise ratio (SNR); sensitive to artifacts (eye blinks, movement).<br>
+                    • Cumbersome headset setup &amp; higher cost/usability barrier.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>必背加分点：</b>写 ECG 和 EEG 优势时，一定要写出 <b>Liveness detection（活体检测）</b>、<b>Hard to spoof/forge（防伪造）</b>、<b>Continuous authentication（持续认证）</b>；写 EEG 时额外加上杀手锏词 <b>Cancellable / Revocable（可撤销/可更换脑电口令）</b>！
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module" id="m3">
+      <div class="module-header">
+        <h2>3. Public Key Encryption: RSA &amp; Diffie-Hellman (Theory)</h2>
+        <span class="badge badge-booklet">Booklet 核心必考</span>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">3.1 Symmetric vs. Asymmetric (Public-Key) Cryptography</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m3-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Comparison Table</div>
+          <div class="blur-target">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Symmetric (Private-Key) Encryption</th>
+                  <th>Asymmetric (Public-Key) Encryption</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Keys Used</strong></td>
+                  <td>Same secret key shared by sender &amp; receiver.</td>
+                  <td>Mathematically related key pair: Public Key (<span class="mono">PU</span>) &amp; Private Key (<span class="mono">PR</span>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Speed &amp; Use</strong></td>
+                  <td>Very fast → used for bulk data encryption (DES, AES).</td>
+                  <td>Computationally slow → used for key exchange, digital signatures, small data (RSA, DH).</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Distribution</strong></td>
+                  <td>Difficult (requires secure channel; <i>N</i>(<i>N</i> &minus; 1)/2 keys).</td>
+                  <td>Easier (public key is openly shared; private key stays secret).</td>
+                </tr>
+                <tr>
+                  <td><strong>Services</strong></td>
+                  <td>Confidentiality (and MAC for integrity).</td>
+                  <td><strong>Confidentiality</strong> (encrypt with receiver's <span class="mono">PU</span>) &amp; <strong>Authentication / Digital Signature</strong> (encrypt/sign with sender's <span class="mono">PR</span>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>绝不搞混的口诀：</b><b>“公钥加密（给对方看→保密性），私钥签名（证明是我发的→认证+不可抵赖）”</b>。用谁的公钥加密，就只能用谁的私钥解开。
+        </div>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">3.2 RSA Algorithm Summary <span class="badge badge-hot">Booklet 原文</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m3-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer (6-Step Key Generation + Enc/Dec)</div>
+          <div class="blur-target">
+            <ol>
+              <li><strong>Key Generation (by Alice):</strong>
+                <ul>
+                  <li>Select two large distinct prime numbers <i>p</i> and <i>q</i> (<i>p</i> &ne; <i>q</i>).</li>
+                  <li>Calculate modulus: <i>n</i> = <i>p</i> &times; <i>q</i>.</li>
+                  <li>Calculate Euler's totient: &phi;(<i>n</i>) = (<i>p</i> &minus; 1)(<i>q</i> &minus; 1).</li>
+                  <li>Select public exponent <i>e</i> such that gcd(&phi;(<i>n</i>), <i>e</i>) = 1 and 1 &lt; <i>e</i> &lt; &phi;(<i>n</i>).</li>
+                  <li>Calculate private exponent <i>d</i> such that <i>d</i> &equiv; <i>e</i><sup>&minus;1</sup> (mod &phi;(<i>n</i>)) (i.e., <i>e</i> &middot; <i>d</i> &equiv; 1 (mod &phi;(<i>n</i>))).</li>
+                  <li><strong>Public Key:</strong> <i>PU</i> = {<i>e</i>, <i>n</i>}; <strong>Private Key:</strong> <i>PR</i> = {<i>d</i>, <i>n</i>}.</li>
+                </ul>
+              </li>
+              <li><strong>Encryption (by Bob using Alice's Public Key):</strong> Given plaintext <i>M</i> &lt; <i>n</i>, compute <i>C</i> = <i>M</i><sup><i>e</i></sup> mod <i>n</i>.</li>
+              <li><strong>Decryption (by Alice using Alice's Private Key):</strong> Given ciphertext <i>C</i>, compute <i>M</i> = <i>C</i><sup><i>d</i></sup> mod <i>n</i>.</li>
+              <li><strong>Security Basis:</strong> Computational difficulty of <strong>factoring a large composite number <i>n</i> into its prime factors <i>p</i> and <i>q</i></strong> (Integer Factorization Problem).</li>
+            </ol>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="trap-note">
+          <b>⚠️ 避坑提示：</b>老师 Booklet 原图里 Decryption 那一栏标题手滑印成了 "Decryption by Alice with Alice's Public Key"，但公式写的是 <i>C</i><sup><i>d</i></sup> mod <i>n</i>。考试切记：<b>解密一定要写 Private Key (<i>PR</i> = {<i>d</i>, <i>n</i>})</b>！
+        </div>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">3.3 Diffie-Hellman (DH) Key Exchange &amp; MITM Attack</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m3-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Purpose:</strong> Enables two parties to securely establish a <strong>shared symmetric secret key</strong> over an insecure public channel (note: DH itself is for key exchange, not direct data encryption).</li>
+              <li><strong>Global Public Parameters:</strong> Prime number <i>q</i> and a primitive root &alpha; of <i>q</i> (&alpha; &lt; <i>q</i>).</li>
+              <li><strong>Protocol Steps:</strong>
+                <ol>
+                  <li>Alice selects secret <i>X</i><sub>A</sub> &lt; <i>q</i>, computes public key <i>Y</i><sub>A</sub> = &alpha;<sup><i>X</i><sub>A</sub></sup> mod <i>q</i>, sends <i>Y</i><sub>A</sub> to Bob.</li>
+                  <li>Bob selects secret <i>X</i><sub>B</sub> &lt; <i>q</i>, computes public key <i>Y</i><sub>B</sub> = &alpha;<sup><i>X</i><sub>B</sub></sup> mod <i>q</i>, sends <i>Y</i><sub>B</sub> to Alice.</li>
+                  <li>Alice computes shared secret: <i>K</i> = (<i>Y</i><sub>B</sub>)<sup><i>X</i><sub>A</sub></sup> mod <i>q</i>.</li>
+                  <li>Bob computes shared secret: <i>K</i> = (<i>Y</i><sub>A</sub>)<sup><i>X</i><sub>B</sub></sup> mod <i>q</i> = &alpha;<sup><i>X</i><sub>A</sub><i>X</i><sub>B</sub></sup> mod <i>q</i>.</li>
+                </ol>
+              </li>
+              <li><strong>Security Basis:</strong> Difficulty of solving the <strong>Discrete Logarithm Problem (DLP)</strong> (hard to find <i>X</i><sub>A</sub> from <i>Y</i><sub>A</sub>, &alpha;, <i>q</i>).</li>
+              <li><strong>Major Vulnerability — Man-in-the-Middle (MITM) Attack:</strong> Because basic DH does <strong>not authenticate</strong> the communicating parties, an attacker (Darth) can intercept <i>Y</i><sub>A</sub> and <i>Y</i><sub>B</sub>, substitute his own keys, and establish separate shared keys <i>K</i><sub>1</sub> (with Alice) and <i>K</i><sub>2</sub> (with Bob) to read/alter all traffic.</li>
+              <li><strong>Countermeasure:</strong> Authenticate DH public values using <strong>Digital Signatures</strong> or <strong>Public-Key Certificates (X.509)</strong>.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>必背对比：</b>RSA 安全靠<b>大数分解 (Integer Factorization)</b>；DH 安全靠<b>离散对数 (Discrete Logarithm)</b>。考 DH 理论题 90% 会问它的缺陷是什么 → 毫不犹豫答 <b>Man-in-the-Middle (MITM) Attack</b>（因为缺少身份认证 Authentication）！
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module" id="m4">
+      <div class="module-header">
+        <h2>4. Key Management, X.509, SSL/TLS &amp; Kerberos</h2>
+        <span class="badge badge-booklet">Key Management 专题</span>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">4.1 Public Key Distribution &amp; X.509 Digital Certificates</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m4-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <p style="margin:0 0 5px"><strong>4 Methods for Public Key Distribution:</strong></p>
+            <ol>
+              <li><strong>Public Announcement:</strong> Broadcast public key openly (weakness: anyone can forge/impersonate).</li>
+              <li><strong>Publicly Available Directory:</strong> Trusted authority maintains a dynamic directory (weakness: directory can be tampered with or become a bottleneck).</li>
+              <li><strong>Public-Key Authority:</strong> Stronger control requiring real-time requests to authority for every key (weakness: bottleneck &amp; single point of failure).</li>
+              <li><strong>Public-Key Certificates (Best — X.509):</strong> Users exchange keys without contacting the authority in real time; a <strong>Certificate Authority (CA)</strong> binds a user's identity to their public key by digitally signing a certificate with the CA's private key.</li>
+            </ol>
+            <p style="margin:8px 0 5px"><strong>X.509 Certificate Key Elements &amp; Revocation:</strong></p>
+            <ul>
+              <li><strong>Core Contents:</strong> Version, Serial Number, Signature Algorithm ID, Issuer Name (CA), Validity Period (Not Before / Not After), Subject Name (User), Subject's Public Key Info, and <strong>CA's Digital Signature</strong>.</li>
+              <li><strong>Certificate Revocation List (CRL):</strong> Maintained by CA to invalidate certificates <em>before expiration</em>.</li>
+              <li><strong>3 Reasons for Revocation:</strong> (1) User's private key is compromised; (2) User is no longer certified by this CA; (3) CA's own certificate/private key is compromised.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>速记：</b>4种分发方式是从弱到强递进：广播 → 目录 → 权威实时查 → <b>数字证书(X.509)</b>。证书本质上就是<b>“CA用自己的私钥给（用户身份 + 用户公钥）盖章”</b>。CRL 吊销3大原因：用户私钥漏了、用户离职了、CA自己私钥漏了。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">4.2 Secure Socket Layer (SSL / TLS) Architecture</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m4-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Position in Stack:</strong> Operates above TCP (Transport Layer) and below Application Layer (e.g., HTTP → HTTPS).</li>
+              <li><strong>SSL Session vs. SSL Connection:</strong>
+                <ul>
+                  <li><strong>Session:</strong> An association between client and server created by the Handshake Protocol; defines cryptographic parameters shared across multiple connections (avoids expensive re-negotiation).</li>
+                  <li><strong>Connection:</strong> A transient peer-to-peer transport link associated with one session.</li>
+                </ul>
+              </li>
+              <li><strong>SSL Record Protocol (Provides Confidentiality + Message Integrity):</strong>
+                <ol>
+                  <li><strong>Fragmentation:</strong> Splits application data into manageable blocks (&le; 2<sup>14</sup> bytes).</li>
+                  <li><strong>Compression:</strong> Optional lossless compression.</li>
+                  <li><strong>Add MAC:</strong> Computes keyed Message Authentication Code (HMAC) for integrity.</li>
+                  <li><strong>Encryption:</strong> Encrypts compressed message + MAC using shared symmetric key, then prepends SSL Record Header.</li>
+                </ol>
+              </li>
+              <li><strong>SSL Handshake Protocol (4 Phases):</strong>
+                <ol>
+                  <li>Establish security capabilities (protocol version, cipher suite, random numbers).</li>
+                  <li>Server authentication and key exchange (Server sends X.509 certificate).</li>
+                  <li>Client authentication (optional) and key exchange (Client sends encrypted pre-master secret).</li>
+                  <li>Finish (ChangeCipherSpec &amp; Finished messages to activate negotiated keys).</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>速记：</b>Record Protocol 处理流程4字诀：<b>“分-压-证-密”</b>（Fragment → Compress → MAC → Encrypt）。Session 是长期约定（省算力），Connection 是一次具体连接。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">4.3 Kerberos Authentication Service</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m4-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Definition:</strong> A centralized, trusted third-party authentication protocol using <strong>symmetric-key cryptography</strong> (no public-key required in basic Kerberos) to authenticate clients to multiple network servers without transmitting plaintext passwords.</li>
+              <li><strong>Key Components (KDC = AS + TGS):</strong>
+                <ul>
+                  <li><strong>AS (Authentication Server):</strong> Verifies user identity once and issues a <strong>TGT (Ticket-Granting Ticket)</strong>.</li>
+                  <li><strong>TGS (Ticket-Granting Server):</strong> Validates the TGT and issues a <strong>Service-Granting Ticket</strong> for a specific server <i>V</i>.</li>
+                  <li><strong>V (Service Server):</strong> Verifies the service ticket and authenticator, then grants service to the client.</li>
+                </ul>
+              </li>
+              <li><strong>3-Exchange Flow:</strong> (1) Client ↔ AS (get TGT); (2) Client ↔ TGS (present TGT, get Service Ticket); (3) Client ↔ Server V (present Service Ticket + Timestamp Authenticator → access granted).</li>
+              <li><strong>Security Features:</strong> Single Sign-On (SSO), prevents password sniffing, and uses <strong>timestamps + nonces</strong> to prevent replay attacks (requires synchronized clocks).</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>形象记忆：</b>把 Kerberos 想成游乐园：先去<b>大门售票处 (AS)</b> 验身份拿<b>通票手环 (TGT)</b>；玩具体项目前去<b>项目兑换台 (TGS)</b> 刷手环换<b>单项票 (Service Ticket)</b>；最后把票给<b>过山车管理员 (Server V)</b> 上车！记住全程靠<b>对称加密 + 时间戳防重放</b>。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="module" id="m5">
+      <div class="module-header">
+        <h2>5. Wireless (WEP/WPA), PGP &amp; IPsec</h2>
+        <span class="badge badge-booklet">Booklet 核心必考</span>
+      </div>
+
+      <!-- Wireless -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">5.1 Wireless Security: WEP vs. WPA vs. WPA2/WPA3 <span class="badge badge-hot">Booklet 原文重点</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m5-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer (必须背熟 WEP 与 WPA 的 4 大改进)</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>WEP (Wired Equivalent Privacy):</strong>
+                <ul>
+                  <li>Wi-Fi security standard introduced in <strong>September 1999</strong>.</li>
+                  <li>Initially restricted to <strong>64-bit</strong> due to U.S. cryptographic export restrictions (later extended to 128-bit or 256-bit).</li>
+                  <li>Uses <strong>RC4</strong> stream cipher with a short 24-bit IV sent in plaintext; numerous flaws allow WEP passwords to be <strong>cracked in minutes</strong> using free software.</li>
+                  <li>Officially <strong>retired by the Wi-Fi Alliance in 2004</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>WPA (Wi-Fi Protected Access):</strong>
+                <ul>
+                  <li>Wi-Fi Alliance's direct interim replacement for WEP vulnerabilities.</li>
+                  <li>Key size of <strong>WPA-PSK (Pre-Shared Key) is 256-bit</strong>.</li>
+                  <li>Implemented with <strong>TKIP (Temporal Key Integrity Protocol)</strong>, which acts as a software wrapper around WEP and still uses <strong>RC4</strong> as its basis.</li>
+                  <li><strong>4 Major Improvements of WPA (TKIP) over WEP:</strong>
+                    <ol>
+                      <li>A cryptographic <strong>Message Integrity Check (MIC)</strong> to protect packets against tampering.</li>
+                      <li>An <strong>Initialization-Vector (IV) sequencing mechanism</strong> that includes hashing (preventing replay), as opposed to WEP's plaintext IV transmission.</li>
+                      <li>A <strong>per-packet key-mixing function</strong> to increase cryptographic strength.</li>
+                      <li>A <strong>re-keying mechanism</strong> providing new key generation every <strong>10,000 packets</strong>.</li>
+                    </ol>
+                  </li>
+                </ul>
+              </li>
+              <li><strong>WPA2 &amp; WPA3 (Evolution):</strong>
+                <ul>
+                  <li><strong>WPA2 (802.11i):</strong> Replaces RC4/TKIP with <strong>AES-CCMP</strong> (strong block cipher encryption + CBC-MAC integrity).</li>
+                  <li><strong>WPA3:</strong> Replaces PSK with <strong>SAE (Simultaneous Authentication of Equals)</strong> for forward secrecy and resistance against offline dictionary attacks.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>🔥 超高频考点：</b>老师把 WEP 和 WPA 整整放了两页在 Booklet 里！<b>必背数字：</b>WEP（1999年、最初64-bit出口限制、2004退役）；WPA（PSK=256-bit、TKIP基于RC4、每10,000包换密钥）。WPA 相对 WEP 的 <b>4大改进</b>口诀：<b>“MIC防篡改、IV加哈希排序、逐包混密钥、万包换新钥”</b>。
+        </div>
+      </div>
+
+      <!-- PGP -->
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">5.2 PGP (Pretty Good Privacy — Email Security)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m5-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Definition:</strong> A hybrid cryptographic system providing confidentiality and authentication for electronic mail and file storage.</li>
+              <li><strong>5 Core PGP Services:</strong>
+                <ol>
+                  <li><strong>Authentication (Digital Signature):</strong> Hash (SHA) of message encrypted with <em>sender's private key</em> (RSA/DSS).</li>
+                  <li><strong>Confidentiality:</strong> Message encrypted with a one-time symmetric <strong>session key</strong> (e.g., AES/CAST-128/3DES); session key is encrypted with <em>receiver's public key</em> (RSA).</li>
+                  <li><strong>Compression (ZIP):</strong> Applied <strong>after signing and before encryption</strong> (saves bandwidth and strengthens security by reducing redundancy; signing first lets receiver verify uncompressed plaintext).</li>
+                  <li><strong>E-mail Compatibility (Radix-64 / Base64):</strong> Converts binary ciphertext into printable ASCII characters for email transmission.</li>
+                  <li><strong>Segmentation &amp; Reassembly:</strong> Splits oversized messages to fit maximum email block limits.</li>
+                </ol>
+              </li>
+              <li><strong>Trust Model:</strong> Uses a decentralized <strong>Web of Trust</strong> (users sign each other's public keys) rather than a strict hierarchical CA.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>必考顺序陷阱：</b>PGP 处理顺序一定是 <b>Sign（签名）→ ZIP（压缩）→ Encrypt（加密）→ Radix-64（转ASCII）</b>。为什么先签名再压缩？因为不同版本 ZIP 压缩结果可能不同，验证签名时要对原文验证；为什么先压缩再加密？因为加密后数据接近随机，根本压不动，而且先压能去冗余防密码分析！
+        </div>
+      </div>
+
+      <!-- IPsec -->
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">5.3 IPsec (IP Security — Network Layer Security)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m5-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Overview:</strong> Suite of protocols providing security at the <strong>Network Layer (IP layer / Layer 3)</strong>, transparent to upper-layer applications; widely used for <strong>VPNs</strong>.</li>
+              <li><strong>Two Core Security Protocols:</strong>
+                <ul>
+                  <li><strong>AH (Authentication Header):</strong> Provides data origin <strong>authentication, connectionless integrity, and anti-replay</strong> (protects immutable IP header fields too). Does <strong>NOT</strong> provide confidentiality (no encryption).</li>
+                  <li><strong>ESP (Encapsulating Security Payload):</strong> Provides <strong>confidentiality (encryption)</strong>, plus optional authentication, integrity, and anti-replay.</li>
+                </ul>
+              </li>
+              <li><strong>Two Modes of Operation:</strong>
+                <ul>
+                  <li><strong>Transport Mode:</strong> Protects only the <strong>upper-layer IP payload</strong> (original IP header stays intact). Used for <em>end-to-end host-to-host</em> communication.</li>
+                  <li><strong>Tunnel Mode:</strong> Protects the <strong>entire original IP packet</strong> by encapsulating it inside a <strong>new IP header</strong>. Used for <em>gateway-to-gateway VPNs</em> (hides internal IP addresses).</li>
+                </ul>
+              </li>
+              <li><strong>Key Management:</strong> Uses <strong>SA (Security Association)</strong> and <strong>IKE (Internet Key Exchange)</strong> to negotiate keys and parameters.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>秒杀记忆法：</b><b>AH = 只验真不加密</b>；<b>ESP = 既加密又可验真</b>。<b>Transport = 护载荷（主机到主机）</b>；<b>Tunnel = 套新壳护全包（网关VPN）</b>。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="module" id="m6">
+      <div class="module-header">
+        <h2>6. Disaster Recovery, BGG &amp; Cybersecurity in Society</h2>
+        <span class="badge badge-booklet">Booklet 核心必考</span>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">6.1 Disaster Recovery — 3 IT Managerial Aspects of Security <span class="badge badge-hot">Booklet 原文压轴页</span></h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m6-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer (Booklet 原文三支柱)</div>
+          <div class="blur-target">
+            <ol>
+              <li><strong>Prevention:</strong> Maintaining a <strong>minimum vulnerable operating system</strong> (and hardened configuration) that makes hacking or viral destruction difficult before an attack succeeds.</li>
+              <li><strong>Defense:</strong> Any form of defense against an attack <strong>once the wall is broken</strong> (e.g., antivirus software, firewalls, IDS/IPS).</li>
+              <li><strong>Disaster Recovery Management (Contingency Plan):</strong> The plan and actions taken <strong>when damage has already been rendered</strong>, where a relevant back-up system is needed along with the repair of failed items or components.</li>
+            </ol>
+            <p style="margin:6px 0 0"><strong>Key Insight from Lecture:</strong> The <strong>third category (Disaster Recovery Management)</strong> is the <strong>least explored area</strong> in global computer security, despite being critical for ensuring Availability.</p>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>必背：</b>这是老师 Booklet 最后一页，也是老师自己研究方向的重点！按时间线记三步：<b>事前防(Prevention: 最小漏洞OS) → 破墙挡(Defense: 防火墙/杀毒) → 灾后救(Disaster Recovery/Contingency Plan: 备份与修复)</b>，别忘补一句<b>“第三类是全球研究最少的领域”</b>！
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">6.2 Secured Network Architecture &amp; Blockchain Governance Games (BGG)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m6-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Secured Network Architecture &amp; Availability:</strong> Enhances fault tolerance and continuity through redundancy, backup nodes, defense-in-depth, and automated failover.</li>
+              <li><strong>Blockchain Governance Games (BGG):</strong> A stochastic game-theoretic security framework (pioneered by Dr. Kim) that models strategic interactions between honest nodes and malicious attackers in a blockchain network.</li>
+              <li><strong>Core Purpose of BGG:</strong> Predicts and prevents <strong>51% (majority) attacks</strong> by mathematically determining the optimal timing and reserve/backup node strategy to defend network consensus before attackers gain control.</li>
+              <li><strong>Applications:</strong> Securing IoT networks, connected vehicles, smart grids, and decentralized financial systems against consensus hijacking and availability failures.</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>加分彩蛋：</b>BGG 是 Dr. Kim 自己的核心课题，在《Disaster Recovery &amp; Availability》PPT 的议程里。如果考题问到 BGG 或如何提高区块链/网络架构可用性，写出 <b>stochastic game model、prevent 51% attack、optimal backup/reserve nodes</b> 绝对让老师眼前一亮。
+        </div>
+      </div>
+
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">6.3 Cybersecurity and Society (开放论述 / 简答万能要点)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m6-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Bullet Bank (可直接组合套用)</div>
+          <div class="blur-target">
+            <ul>
+              <li><strong>Privacy vs. Security Trade-off:</strong> Governments and organizations must balance national security/surveillance with individual privacy rights (data protection laws such as GDPR).</li>
+              <li><strong>Human Factor &amp; Social Engineering:</strong> Humans are often the weakest link in security; attackers exploit psychology via <strong>phishing, pretexting, and insider threats</strong>, making security awareness training essential.</li>
+              <li><strong>Critical Infrastructure &amp; Cybercrime:</strong> Cyberattacks (e.g., ransomware, DDoS, state-sponsored attacks) threaten hospitals, power grids, banking, and public trust, causing severe economic and physical harm.</li>
+              <li><strong>Ethical &amp; Legal Responsibility:</strong> Computing professionals must follow ethical standards (responsible disclosure of vulnerabilities, protecting user data, complying with cyber laws) rather than relying solely on technical controls.</li>
+              <li><strong>Comprehensive Security Mindset:</strong> True cybersecurity requires combining <strong>Technology</strong> (encryption, firewalls), <strong>Management/Policy</strong> (access rules, disaster recovery), and <strong>Education/Law</strong> (user awareness, regulations).</li>
+            </ul>
+          </div>
+          <div class="peek-hint">点击显示/隐藏英文答案</div>
+        </div>
+        <div class="cn-note">
+          <b>开放题满分结构：</b>万一期末最后一道大题考“Cybersecurity and Society / Ethics”，用 <b>3维度展开法</b>：1) <b>Privacy vs. Surveillance</b>（隐私与监控平衡）；2) <b>Human Factor / Social Engineering</b>（人是最大漏洞）；3) <b>Tech + Management + Law</b>（技术+管理+法律三管齐下）。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="module" id="m7">
+      <div class="module-header">
+        <h2>7. Practice Lab A: Classical Ciphers (Vigenère &amp; Playfair)</h2>
+        <span class="badge badge-practice">Practice 必考手算</span>
+      </div>
+
+      <!-- Alphabet reference -->
+      <div class="card">
+        <div class="card-top">
+          <h3 class="card-title">⚡ 考场必默写：A=0 ~ Z=25 字母编号速查表</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m7-0"> 已掌握</label>
+        </div>
+        <div class="alpha-strip">
+          <div>A<span>0</span></div><div>B<span>1</span></div><div>C<span>2</span></div><div>D<span>3</span></div><div>E<span>4</span></div><div>F<span>5</span></div><div>G<span>6</span></div><div>H<span>7</span></div><div>I<span>8</span></div><div>J<span>9</span></div><div>K<span>10</span></div><div>L<span>11</span></div><div>M<span>12</span></div>
+          <div>N<span>13</span></div><div>O<span>14</span></div><div>P<span>15</span></div><div>Q<span>16</span></div><div>R<span>17</span></div><div>S<span>18</span></div><div>T<span>19</span></div><div>U<span>20</span></div><div>V<span>21</span></div><div>W<span>22</span></div><div>X<span>23</span></div><div>Y<span>24</span></div><div>Z<span>25</span></div>
+        </div>
+        <div class="cn-note">
+          <b>考场神技：</b>拿到试卷先在草稿纸顶端写一行 0~25，或者死记5个锚点：<b>A=0, E=4, J=9, O=14, T=19, Y=24</b>（EJOTY 减 1），算 Vigenère 速度快一倍还零失误！
+        </div>
+      </div>
+
+      <!-- Vigenere -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">7.1 Vigenère Cipher — 公式 &amp; 课堂原题详解 (Exercise 3/3)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m7-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">Formulas &amp; Verified Worked Solution</div>
+          <div class="blur-target">
+            <div class="formula-box">
+Encryption:  C_i = (P_i + K_(i mod m)) mod 26
+Decryption:  P_i = (C_i - K_(i mod m) + 26) mod 26
+            </div>
+            <p style="margin:6px 0"><strong>Exercise (3/3):</strong> Key = <span class="mono">HAPPY</span> (7, 0, 15, 15, 24), Plaintext = <em>"She felt that it ought to be treated with respect"</em></p>
+            <p style="margin:4px 0"><strong>Step 1 — Strip spaces &amp; repeat key:</strong></p>
+            <div class="formula-box">
+Plaintext (40):  SHEFE LTTHA TITOU GHTTO BETRE ATEDW ITHRE SPECT
+Key (repeat):    HAPPY HAPPY HAPPY HAPPY HAPPY HAPPY HAPPY HAPPY
+Ciphertext:      ZHTUC STIWY AIIDS NHIIM IEIGC HTTSU PTWGC ZPTRR
+            </div>
+            <p style="margin:6px 0"><strong>Step 2 — Sample Calculations (first 5 letters):</strong></p>
+            <ul>
+              <li><span class="mono">S(18) + H(7) = 25 (Z)</span> &nbsp;|&nbsp; Decrypt: <span class="mono">(25 - 7) mod 26 = 18 (S)</span></li>
+              <li><span class="mono">H(7) + A(0) = 7 (H)</span> &nbsp;|&nbsp; Decrypt: <span class="mono">(7 - 0) mod 26 = 7 (H)</span></li>
+              <li><span class="mono">E(4) + P(15) = 19 (T)</span> &nbsp;|&nbsp; Decrypt: <span class="mono">(19 - 15) mod 26 = 4 (E)</span></li>
+              <li><span class="mono">F(5) + P(15) = 20 (U)</span> &nbsp;|&nbsp; Decrypt: <span class="mono">(20 - 15) mod 26 = 5 (F)</span></li>
+              <li><span class="mono">E(4) + Y(24) = 28 mod 26 = 2 (C)</span> &nbsp;|&nbsp; Decrypt: <span class="mono">(2 - 24 + 26) mod 26 = 4 (E)</span></li>
+            </ul>
+            <p style="margin:6px 0 0"><strong>Final Ciphertext:</strong> <span class="mono">ZHTUCSTIWYAIIDSNHIIMIEIGCHTTSUPTWGCZPTRR</span></p>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>做题技巧：</b>先去掉空格和标点，按密钥长度（5个一组）把明文和密钥上下对齐，写明数字相加 <span class="mono">mod 26</span>。解密减出负数时，一定记得 <b>+26</b> 再取模！
+        </div>
+      </div>
+
+      <!-- Playfair -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">7.2 Playfair Cipher — 规则 &amp; 课堂原题详解 (Exercise 3/3)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m7-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">Rules &amp; Verified Worked Solution</div>
+          <div class="blur-target">
+            <p style="margin:0 0 5px"><strong>3 Core Rules:</strong></p>
+            <ol>
+              <li><strong>Build 5×5 Matrix:</strong> Remove duplicates from keyword, treat <strong>I/J as one letter</strong>, fill remaining letters A–Z in order.</li>
+              <li><strong>Prepare Digraphs (Pairs):</strong> Split plaintext into 2-letter pairs. If two identical letters fall in the <em>same pair</em>, insert filler <span class="mono">X</span> between them. If total length is odd, append <span class="mono">X</span> at the end.</li>
+              <li><strong>Encrypt Each Pair (Decryption reverses Row/Col shift):</strong>
+                <ul>
+                  <li><strong>Same Row:</strong> Shift each letter <strong>1 column RIGHT</strong> (wrap around). <em>(Decrypt: 1 LEFT)</em></li>
+                  <li><strong>Same Column:</strong> Shift each letter <strong>1 row DOWN</strong> (wrap around). <em>(Decrypt: 1 UP)</em></li>
+                  <li><strong>Rectangle (diff row &amp; col):</strong> Replace each letter with the letter in its <strong>own row and the other letter's column</strong>. <em>(Decrypt: Same rule!)</em></li>
+                </ul>
+              </li>
+            </ol>
+            <p style="margin:8px 0 4px"><strong>Exercise (3/3):</strong> Key = <span class="mono">AMANGKIM</span> → Deduplicated: <span class="mono">A M N G K I</span></p>
+            <table class="grid-5x5">
+              <tr><td class="key-cell">A</td><td class="key-cell">M</td><td class="key-cell">N</td><td class="key-cell">G</td><td class="key-cell">K</td></tr>
+              <tr><td class="key-cell">I/J</td><td>B</td><td>C</td><td>D</td><td>E</td></tr>
+              <tr><td>F</td><td>H</td><td>L</td><td>O</td><td>P</td></tr>
+              <tr><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td></tr>
+              <tr><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+            </table>
+            <p style="margin:6px 0 4px"><strong>Plaintext:</strong> <em>"the common herd is not the acme of excellence"</em> (37 letters → append <span class="mono">X</span>)</p>
+            <div class="formula-box">
+PT Pairs:  TH EC OM MO NH ER DI SN OT TH EA CM EO FE XC EL LE NC EX
+CT Pairs:  RO ID HG GH ML BU EB XC TY RO IK BN DP PI NL CP PC CL CZ
+Ciphertext: ROIDHGGHMLBUEBXCTYROIKBNDPPINLCPPCCLCZ
+            </div>
+            <p style="margin:6px 0 0"><strong>Sample Pair Trace:</strong> <span class="mono">TH→RO</span> (Rectangle), <span class="mono">EC→ID</span> (Same Row: E wraps to I, C→D), <span class="mono">SN→XC</span> (Same Col: S→X, N→C), <span class="mono">EX→CZ</span> (Rectangle).</p>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="trap-note">
+          <b>⚠️ 高频致命陷阱：</b>注意上面 <span class="mono">COMMON</span> 和 <span class="mono">EXCELLENCE</span>！因为前面分组是 <span class="mono">TH EC OM MO</span> 和 <span class="mono">EL LE</span>，两个 <span class="mono">M</span> 和两个 <span class="mono">L</span> <b>跨组了</b>，并不在同一个 pair 里，所以<b>绝对不要</b>在它们中间插 X！只有像 <span class="mono">BALLOON → BA LX LO ON</span> 这样两个 L 落进<b>同一对</b>时才插 X。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 8 -->
+    <section class="module" id="m8">
+      <div class="module-header">
+        <h2>8. Practice Lab B: Modern Ciphers (DES, S-DES, AES &amp; Modes)</h2>
+        <span class="badge badge-practice">Practice + 概念双重必考</span>
+      </div>
+
+      <!-- DES vs AES Table -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">8.1 DES vs. AES 核心参数对照表</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m8-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Must-Know Specs</div>
+          <div class="blur-target">
+            <table>
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>DES (Data Encryption Standard)</th>
+                  <th>AES (Advanced Encryption Standard / Rijndael)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Structure</strong></td>
+                  <td><strong>Feistel Network</strong> (splits block into <i>L</i> and <i>R</i> halves)</td>
+                  <td><strong>SPN (Substitution-Permutation Network)</strong> — NOT Feistel; transforms entire block in parallel</td>
+                </tr>
+                <tr>
+                  <td><strong>Block Size</strong></td>
+                  <td><strong>64 bits</strong></td>
+                  <td><strong>128 bits</strong> (4×4 matrix of bytes = State)</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Size</strong></td>
+                  <td><strong>56-bit effective key</strong> (64-bit input with 8 parity bits)</td>
+                  <td><strong>128 / 192 / 256 bits</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Rounds</strong></td>
+                  <td><strong>16 rounds</strong> (48-bit round subkey <i>K</i><sub><i>i</i></sub>)</td>
+                  <td><strong>10 / 12 / 14 rounds</strong> (for 128 / 192 / 256-bit key)</td>
+                </tr>
+                <tr>
+                  <td><strong>Core Operations</strong></td>
+                  <td>IP → 16 Feistel rounds (Expansion 32→48, XOR <i>K</i><sub><i>i</i></sub>, 8 S-boxes 48→32, Permutation P) → Final Swap → <i>IP</i><sup>&minus;1</sup></td>
+                  <td>Initial AddRoundKey → Rounds: <strong>SubBytes, ShiftRows, MixColumns, AddRoundKey</strong> (Final round <em>omits MixColumns</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Security Status</strong></td>
+                  <td>Insecure against brute force (2<sup>56</sup>); replaced by 3DES / AES</td>
+                  <td>Current global standard; secure against known attacks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>必背核心原理（Shannon）：</b><b>Confusion（混淆）</b>= 让密文与密钥的关系尽量复杂（靠非线性替换 <b>S-box / SubBytes</b> 实现）；<b>Diffusion（扩散）</b>= 让明文1位的变化扩散影响尽量多密文位（靠置换/混合 <b>P-box / ShiftRows / MixColumns</b> 实现，带来<b>雪崩效应 Avalanche Effect</b>）。
+        </div>
+      </div>
+
+      <!-- DES Feistel & S-DES Worked Example -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">8.2 DES Feistel 结构、S-Box 查表法 &amp; S-DES 密钥生成原题</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m8-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">Feistel Equations &amp; S-DES Verified Solution</div>
+          <div class="blur-target">
+            <div class="formula-box">
+Feistel Round i:   L_i = R_(i-1)
+                   R_i = L_(i-1) XOR F(R_(i-1), K_i)
+Decryption:        Same algorithm, just apply subkeys in REVERSE order (K_16 down to K_1).
+            </div>
+            <p style="margin:6px 0"><strong>How to read a DES S-Box (6-bit input <i>b</i><sub>1</sub><i>b</i><sub>2</sub><i>b</i><sub>3</sub><i>b</i><sub>4</sub><i>b</i><sub>5</sub><i>b</i><sub>6</sub> &rarr; 4-bit output):</strong></p>
+            <ul>
+              <li><strong>Row (0–3):</strong> Formed by outer 2 bits <i>b</i><sub>1</sub><i>b</i><sub>6</sub> (binary).</li>
+              <li><strong>Column (0–15):</strong> Formed by inner 4 bits <i>b</i><sub>2</sub><i>b</i><sub>3</sub><i>b</i><sub>4</sub><i>b</i><sub>5</sub> (binary).</li>
+              <li><em>Example:</em> Input <span class="mono">101101</span> → Row = <span class="mono">11₂ = 3</span>, Col = <span class="mono">0110₂ = 6</span> → look up <span class="mono">S[3][6]</span> and convert to 4-bit binary.</li>
+            </ul>
+            <p style="margin:8px 0 4px"><strong>Slide Exercise — S-DES Key Generation for 10-bit key <span class="mono">10011 00111</span>:</strong><br>
+            <em>(Standard tables: P10 = [3,5,2,7,4,10,1,9,8,6], P8 = [6,3,7,4,8,5,10,9])</em></p>
+            <div class="formula-box">
+1. Input Key (1..10):  1 0 0 1 1 0 0 1 1 1
+2. Apply P10:          0 1 0 0 1 | 1 1 1 1 0   (L0 = 01001, R0 = 11110)
+3. Circular Left LS-1: 1 0 0 1 0 | 1 1 1 0 1   (L1 = 10010, R1 = 11101)
+4. Apply P8 -> K1:     1 0 1 1 1 0 1 0         => K1 = 10111010
+5. Circular Left LS-2: 0 1 0 1 0 | 1 0 1 1 1   (shift L1,R1 left by 2 bits)
+6. Apply P8 -> K2:     1 0 0 1 1 0 1 1         => K2 = 10011011
+            </div>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>S-DES 避坑：</b><span class="mono">LS-2</span> 是把 <span class="mono">LS-1</span> 之后的结果<b>再循环左移2位</b>（总共相对于 P10 移了3位），且左右5位是<b>各自独立循环左移</b>，千万别连成10位一起移！
+        </div>
+      </div>
+
+      <!-- AES 4 steps + Design Principles & Modes -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">8.3 AES 四大变换 &amp; 分组密码工作模式 (ECB, CBC, CFB, OFB)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m8-3"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">English Model Answer</div>
+          <div class="blur-target">
+            <p style="margin:0 0 5px"><strong>AES 4 Transformations (on 4×4 Byte State Matrix, filled column-by-column):</strong></p>
+            <ol>
+              <li><strong>SubBytes:</strong> Byte-by-byte non-linear substitution using the AES S-box (provides <em>confusion</em>).</li>
+              <li><strong>ShiftRows:</strong> Cyclically shifts rows left: Row 0 by 0 bytes, Row 1 by 1 byte, Row 2 by 2 bytes, Row 3 by 3 bytes (provides <em>diffusion</em>).</li>
+              <li><strong>MixColumns:</strong> Multiplies each column by a fixed matrix over GF(2<sup>8</sup>) (provides strong <em>diffusion</em>; <strong>omitted in the final round</strong>).</li>
+              <li><strong>AddRoundKey:</strong> Bitwise <strong>XOR</strong> of the 128-bit State with the 128-bit round key.</li>
+            </ol>
+            <p style="margin:8px 0 5px"><strong>Block Cipher Design Principles &amp; Parameters:</strong> Block size (larger = more secure), Key size, Number of rounds (more rounds = harder cryptanalysis), Subkey generation complexity, Round function <i>F</i> (non-linearity &amp; strong <strong>Avalanche Effect</strong>), and Fast software execution.</p>
+            <p style="margin:8px 0 5px"><strong>Block Cipher Modes of Operation (Slide Exercise):</strong></p>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:12%">Mode</th>
+                  <th style="width:32%">Formula / Mechanism</th>
+                  <th>Characteristics, Pros &amp; Cons</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ECB</strong><br>Electronic Codebook</td>
+                  <td><i>C</i><sub><i>i</i></sub> = <i>E</i><sub><i>K</i></sub>(<i>P</i><sub><i>i</i></sub>)</td>
+                  <td>Simplest; parallelizable; no error propagation. <strong>Major flaw:</strong> identical plaintext blocks produce identical ciphertext blocks (leaks patterns; unsuitable for long messages).</td>
+                </tr>
+                <tr>
+                  <td><strong>CBC</strong><br>Cipher Block Chaining</td>
+                  <td><i>C</i><sub><i>i</i></sub> = <i>E</i><sub><i>K</i></sub>(<i>P</i><sub><i>i</i></sub> &oplus; <i>C</i><sub><i>i</i>&minus;1</sub>), <i>C</i><sub>0</sub> = <i>IV</i></td>
+                  <td>Hides plaintext patterns (chaining). Encryption is sequential; decryption is parallelizable. 1-bit error in <i>C</i><sub><i>i</i></sub> corrupts <i>P</i><sub><i>i</i></sub> fully and flips 1 bit in <i>P</i><sub><i>i</i>+1</sub>.</td>
+                </tr>
+                <tr>
+                  <td><strong>CFB</strong><br>Cipher Feedback</td>
+                  <td>Converts block cipher into a <strong>self-synchronizing stream cipher</strong> (encrypts previous ciphertext / IV, XORs with <i>P</i><sub><i>i</i></sub>)</td>
+                  <td>No padding needed (operates on <i>s</i>-bit units); only encryption function <i>E</i><sub><i>K</i></sub> is used for both enc &amp; dec. Error propagates to subsequent blocks until shifted out.</td>
+                </tr>
+                <tr>
+                  <td><strong>OFB</strong><br>Output Feedback</td>
+                  <td>Encrypts previous <strong>keystream output</strong> (not ciphertext), XORs with <i>P</i><sub><i>i</i></sub></td>
+                  <td>Stream cipher mode; <strong>NO error propagation</strong> (1-bit error in <i>C</i><sub><i>i</i></sub> affects only 1 bit in <i>P</i><sub><i>i</i></sub>); keystream can be precomputed. Must never reuse the same IV + Key!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>速记：</b>AES 4步记作 <b>“S-S-M-A”</b>（SubBytes → ShiftRows → MixColumns → AddRoundKey），牢记<b>最后一轮没有 MixColumns</b>！四种工作模式区别：<b>ECB 最不安全（相同明文出相同密文）</b>；<b>CBC 链式异或最经典</b>；<b>CFB/OFB 把分组密码变流密码</b>（CFB 反馈密文会传播错，OFB 反馈输出不传播错）。
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 9 -->
+    <section class="module" id="m9">
+      <div class="module-header">
+        <h2>9. Practice Lab C: Asymmetric Cryptography (RSA &amp; DH 手算实战)</h2>
+        <span class="badge badge-practice">Practice 必考手算</span>
+      </div>
+
+      <!-- RSA Worked Example -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">9.1 RSA 完整手算模板 (经典考题: p=17, q=11, e=7, M=88)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m9-1"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">Step-by-Step Full-Marks Solution (含快速幂技巧)</div>
+          <div class="blur-target">
+            <div class="formula-box">
+Given: p = 17, q = 11, e = 7, Plaintext M = 88
+
+[Step 1] n = p * q = 17 * 11 = 187
+[Step 2] phi(n) = (p - 1)(q - 1) = 16 * 10 = 160
+[Step 3] Check gcd(e, phi(n)) = gcd(7, 160) = 1  (Valid!)
+[Step 4] Find d such that 7 * d ≡ 1 (mod 160):
+         Try k = 1: (160*1 + 1)/7 = 161/7 = 23  (Exact integer!)
+         => d = 23
+         Public Key  PU = {7, 187}
+         Private Key PR = {23, 187}
+
+[Step 5] Encryption: C = 88^7 mod 187   (Split 7 = 4 + 2 + 1)
+         88^1 mod 187 = 88
+         88^2 mod 187 = 7744 mod 187 = 77
+         88^4 mod 187 = 77^2 mod 187 = 5929 mod 187 = 132
+         C = (88 * 77 * 132) mod 187
+           = ((88 * 77 mod 187) * 132) mod 187
+           = (44 * 132) mod 187 = 5808 mod 187 = 11
+         => Ciphertext C = 11
+
+[Step 6] Decryption: M = 11^23 mod 187  (Split 23 = 16 + 4 + 2 + 1)
+         11^1  mod 187 = 11
+         11^2  mod 187 = 121
+         11^4  mod 187 = 121^2 mod 187 = 14641 mod 187 = 55
+         11^8  mod 187 = 55^2  mod 187 = 3025  mod 187 = 33
+         11^16 mod 187 = 33^2  mod 187 = 1089  mod 187 = 154
+         M = (11 * 121 * 55 * 154) mod 187 = 88  (Matches original M!)
+            </div>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>考场绝杀两招：</b><br>
+          1. <b>求私钥 d 快捷法：</b>用公式 <i>d</i> = (<i>k</i> &middot; &phi;(<i>n</i>) + 1) / <i>e</i>，从 <i>k</i> = 1, 2, 3&hellip; 试到能整除为止（考试数字小，通常 <i>k</i> &le; 5 就出了；如果数字大就用扩展欧几里得算法）。<br>
+          2. <b>大指数取模（平方-乘法）：</b>绝对不要硬算 88<sup>7</sup>！把指数拆成 2 的幂次和（如 23 = 16 + 4 + 2 + 1），每平方一次立刻 <span class="mono">mod n</span>，数字永远不会爆！
+        </div>
+      </div>
+
+      <!-- DH Worked Example -->
+      <div class="card" data-core="true">
+        <div class="card-top">
+          <h3 class="card-title">9.2 Diffie-Hellman 完整手算模板 (q=23, α=5, X_A=6, X_B=15)</h3>
+          <label class="check-wrap"><input type="checkbox" class="mastery-chk" data-id="m9-2"> 已掌握</label>
+        </div>
+        <div class="en-box" onclick="toggleReveal(this)">
+          <div class="en-box-label">Step-by-Step Full-Marks Solution</div>
+          <div class="blur-target">
+            <div class="formula-box">
+Given: Prime q = 23, Primitive root alpha = 5
+       Alice's secret X_A = 6,  Bob's secret X_B = 15
+
+[Step 1] Alice computes public key Y_A:
+         Y_A = 5^6 mod 23
+         5^2 = 25 ≡ 2 (mod 23)
+         5^4 ≡ 2^2 = 4 (mod 23)
+         Y_A = 5^4 * 5^2 ≡ 4 * 2 = 8 (mod 23)   => Alice sends Y_A = 8
+
+[Step 2] Bob computes public key Y_B:
+         Y_B = 5^15 mod 23   (15 = 8 + 4 + 2 + 1)
+         5^8 ≡ 4^2 = 16 (mod 23)
+         Y_B ≡ 16 * 4 * 2 * 5 = 640 ≡ 19 (mod 23) => Bob sends Y_B = 19
+
+[Step 3] Shared Secret Key K:
+         Alice computes: K = (Y_B)^(X_A) mod 23 = 19^6 mod 23
+           (Tip: 19 ≡ -4 mod 23 => (-4)^2 = 16; 16^3 = 4096 ≡ 2 mod 23) => K = 2
+         Bob computes:   K = (Y_A)^(X_B) mod 23 = 8^15 mod 23
+           (8^2 = 64 ≡ 18 ≡ -5; 8^4 ≡ 25 ≡ 2; 8^8 ≡ 4; 8^15 ≡ 4*2*(-5)*8 = -320 ≡ 2 mod 23) => K = 2
+
+Verification: K_Alice = K_Bob = 2 (Success!)
+            </div>
+          </div>
+          <div class="peek-hint">点击显示/隐藏答案</div>
+        </div>
+        <div class="cn-note">
+          <b>手算加速器（负余数技巧）：</b>算 19<sup>6</sup> mod 23 时，把 19 写成 &minus;4 (mod 23)，算 (&minus;4)<sup>6</sup> 比算 19<sup>6</sup> 轻松十倍！最后得出负数再加 <i>q</i> 的倍数变回正数即可。考场一定要把 Alice 和 Bob 算出的 <i>K</i> <b>互相验算相等</b>，相等就稳拿满分！
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MINI CALCULATOR -->
+    <section class="module" id="interactive-lab">
+      <div class="module-header">
+        <h2>🧮 考前自测小计算器 (手算完点一下立刻核对答案)</h2>
+        <span class="badge badge-practice">离线可用 · 练习神器</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-card">
+          <h4>Vigenère 加解密核对</h4>
+          <label>Plaintext / Ciphertext:</label>
+          <input id="vigText" value="She felt that it ought to be treated with respect" />
+          <label>Key:</label>
+          <input id="vigKey" value="HAPPY" />
+          <button class="calc-btn" onclick="runVig(true)">加密 Encrypt</button>
+          <button class="calc-btn" style="background:#475569" onclick="runVig(false)">解密 Decrypt</button>
+          <div class="calc-out" id="vigOut">点击按钮核对结果...</div>
+        </div>
+
+        <div class="calc-card">
+          <h4>Playfair 矩阵与加密核对</h4>
+          <label>Plaintext:</label>
+          <input id="pfText" value="the common herd is not the acme of excellence" />
+          <label>Key:</label>
+          <input id="pfKey" value="AMANGKIM" />
+          <button class="calc-btn" onclick="runPF(true)">加密 Encrypt</button>
+          <button class="calc-btn" style="background:#475569" onclick="runPF(false)">解密 Decrypt</button>
+          <div class="calc-out" id="pfOut">点击按钮核对结果...</div>
+        </div>
+
+        <div class="calc-card">
+          <h4>RSA &amp; DH 快速幂取模 (base^exp mod n)</h4>
+          <label>Base (如 M 或 α):</label>
+          <input id="modBase" type="number" value="88" />
+          <label>Exponent (如 e, d, X_A):</label>
+          <input id="modExp" type="number" value="7" />
+          <label>Modulus (如 n 或 q):</label>
+          <input id="modN" type="number" value="187" />
+          <button class="calc-btn" onclick="runModExp()">计算 Base^Exp mod N</button>
+          <div class="calc-out" id="modOut">点击计算...</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // 1. Progress Tracker (localStorage)
+  const STORAGE_KEY = 'comp4111_revision_progress_v1';
+  const checkboxes = document.querySelectorAll('.mastery-chk');
+
+  function loadProgress() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+    checkboxes.forEach(chk => {
+      if (saved[chk.dataset.id]) {
+        chk.checked = true;
+        chk.closest('.card').classList.add('mastered');
+      }
+      chk.addEventListener('change', () => {
+        chk.closest('.card').classList.toggle('mastered', chk.checked);
+        saveProgress();
+        updateProgressUI();
+      });
+    });
+    updateProgressUI();
+  }
+
+  function saveProgress() {
+    const data = {};
+    checkboxes.forEach(chk => { data[chk.dataset.id] = chk.checked; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function updateProgressUI() {
+    const total = checkboxes.length;
+    const done = Array.from(checkboxes).filter(c => c.checked).length;
+    document.getElementById('progressText').textContent = `${done} / ${total}`;
+    document.getElementById('progressFill').style.width = total ? `${(done / total) * 100}%` : '0%';
+  }
+
+  // 2. Blur / Self-Test Mode
+  const btnBlur = document.getElementById('btnBlur');
+  btnBlur.addEventListener('click', () => {
+    document.body.classList.toggle('blur-mode');
+    btnBlur.classList.toggle('active');
+    document.querySelectorAll('.en-box.revealed').forEach(el => el.classList.remove('revealed'));
+    btnBlur.textContent = document.body.classList.contains('blur-mode') ? '👁️ 退出遮罩模式' : '🙈 背诵遮罩模式';
+  });
+
+  function toggleReveal(el) {
+    if (document.body.classList.contains('blur-mode')) {
+      el.classList.toggle('revealed');
+    }
+  }
+
+  // 3. Booklet Core Filter
+  const btnBooklet = document.getElementById('btnBooklet');
+  let coreOnly = false;
+  btnBooklet.addEventListener('click', () => {
+    coreOnly = !coreOnly;
+    btnBooklet.classList.toggle('active', coreOnly);
+    applyFilters();
+  });
+
+  // 4. Live Search
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', applyFilters);
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll('main .card').forEach(card => {
+      const textMatch = !q || card.innerText.toLowerCase().includes(q);
+      const coreMatch = !coreOnly || card.dataset.core === 'true';
+      card.classList.toggle('hidden', !(textMatch && coreMatch));
+    });
+  }
+
+  // 5. Interactive Calculators
+  function runVig(encrypt) {
+    const text = document.getElementById('vigText').value.toUpperCase().replace(/[^A-Z]/g, '');
+    const key = document.getElementById('vigKey').value.toUpperCase().replace(/[^A-Z]/g, '');
+    if (!text || !key) return;
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const t = text.charCodeAt(i) - 65;
+      const k = key.charCodeAt(i % key.length) - 65;
+      const r = encrypt ? (t + k) % 26 : (t - k + 26) % 26;
+      out += String.fromCharCode(r + 65);
+    }
+    document.getElementById('vigOut').textContent = (encrypt ? 'CT: ' : 'PT: ') + out;
+  }
+
+  function runPF(encrypt) {
+    const rawKey = document.getElementById('pfKey').value.toUpperCase().replace(/J/g, 'I').replace(/[^A-Z]/g, '');
+    const rawText = document.getElementById('pfText').value.toUpperCase().replace(/J/g, 'I').replace(/[^A-Z]/g, '');
+    const seen = [];
+    for (const ch of (rawKey + 'ABCDEFGHIKLMNOPQRSTUVWXYZ')) {
+      if (!seen.includes(ch)) seen.push(ch);
+    }
+    const grid = [];
+    const pos = {};
+    for (let r = 0; r < 5; r++) {
+      grid.push(seen.slice(r * 5, r * 5 + 5));
+      for (let c = 0; c < 5; c++) pos[grid[r][c]] = [r, c];
+    }
+    const pairs = [];
+    let i = 0;
+    while (i < rawText.length) {
+      const a = rawText[i];
+      if (encrypt) {
+        if (i + 1 < rawText.length) {
+          const b = rawText[i + 1];
+          if (a === b) { pairs.push([a, 'X']); i += 1; }
+          else { pairs.push([a, b]); i += 2; }
+        } else { pairs.push([a, 'X']); i += 1; }
+      } else {
+        if (i + 1 < rawText.length) { pairs.push([a, rawText[i + 1]]); i += 2; }
+        else { i += 1; }
+      }
+    }
+    const shift = encrypt ? 1 : 4;
+    const res = pairs.map(([a, b]) => {
+      const [r1, c1] = pos[a], [r2, c2] = pos[b];
+      if (r1 === r2) return grid[r1][(c1 + shift) % 5] + grid[r2][(c2 + shift) % 5];
+      if (c1 === c2) return grid[(r1 + shift) % 5][c1] + grid[(r2 + shift) % 5][c2];
+      return grid[r1][c2] + grid[r2][c1];
+    });
+    document.getElementById('pfOut').textContent =
+      `Pairs: ${pairs.map(p => p.join('')).join(' ')}\nResult: ${res.join(' ')}\nString: ${res.join('')}`;
+  }
+
+  function runModExp() {
+    let base = BigInt(document.getElementById('modBase').value || '0');
+    let exp = BigInt(document.getElementById('modExp').value || '0');
+    const mod = BigInt(document.getElementById('modN').value || '1');
+    if (mod <= 0n || exp < 0n) {
+      document.getElementById('modOut').textContent = '请输入合法的非负指数和正模数';
+      return;
+    }
+    let res = 1n;
+    let b = ((base % mod) + mod) % mod;
+    let e = exp;
+    while (e > 0n) {
+      if (e & 1n) res = (res * b) % mod;
+      b = (b * b) % mod;
+      e >>= 1n;
+    }
+    document.getElementById('modOut').textContent = `${base}^${exp} mod ${mod} = ${res}`;
+  }
+
+  loadProgress();
+</script>
+</body>
+</html>

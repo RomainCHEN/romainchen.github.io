@@ -1,0 +1,239 @@
+/* Every selector carries `.ec` so the template's own list reset (`.ec :where(ul, ol)`)
+   does not take the chain's padding back. */
+.ec .ec-harness {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 46px 0 0;
+  list-style: none;
+  transition: grid-template-columns 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The line the four modules sit on. */
+.ec .ec-harness::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: var(--ec-line);
+}
+
+.ec .ec-harness-step {
+  position: relative;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--ec-line);
+  border-radius: 16px;
+  background: var(--ec-surface);
+}
+
+.ec .ec-harness-dot {
+  position: absolute;
+  top: -30px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* The retained step's dot is filled with a light colour in both themes, so
+   its number is always dark ink: white on it comes to 2.6:1. */
+.ec .ec-harness-step[data-retained='true'] .ec-harness-dot {
+  border-color: var(--ec-c3);
+  background: var(--ec-c3);
+  color: #1d1d1f;
+}
+
+.ec .ec-harness-step h4 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ec-ink);
+}
+
+.ec .ec-harness-step p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ec-muted);
+}
+
+.ec .ec-harness-step p span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .ec .ec-harness {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 0 0 0 40px;
+  }
+
+  /* A vertical line on the left, with the dots on it. */
+  .ec .ec-harness::before {
+    top: 12px;
+    bottom: 12px;
+    left: 19.5px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .ec .ec-harness-step {
+    padding: 18px;
+  }
+
+  .ec .ec-harness-dot {
+    top: 18px;
+    left: -31px;
+  }
+}
+
+/* The ablations, as a switch: one is taken out of the chain at a time. */
+.ec .ec-harness-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 28px;
+  padding: 4px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+}
+
+.ec .ec-harness-modes button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ec-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ec .ec-harness-modes button[aria-pressed='true'] {
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+/* An ablation takes its module out of the chain: the card gives way to an
+   empty slot, the name is struck through, and the three that stay close up. */
+@media (min-width: 901px) {
+  .ec .ec-harness[data-ablation='1'] {
+    grid-template-columns: 0.5fr 1fr 1fr 1fr;
+  }
+
+  .ec .ec-harness[data-ablation='2'] {
+    grid-template-columns: 1fr 0.5fr 1fr 1fr;
+  }
+
+  .ec .ec-harness[data-ablation='3'] {
+    grid-template-columns: 1fr 1fr 0.5fr 1fr;
+  }
+}
+
+.ec .ec-harness-step[data-removed='true'] {
+  display: grid;
+  align-content: center;
+  border-style: dashed;
+  border-color: var(--ec-t1);
+  background: none;
+}
+
+.ec .ec-harness-step[data-removed='true'] > p {
+  display: none;
+}
+
+.ec .ec-harness-step[data-removed='true'] h4 {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .ec-harness-step[data-removed='true'] .ec-harness-name {
+  text-decoration: line-through;
+  text-decoration-color: var(--ec-t1);
+  text-decoration-thickness: 2px;
+}
+
+.ec .ec-harness-step[data-removed='true'] h4::after {
+  content: attr(data-removed-label);
+  display: block;
+  margin-top: 10px;
+  color: var(--ec-t1);
+  font-family: var(--ec-f-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.ec .ec-harness-step[data-removed='true'] .ec-harness-dot {
+  border-style: dashed;
+  border-color: var(--ec-t1);
+  background: var(--ec-bg);
+  color: var(--ec-t1);
+}
+
+/* The chain goes over the empty slot, where the chain runs across the page.
+   In the narrow layout it runs down the side, and the arch would reach into
+   the switch above the first card and into the card above the others. */
+@media (min-width: 901px) {
+  .ec .ec-harness-step[data-removed='true']::before {
+    content: '';
+    position: absolute;
+    top: -42px;
+    right: -10px;
+    left: -10px;
+    height: 22px;
+    border: 1.5px dashed var(--ec-t1);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+  }
+}
+
+/* What the chosen ablation takes away, in the table's own words. */
+.ec .ec-harness-state {
+  margin: 18px 0 0;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .ec-harness-state:empty {
+  display: none;
+}
+
+.ec .ec-harness-state b {
+  margin-right: 10px;
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+
+/* On a phone the four choices stand two by two, in a box rather than a pill. */
+@media (max-width: 640px) {
+  .ec .ec-harness-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 16px;
+  }
+}

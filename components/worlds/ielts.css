@@ -1,0 +1,254 @@
+/* IELTS Coach's world: the interview form, the model answer, and the study
+   site, styled after the site build_summary_site.py generates
+   (assets/summary_site/*.html in the ielts-coach repo: navy #1a237e to
+   #3949ab, gold #ffc107, coral #e91e63, teal #00897b, ground #f5f6fa,
+   cards 12-16px, pill tags). The artefact keeps its own light palette in
+   both site themes. Every text is 14px or more. */
+
+.ie-stage,
+.ie-site {
+  --navy: #1a237e;
+  --navy-2: #3949ab;
+  --gold: #ffc107;
+  --coral: #c2185b;
+  --teal: #00897b;
+  --bg: #f4f5fa;
+  --bd: #e3e5f0;
+  --ink: #1f2340;
+  --ink-2: #5c6080;
+  --todo-bg: #fce4ec;
+  --todo-ink: #ad1457;
+  --done-bg: #e0f2f1;
+  --done-ink: #00695c;
+  --hero: linear-gradient(135deg, #1a237e 0%, #3949ab 60%, #e65100 160%);
+  --card-shadow:
+    0 30px 60px -28px rgb(26 35 126 / 0.35),
+    0 10px 24px rgb(26 35 126 / 0.1);
+  font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.ie-stage {
+  position: relative;
+  height: 620px;
+}
+
+.ie-form,
+.ie-answer {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.ie-form {
+  left: 0;
+  top: 40px;
+  width: 300px;
+  padding: 18px;
+  rotate: -3deg;
+}
+
+.ie-form-h {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ie-field-row {
+  margin-top: 12px;
+}
+
+.ie-label {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ie-field {
+  display: block;
+  margin-top: 5px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--bd);
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fafbff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The answer overlaps the form's foot, below its last field, so every
+   field stays readable. */
+.ie-answer {
+  left: 190px;
+  top: 330px;
+  width: 380px;
+  padding: 18px 20px;
+  z-index: 2;
+  rotate: 1.5deg;
+}
+
+.ie-answer-h {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background-color: var(--navy);
+  background-image: linear-gradient(135deg, var(--navy), var(--navy-2));
+  border-radius: 99px;
+  padding: 4px 12px;
+}
+
+.ie-answer-t {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.ie-in {
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+  transition:
+    background-color 600ms var(--ease-out),
+    box-shadow 600ms var(--ease-out);
+}
+
+[data-landed='true'] .ie-in {
+  background: var(--todo-bg);
+  box-shadow: 0 0 0 2px var(--todo-bg);
+}
+
+.ie-hl {
+  background-image: linear-gradient(transparent 58%, rgb(255 193 7 / 0.55) 58%);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 700ms var(--ease-out);
+}
+
+[data-banked='true'] .ie-hl {
+  background-size: 100% 100%;
+}
+
+.ie-expr {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-pop);
+}
+
+[data-banked='true'] .ie-expr {
+  opacity: 1;
+  transform: none;
+}
+
+.ie-expr-k {
+  grid-row: span 2;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--done-ink);
+}
+
+.ie-expr b {
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.ie-expr span:last-child {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.ie-phone {
+  position: absolute;
+  right: 0;
+  top: 0;
+  rotate: 4deg;
+  filter: drop-shadow(0 30px 34px rgb(10 14 40 / 0.45)) drop-shadow(0 8px 14px rgb(10 14 40 / 0.18));
+}
+
+.ie-phone .device-screen {
+  background: var(--navy);
+}
+
+.ie-phone-screen {
+  height: 100%;
+  background: var(--bg);
+}
+
+.ie-phone-top {
+  padding: 56px 16px 18px;
+  background-color: var(--navy);
+  background-image: var(--hero);
+  color: #fff;
+  text-align: center;
+}
+
+.ie-phone-t {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ie-phone-s {
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.ie-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+
+.ie-stats div {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  text-align: center;
+  padding: 8px;
+}
+
+.ie-stats b {
+  display: block;
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.ie-stats span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* The chip that travels from the form into the answer. Positioned and
+   animated by the stage (Web Animations), invisible otherwise. */
+.ie-chip {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--coral);
+  padding: 4px 10px;
+  border-radius: 99px;
+  box-shadow: 0 8px 18px rgb(233 30 99 / 0.35);
+  white-space: nowrap;
+}

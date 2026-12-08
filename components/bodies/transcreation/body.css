@@ -1,0 +1,990 @@
+/* ---------------------------------------------------------------------------
+   The transcreation case body
+
+   The structure and the palette are the shared case-body system
+   (app/case-body.css): two grounds alternating band by band, one raised card
+   for every container, four type sizes, pills for labels. This world is dark
+   in both themes, so its body is always the dark ground. Every band opens at
+   the canvas's left edge.
+   --------------------------------------------------------------------------- */
+.tcb {
+  /* Prose reads on the measure; a table, the ladder or the poster may run
+     out to the full field. Both start at the canvas's left edge. */
+  --measure: 40rem;
+  --c-han: var(--font-tcb-han), var(--font-han, 'Songti SC'), serif;
+  --c-latin: var(--font-newsreader), Georgia, serif;
+  --c-ui: var(--w-ui, var(--font-sans));
+  --c-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--c-latin);
+  font-variation-settings: 'opsz' 19;
+}
+
+:lang(zh) .tcb {
+  font-family: var(--c-ui);
+}
+
+/* A card inside a card takes the neutral ground, so the two levels stay
+   distinct when both are open. */
+.tcb .cb-card .cb-card {
+  background: var(--cb-ground);
+}
+
+/* ------------------------------------------------------------ left edge */
+/* The body reads from the canvas's left edge, the line the home page's
+   cards and the work page start on. Headings and prose take the reading
+   measure; a table, the ladder or the poster run out to the full field. */
+.tcb .field > .col-wide,
+.tcb .field > .col-body {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.tcb .field > .col-body {
+  max-width: var(--measure);
+}
+
+.tcb .cb-h2,
+.tcb .cb-lead,
+.tcb .cb-prose,
+.tcb .cb-small,
+.tcb .cb-kicker {
+  max-width: var(--measure);
+  margin-inline: 0;
+}
+
+.tcb-split,
+.tcb-tiers,
+.tcb-deck {
+  max-width: var(--measure);
+  margin-inline: 0;
+}
+
+.tcb-split {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tcb-poster {
+  justify-items: start;
+}
+
+/* ------------------------------------------------------------------ type */
+/* The four sizes and two weights of the system. A title inside a card is
+   set at the lead size. */
+.tcb-tier-name,
+.tcb-ladder-op,
+.tcb-ladder-human,
+.tcb-deck-title,
+.tcb-poster-title,
+.tcb-ledger-label,
+.tcb-tier-example b,
+.tcb-markets td {
+  font-size: var(--cb-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tcb .cb-h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-display);
+}
+
+:lang(zh) .tcb .cb-h2 {
+  font-family: var(--c-han);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.tcb .cb-prose > p + p {
+  margin-top: 1em;
+}
+
+:lang(zh) .tcb .cb-prose {
+  line-height: 1.8;
+}
+
+.tcb-lede {
+  font-family: var(--font-display);
+  color: var(--cb-ink);
+}
+
+:lang(zh) .tcb-lede {
+  font-family: var(--c-han);
+  line-height: 1.6;
+}
+
+.tcb-note {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.tcb-lead {
+  margin-bottom: 1.5rem;
+}
+
+/* ------------------------------------------------------------- the split */
+.tcb-split {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ---------------------------------------------------- the overlap diagram */
+.tcb-diagram {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.tcb-diagram-k {
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-diagram-rows {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.tcb-diagram-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--cb-line);
+}
+
+/* The human rendering is the row the metric scores. It sits on the dark
+   ground inside the card, where the gold of the shared character carries. */
+.tcb-diagram-row[data-tone='cand'] {
+  border-bottom: 2px solid var(--cb-accent);
+  background: var(--cb-ground);
+}
+
+.tcb-diagram-row .tcb-diagram-k {
+  grid-column: 1 / -1;
+}
+
+.tcb-diagram-out {
+  font-family: var(--c-han);
+  letter-spacing: 0.02em;
+}
+
+.tcb-diagram-row[data-tone='ref'] .tcb-diagram-out {
+  color: var(--cb-muted);
+}
+
+.tcb-diagram-out span {
+  position: relative;
+}
+
+.tcb-diagram-out span[data-shared='true'] {
+  color: var(--cb-accent);
+}
+
+.tcb-diagram-out span[data-shared='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  height: 0.08em;
+  background: var(--cb-accent);
+}
+
+.tcb-diagram-sub {
+  font-family: var(--c-ui);
+  text-align: right;
+  color: var(--cb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-diagram-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--cb-line);
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-diagram-cap span:nth-child(3) {
+  font-family: var(--c-han);
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+
+/* ------------------------------------------------------- the three tiers */
+.tcb-tiers {
+  display: grid;
+  gap: 2rem;
+}
+
+.tcb-tier-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcb-tier-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  border-radius: calc(var(--cb-radius) - 1px);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--c-ui);
+  transition: background-color 200ms var(--c-ease);
+}
+
+.tcb-tier-bar:hover {
+  background: color-mix(in oklab, var(--cb-accent) 8%, transparent);
+}
+
+/* The bar says it folds: an arrow that turns as the tier opens. */
+.tcb-tier-bar::after {
+  content: '';
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: var(--cb-muted);
+  transform: translateY(-0.15rem) rotate(45deg);
+  transition: transform 200ms var(--c-ease);
+}
+
+.tcb-tier details[open] > .tcb-tier-bar::after {
+  transform: translateY(0.15rem) rotate(225deg);
+}
+
+.tcb-tier-bar::-webkit-details-marker {
+  display: none;
+}
+
+.tcb-tier-bar:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+.tcb-tier-name {
+  font-family: var(--font-display);
+}
+
+:lang(zh) .tcb-tier-name {
+  font-family: var(--c-han);
+}
+
+.tcb-tier-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--cb-line);
+}
+
+/* The next tier opens inside the one above it. */
+.tcb-tier-child {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--cb-line);
+}
+
+.tcb-tier-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-tier-example b {
+  font-family: var(--c-han);
+  color: var(--cb-ink);
+}
+
+.tcb-tiers-foot {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cb-line);
+}
+
+/* ----------------------------------------------------- the load ladder */
+.tcb-ladder {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tcb-ladder-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.tcb-ladder-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* Each step is a card with its riser under it; the two read as one shape. */
+.tcb-ladder-head {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+  width: 100%;
+  padding: 0.9rem 0.95rem 1rem;
+  border-radius: var(--cb-radius) var(--cb-radius) 0 0;
+  text-align: left;
+  transition: border-color 320ms var(--c-ease);
+}
+
+.tcb-ladder-head:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+.tcb-ladder-op {
+  font-family: var(--font-display);
+}
+
+:lang(zh) .tcb-ladder-op {
+  font-family: var(--c-han);
+}
+
+.tcb-ladder-source {
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-ladder-human {
+  font-family: var(--c-han);
+  line-height: 1.2;
+}
+
+.tcb-ladder-literal {
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+  overflow-wrap: anywhere;
+}
+
+.tcb-ladder-literal s {
+  text-decoration-color: var(--cb-accent);
+  text-decoration-thickness: 2px;
+}
+
+/* The riser: the load, as height. Each riser grows to its load on its own
+   beat as the staircase comes up the page; reduced motion shows it full. */
+.tcb-ladder-riser {
+  display: block;
+  height: calc(1.25rem + var(--load) * 1.5rem);
+  border: 1px solid var(--cb-line);
+  border-top: 0;
+  border-radius: 0 0 var(--cb-radius) var(--cb-radius);
+  background: color-mix(in oklab, var(--cb-accent) 30%, var(--cb-ground));
+  transform-origin: bottom;
+}
+
+@keyframes tcb-riser {
+  from {
+    transform: scaleY(0.06);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* One timeline for the staircase, so the four risers share a beat and
+       differ only by their place in it. */
+    .tcb-ladder {
+      view-timeline-name: --tcb-ladder;
+    }
+
+    .tcb-ladder-riser {
+      animation: tcb-riser linear both;
+      animation-timeline: --tcb-ladder;
+      animation-range: entry 10% entry calc(50% + var(--i) * 12%);
+    }
+  }
+}
+
+.tcb-ladder-step[data-on='true'] .tcb-ladder-riser {
+  background: color-mix(in oklab, var(--cb-accent) 72%, var(--cb-ground));
+}
+
+.tcb-ladder-read {
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+
+.tcb-ladder-read-k {
+  margin-bottom: 0.6rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-ladder-read .cb-prose {
+  max-width: 60ch;
+}
+
+@media (max-width: 767px) {
+  .tcb-ladder-steps {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tcb-ladder-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tcb-ladder-riser {
+    height: calc(0.5rem + var(--load) * 0.6rem);
+  }
+}
+
+/* ------------------------------------------------------ coding manual deck */
+.tcb-deck {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tcb-deck-stack {
+  display: grid;
+}
+
+/* The card in front, and the edges of the cards behind it, share one cell;
+   the card paints last, so the edges read as a stack. Only the card in
+   front is laid out, so the stack is as tall as the card being read. */
+.tcb-deck-card {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.tcb-deck-card:not([data-on='true']) {
+  display: none;
+}
+
+/* The edges of the cards under the top one: a shade of the accent, so they
+   stand clear of both the card in front and the ground. */
+.tcb-deck-edge {
+  grid-area: 1 / 1;
+  align-self: start;
+  height: 100%;
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  background: color-mix(in oklab, var(--cb-accent) 22%, var(--cb-surface));
+  box-shadow: var(--cb-shadow);
+  transform: translateY(calc(var(--edge, 0) * -8px)) scale(calc(1 - var(--edge, 0) * 0.02));
+}
+
+.tcb-deck-k {
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-deck-title {
+  font-family: var(--font-display);
+}
+
+:lang(zh) .tcb-deck-title {
+  font-family: var(--c-han);
+}
+
+.tcb-deck-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-deck-codes code {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--cb-line);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--cb-accent) 8%, var(--cb-surface));
+  color: var(--cb-ink);
+}
+
+.tcb-deck-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.tcb-deck-nav > button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--cb-line);
+  border-radius: 999px;
+  color: var(--cb-ink);
+  font-size: var(--cb-body);
+  transition:
+    background-color 200ms var(--c-ease),
+    border-color 200ms var(--c-ease);
+}
+
+.tcb-deck-nav > button:hover {
+  border-color: var(--cb-accent);
+  background: color-mix(in oklab, var(--cb-accent) 8%, transparent);
+}
+
+.tcb-deck-nav > button:focus-visible,
+.tcb-deck-dots button:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+.tcb-deck-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcb-deck-dots button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--cb-line);
+  border-radius: 4px;
+  color: var(--cb-ink);
+  font-family: var(--c-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-deck-dots button[aria-pressed='true'] {
+  border-color: var(--cb-pill);
+  background: var(--cb-pill);
+  color: var(--cb-pill-ink);
+}
+
+.tcb-deck-count {
+  margin-left: auto;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------- the market table */
+.tcb-markets-k {
+  margin-bottom: 1.25rem;
+  font-family: var(--c-ui);
+}
+
+.tcb-markets-wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+/* The table's shell. On a phone the rows are the cards and the shell is
+   not a container at all. */
+.tcb-markets-card {
+  padding: 0.5rem 1.25rem;
+}
+
+.tcb-markets {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tcb-markets thead th {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 2px solid var(--cb-ink);
+  font-family: var(--c-ui);
+  font-size: var(--cb-small);
+  font-weight: 600;
+  color: var(--cb-ink);
+  vertical-align: bottom;
+}
+
+.tcb-markets tbody th,
+.tcb-markets td {
+  padding: 0.85rem 0.9rem;
+  border-top: 1px solid var(--cb-line);
+  vertical-align: baseline;
+}
+
+.tcb .tcb-markets tr.cb-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.tcb-markets-source {
+  display: block;
+  font-family: var(--c-latin);
+  font-size: var(--cb-body);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.tcb-markets-year {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--c-ui);
+  font-size: var(--cb-small);
+  font-style: normal;
+  color: var(--cb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-markets td {
+  font-family: var(--c-han);
+  /* A title too long for its column breaks evenly, never one character alone
+     on the last line. */
+  text-wrap: balance;
+}
+
+/* At the widths where the table is a table, five-character titles get 110px
+   of type and stay on one line; the source column gives up the width. */
+@media (min-width: 1024px) {
+  .tcb-markets {
+    table-layout: fixed;
+  }
+
+  .tcb-markets thead th:first-child {
+    width: 20%;
+  }
+
+  .tcb-markets thead th:not(:first-child) {
+    width: 16%;
+  }
+}
+
+.tcb-markets-cap {
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+@media (max-width: 767px) {
+  .tcb-markets-card {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .tcb-markets {
+    display: block;
+  }
+
+  .tcb-markets thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tcb-markets tbody {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tcb .tcb-markets tbody tr.cb-card {
+    display: grid;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--cb-surface);
+    border: 1px solid var(--cb-line);
+    border-radius: var(--cb-radius);
+    box-shadow: var(--cb-shadow);
+  }
+
+  .tcb-markets tbody th {
+    padding: 0 0 0.6rem;
+    border: 0;
+  }
+
+  .tcb-markets td {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.35rem 0;
+    border: 0;
+  }
+
+  .tcb-markets td::before {
+    content: attr(data-k);
+    min-width: 6.5rem;
+    font-family: var(--c-ui);
+    font-size: var(--cb-small);
+    font-weight: 400;
+    color: var(--cb-muted);
+  }
+}
+
+/* ------------------------------------------------------------- the poster */
+.tcb-poster {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+/* The sheet takes seven of the twelve columns and its title and note the
+   four beside it, so the band is never the poster alone. A tall sheet is
+   labelled at its middle, the way a print is hung. */
+@media (min-width: 1024px) {
+  .tcb-poster {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: 2rem;
+    align-items: center;
+  }
+
+  .tcb-poster-text {
+    justify-items: start;
+  }
+}
+
+.tcb-poster-title {
+  font-family: var(--font-display);
+  color: var(--cb-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .tcb-poster-title {
+  font-family: var(--c-han);
+}
+
+/* The sheet in its mount: the system's card, at the print's own ratio. */
+.tcb-poster-open {
+  display: block;
+  width: min(100%, 34rem);
+  padding: 10px;
+  transition: transform 420ms var(--c-ease);
+}
+
+.tcb-poster-open:hover {
+  transform: translateY(-3px);
+}
+
+.tcb-poster-open:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 4px;
+}
+
+.tcb-poster-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tcb-poster-crop {
+  display: block;
+}
+
+/* On a phone the poster shows one category, the third, cropped to the
+   sheet's own pixels (16, 552) to (524, 668): its heading and first lines,
+   whole, at a size the type can be read at. */
+@media (max-width: 767px) {
+  .tcb-poster-open {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .tcb-poster-crop {
+    overflow: hidden;
+    aspect-ratio: 508 / 116;
+  }
+
+  .tcb-poster-crop img {
+    width: 236.2%;
+    max-width: none;
+    margin: -108.7% 0 0 -3.15%;
+  }
+}
+
+.tcb-poster-text {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 34rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+  text-wrap: pretty;
+}
+
+.tcb-poster-link {
+  border-bottom: 1px solid var(--cb-accent);
+  color: var(--cb-accent);
+  transition: color 200ms var(--c-ease);
+}
+
+.tcb-poster-link:hover {
+  color: var(--cb-ink);
+}
+
+.tcb-poster-dialog {
+  width: min(94vw, 64rem);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #1a0806;
+  color: #f8efe0;
+}
+
+.tcb-poster-dialog::backdrop {
+  background: rgb(14 4 3 / 0.82);
+}
+
+.tcb-poster-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tcb-poster-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #c9a25a;
+  border-radius: 999px;
+  background: #1a0806;
+  color: #f8efe0;
+  font-family: var(--c-ui);
+}
+
+/* -------------------------------------------------------------- the ledger */
+.tcb-ledger {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tcb-ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  gap: 0.4rem 2rem;
+  padding: 1.25rem 1.5rem 1.4rem;
+}
+
+.tcb-ledger-head {
+  grid-column: 1;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.tcb-ledger-label {
+  font-family: var(--font-display);
+}
+
+:lang(zh) .tcb-ledger-label {
+  font-family: var(--c-han);
+}
+
+.tcb-ledger-detail {
+  grid-column: 1;
+}
+
+/* The state, as four ticks. */
+.tcb-ticks {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  gap: 3px;
+  justify-self: end;
+  align-self: start;
+  margin-top: 0.45rem;
+}
+
+.tcb-ticks span {
+  width: 0.8rem;
+  height: 0.5rem;
+  background: var(--cb-line);
+}
+
+.tcb-ticks span[data-tick='filled'] {
+  background: var(--cb-accent);
+}
+
+@media (max-width: 767px) {
+  .tcb-ledger li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcb-ticks {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+/* ---------------------------------------------------------- references */
+.tcb-refs {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--cb-line);
+}
+
+.tcb-refs li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+.tcb-refs-n {
+  color: var(--cb-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.tcb-refs a {
+  border-bottom: 1px solid var(--cb-line);
+  transition: border-color 200ms var(--c-ease);
+}
+
+.tcb-refs a:hover {
+  border-color: var(--cb-accent);
+}
+
+.tcb-refs-note {
+  max-width: 60ch;
+  margin-top: 1.5rem;
+  font-family: var(--c-ui);
+  color: var(--cb-muted);
+}
+
+/* ------------------------------------------------------------ narrow */
+@media (max-width: 1023px) {
+  .tcb .cb-h2 {
+    max-width: none;
+  }
+
+  .tcb-diagram-sub {
+    text-align: left;
+  }
+}
+
+/* On a phone the human title stays on one line, at the heading size. */
+@media (max-width: 767px) {
+  .tcb-diagram-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcb-diagram-out {
+    font-size: var(--cb-h2);
+  }
+}

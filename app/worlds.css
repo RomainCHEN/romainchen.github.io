@@ -1,0 +1,1095 @@
+/* ---------------------------------------------------------------------------
+   Worlds
+
+   The shell is a quiet annotated book in paper and ink. Each project's chapter
+   is its own world: the ground, inks, accent and faces below come from the
+   project's own design tokens (sources in lib/worlds.ts) and are declared
+   under [data-world], so they apply inside a chapter, a case-study head or a
+   neighbour link and stop at its edge.
+
+   Neighbouring chapters alternate light and dark grounds, in both themes, so
+   no two chapters run together.
+   --------------------------------------------------------------------------- */
+:root {
+  /* The paper every world is entered from and returns to. */
+  --w-paper: var(--ground);
+  /* Each world's ground by name. */
+  --g-papercraft: #f2f0ed;
+  --g-grounded: #0d1620;
+  --g-spokely: #ebe1d1;
+  --g-transcreation: #6e1d1b;
+  --g-ielts: #e8eaf6;
+  /* One family of curves, shared with the shell: a long settle for anything
+     large, and a small overshoot only for small objects. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* Dark theme: the light worlds take a dark ground of their own hue, the dark
+   worlds deepen, and the light/dark alternation becomes a hue alternation.
+   PaperCraft's paper turns to a warm grey, on which its stage reads as paper
+   cards rather than a block of white. */
+.dark {
+  --g-papercraft: #2a2723;
+  --g-grounded: #0a121b;
+  --g-spokely: #2a2014;
+  --g-transcreation: #531614;
+  --g-ielts: #151a3c;
+}
+
+[data-world] {
+  color: var(--w-ink);
+}
+
+[data-world='papercraft'] {
+  --w-ground: var(--g-papercraft);
+  --w-ink: #1a1a1a;
+  --w-ink-soft: #4a4a4a;
+  --w-accent: #c44d20;
+  --w-accent-ink: #a83f18;
+  --w-rule: #e8e5e0;
+  --w-display: var(--font-pc-display), 'Source Serif 4', Georgia, serif;
+  --w-display-weight: 650;
+  --w-display-track: -0.02em;
+  --w-ui: var(--font-pc-ui), 'DM Sans', system-ui, sans-serif;
+}
+
+[data-world='grounded'] {
+  --w-ground: var(--g-grounded);
+  --w-ink: #eef5f7;
+  --w-ink-soft: #cfe3ea;
+  --w-accent: #f29b38;
+  --w-accent-ink: #f29b38;
+  --w-rule: #26384a;
+  --w-display: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --w-display-weight: 400;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+[data-world='spokely'] {
+  --w-ground: var(--g-spokely);
+  --w-ink: #191510;
+  --w-ink-soft: #4d4438;
+  --w-accent: #d8462a;
+  --w-accent-ink: #a63a22;
+  --w-rule: #d9cdb9;
+  --w-display: var(--font-sp-display), 'Instrument Serif', Georgia, serif;
+  --w-display-weight: 400;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-sp-ui), 'Geist', system-ui, sans-serif;
+}
+
+[data-world='transcreation'] {
+  --w-ground: var(--g-transcreation);
+  --w-ink: #f8efe0;
+  --w-ink-soft: #efe3cf;
+  --w-accent: #c9a25a;
+  --w-accent-ink: #e2c286;
+  --w-rule: #8e3a36;
+  --w-display: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --w-display-weight: 500;
+  --w-display-track: -0.015em;
+  --w-ui: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+[data-world='ielts'] {
+  --w-ground: var(--g-ielts);
+  --w-ink: #1a237e;
+  --w-ink-soft: #454a72;
+  --w-accent: #ffc107;
+  --w-accent-ink: #3949ab;
+  --w-rule: #d3d6ec;
+  --w-display: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --w-display-weight: 800;
+  --w-display-track: -0.03em;
+  --w-ui: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+/* Dark theme inks for the light worlds. */
+.dark [data-world='papercraft'] {
+  --w-ink: #f2eee7;
+  --w-ink-soft: #c9c2b6;
+  --w-accent: #e0794c;
+  --w-accent-ink: #ec8a5e;
+  --w-rule: #3a3631;
+}
+
+.dark [data-world='spokely'] {
+  --w-ink: #f4ede0;
+  --w-ink-soft: #d3c5ae;
+  --w-accent: #ff6a45;
+  --w-accent-ink: #ff8a6b;
+  --w-rule: #46392a;
+}
+
+.dark [data-world='ielts'] {
+  --w-ink: #e8eaf6;
+  --w-ink-soft: #bcc1e4;
+  --w-accent-ink: #9fa8f0;
+  --w-rule: #2b3266;
+}
+
+/* ---------------------------------------------------------------------------
+   A whole page in a world
+
+   A case study sits on its project's ground from the masthead down, and the
+   masthead takes the world of the page or chapter under it. Both rename the
+   shell's paper and inks to the world's, so everything inside that is drawn
+   in shell tokens (the lede, the facts, the ledger, the sections) is set in
+   the world without knowing it.
+
+   Long reading wants the soft ink at 7:1 or more on the ground, and every
+   world's soft ink is set to clear it. The pen marks are tuned
+   for paper; on a dark ground they take lighter versions of the same hues.
+   --------------------------------------------------------------------------- */
+.case-page,
+.masthead[data-world] {
+  --ground: var(--w-ground);
+  --ink: var(--w-ink);
+  --ink-soft: var(--w-ink-soft);
+  --rule: var(--w-rule);
+  --rule-strong: color-mix(in oklab, var(--w-ink) 30%, var(--w-ground));
+  --raise: color-mix(in oklab, var(--w-ink) 4%, var(--w-ground));
+  --muted: color-mix(in oklab, var(--w-ink-soft) 82%, var(--w-ground));
+  --mark-ochre: #7a520c;
+}
+
+/* The page runs up under the masthead, so the bar's clear pane shows the
+   world's ground from the first frame, not the shell's paper. */
+.case-page {
+  background-color: var(--w-ground);
+  margin-top: calc(-1 * var(--masthead-h) - 1px);
+  padding-top: calc(var(--masthead-h) + 1px);
+}
+
+.case-page:is([data-world='grounded'], [data-world='transcreation']),
+.masthead:is([data-world='grounded'], [data-world='transcreation']),
+.dark .case-page,
+.dark .masthead[data-world] {
+  --mark-red: #ff9a85;
+  --mark-green: #8fd3bd;
+  --mark-ochre: #f0bf6a;
+}
+
+/* ---------------------------------------------------------------------------
+   Panels on a world's ground
+
+   Anything that sits on a world's ground as its own surface, a stage's
+   cards, windows and sheets, a figure, an exhibit, a table of facts, the
+   stacked list, a neighbour link, gets one edge and one lift, so a dark
+   card never sinks into a dark ground. The edge is the world's ink at 14%;
+   an image inside a panel gets a 1px inner rim of the same, drawn over it.
+   Unlayered, so it wins over each world's own panel shadows.
+   --------------------------------------------------------------------------- */
+[data-world] {
+  --panel-edge: color-mix(in oklab, var(--w-ink) 14%, transparent);
+  --panel-lift: 0 1px 2px rgb(0 0 0 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.35);
+}
+
+:where([data-world]) :is(
+    .frame-browser,
+    .ie-form,
+    .ie-answer,
+    .pc-card,
+    .sp-card,
+    .gt-screen,
+    .gt-card,
+    .tc-frame,
+    .tc-card,
+    .stack
+  ),
+.case-page :is(figure > .border-rule, figure.border-rule, dl.border-rule),
+.neighbour {
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--panel-lift);
+}
+
+.case-page figure > .border-rule:has(> img)::after,
+.tc-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--panel-edge);
+}
+
+/* ---------------------------------------------------------------------------
+   Chapters
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Each chapter fills its whole height with its own ground and meets the
+     next at a hard edge. The chapter is at least one screen tall and grows
+     with its stage; StageFit zooms a tall stage down to the room its
+     padding leaves (components/StageFit.tsx). */
+  .chapter {
+    position: relative;
+    background-color: var(--w-ground);
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    /* On a phone the bar is two rows tall: a block's heading starts clear of
+       it, so a block scrolled to the top of the screen is not clipped by the
+       bar coming back. */
+    padding-block: max(5rem, calc(var(--masthead-h) + 0.5rem)) 5rem;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 899px) {
+    .chapter {
+      align-items: flex-start;
+    }
+  }
+
+  /* -------------------------------------------------------------------------
+     Pages (home page)
+
+     The opening screen and the chapters are pages in a stack, each in a
+     .page-slot (components/PageStack.tsx). Each slot sticks, and the next
+     comes up from below and covers it, with a 24px rounded head and a faint
+     shadow along its top edge. A slot taller than the screen sticks once its
+     foot reaches the bottom (--page-top), so all of it is seen first.
+
+     The slot being covered settles back to 0.96 and dims, driven by the
+     covering slot's view timeline: a stuck slot does not move, so its own
+     would not. Each slot names its timeline (--self) and is handed the next
+     one's (--next); the stack lists the names in timeline-scope. The range
+     is the next slot's entry, its head travelling from the foot of the
+     screen to its top, which is exactly the covering; it starts a quarter
+     in, so the strip of the first chapter showing under the opening screen
+     does not dim it. The opening screen only dims: its scene pins the
+     statement with position: fixed, which a scaled ancestor would break.
+     The last page has nothing over it, so it neither settles back nor dims.
+
+     From the second chapter on, a slot starts 30vh below the one before it,
+     so a chapter is seen whole for that much scrolling before the next
+     begins to cover it. The first chapter has no such wait: its ground
+     shows under the opening screen from the first frame.
+
+     Below 900px, and under reduced motion, the pages are ordinary blocks in
+     the flow and meet at hard edges.
+     ------------------------------------------------------------------------- */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .page-slot {
+      position: sticky;
+      top: var(--page-top, 0px);
+      /* Its own stacking context, so its veil never paints over the next. */
+      z-index: 0;
+      view-timeline-name: var(--self, none);
+      transform-origin: 50% 30%;
+    }
+
+    .page-slot + .page-slot {
+      overflow: clip;
+      border-radius: 24px 24px 0 0;
+      box-shadow:
+        0 -1px 0 rgb(0 0 0 / 0.05),
+        0 -14px 32px -10px rgb(0 0 0 / 0.14);
+    }
+
+    .page-slot + .page-slot + .page-slot {
+      margin-top: 30vh;
+    }
+
+    /* On dark grounds a shadow does not show; a faint light edge does. */
+    .dark .page-slot + .page-slot {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.07),
+        0 -14px 32px -10px rgb(0 0 0 / 0.5);
+    }
+
+    .page-slot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* The shelf page lets its ghost show above its own top edge; the shelf
+       itself takes the rounded head. */
+    .page-slot:has(> .shelf) {
+      overflow: visible;
+    }
+
+    @supports (animation-timeline: view()) {
+      .page-slot,
+      .page-slot::after {
+        animation-timeline: var(--next, none);
+        animation-range: entry 25% entry 100%;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+      }
+
+      /* The veil spans the whole covering, so it has no start to jump at. */
+      .page-slot::after {
+        animation-range: entry 0% entry 100%;
+      }
+
+      .page-slot {
+        animation-name: page-under;
+      }
+
+      .page-slot:first-child,
+      .page-slot:last-child {
+        animation-name: none;
+      }
+
+      .page-slot::after {
+        animation-name: page-veil;
+      }
+
+      .page-slot:last-child::after {
+        animation-name: none;
+      }
+
+      /* The shelf is the last page, and it gathers the chapter before it:
+         that chapter neither settles back nor dims. Its copy lets go as the
+         shelf starts to cover it, and the fifth card takes its place. */
+      .page-slot:has(+ .page-slot > .shelf),
+      .page-slot:has(+ .page-slot > .shelf)::after {
+        animation-name: none;
+      }
+
+      .page-slot:has(+ .page-slot > .shelf) .chapter-copy {
+        animation: shelf-release linear forwards;
+        animation-timeline: var(--next);
+        animation-range: entry 0% entry 12%;
+      }
+
+      /* In a row, the first four cards start behind the fifth and slide out
+         to their places one after another, the nearest first. The distance is
+         the card's own width and the gap, so nothing has to measure it. */
+      @media (min-width: 1024px) {
+        .pages .shelf-item .shelf-card {
+          animation: shelf-slide both;
+          animation-timeline: var(--self);
+          animation-range: entry calc(74% - var(--i) * 8%) entry calc(102% - var(--i) * 8%);
+        }
+      }
+
+      .pages .shelf-item:nth-child(5) .shelf-card {
+        animation: shelf-fade both;
+        animation-timeline: var(--self);
+        animation-range: entry 42% entry 70%;
+      }
+
+      /* The heading arrives with the cards. */
+      .pages .shelf-title {
+        animation: shelf-fade both;
+        animation-timeline: var(--self);
+        animation-range: entry 40% entry 68%;
+      }
+    }
+  }
+
+  @keyframes page-under {
+    to {
+      scale: 0.96;
+    }
+  }
+
+  @keyframes page-veil {
+    /* Ease in, so the veil starts from nothing as the covering begins and
+       deepens with it, with no visible first step. */
+    from {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.6);
+    }
+    to {
+      opacity: 0.22;
+    }
+  }
+
+  @keyframes shelf-release {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes shelf-slide {
+    from {
+      transform: translateX(calc((5 - var(--i)) * (100% + 1.5rem)));
+      opacity: 0;
+      animation-timing-function: var(--ease-out);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  @keyframes shelf-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Narrow: the stage follows the copy at full width, 32px under the link
+     (the link's own 0.3rem underline padding counts toward it). */
+  .chapter-grid {
+    display: grid;
+    /* One column that may shrink: a stage is laid out in its own pixels and
+       its widest line would otherwise set the column's least width, pushing
+       the copy past the edge of a 360px screen. */
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: calc(2rem - 0.3rem);
+    align-items: center;
+  }
+
+  .chapter-copy,
+  .stage-zoom {
+    min-width: 0;
+  }
+
+  @media (min-width: 1024px) {
+    /* The page's twelve columns: the copy over five, the stage over seven,
+       each starting on a column line. The copy's five are never narrower
+       than 400px, and the stage starts 48px from the copy's edge. */
+    .chapter-grid {
+      grid-template-columns: max(400px, calc((500% - 14rem) / 12)) minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+
+    .chapter-copy {
+      grid-column: 1;
+    }
+
+    .chapter-grid > :last-child {
+      grid-column: 2;
+      margin-left: 1rem;
+    }
+  }
+
+  /* From 1280px the stage is scaled up to one and a half times its column, or
+     62% of the canvas, whichever is less (components/StageZoom in
+     ChapterStage.tsx). It starts one gap to the left of its column and never
+     closer than 48px to the copy, so at 1440 it runs from 600 to 1400, and
+     it grows with the screen from there. */
+  @media (min-width: 1280px) {
+    .chapter-copy {
+      max-width: 27.5rem;
+    }
+
+    .chapter-grid > .stage-zoom {
+      width: 100%;
+      margin-left: -2rem;
+    }
+  }
+
+  .chapter-title {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-variation-settings: normal;
+    font-size: clamp(3rem, 5.2vw, 4.5rem);
+    line-height: 0.98;
+    color: var(--w-ink);
+    text-wrap: balance;
+  }
+
+  /* A long name sets smaller rather than running to four lines. */
+  .chapter-title[data-long='true'] {
+    font-size: clamp(1.875rem, 3.4vw, 3.25rem);
+    line-height: 1.06;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* The line is the chapter's main statement, in the world's own display
+     face and full ink. Under it the role says who did the work, and the
+     figure stands on its own: the number in the display face, the words that
+     say what it counts in the interface face and the soft ink. */
+  .chapter-line {
+    margin-top: 1.4rem;
+    font-family: var(--w-display);
+    font-weight: 400;
+    letter-spacing: var(--w-display-track);
+    font-size: 1.6875rem;
+    line-height: 1.32;
+    color: var(--w-ink);
+    text-wrap: pretty;
+  }
+
+  .chapter-role {
+    margin-top: 1.5rem;
+    font-family: var(--w-ui);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+  }
+
+  .chapter-figure {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--w-rule);
+  }
+
+  .chapter-figure b {
+    display: block;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 3.25rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    color: var(--w-ink);
+  }
+
+  .chapter-figure span {
+    display: block;
+    max-width: 27.5rem;
+    margin-top: 0.625rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+  }
+
+  /* The line is 27px, and from 1280px it sets smaller where its words would
+     run past two lines of the copy's 27.5rem: the size at which the sentence
+     is twice that width. */
+  @media (min-width: 1280px) {
+    .chapter-line {
+      font-size: min(1.6875rem, calc(55rem / var(--line-em, 1)));
+    }
+  }
+
+  .chapter-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding-bottom: 0.3rem;
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--w-ink);
+    background: linear-gradient(var(--w-accent), var(--w-accent)) 0 100% / 1.5rem 2px no-repeat;
+    transition: background-size 360ms var(--ease-out);
+  }
+
+  .chapter-link:hover,
+  .chapter-link:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  [data-world] :focus-visible {
+    outline-color: var(--w-accent);
+  }
+
+  /* -------------------------------------------------------------------------
+     The shelf
+
+     All five projects side by side after their chapters, each card on its
+     project's own ground. A card is one link: the project's stage as a
+     thumbnail, its name, its role and its figure. Pointing at a card or
+     tabbing to it opens it downward onto the project's line and the way in;
+     no other card moves. Below 1024px the cards are a list, with the line
+     showing and no stage.
+     ------------------------------------------------------------------------- */
+  .shelf {
+    position: relative;
+    /* Its own stacking context, so a card that opens downward stays above
+       whatever follows the shelf. */
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: max(5rem, calc(var(--masthead-h) + 0.5rem)) 5rem;
+    background-color: var(--ground);
+    overflow-x: clip;
+  }
+
+  /* The shelf is the last page of the home page's stack: it takes the stack's
+     rounded head and clips to it. */
+  .page-slot > .shelf {
+    border-radius: 24px 24px 0 0;
+  }
+
+  .shelf-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1.16;
+    color: var(--ink);
+  }
+
+  .shelf-row {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    list-style: none;
+  }
+
+  .shelf-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--panel-edge);
+    border-radius: 16px;
+    background-color: var(--w-ground);
+    box-shadow: var(--panel-lift);
+    color: var(--w-ink);
+  }
+
+  .shelf-card:focus-visible {
+    outline-color: var(--w-accent);
+  }
+
+  .shelf-name {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--w-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* A long name sets smaller rather than running to five lines. */
+  .shelf-name[data-long='true'] {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .shelf-role {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--w-ui);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--w-ink-soft);
+  }
+
+  /* The figure sits at the foot of the card, so the numbers of all five
+     cards stand on one line however long the title above them runs. */
+  .shelf-figure {
+    display: block;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .shelf-figure b {
+    display: block;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: 1.625rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--w-ink);
+  }
+
+  /* The figure's own sentence, in full: it wraps to as many lines as it needs
+     and is never cut. */
+  .shelf-figure span {
+    display: block;
+    min-height: 4.2em;
+    margin-top: 0.375rem;
+    font-family: var(--w-ui);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--w-ink-soft);
+  }
+
+  .shelf-more-in {
+    display: block;
+  }
+
+  /* The list has no stage and no way in to name: the whole card is the way. */
+  .shelf-stage,
+  .shelf-go {
+    display: none;
+  }
+
+  .shelf-line {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--w-ink);
+  }
+
+  .shelf-go {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--w-ui);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--w-ink);
+  }
+
+  @media (min-width: 1024px) {
+    .shelf-row {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* The stage is drawn at its natural width and scaled to the card's; the
+       card shows its top 150px. */
+    .shelf-stage {
+      display: block;
+      height: 150px;
+      margin-bottom: 1rem;
+      clip-path: inset(0);
+      pointer-events: none;
+    }
+
+    .shelf-stage-fit {
+      display: block;
+      width: 43.5rem;
+    }
+
+    /* The figure sits at the card's foot, so the five line up. */
+    .shelf-figure {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    /* The line and the way in open below the card, which grows downward on
+       its own: the row keeps its height, so no other card moves. The open
+       part carries the card's ground, its side edges and its rounded foot.
+       It is inset by the card's own padding, so its text starts where the
+       card's text starts, and the three gaps in it (under the card, between
+       the line and the way in, above its foot) are one rhythm: 1rem. */
+    .shelf-card {
+      position: relative;
+    }
+
+    .shelf-card:hover,
+    .shelf-card:focus-visible {
+      z-index: 2;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .shelf-more {
+      position: absolute;
+      top: 100%;
+      left: -1px;
+      right: -1px;
+      display: grid;
+      grid-template-rows: 0fr;
+      border: 1px solid var(--panel-edge);
+      border-top: 0;
+      border-radius: 0 0 16px 16px;
+      background-color: var(--w-ground);
+      box-shadow: var(--panel-lift);
+      /* Closed, it is a hairline under the card: it must neither show nor
+         take the pointer. */
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        grid-template-rows 360ms var(--ease-out),
+        opacity 0s linear 360ms;
+    }
+
+    /* The inset is on the side only: a block padding here would keep the
+       closed panel from collapsing to nothing. */
+    .shelf-more-in {
+      min-height: 0;
+      overflow: hidden;
+      padding-inline: 1.25rem;
+    }
+
+    .shelf-go {
+      display: block;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .shelf-card:hover .shelf-more,
+    .shelf-card:focus-visible .shelf-more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        grid-template-rows 360ms var(--ease-out),
+        opacity 0s linear 0s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shelf-more {
+      transition: none;
+    }
+  }
+
+}
+
+/* ---------------------------------------------------------------------------
+   Entrance grammar
+
+   One entrance for every chapter: each line of copy rises 14px out of a fade,
+   one after another, and a stage rises 28px and settles from 0.985. Driven by
+   the scroll position (animation-timeline: view()) where the browser can, so
+   it runs on the compositor and scrolling back reverses it exactly. Elsewhere
+   a script marks the document `.w-motion` and each [data-enter] block `.in`
+   when it is first seen (components/EnterObserver.tsx).
+
+   The default is the finished state: without either, content is simply there.
+   --------------------------------------------------------------------------- */
+@keyframes w-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes w-stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-enter] > * {
+      animation: w-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--i, 0) * 6%) entry calc(70% + var(--i, 0) * 6%);
+    }
+
+    .js [data-enter] > :nth-child(2) { --i: 1; }
+    .js [data-enter] > :nth-child(3) { --i: 2; }
+    .js [data-enter] > :nth-child(4) { --i: 3; }
+
+    .js .chapter-stage {
+      animation: w-stage-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .w-motion [data-enter] > *,
+    .w-motion .chapter-stage {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 600ms var(--ease-out),
+        transform 700ms var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 90ms);
+    }
+
+    .w-motion .chapter-stage {
+      transform: translateY(28px) scale(0.985);
+    }
+
+    .w-motion [data-enter] > :nth-child(2) { --i: 1; }
+    .w-motion [data-enter] > :nth-child(3) { --i: 2; }
+    .w-motion [data-enter] > :nth-child(4) { --i: 3; }
+
+    .w-motion .in[data-enter] > *,
+    .w-motion .in.chapter-stage {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Stages
+
+   A stage is one real artefact: a device or browser frame with a shadow. It
+   lies flat on the page; what moves inside it is the artefact's own working.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .stage {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--w-ui);
+  }
+
+  /* The hover target around a stage: it takes no box of its own, so the
+     stage inside keeps the layout it had. */
+  .stage-hover {
+    display: contents;
+  }
+
+  /* The stage's contents, in a box that takes no space but carries inert on a
+     still stage. */
+  .stage-inert {
+    display: contents;
+  }
+
+  .chapter-stage {
+    min-width: 0;
+  }
+
+  .stage-layer {
+    position: relative;
+  }
+
+  /* A frame drawn in CSS: a browser window or a phone. */
+  .frame-browser {
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--frame-rule, rgb(0 0 0 / 0.08));
+    background: var(--frame-ground, #fff);
+    box-shadow:
+      0 40px 80px -30px rgb(30 26 20 / 0.35),
+      0 16px 40px rgb(30 26 20 / 0.1),
+      0 4px 12px rgb(30 26 20 / 0.06);
+  }
+
+  .frame-chrome {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--frame-rule, rgb(0 0 0 / 0.08));
+    background: var(--frame-chrome, #f7f5f2);
+  }
+
+  .frame-chrome > i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--frame-dot, #e2ded8);
+  }
+
+  .frame-chrome > span {
+    margin-left: 10px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    color: var(--frame-muted, #6b6660);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* A band of a project's world inside its case study. */
+@layer components {
+  .case-world-band {
+    position: relative;
+    z-index: 1;
+    background-color: var(--w-ground);
+  }
+}
+
+/* The head of a case study, in its world: the name in the project's own
+   face, the line, and the stage, all on its ground. */
+@layer components {
+  .case-head {
+    background-color: var(--w-ground);
+    overflow-x: clip;
+  }
+
+  .case-title {
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    line-height: 1;
+    color: var(--w-ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* A long name sets smaller rather than running to three lines. */
+  .case-title[data-long='true'] {
+    font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+    line-height: 1.06;
+  }
+
+  .case-subtitle {
+    margin-top: 1rem;
+    font-family: var(--w-ui);
+    font-size: var(--text-lg);
+    line-height: 1.45;
+    color: var(--w-ink-soft);
+    text-wrap: pretty;
+  }
+
+  .case-stage {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .case-stage-inner {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  /* The previous and next case studies, each on its own ground. */
+  .neighbour {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 16px;
+    background-color: var(--w-ground);
+    color: var(--w-ink);
+    transition: translate 360ms var(--ease-out);
+  }
+
+  .neighbour:hover {
+    translate: 0 -3px;
+  }
+
+  .neighbour:last-child {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .neighbour-label {
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    color: var(--w-ink-soft);
+  }
+
+  .neighbour-name {
+    margin-top: auto;
+    font-family: var(--w-display);
+    font-weight: var(--w-display-weight);
+    letter-spacing: var(--w-display-track);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+
+  .neighbour-line {
+    font-family: var(--w-ui);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--w-ink-soft);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 639px) {
+    .neighbour:last-child {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+}

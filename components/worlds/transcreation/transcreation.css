@@ -1,0 +1,289 @@
+/* ---------------------------------------------------------------------------
+   The corpus study's stage
+
+   Old film-poster colours (app/worlds.css, [data-world='transcreation']):
+   deep red #6e1d1b, cream #efe3cf, gold #c9a25a. Han titles in the site's Han
+   face, Latin titles in Newsreader. No text under 14px.
+   --------------------------------------------------------------------------- */
+.tc-stage {
+  --tc-red: #6e1d1b;
+  --tc-deep: #4a1311;
+  --tc-cream: #efe3cf;
+  --tc-paper: #f8efe0;
+  --tc-gold: #c9a25a;
+  /* Soft ink on cream: 5.8:1. */
+  --tc-ink-soft: #7a4a3c;
+  --tc-rule: #d5c3a6;
+  --tc-han: var(--font-han);
+  --tc-latin: var(--font-newsreader), Georgia, serif;
+  position: relative;
+  color: var(--tc-deep);
+  font-family: var(--w-ui);
+}
+
+/* Room under the sheet for the card's foot. */
+.tc-layer {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+/* The sheet, in a cream mount. */
+.tc-frame {
+  width: 88%;
+  min-height: 0;
+  margin: 0 0 0 auto;
+  padding: 12px 12px 14px;
+  border-radius: 6px;
+  background: var(--tc-cream);
+  box-shadow:
+    0 40px 80px -34px rgb(20 4 4 / 0.65),
+    0 12px 28px rgb(20 4 4 / 0.25);
+}
+
+.tc-tab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 2px 4px 10px;
+  font-size: 14px;
+  color: var(--tc-ink-soft);
+}
+
+.tc-sheet[data-glide='true'] img {
+  transition: transform 1300ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.tc-sheet {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--tc-rule);
+  background: #fff;
+}
+
+/* The image is laid out at the table's width; the view's transform pushes in. */
+.tc-sheet img {
+  display: block;
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+  transform: var(--view);
+}
+
+/* The ruled row, in gold, with the rest of the sheet dimmed a little. */
+.tc-band {
+  position: absolute;
+  border: 2.5px solid var(--tc-gold);
+  background: color-mix(in srgb, var(--tc-gold) 12%, transparent);
+  box-shadow: 0 0 0 9999px rgb(74 19 17 / 0.22);
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tc-band[data-on='true'] {
+  opacity: 1;
+}
+
+/* The scan line, across the ruled row. */
+.tc-line {
+  position: absolute;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--tc-gold);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--tc-gold) 70%, transparent);
+}
+
+/* The card with the row's three renderings, in front. */
+.tc-card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48%;
+  padding: 18px 20px 20px;
+  border-radius: 6px;
+  background: var(--tc-red);
+  color: var(--tc-paper);
+  box-shadow:
+    0 34px 60px -26px rgb(20 4 4 / 0.7),
+    0 8px 20px rgb(20 4 4 / 0.3);
+}
+
+.tc-card-pane {
+  animation: tc-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes tc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tc-gold) 55%, transparent);
+}
+
+.tc-row-n,
+.tc-row-year {
+  font-size: 14px;
+  color: #e2c286;
+  font-variant-numeric: tabular-nums;
+}
+
+.tc-row-source {
+  font-family: var(--tc-han);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.tc-row-year {
+  margin-left: auto;
+}
+
+.tc-renderings {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tc-rendering {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  transition:
+    opacity 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tc-rendering[data-on='false'] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tc-rendering dt {
+  font-size: 14px;
+  color: #e2c286;
+}
+
+.tc-rendering dd {
+  font-family: var(--tc-latin);
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.tc-rendering[data-who='official'] dd {
+  font-size: 22px;
+  font-style: italic;
+}
+
+/* Case head: the stage sits where the head leaves it, then pins while its
+   track scrolls by, long enough for the nine rows and the pull-back, held
+   near the middle of the viewport. With motion reduced, or without script,
+   the track is the stage's own height and the stage shows row 7. */
+.tc-pinned {
+  position: sticky;
+  top: clamp(calc(var(--masthead-h) + 1.5rem), 30vh, calc(100vh - 36rem));
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .tc-track {
+    height: 280vh;
+  }
+}
+
+/* The case head: the sheet on the left and the card beside it, so the row
+   and its three renderings are one comparison from the first screen. */
+@media (min-width: 1024px) {
+  .tc-stage[data-operable='true'] .tc-layer {
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .tc-stage[data-operable='true'] .tc-frame {
+    width: 100%;
+    margin: 0;
+  }
+
+  .tc-stage[data-operable='true'] .tc-card {
+    position: relative;
+    width: 100%;
+    align-self: start;
+  }
+}
+
+.tc-hint,
+.tc-full {
+  color: #8a5a12;
+}
+
+.tc-full {
+  display: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .tc-layer {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .tc-frame {
+    width: 100%;
+  }
+
+  /* On a phone the sheet is a row at a time, so the link to the whole sheet
+     takes the scroll hint's place. */
+  .tc-hint {
+    display: none;
+  }
+
+  .tc-full {
+    display: inline;
+  }
+
+  .tc-card {
+    position: relative;
+    width: 94%;
+    margin: 12px 0 0 auto;
+    padding: 18px 18px 20px;
+  }
+
+  .tc-pinned .tc-card {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .tc-rendering {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .tc-row-source {
+    font-size: 21px;
+  }
+}
+
+/* Before the chapter's first run: the whole table, nothing ruled, the card's
+   renderings waiting. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .tc-sheet[data-glide='true'] img {
+    transform: var(--whole);
+  }
+
+  .js .stage[data-run='0'] .tc-sheet[data-glide='true'] .tc-band,
+  .js .stage[data-run='0'] .tc-layer:has([data-glide='true']) .tc-rendering {
+    opacity: 0;
+  }
+}

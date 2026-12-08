@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP 期末考试全能复习手册 (Highlights 1-14 + Section B 手算通关工作台)</title>
+  <style>
+    /* =========================================================
+       Warm Academic Editorial Design Tokens (100% Offline CSS)
+       ========================================================= */
+    :root {
+      --bg: #FAF8F5;
+      --bg-subtle: #F3EFE8;
+      --card: #FFFFFF;
+      --text: #1F2421;
+      --text-muted: #555D57;
+      --border: #E5DFD3;
+      --border-strong: #D4CBB8;
+
+      --terracotta: #B45309;
+      --terracotta-dark: #92400E;
+      --terracotta-soft: #FEF3C7;
+      --terracotta-border: #F59E0B;
+
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --sage: #047857;
+      --sage-soft: #ECFDF5;
+      --sage-border: #A7F3D0;
+
+      --trap: #B91C1C;
+      --trap-soft: #FEF2F2;
+      --trap-border: #FCA5A5;
+
+      --shadow-sm: 0 1px 3px rgba(31, 36, 33, 0.06);
+      --shadow-md: 0 4px 12px rgba(31, 36, 33, 0.07);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: "Georgia", "Cambria", "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       Sticky Header & Navigation
+       ========================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px 0 18px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--terracotta-soft);
+      border: 1px solid #FDE68A;
+      color: var(--terracotta-dark);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Progress Box */
+    .progress-box {
+      min-width: 185px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px 11px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-meta strong {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--sage));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #BFB49E;
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .btn-blue:hover {
+      background: #1E40AF;
+      border-color: #1E40AF;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .btn-sage:hover {
+      background: #065F46;
+      border-color: #065F46;
+    }
+
+    .btn-soft-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .btn-soft-blue:hover {
+      background: #DBEAFE;
+    }
+
+    .btn-soft-terracotta {
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      border-color: #FCD34D;
+    }
+
+    .btn-soft-terracotta:hover {
+      background: #FDE68A;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Prominent Top Tab Switcher */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 2px;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: 0 -2px 6px rgba(31, 36, 33, 0.04);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--card);
+    }
+
+    .tab-btn.active .tab-underline {
+      position: absolute;
+      top: 0;
+      left: 12px;
+      right: 12px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--terracotta);
+    }
+
+    .new-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       Main Container & Views
+       ========================================================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 56px 18px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       4 Iron Rules Banner (View 1 Top)
+       ========================================================= */
+    .iron-rules-banner {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border: 1px solid #FCD34D;
+      border-left: 5px solid var(--terracotta);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .iron-rules-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .iron-rules-title h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--terracotta-dark);
+    }
+
+    .iron-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .rule-item {
+      background: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Drill Quick-Jump Strip */
+    .drill-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .jump-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .jump-chip:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+      background: var(--terracotta-soft);
+    }
+
+    /* =========================================================
+       Cards (Both Drills & Highlights)
+       ========================================================= */
+    .study-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      overflow: hidden;
+      scroll-margin-top: 138px;
+      transition: border-color 0.2s ease;
+    }
+
+    .study-card.mastered {
+      border-color: var(--sage-border);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 20px;
+      background: #FDFCFA;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: var(--terracotta);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .card-index.blue-idx {
+      background: var(--blue);
+    }
+
+    .card-index.sage-idx {
+      background: var(--sage);
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .tag-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .tag-sage { background: var(--sage-soft); color: var(--sage); border-color: var(--sage-border); }
+    .tag-terra { background: var(--terracotta-soft); color: var(--terracotta-dark); border-color: #FDE68A; }
+
+    .master-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .master-label:has(input:checked) {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage);
+    }
+
+    .master-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px 20px;
+    }
+
+    /* Callout Boxes */
+    .trick-box {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-left: 4px solid var(--sage);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .trick-box .box-label {
+      font-weight: 800;
+      color: var(--sage);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .question-box .box-label {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .trap-box {
+      background: var(--trap-soft);
+      border: 1px solid var(--trap-border);
+      border-left: 4px solid var(--trap);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-top: 16px;
+      font-size: 0.87rem;
+      color: #7F1D1D;
+    }
+
+    .trap-box .box-label {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--trap);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .chinese-tip {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #78350F;
+    }
+
+    .chinese-tip strong.tip-head {
+      display: block;
+      color: var(--terracotta-dark);
+      margin-bottom: 3px;
+    }
+
+    .e-sticky {
+      background: #FEF9C3;
+      border: 1px dashed #CA8A04;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: #713F12;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .e-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .e-chip {
+      background: #FFFFFF;
+      border: 1px solid #FDE047;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #854D0E;
+    }
+
+    /* =========================================================
+       Math, Matrices & Tables (Offline)
+       ========================================================= */
+    .math-block {
+      font-family: var(--font-serif);
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin: 8px 0;
+      overflow-x: auto;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.86em;
+      color: #1E293B;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .frac-num {
+      border-bottom: 1.2px solid var(--text);
+      padding: 0 5px 2px 5px;
+    }
+
+    .frac-den {
+      padding: 2px 5px 0 5px;
+    }
+
+    .big-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 3px;
+    }
+
+    .big-op .op-top, .big-op .op-bot {
+      font-size: 0.68em;
+    }
+
+    .big-op .op-sym {
+      font-size: 1.3em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #FFFFFF;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    table.data-table.center-nums td:not(:first-child),
+    table.data-table.center-nums th:not(:first-child) {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    table.cross-grid th {
+      background: #EFF6FF;
+      color: var(--blue);
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    table.cross-grid td.row-head {
+      background: #FEF3C7;
+      color: var(--terracotta-dark);
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    table.cross-grid td {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    /* =========================================================
+       Step-by-Step Interactive Solution Accordion
+       ========================================================= */
+    .steps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .steps-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps-counter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .step-item.step-hidden {
+      display: none;
+    }
+
+    .step-head {
+      background: var(--bg-subtle);
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-content {
+      padding: 11px 14px;
+      font-size: 0.89rem;
+    }
+
+    .final-answer-bar {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #1F2421;
+      color: #FAF8F5;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       Interactive Self-Check & Mini Tools
+       ========================================================= */
+    .quiz-box, .tool-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .quiz-title, .tool-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .text-input, .select-input {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      min-width: 150px;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .feedback-msg {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-msg.show {
+      display: block;
+    }
+
+    .feedback-msg.ok {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+    }
+
+    .feedback-msg.err {
+      background: var(--trap-soft);
+      border: 1px solid var(--trap-border);
+      color: var(--trap);
+    }
+
+    .softmax-out, .fsa-out {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.7;
+    }
+
+    /* =========================================================
+       View 2: Highlights Search & Filter Controls
+       ========================================================= */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--terracotta);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .en-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .en-list li {
+      margin-bottom: 8px;
+    }
+
+    .en-list ul {
+      margin-top: 5px;
+      padding-left: 18px;
+    }
+
+    .en-list strong.term {
+      color: var(--blue);
+    }
+
+    .svg-box {
+      margin: 10px 0;
+      padding: 12px;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       Recall Blur Mode (背诵遮罩模式)
+       ========================================================= */
+    body.blur-mode .blur-target {
+      filter: blur(5.5px);
+      background: rgba(180, 83, 9, 0.06);
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.18s ease, background 0.18s ease;
+    }
+
+    body.blur-mode .blur-target:hover {
+      filter: blur(3px);
+    }
+
+    body.blur-mode .blur-target.peeked {
+      filter: none;
+      background: transparent;
+      user-select: text;
+    }
+
+    .blur-hint-bar {
+      display: none;
+      background: #1F2421;
+      color: #FAF8F5;
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+    }
+
+    body.blur-mode .blur-hint-bar {
+      display: block;
+    }
+
+    /* =========================================================
+       Responsive Tweaks
+       ========================================================= */
+    @media (max-width: 680px) {
+      .header-inner { padding: 10px 12px 0 12px; }
+      .container { padding: 14px 12px 44px 12px; }
+      .card-header, .card-body { padding: 14px; }
+      .brand-block h1 { font-size: 1rem; }
+      .tab-btn { padding: 9px 12px; font-size: 0.83rem; }
+      .progress-box { width: 100%; }
+    }
+
+    /* =========================================================
+       Print / Export PDF Stylesheet
+       ========================================================= */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+
+      .no-print,
+      .top-header,
+      .drill-jump-strip,
+      .filter-toolbar,
+      .steps-toolbar,
+      .quiz-box,
+      .tool-box,
+      .blur-hint-bar,
+      .jump-drill-btn {
+        display: none !important;
+      }
+
+      .print-banner {
+        display: block !important;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .view-panel {
+        display: block !important;
+      }
+
+      .step-item.step-hidden {
+        display: block !important;
+      }
+
+      body.blur-mode .blur-target {
+        filter: none !important;
+        background: transparent !important;
+      }
+
+      .study-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+        margin-bottom: 14px !important;
+      }
+
+      .iron-rules-banner, .trick-box, .question-box, .trap-box, .chinese-tip, .e-sticky, .math-block {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    .print-banner {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Recall Blur Mode Hint Strip -->
+  <div class="blur-hint-bar no-print">
+    🙈 <strong>背诵遮罩模式已开启</strong>：核心英文答案与步骤已模糊隐藏 —— 点击任意模糊区域可单独揭开核对，再次点击恢复遮罩。
+  </div>
+
+  <!-- Sticky Top Header -->
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-block">
+          <h1>NLP 期末考试全能复习手册 <span style="font-weight:500;color:var(--text-muted);font-size:0.86em;">(Highlights 1–14 + Section B 手算通关工作台)</span></h1>
+          <div class="exam-badge">
+            <span class="badge-dot"></span>
+            <span>下周一期末考（必须出席）| Section A 简答 + Section B 手算/画图/开放题</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="progress-box" title="进度自动保存至本地浏览器">
+            <div class="progress-meta">
+              <span>总掌握进度</span>
+              <strong id="progressLabel">0 / 20 (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <button type="button" id="blurToggleBtn" class="btn btn-soft-terracotta" onclick="toggleBlurMode()">
+            🙈 背诵遮罩模式
+          </button>
+
+          <button type="button" class="btn" onclick="window.print()">
+            🖨️ 打印 / 导出 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Prominent 2-Tab Switcher (Defaults to View 1: Calculation Workbench) -->
+      <nav class="tab-bar" role="tablist" aria-label="复习模块切换">
+        <button type="button" id="tabBtnDrills" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('drills')">
+          <span class="tab-underline"></span>
+          <span>🧮 Section B 手算与画图题通关工作台</span>
+          <span class="new-pill">NEW 重点加练</span>
+        </button>
+        <button type="button" id="tabBtnHighlights" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('highlights')">
+          <span class="tab-underline"></span>
+          <span>📚 14大核心考点速记 (Highlights 1–14)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Print-only Header -->
+    <div class="print-banner">
+      <h1 style="margin:0;font-size:16pt;">NLP 期末考试全能复习手册 (Highlights 1–14 + Section B 手算通关工作台)</h1>
+      <p style="margin:4px 0 0 0;font-size:9.5pt;color:#444;">下周一期末考 | Section A 简答 + Section B 手算/画图/开放题 | 全量步骤已自动展开</p>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: SECTION B 手算与画图题通关工作台 (DEFAULT ACTIVE VIEW)
+         ===================================================================== -->
+    <section id="view-drills" class="view-panel active" role="tabpanel" aria-labelledby="tabBtnDrills">
+
+      <!-- 4 Iron Rules Quick-Win Banner -->
+      <div class="iron-rules-banner">
+        <div class="iron-rules-title">
+          <h2>🔥 考场手算轻松应对 4 条铁律</h2>
+          <span style="font-size:0.78rem;color:var(--terracotta-dark);font-weight:600;">稳拿 90%+ 过程分，考场不慌</span>
+        </div>
+        <div class="iron-rules-grid">
+          <div class="rule-item"><span class="rule-num">1</span><strong>先写公式再代数字：</strong>过程分占一半，哪怕最后小数按错也不亏。</div>
+          <div class="rule-item"><span class="rule-num">2</span><strong>没计算器就留分数或保留 e：</strong>如 <span class="mono">9/4394</span>、<span class="mono">e²/(e²+1)</span> 同样拿满分。</div>
+          <div class="rule-item"><span class="rule-num">3</span><strong>死记 4 个 e 值：</strong><span class="mono">e⁰=1, e¹≈2.718, e²≈7.389, e⁻¹≈0.368</span>。</div>
+          <div class="rule-item"><span class="rule-num">4</span><strong>看清表头和维度：</strong>Bigram <strong>行是前词、列是后词</strong>；Attention <strong>先把 K 放倒再乘</strong>。</div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Chips to 6 Drills -->
+      <div class="drill-jump-strip no-print">
+        <a class="jump-chip" href="#drill-1">① Bigram 句概率</a>
+        <a class="jump-chip" href="#drill-2">② Cosine Similarity</a>
+        <a class="jump-chip" href="#drill-3">③ Transformer Q/K/V</a>
+        <a class="jump-chip" href="#drill-4">④ Naïve Bayes 平滑</a>
+        <a class="jump-chip" href="#drill-5">⑤ Regex ↔ FSA 画图</a>
+        <a class="jump-chip" href="#drill-6">⑥ HMM Forward vs Viterbi</a>
+      </div>
+
+      <!-- ==================== DRILL 1: BIGRAM ==================== -->
+      <article id="drill-1" class="study-card" data-master-id="drill-1">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index">DRILL 01</span>
+            <h3>题型 1：Bigram 句概率计算（课堂原味案例：I like MPU）</h3>
+            <span class="tag-pill tag-terra">必考送分题</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-1', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对三步法</span>
+            1）看清表格方向：<strong>行 = 前词 w<sub>i-1</sub></strong>，<strong>列 = 后词 w<sub>i</sub></strong>；
+            2）检查句子要不要补句首 <code>&lt;s&gt;</code> 和句尾 <code>&lt;/s&gt;</code>；
+            3）按顺序一对一对查表，全部相乘即得答案。
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0 0 8px 0;">Given the Bigram probability table <strong>P(w<sub>i</sub> | w<sub>i-1</sub>)</strong> where <strong>rows</strong> represent previous words (<code>&lt;s&gt;</code>, <code>I</code>, <code>like</code>, <code>MPU</code>) and <strong>columns</strong> represent next words (<code>I</code>, <code>like</code>, <code>MPU</code>, <code>&lt;/s&gt;</code>), compute <strong>P(&lt;s&gt; I like MPU &lt;/s&gt;)</strong>.</p>
+            <div class="table-wrap">
+              <table class="data-table center-nums">
+                <thead>
+                  <tr>
+                    <th>Prev w<sub>i-1</sub> \ Next w<sub>i</sub></th>
+                    <th>I</th>
+                    <th>like</th>
+                    <th>MPU</th>
+                    <th>&lt;/s&gt;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>&lt;s&gt;</strong></td><td>0.5</td><td>0.0</td><td>0.2</td><td>0.0</td></tr>
+                  <tr><td><strong>I</strong></td><td>0.0</td><td>0.6</td><td>0.1</td><td>0.0</td></tr>
+                  <tr><td><strong>like</strong></td><td>0.0</td><td>0.0</td><td>0.5</td><td>0.1</td></tr>
+                  <tr><td><strong>MPU</strong></td><td>0.1</td><td>0.1</td><td>0.0</td><td>0.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Solution -->
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-1')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-1')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-1')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-1">已展开 1 / 3 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-1">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Write the Bigram Chain Rule Formula</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <div class="math-block">
+                  P(&lt;s&gt; I like MPU &lt;/s&gt;) = P(I | &lt;s&gt;) &times; P(like | I) &times; P(MPU | like) &times; P(&lt;/s&gt; | MPU)
+                </div>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Look Up Each Probability (Row &rarr; Column)</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list" style="margin:0;">
+                  <li>Row <code>&lt;s&gt;</code>, Col <code>I</code> &rarr; <span class="mono">P(I | &lt;s&gt;) = 0.5</span></li>
+                  <li>Row <code>I</code>, Col <code>like</code> &rarr; <span class="mono">P(like | I) = 0.6</span></li>
+                  <li>Row <code>like</code>, Col <code>MPU</code> &rarr; <span class="mono">P(MPU | like) = 0.5</span></li>
+                  <li>Row <code>MPU</code>, Col <code>&lt;/s&gt;</code> &rarr; <span class="mono">P(&lt;/s&gt; | MPU) = 0.8</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 3 — Multiply Carefully</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0;">0.5 &times; 0.6 &times; 0.5 &times; 0.8 = 0.30 &times; 0.40 = <strong>0.12</strong></p>
+                <div class="final-answer-bar">Final Answer: P(&lt;s&gt; I like MPU &lt;/s&gt;) = 0.12</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self-Check Quiz -->
+          <div class="quiz-box no-print">
+            <div class="quiz-title">✍️ 快速自测验证（直接输入数字测试）</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);">主问题：<code>P(&lt;s&gt; I like MPU &lt;/s&gt;)</code> 等于多少？</div>
+            <div class="quiz-row">
+              <input id="q-drill1-a" type="text" class="text-input" placeholder="例如 0.12 或 3/25" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill1-a','fb-drill1-a',['0.12','.12','3/25'],'正确！0.5 × 0.6 × 0.5 × 0.8 = 0.12。')">验证答案</button>
+            </div>
+            <div id="fb-drill1-a" class="feedback-msg"></div>
+
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:12px;">加练小题：查上表计算 <code>P(&lt;s&gt; MPU &lt;/s&gt;)</code> = ?</div>
+            <div class="quiz-row">
+              <input id="q-drill1-b" type="text" class="text-input" placeholder="提示：P(MPU|<s>) × P(</s>|MPU)" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill1-b','fb-drill1-b',['0.16','.16','4/25'],'漂亮！P(MPU|<s>) × P(</s>|MPU) = 0.2 × 0.8 = 0.16。')">验证答案</button>
+            </div>
+            <div id="fb-drill1-b" class="feedback-msg"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>最容易犯的错：</strong>① 把行列查反（把 <code>P(like | I)</code> 查成了 <code>like</code> 行 <code>I</code> 列的 0.0）；② 忘记乘结尾的 <code>P(&lt;/s&gt; | MPU) = 0.8</code>；③ 如果真遇到某个 bigram 是 0，记住写一句话：<em>"Zero probability occurs due to data sparsity; smoothing (e.g., Add-1) or backoff can solve this."</em>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DRILL 2: COSINE SIMILARITY ==================== -->
+      <article id="drill-2" class="study-card" data-master-id="drill-2">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index">DRILL 02</span>
+            <h3>题型 2：Cosine Similarity 余弦相似度（共现统计表题）</h3>
+            <span class="tag-pill tag-terra">高频必考</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-2', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对三步法</span>
+            1）把表里每个词的那一整行抽出来当向量（如 <span class="mono">NLP = [3, 4, 0]</span>）；
+            2）算分子<strong>点积</strong>（对应位置相乘再相加）；
+            3）算分母<strong>两个向量的模长之积</strong>（勾股定理：平方和再开根号），一除即得结果。
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0 0 8px 0;">Given the word–context co-occurrence count table below, compute the Cosine Similarity between <strong>(a) NLP and AI</strong>, and <strong>(b) NLP and MPU</strong>. Which pair is more semantically similar?</p>
+            <div class="table-wrap">
+              <table class="data-table center-nums">
+                <thead>
+                  <tr>
+                    <th>Word \ Context</th>
+                    <th>study</th>
+                    <th>love</th>
+                    <th>campus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>NLP</strong></td><td>3</td><td>4</td><td>0</td></tr>
+                  <tr><td><strong>AI</strong></td><td>4</td><td>3</td><td>0</td></tr>
+                  <tr><td><strong>MPU</strong></td><td>0</td><td>3</td><td>4</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-2')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-2')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-2')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-2">已展开 1 / 4 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-2">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Write the Formula &amp; Extract Vectors</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <div class="math-block">
+                  cos(<b>A</b>, <b>B</b>) =
+                  <span class="frac"><span class="frac-num"><b>A</b> &middot; <b>B</b></span><span class="frac-den">||<b>A</b>|| ||<b>B</b>||</span></span>
+                  =
+                  <span class="frac"><span class="frac-num">&Sigma; A<sub>i</sub>B<sub>i</sub></span><span class="frac-den">&radic;(&Sigma; A<sub>i</sub><sup>2</sup>) &middot; &radic;(&Sigma; B<sub>i</sub><sup>2</sup>)</span></span>
+                </div>
+                <p style="margin:4px 0 0 0;" class="mono">v(NLP) = [3, 4, 0], &nbsp; v(AI) = [4, 3, 0], &nbsp; v(MPU) = [0, 3, 4]</p>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Compute Euclidean Norms (||v||)</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list mono" style="margin:0;">
+                  <li>||NLP|| = &radic;(3² + 4² + 0²) = &radic;25 = 5</li>
+                  <li>||AI|| &nbsp;= &radic;(4² + 3² + 0²) = &radic;25 = 5</li>
+                  <li>||MPU|| = &radic;(0² + 3² + 4²) = &radic;25 = 5</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 3 — Compute Dot Products &amp; Divide</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 6px 0;"><strong>(a) NLP &amp; AI:</strong> <span class="mono">NLP &middot; AI = 3&times;4 + 4&times;3 + 0&times;0 = 12 + 12 = 24</span> &rarr; <span class="mono">cos(NLP, AI) = 24 / (5 &times; 5) = 24/25 = <strong>0.96</strong></span></p>
+                <p style="margin:0;"><strong>(b) NLP &amp; MPU:</strong> <span class="mono">NLP &middot; MPU = 3&times;0 + 4&times;3 + 0&times;4 = 12</span> &rarr; <span class="mono">cos(NLP, MPU) = 12 / (5 &times; 5) = 12/25 = <strong>0.48</strong></span></p>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 4 — Conclusion</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <div class="final-answer-bar">cos(NLP, AI) = 0.96 &gt; cos(NLP, MPU) = 0.48 &nbsp;&rArr;&nbsp; "NLP" and "AI" are more semantically similar.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-box no-print">
+            <div class="quiz-title">✍️ 快速自测验证</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);">请用上表手算 <code>cos(AI, MPU)</code>（填小数或分数均可）：</div>
+            <div class="quiz-row">
+              <input id="q-drill2" type="text" class="text-input" placeholder="例如 0.36 或 9/25" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill2','fb-drill2',['0.36','.36','9/25'],'完全正确！AI·MPU = 4×0 + 3×3 + 0×4 = 9，除以 5×5=25 得 9/25 = 0.36。')">验证答案</button>
+            </div>
+            <div id="fb-drill2" class="feedback-msg"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>防踩坑：</strong>① 别忘记分母是<strong>两个模长相乘</strong>（不是相加！也不是忘了开根号）；② 如果考场遇到开不尽的根号（如 <span class="mono">&radic;14</span>），直接保留 <span class="mono">10 / (&radic;14 &middot; &radic;5) = 10 / &radic;70</span> 就拿满分；③ 余弦相似度只看<strong>夹角</strong>，不受向量长度（词频总量）影响。
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DRILL 3: TRANSFORMER ATTENTION ==================== -->
+      <article id="drill-3" class="study-card" data-master-id="drill-3">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index">DRILL 03</span>
+            <h3>题型 3：Transformer Attention (Q, K, V) 矩阵手推（含交叉乘法表 + 非单位矩阵 V 避坑）</h3>
+            <span class="tag-pill tag-terra">压轴核心大题</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-3', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对口诀</span>
+            <strong>「K 先放倒，左行乘上列，除以 &radic;d<sub>k</sub>，按行套 e 归一化，最后必乘 V」</strong>
+          </div>
+
+          <!-- Sticky e Values Reference Card -->
+          <div class="e-sticky">
+            <div><strong>📌 自然常数 e 速查便签（e ≈ 2.718，exp(x) 就是 e<sup>x</sup>）：</strong></div>
+            <div class="e-values">
+              <span class="e-chip">e⁰ = 1</span>
+              <span class="e-chip">e¹ ≈ 2.718</span>
+              <span class="e-chip">e² ≈ 7.389</span>
+              <span class="e-chip">e⁻¹ ≈ 0.368</span>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0 0 8px 0;">Given 2 tokens with <strong>d<sub>k</sub> = 4</strong> and <strong>d<sub>v</sub> = 2</strong>:</p>
+            <div class="mono" style="background:#FFFFFF;border:1px solid var(--blue-border);border-radius:6px;padding:10px 12px;line-height:1.8;">
+              Q = [[2, 0, 2, 0], [0, 2, 0, 0]]<br/>
+              K = [[1, 0, 1, 0], [0, 1, 0, 0]]<br/>
+              V = [[2, 4], [1, 0]]
+            </div>
+            <p style="margin:8px 0 0 0;">Compute the Scaled Dot-Product Attention output: <strong>Z = softmax(QK<sup>T</sup> / &radic;d<sub>k</sub>) V</strong>.</p>
+          </div>
+
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-3')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-3')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-3')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-3">已展开 1 / 4 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-3">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Scores QK<sup>T</sup>（先把 K 放倒成列，摆出“交叉乘法表”）</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 8px 0;font-size:0.85rem;color:var(--text-muted);">K 转置（放倒）后，原第 1 行变为第 1 列 <code>k₁ᵀ=[1,0,1,0]ᵀ</code>，原第 2 行变为第 2 列 <code>k₂ᵀ=[0,1,0,0]ᵀ</code>。格子 = 左边整行 &middot; 上边整列（对应位相乘再相加）：</p>
+                <div class="table-wrap">
+                  <table class="data-table cross-grid">
+                    <thead>
+                      <tr>
+                        <th>Q 行 \ K<sup>T</sup> 列</th>
+                        <th>Col 1: k₁<sup>T</sup> = [1, 0, 1, 0]<sup>T</sup></th>
+                        <th>Col 2: k₂<sup>T</sup> = [0, 1, 0, 0]<sup>T</sup></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="row-head">Row 1: q₁ = [2, 0, 2, 0]</td>
+                        <td>2(1)+0(0)+2(1)+0(0) = <strong>4</strong></td>
+                        <td>2(0)+0(1)+2(0)+0(0) = <strong>0</strong></td>
+                      </tr>
+                      <tr>
+                        <td class="row-head">Row 2: q₂ = [0, 2, 0, 0]</td>
+                        <td>0(1)+2(0)+0(1)+0(0) = <strong>0</strong></td>
+                        <td>0(0)+2(1)+0(0)+0(0) = <strong>2</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin:4px 0 0 0;" class="mono">Result: QK<sup>T</sup> = [[4, 0], [0, 2]]</p>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Scale &divide; &radic;d<sub>k</sub></div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0;">Since <strong>d<sub>k</sub> = 4</strong> (number of columns in Q and K), <strong>&radic;d<sub>k</sub> = &radic;4 = 2</strong>. Divide every entry by 2:</p>
+                <div class="math-block mono">Scaled Scores = [[4/2, 0/2], [0/2, 2/2]] = <strong>[[2, 0], [0, 1]]</strong></div>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 3 — Softmax Per Row（每行独立套 e &rarr; 求和作分母 &rarr; 各自除分母）</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list mono" style="margin:0;">
+                  <li><strong>Row 1 [2, 0]:</strong> e² = 7.389, e⁰ = 1 &rarr; sum = 8.389 &rarr; [7.389/8.389, 1/8.389] = <strong>[0.8808, 0.1192]</strong></li>
+                  <li><strong>Row 2 [0, 1]:</strong> e⁰ = 1, e¹ = 2.718 &rarr; sum = 3.718 &rarr; [1/3.718, 2.718/3.718] = <strong>[0.2689, 0.7311]</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 4 — Weighted Sum Output = Weights &times; V（千万别漏乘 V！）</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 6px 0;font-size:0.85rem;color:var(--text-muted);">这里 V = [[2, 4], [1, 0]] 不是单位矩阵，每一行权重分别乘到 v₁=[2, 4] 和 v₂=[1, 0] 上再相加：</p>
+                <ul class="en-list mono" style="margin:0;">
+                  <li><strong>Row 1:</strong> 0.8808&times;[2, 4] + 0.1192&times;[1, 0] = [1.7616 + 0.1192, 3.5232 + 0] = <strong>[1.8808, 3.5232]</strong></li>
+                  <li><strong>Row 2:</strong> 0.2689&times;[2, 4] + 0.7311&times;[1, 0] = [0.5378 + 0.7311, 1.0756 + 0] = <strong>[1.2689, 1.0756]</strong></li>
+                </ul>
+                <div class="final-answer-bar">Final Output Z = [[1.8808, 3.5232], [1.2689, 1.0756]]</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Live Softmax Row Practice Calculator -->
+          <div class="tool-box no-print">
+            <div class="tool-title">🧪 互动工具：Softmax 按行计算练习器（随便输 2~3 个数，秒看拆解步骤）</div>
+            <div class="quiz-row">
+              <input id="softmaxInput" type="text" class="text-input" value="2, 0" placeholder="输入一行分数，如 2, 0 或 1, 0, -1" />
+              <button type="button" class="btn btn-terracotta btn-sm" onclick="runSoftmaxCalc()">计算 Softmax 步骤</button>
+              <button type="button" class="btn btn-sm" onclick="presetSoftmax('2, 0')">例: 2, 0</button>
+              <button type="button" class="btn btn-sm" onclick="presetSoftmax('0, 1')">例: 0, 1</button>
+              <button type="button" class="btn btn-sm" onclick="presetSoftmax('2, 1, 0')">例: 2, 1, 0</button>
+            </div>
+            <div id="softmaxOut" class="softmax-out"></div>
+          </div>
+
+          <!-- Quick Self Check -->
+          <div class="quiz-box no-print">
+            <div class="quiz-title">✍️ 快速自测验证</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);">假设题目改为 <code>V = [[10, 0], [0, 10]]</code>，而 Row 1 权重仍是 <code>[0.8808, 0.1192]</code>，那么 Row 1 输出的第 1 个数是多少？</div>
+            <div class="quiz-row">
+              <input id="q-drill3" type="text" class="text-input" placeholder="提示：0.8808×10 + 0.1192×0" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill3','fb-drill3',['8.808','8.81'],'正确！0.8808 × 10 + 0.1192 × 0 = 8.808。千万记住最后必须乘 V！')">验证答案</button>
+            </div>
+            <div id="fb-drill3" class="feedback-msg"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>三大易错坑：</strong>① <code>d<sub>k</sub></code> 是 <code>Q/K</code> 的<strong>列数</strong>（不是行数！本题 2 行 4 列，所以 d<sub>k</sub>=4，除以 &radic;4=2）；② Softmax 是<strong>按每一行单独归一化</strong>（每行之和=1），不是对整个矩阵求总和；③ 课件例题里 V 是单位矩阵导致 Output 等于权重，考试时 V 往往不是单位矩阵，<strong>算完 Softmax 一定要再乘 V</strong>！
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DRILL 4: NAIVE BAYES ==================== -->
+      <article id="drill-4" class="study-card" data-master-id="drill-4">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index">DRILL 04</span>
+            <h3>题型 4：Naïve Bayes 文本分类计算（极简数据集 + Add-1 平滑）</h3>
+            <span class="tag-pill tag-terra">录音重点预告</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-4', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对四步法</span>
+            1）先数清训练集<strong>总不重复词数 |V|</strong>；
+            2）算两类先验概率 P(+) 和 P(&minus;)；
+            3）套 Add-1 平滑公式 <span class="mono">(count + 1) / (该类总词数 + |V|)</span>；
+            4）<strong>分母相同时直接比分子大小</strong>就能出结论，训练集没出现过的 OOV 新词直接忽略！
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0 0 8px 0;">Given a mini sentiment training corpus of 4 documents:</p>
+            <ul class="en-list mono" style="margin:0 0 8px 0;">
+              <li>Doc 1 (+): "great movie love"</li>
+              <li>Doc 2 (+): "love great acting"</li>
+              <li>Doc 3 (&minus;): "boring movie bad"</li>
+              <li>Doc 4 (&minus;): "bad boring plot"</li>
+            </ul>
+            <p style="margin:0;">Using <strong>Naïve Bayes with Add-1 (Laplace) smoothing</strong>, classify the new document: <strong>d = "love great boring"</strong>.</p>
+          </div>
+
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-4')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-4')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-4')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-4">已展开 1 / 4 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-4">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Count Vocabulary |V|, Priors &amp; Smoothed Denominators</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list" style="margin:0;">
+                  <li>Unique words <span class="mono">V = {great, movie, love, acting, boring, bad, plot}</span> &rarr; <strong>|V| = 7</strong>.</li>
+                  <li>Priors: <span class="mono">P(+) = 2/4 = 1/2</span>, &nbsp;<span class="mono">P(&minus;) = 2/4 = 1/2</span>.</li>
+                  <li>Total word tokens in (+): 6; in (&minus;): 6.</li>
+                  <li>Smoothed denominator for both classes: <span class="mono">N<sub>c</sub> + |V| = 6 + 7 = <strong>13</strong></span>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Compute Positive Class Score P(+) &prod; P(w<sub>i</sub> | +)</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 6px 0;" class="mono">P(love | +) = (2+1)/13 = 3/13; &nbsp; P(great | +) = (2+1)/13 = 3/13; &nbsp; P(boring | +) = (0+1)/13 = 1/13</p>
+                <div class="math-block mono">
+                  Score(+) = (1/2) &times; (3/13) &times; (3/13) &times; (1/13) = <strong>9 / 4394</strong> &approx; 0.00205
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 3 — Compute Negative Class Score P(&minus;) &prod; P(w<sub>i</sub> | &minus;)</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 6px 0;" class="mono">P(love | &minus;) = (0+1)/13 = 1/13; &nbsp; P(great | &minus;) = (0+1)/13 = 1/13; &nbsp; P(boring | &minus;) = (2+1)/13 = 3/13</p>
+                <div class="math-block mono">
+                  Score(&minus;) = (1/2) &times; (1/13) &times; (1/13) &times; (3/13) = <strong>3 / 4394</strong> &approx; 0.00068
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 4 — Compare Scores &amp; Classify</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0 0 6px 0;">Denominators are identical (4394), so simply compare numerators: <strong>9 &gt; 3</strong> (no calculator needed!).</p>
+                <div class="final-answer-bar">Decision: 9/4394 &gt; 3/4394 &nbsp;&rArr;&nbsp; Classify d = "love great boring" as POSITIVE (+)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-box no-print">
+            <div class="quiz-title">✍️ 快速自测验证</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);">使用 Add-1 平滑，基于上述 4 篇训练文档，<code>P(bad | &minus;)</code> 等于多少？（填分数）</div>
+            <div class="quiz-row">
+              <input id="q-drill4" type="text" class="text-input" placeholder="例如 3/13" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill4','fb-drill4',['3/13','0.23','0.2308','0.231'],'满分！bad 在负类里出现 2 次，(2+1)/(6+7) = 3/13 ≈ 0.2308。')">验证答案</button>
+            </div>
+            <div id="fb-drill4" class="feedback-msg"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>考场避坑：</strong>① <code>|V|</code> 是<strong>整个训练集所有类合并去重后</strong>的词数（不是单个类的词数！）；② 遇到某个词在某类出现 0 次，如果不平滑会导致整条连乘直接变 0，所以<strong>必须做 Add-1 平滑</strong>；③ 如果测试句里出现训练集完全没见过的词（比如 <code>"fantastic"</code>），按标准教材做法直接忽略（ignore OOV words）。
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DRILL 5: REGEX & FSA ==================== -->
+      <article id="drill-5" class="study-card" data-master-id="drill-5">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index">DRILL 05</span>
+            <h3>题型 5：Regex &harr; Finite State Automata (FSA) 互转与画图</h3>
+            <span class="tag-pill tag-terra">画图必拿满分</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-5', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对四步法</span>
+            1）起点画<strong>入箭头</strong>，终点画<strong>双圈</strong>（千万别漏双圈）；
+            2）<code>+</code> = <strong>先走一步再自环</strong>（至少 1 次）；
+            3）<code>*</code> = <strong>原地自环</strong>或 &epsilon; 跳过（0 次或多次）；
+            4）<code>|</code> = <strong>平行分叉两条边</strong>（或在同一条弧上写 <code>b, c</code>）。
+          </div>
+
+          <!-- Two Classic Inline SVG Diagrams -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:14px;">
+            <div class="svg-box" style="margin:0;">
+              <div style="font-size:0.82rem;font-weight:800;color:var(--blue);margin-bottom:6px;">Case A (课件经典): <code>/baa+!/</code></div>
+              <svg viewBox="0 0 540 120" role="img" aria-label="FSA for /baa+!/">
+                <defs>
+                  <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8" />
+                  </marker>
+                </defs>
+                <line x1="12" y1="74" x2="46" y2="74" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="12" y="64" font-size="10" fill="#555D57">start</text>
+
+                <circle cx="68" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="68" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₀</text>
+                <line x1="88" y1="74" x2="146" y2="74" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="117" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">b</text>
+
+                <circle cx="168" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="168" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₁</text>
+                <line x1="188" y1="74" x2="246" y2="74" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="217" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">a</text>
+
+                <circle cx="268" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="268" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₂</text>
+                <line x1="288" y1="74" x2="346" y2="74" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="317" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">a</text>
+
+                <circle cx="368" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="368" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₃</text>
+                <path d="M 355 58 C 342 20, 394 20, 381 58" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="368" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">a</text>
+
+                <line x1="388" y1="74" x2="452" y2="74" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrA)"/>
+                <text x="420" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">!</text>
+
+                <circle cx="478" cy="74" r="22" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+                <circle cx="478" cy="74" r="17" fill="#fff" stroke="#047857" stroke-width="2"/>
+                <text x="478" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₄</text>
+              </svg>
+              <div style="font-size:0.76rem;color:var(--text-muted);">至少 2 个 a：<code>baa!</code>, <code>baaa!</code> 通过；<code>ba!</code> 拒绝</div>
+            </div>
+
+            <div class="svg-box" style="margin:0;">
+              <div style="font-size:0.82rem;font-weight:800;color:var(--sage);margin-bottom:6px;">Case B (考场高频): <code>/a(b|c)*d/</code></div>
+              <svg viewBox="0 0 420 120" role="img" aria-label="FSA for /a(b|c)*d/">
+                <defs>
+                  <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+                  </marker>
+                </defs>
+                <line x1="20" y1="74" x2="62" y2="74" stroke="#047857" stroke-width="2" marker-end="url(#arrB)"/>
+                <text x="20" y="64" font-size="10" fill="#555D57">start</text>
+
+                <circle cx="85" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="85" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₀</text>
+                <line x1="105" y1="74" x2="182" y2="74" stroke="#047857" stroke-width="2" marker-end="url(#arrB)"/>
+                <text x="144" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">a</text>
+
+                <circle cx="205" cy="74" r="20" fill="#fff" stroke="#1F2421" stroke-width="2"/>
+                <text x="205" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₁</text>
+                <path d="M 192 58 C 175 18, 235 18, 218 58" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#arrB)"/>
+                <text x="205" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">b, c</text>
+
+                <line x1="225" y1="74" x2="306" y2="74" stroke="#047857" stroke-width="2" marker-end="url(#arrB)"/>
+                <text x="266" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309" font-family="monospace">d</text>
+
+                <circle cx="332" cy="74" r="22" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+                <circle cx="332" cy="74" r="17" fill="#fff" stroke="#047857" stroke-width="2"/>
+                <text x="332" y="79" text-anchor="middle" font-size="13" font-family="Georgia,serif" font-style="italic">q₂</text>
+              </svg>
+              <div style="font-size:0.76rem;color:var(--text-muted);"><code>b/c</code> 可出现 0 次或多次：<code>ad</code>, <code>abcbcd</code> 均通过</div>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0;">(1) Write the formal 5-tuple <strong>(Q, &Sigma;, q₀, F, &delta;)</strong> for Case B: <code>/a(b|c)*d/</code>.<br/>
+            (2) Write a regular expression matching an email-like student ID starting with <code>p</code> followed by exactly 7 digits (e.g., <code>p2301234</code>).</p>
+          </div>
+
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-5')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-5')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-5')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-5">已展开 1 / 2 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-5">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Formal 5-Tuple for /a(b|c)*d/</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list mono" style="margin:0;">
+                  <li>Q = {q₀, q₁, q₂}</li>
+                  <li>&Sigma; = {a, b, c, d}</li>
+                  <li>q₀ = q₀ (start state)</li>
+                  <li>F = {q₂} (accepting/final state)</li>
+                  <li>&delta;: &delta;(q₀, a)=q₁; &delta;(q₁, b)=q₁; &delta;(q₁, c)=q₁; &delta;(q₁, d)=q₂</li>
+                </ul>
+              </div>
+            </div>
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Regular Expression for Student ID</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <div class="final-answer-bar">Regex: /^p\d{7}$/ &nbsp; or &nbsp; /^p[0-9]{7}$/</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Live FSA String Tester -->
+          <div class="tool-box no-print">
+            <div class="tool-title">🧪 互动工具：FSA 字符串通行测试器（实时追踪状态转移路径）</div>
+            <div class="quiz-row">
+              <select id="fsaModelSelect" class="select-input" style="max-width:190px;" onchange="runFsaTest()">
+                <option value="baa">Case A: /baa+!/</option>
+                <option value="abcd">Case B: /a(b|c)*d/</option>
+              </select>
+              <input id="fsaStrInput" type="text" class="text-input" value="baaa!" placeholder="输入测试字符串，如 baaa! 或 ad" oninput="runFsaTest()" />
+              <button type="button" class="btn btn-terracotta btn-sm" onclick="runFsaTest()">测试通行</button>
+            </div>
+            <div class="quiz-row" style="margin-top:8px;">
+              <button type="button" class="btn btn-sm" onclick="presetFsa('baa','baaa!')">试: baaa!</button>
+              <button type="button" class="btn btn-sm" onclick="presetFsa('baa','ba!')">试: ba!</button>
+              <button type="button" class="btn btn-sm" onclick="presetFsa('abcd','abcbcd')">试: abcbcd</button>
+              <button type="button" class="btn btn-sm" onclick="presetFsa('abcd','ad')">试: ad</button>
+            </div>
+            <div id="fsaOut" class="fsa-out"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>防扣分：</strong>写 <code>/baa+!/</code> 的 FSA 时，<code>a+</code> 前面已经有一个 <code>a</code> 了，所以<strong>最少需要 2 个 a</strong>（必须经过 q₁&rarr;q₂&rarr;q₃ 后才能在 q₃ 自环）；如果只画 1 个 a 就自环，那就变成了 <code>/ba+!/</code>，会扣分！
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== DRILL 6: HMM FORWARD VS VITERBI ==================== -->
+      <article id="drill-6" class="study-card" data-master-id="drill-6">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index sage-idx">DRILL 06</span>
+            <h3>题型 6（加分防备）：HMM Forward vs. Viterbi 二步手算对比</h3>
+            <span class="tag-pill tag-sage">理解了就彻底通透</span>
+          </div>
+          <label class="master-label no-print">
+            <input type="checkbox" onchange="toggleMastered('drill-6', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+          <div class="trick-box">
+            <span class="box-label">🧭 轻松应对核心区别</span>
+            两者<strong>输入与每条边乘法完全一样</strong>！唯一区别在路径汇合处：
+            <strong>Forward 做加法（SUM）</strong>求句子总概率；
+            <strong>Viterbi 取最大（MAX）</strong>并记下箭头的来源，最后顺着箭头回溯最优词性序列。
+          </div>
+
+          <div class="question-box">
+            <span class="box-label">English Exam Mock Question</span>
+            <p style="margin:0 0 8px 0;">Given sentence <strong>"dogs bark"</strong> and hidden POS states <strong>{N, V}</strong>:</p>
+            <ul class="en-list mono" style="margin:0 0 8px 0;">
+              <li>Initial: &pi;(N) = 0.8, &nbsp; &pi;(V) = 0.2</li>
+              <li>Transitions: P(V|N)=0.7, P(N|N)=0.3, P(N|V)=0.6, P(V|V)=0.4</li>
+              <li>Emissions: P(dogs|N)=0.5, P(dogs|V)=0.1, P(bark|N)=0.2, P(bark|V)=0.6</li>
+            </ul>
+            <p style="margin:0;">Compute <strong>(a) Forward total likelihood P("dogs bark")</strong> and <strong>(b) Viterbi most likely POS tag sequence</strong>.</p>
+          </div>
+
+          <div class="steps-toolbar no-print">
+            <div class="steps-toolbar-left">
+              <button type="button" class="btn btn-blue btn-sm" onclick="revealNextStep('drill-6')">▶ 显示下一步</button>
+              <button type="button" class="btn btn-sm" onclick="revealAllSteps('drill-6')">展开全部步骤</button>
+              <button type="button" class="btn btn-sm" onclick="resetSteps('drill-6')">收起重置</button>
+            </div>
+            <span class="steps-counter" id="counter-drill-6">已展开 1 / 3 步</span>
+          </div>
+
+          <div class="steps-list" id="steps-drill-6">
+            <div class="step-item">
+              <div class="step-head">Step 1 — Initialization at t = 1 ("dogs")</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <p style="margin:0;" class="mono">Both Forward &amp; Viterbi are identical at t = 1:<br/>
+                &bull; State N: &pi;(N) &times; P(dogs|N) = 0.8 &times; 0.5 = <strong>0.40</strong><br/>
+                &bull; State V: &pi;(V) &times; P(dogs|V) = 0.2 &times; 0.1 = <strong>0.02</strong></p>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 2 — Recursion at t = 2 ("bark") — Side-by-Side Comparison</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>State at t=2 ("bark")</th>
+                        <th>Incoming Paths (Prev &times; Trans &times; Emit)</th>
+                        <th style="color:var(--blue);">Forward (SUM)</th>
+                        <th style="color:var(--sage);">Viterbi (MAX + Backpointer)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="mono">
+                      <tr>
+                        <td><strong>State V</strong></td>
+                        <td>from N: 0.40 &times; 0.7 &times; 0.6 = <strong>0.168</strong><br/>from V: 0.02 &times; 0.4 &times; 0.6 = <strong>0.0048</strong></td>
+                        <td>0.168 + 0.0048 = <strong>0.1728</strong></td>
+                        <td>max(0.168, 0.0048) = <strong>0.168</strong><br/><span style="color:var(--sage);">(from N)</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>State N</strong></td>
+                        <td>from N: 0.40 &times; 0.3 &times; 0.2 = <strong>0.024</strong><br/>from V: 0.02 &times; 0.6 &times; 0.2 = <strong>0.0024</strong></td>
+                        <td>0.024 + 0.0024 = <strong>0.0264</strong></td>
+                        <td>max(0.024, 0.0024) = <strong>0.024</strong><br/><span style="color:var(--sage);">(from N)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item step-hidden">
+              <div class="step-head">Step 3 — Termination &amp; Backtracking</div>
+              <div class="step-content blur-target" onclick="peekBlur(this)">
+                <ul class="en-list mono" style="margin:0 0 8px 0;">
+                  <li><strong>(a) Forward Total Likelihood:</strong> 0.1728 + 0.0264 = <strong>0.1992</strong></li>
+                  <li><strong>(b) Viterbi Decoding:</strong> Max final score is at <strong>V (0.168 &gt; 0.024)</strong> &rarr; follow backpointer to <strong>N</strong> &rarr; Optimal path: <strong>N &rarr; V</strong></li>
+                </ul>
+                <div class="final-answer-bar">Forward P("dogs bark") = 0.1992 &nbsp;|&nbsp; Viterbi Best POS Tags = N &rarr; V (score 0.168)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-box no-print">
+            <div class="quiz-title">✍️ 快速自测验证</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);">请核对：Forward 算法算出的句子总概率 <code>P("dogs bark")</code> 是多少？</div>
+            <div class="quiz-row">
+              <input id="q-drill6" type="text" class="text-input" placeholder="例如 0.1992" />
+              <button type="button" class="btn btn-sage btn-sm" onclick="checkAnswer('q-drill6','fb-drill6',['0.1992','.1992'],'太棒了！0.1728 + 0.0264 = 0.1992，注意 Termination 这一步 Forward 要把所有终止状态相加，Viterbi 则是取最大并回溯。')">验证答案</button>
+            </div>
+            <div id="fb-drill6" class="feedback-msg"></div>
+          </div>
+
+          <div class="trap-box">
+            <span class="box-label">TRAP</span>
+            <strong>最常混淆点：</strong>在 Termination 结束一步，Forward 是把 t=T 的所有状态值<strong>相加</strong>得到总概率；Viterbi 是挑 t=T 里<strong>最大值</strong>的状态并沿着 backpointer 倒推整条标签链。
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: 14大核心考点速记 (HIGHLIGHTS 1-14)
+         ===================================================================== -->
+    <section id="view-highlights" class="view-panel" role="tabpanel" aria-labelledby="tabBtnHighlights">
+
+      <!-- Search & Category Filter Toolbar -->
+      <div class="filter-toolbar no-print">
+        <input id="hlSearch" type="text" class="search-input" placeholder="🔍 搜索中英文关键词（如 Sentiment, Markov, GloVe, RAG, BERT）..." oninput="filterHighlights()" />
+        <div class="chip-group" id="hlChipGroup">
+          <button type="button" class="filter-chip active" data-cat="all" onclick="setHlCategory('all')">All (14)</button>
+          <button type="button" class="filter-chip" data-cat="foundations" onclick="setHlCategory('foundations')">Foundations</button>
+          <button type="button" class="filter-chip" data-cat="prob" onclick="setHlCategory('prob')">Probabilistic Models</button>
+          <button type="button" class="filter-chip" data-cat="vectors" onclick="setHlCategory('vectors')">Vectors &amp; Attention</button>
+          <button type="button" class="filter-chip" data-cat="llms" onclick="setHlCategory('llms')">Transformers &amp; LLMs</button>
+        </div>
+      </div>
+
+      <div id="hlEmptyState" class="empty-state">
+        没有找到匹配的考点，请换个关键词或点击 <strong>All (14)</strong> 查看全部。
+      </div>
+
+      <!-- HIGHLIGHT 01 -->
+      <article class="study-card hl-card" data-master-id="hl-01" data-cat="foundations">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">01</span>
+            <h3>Definition &amp; Applications of NLP, Sentiment Analysis</h3>
+            <span class="tag-pill tag-blue">Foundations</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-01', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">NLP Definition (Own Words):</strong> Natural Language Processing (NLP) is a subfield of artificial intelligence and computer science that enables computers to understand, interpret, analyze, and generate human language in a meaningful and useful way.</li>
+            <li><strong class="term">3+ Specific Applications:</strong> Machine Translation, Sentiment Analysis, Question Answering, Information Retrieval, Text Summarization, Spam Detection.</li>
+            <li><strong class="term">Sentiment Analysis:</strong> Automatically identifies subjective attitudes, opinions, or emotional polarity in text.
+              <ul>
+                <li><strong>Input:</strong> Raw text (sentence, review, tweet). <strong>Output:</strong> Sentiment label (Positive / Negative / Neutral) or continuous polarity score.</li>
+                <li><strong>3+ Models:</strong> (1) Lexicon/Rule-based methods; (2) Traditional ML classifiers (Naïve Bayes, SVM, Logistic Regression); (3) Deep Learning / Pre-trained models (RNN/LSTM, CNN, fine-tuned BERT / LLMs).</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>定义用自己的话写；Sentiment Analysis 必背 <strong>Input/Output</strong> + <strong>3 个模型</strong>（词典 &rarr; NB/SVM &rarr; BERT/LLM）。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 02 -->
+      <article class="study-card hl-card" data-master-id="hl-02" data-cat="foundations">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">02</span>
+            <h3>Tokenization, Stop-words, Corpus in NLP</h3>
+            <span class="tag-pill tag-blue">Foundations</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-02', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">Tokenization:</strong> Splitting raw continuous text into discrete units (tokens: words, subwords, punctuation). Example: <code>"I don't love NLP!"</code> &rarr; <code>["I", "do", "n't", "love", "NLP", "!"]</code>. <strong>Why:</strong> Converts unstructured strings into countable units for vocabularies and numerical/vector mapping.</li>
+            <li><strong class="term">Stop-words:</strong> High-frequency function words with little standalone semantic value (<em>"the", "is", "at", "of"</em>). <strong>Why remove:</strong> Reduces vocabulary size, dimensionality, noise, and compute cost. <strong>Exceptions (keep):</strong> Sentiment negation (<em>"not"</em>), syntax parsing, authorship attribution.</li>
+            <li><strong class="term">Standard Corpus:</strong> Large, structured, curated (often annotated) text collection for training/evaluating models. <strong>Why needed:</strong> Fair, reproducible, standardized benchmarking without expensive manual collection. <strong>Famous Corpora:</strong> Penn Treebank, Brown Corpus, Wikipedia, IMDb, SQuAD, GLUE/MMLU.</li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>Tokenization 必写 <code>don't</code> 例子 + 为什么要分词；Corpus 必答 <strong>fair comparison &amp; reproducibility</strong> 并记 3 个语料库名。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 03 -->
+      <article class="study-card hl-card" data-master-id="hl-03" data-cat="prob">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">03</span>
+            <h3>N-gram Language Model</h3>
+            <span class="tag-pill tag-sage">Probabilistic Models</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-03', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">Language Modeling (LM):</strong> Estimates the probability of a word sequence or predicts the next upcoming word. <strong>Input:</strong> preceding context words; <strong>Output:</strong> probability distribution over next word or total sentence probability. <strong>Why:</strong> Fluency scoring in ASR, MT, spelling correction, generation.</li>
+            <li><strong class="term">N-gram &amp; Markov Assumption:</strong> Approximates word probability using only the preceding <strong>N&minus;1</strong> words:
+              <div class="math-block">P(w<sub>i</sub> | w<sub>1</sub>&hellip;w<sub>i-1</sub>) &approx; P(w<sub>i</sub> | w<sub>i-N+1</sub>&hellip;w<sub>i-1</sub>)</div>
+              <ul>
+                <li><strong>Unigram (N=1):</strong> &prod; P(w<sub>i</sub>); <strong>Bigram (N=2):</strong> &prod; P(w<sub>i</sub> | w<sub>i-1</sub>); <strong>Trigram (N=3):</strong> &prod; P(w<sub>i</sub> | w<sub>i-2</sub>, w<sub>i-1</sub>).</li>
+              </ul>
+            </li>
+            <li><strong class="term">Smoothing &amp; Backoff:</strong> Solves zero probabilities from <strong>data sparsity</strong>. Smoothing (e.g., Add-1/Laplace) shifts small probability mass to unseen N-grams; Backoff falls back to lower-order (N&minus;1)-grams when counts are 0.</li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>核心关键词：<strong>Markov assumption (N&minus;1 previous words)</strong> + <strong>data sparsity &rarr; smoothing / backoff</strong>。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 04 -->
+      <article class="study-card hl-card" data-master-id="hl-04" data-cat="prob">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">04</span>
+            <h3>POS Tagging, HMM, Forward &amp; Viterbi Algorithms</h3>
+            <span class="tag-pill tag-sage">Probabilistic Models</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-6')">🧮 去练手算题 #6</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-04', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <ul class="en-list">
+              <li><strong class="term">POS Tagging:</strong> Input = word sequence (sentence); Output = POS tag sequence (NN, VB, JJ, etc.).</li>
+              <li><strong class="term">HMM Variables &amp; Why Hidden:</strong> Hidden variables = unobserved POS tags (t<sub>i</sub>); Observed variables = words (w<sub>i</sub>). Called "hidden" because tags are unseen and must be inferred from observed words.</li>
+              <li><strong class="term">Two Assumptions:</strong> (1) <strong>Markov Assumption (Transition):</strong> P(t<sub>i</sub>|t<sub>1:i-1</sub>) &approx; P(t<sub>i</sub>|t<sub>i-1</sub>); (2) <strong>Output Independence (Emission):</strong> P(w<sub>i</sub>|t<sub>1:T</sub>, w<sub>1:T</sub>) &approx; P(w<sub>i</sub>|t<sub>i</sub>).</li>
+            </ul>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Dimension</th><th>Forward Algorithm (Evaluation)</th><th>Viterbi Algorithm (Decoding)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Goal</strong></td><td>Total observation likelihood P(O | &lambda;)</td><td>Single most likely hidden state sequence argmax<sub>Q</sub> P(Q | O, &lambda;)</td></tr>
+                  <tr><td><strong>Input</strong></td><td>Observed words O + HMM &lambda;=(A, B, &pi;)</td><td>Observed words O + HMM &lambda;=(A, B, &pi;)</td></tr>
+                  <tr><td><strong>Output</strong></td><td>Scalar probability P(O | &lambda;)</td><td>Optimal POS tag sequence (via backpointers)</td></tr>
+                  <tr><td><strong>Operation</strong></td><td><strong>Sum (&Sigma;)</strong> over previous states</td><td><strong>Max</strong> over previous states + backtrack</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>Forward 和 Viterbi <strong>Input 完全相同</strong>，口诀：Forward <strong>加 (Sum)</strong> 算句概率，Viterbi <strong>取大 (Max)</strong> 找词性。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 05 -->
+      <article class="study-card hl-card" data-master-id="hl-05" data-cat="vectors">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">05</span>
+            <h3>Representing Documents, Bag-of-Words (BoW)</h3>
+            <span class="tag-pill tag-terra">Vectors &amp; Attention</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-05', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">Why Vectors Instead of Raw Text?</strong> Models require numerical inputs for math operations; vector spaces allow quantitative similarity computation (e.g., Cosine Similarity) and machine learning.</li>
+            <li><strong class="term">Bag-of-Words (BoW) Assumption:</strong> Represents a document as an unordered multiset of words (presence or frequency only), ignoring word order, grammar, and syntax.</li>
+            <li><strong class="term">Why Use It &amp; Limitations:</strong> <em>Pros:</em> Simple, fixed-length vectors, low complexity, strong fast baseline. <em>Cons:</em> Loses word order (<em>"dog bites man"</em> = <em>"man bites dog"</em>), high-dimensional sparse vectors, misses synonym semantics.</li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>两问必答：向量化为了 <strong>compute similarity &amp; math operations</strong>；BoW 为了 <strong>fixed-length simplification</strong>，缺点答丢语序和稀疏。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 06 -->
+      <article class="study-card hl-card" data-master-id="hl-06" data-cat="vectors">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">06</span>
+            <h3>Attention in NLP Applications</h3>
+            <span class="tag-pill tag-terra">Vectors &amp; Attention</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-06', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">Definition:</strong> A learned weighted averaging mechanism (soft lookup table) assigning dynamic weights &alpha;<sub>ij</sub> &isin; [0, 1] to input positions and outputting o<sub>i</sub> = &Sigma;<sub>j</sub> &alpha;<sub>ij</sub> v<sub>j</sub>.</li>
+            <li><strong class="term">3 Reasons Why Needed in Machine Translation:</strong>
+              <ul>
+                <li><strong>1. Eliminates Fixed-Length Bottleneck:</strong> Traditional Seq2Seq compresses the entire source sentence into one fixed vector, losing details on long sentences.</li>
+                <li><strong>2. Dynamic Alignment:</strong> Allows the decoder to dynamically focus on relevant source tokens when generating each target word.</li>
+                <li><strong>3. Long-Range Dependencies:</strong> Direct connections between distant words mitigate vanishing gradients and boost accuracy.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>机器翻译为什么需要 Attention：<strong>破除固定长度瓶颈 + 动态对齐 + 解决长距离依赖</strong>，三点写全直接满分。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 07 -->
+      <article class="study-card hl-card" data-master-id="hl-07" data-cat="foundations">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">07</span>
+            <h3>Regular Expressions &amp; Finite State Automata (FSA)</h3>
+            <span class="tag-pill tag-blue">Foundations</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-5')">🧮 去练画图题 #5</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-07', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <ul class="en-list">
+              <li><strong class="term">Formal 5-Tuple:</strong> (Q, &Sigma;, q₀, F, &delta;) — Q: finite states; &Sigma;: alphabet; q₀: start state; F: accepting/final states (double circle); &delta;: transition function.</li>
+              <li><strong class="term">DFSA &amp; D-recognize:</strong> Deterministic means one unique transition at each step (no choices). D-recognize is a universal table-driven interpreter—changing the machine only requires changing the transition table.</li>
+              <li><strong class="term">Key Regex Symbols:</strong> <code>*</code> (&ge;0), <code>+</code> (&ge;1), <code>?</code> (0 or 1), <code>|</code> (OR), <code>[a-z]</code>, <code>[^a]</code>, <code>^</code>/<code>$</code>, <code>.</code>, <code>\d</code>.</li>
+            </ul>
+            <div class="svg-box">
+              <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">Slide Example: FSA for <code>/baa+!/</code></div>
+              <svg viewBox="0 0 540 110" style="max-width:480px;" role="img" aria-label="FSA for /baa+!/">
+                <defs><marker id="arrH7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1D4ED8"/></marker></defs>
+                <line x1="12" y1="68" x2="46" y2="68" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/>
+                <circle cx="68" cy="68" r="19" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="68" y="73" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic">q₀</text>
+                <line x1="87" y1="68" x2="147" y2="68" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/><text x="117" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">b</text>
+                <circle cx="168" cy="68" r="19" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="168" y="73" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic">q₁</text>
+                <line x1="187" y1="68" x2="247" y2="68" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/><text x="217" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">a</text>
+                <circle cx="268" cy="68" r="19" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="268" y="73" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic">q₂</text>
+                <line x1="287" y1="68" x2="347" y2="68" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/><text x="317" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">a</text>
+                <circle cx="368" cy="68" r="19" fill="#fff" stroke="#1F2421" stroke-width="2"/><text x="368" y="73" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic">q₃</text>
+                <path d="M 355 53 C 343 18, 393 18, 381 53" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/><text x="368" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">a</text>
+                <line x1="387" y1="68" x2="453" y2="68" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrH7)"/><text x="420" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">!</text>
+                <circle cx="478" cy="68" r="21" fill="#ECFDF5" stroke="#047857" stroke-width="2"/><circle cx="478" cy="68" r="16" fill="#fff" stroke="#047857" stroke-width="2"/><text x="478" y="73" text-anchor="middle" font-size="12" font-family="Georgia,serif" font-style="italic">q₄</text>
+              </svg>
+            </div>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>五元组口诀「Q 字母，起终转」；画图终点必画双圈。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 08 -->
+      <article class="study-card hl-card" data-master-id="hl-08" data-cat="prob">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">08</span>
+            <h3>Bigram Probabilities</h3>
+            <span class="tag-pill tag-sage">Probabilistic Models</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-1')">🧮 直达手算题 #1</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-08', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <div class="math-block">
+              P(w<sub>i</sub> | w<sub>i-1</sub>) = <span class="frac"><span class="frac-num">C(w<sub>i-1</sub>, w<sub>i</sub>)</span><span class="frac-den">C(w<sub>i-1</sub>)</span></span>, &nbsp;&nbsp;
+              P(&lt;s&gt; w<sub>1</sub> &hellip; w<sub>n</sub> &lt;/s&gt;) = P(w<sub>1</sub>|&lt;s&gt;) &middot; &prod;<sub>i=2..n</sub> P(w<sub>i</sub>|w<sub>i-1</sub>) &middot; P(&lt;/s&gt;|w<sub>n</sub>)
+            </div>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>考题给 Bigram 概率表算句概率：看清表头（行=前词，列=后词），别漏首尾 <code>&lt;s&gt;</code>、<code>&lt;/s&gt;</code>，点击上方按钮立刻练手算 #1。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 09 -->
+      <article class="study-card hl-card" data-master-id="hl-09" data-cat="vectors">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">09</span>
+            <h3>Cosine Similarities Among Words</h3>
+            <span class="tag-pill tag-terra">Vectors &amp; Attention</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-2')">🧮 直达手算题 #2</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-09', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <div class="math-block">
+              Cosine Similarity(<b>A</b>, <b>B</b>) = <span class="frac"><span class="frac-num"><b>A</b> &middot; <b>B</b></span><span class="frac-den">||<b>A</b>|| ||<b>B</b>||</span></span> = <span class="frac"><span class="frac-num">&Sigma; A<sub>i</sub>B<sub>i</sub></span><span class="frac-den">&radic;(&Sigma; A<sub>i</sub><sup>2</sup>) &middot; &radic;(&Sigma; B<sub>i</sub><sup>2</sup>)</span></span>
+            </div>
+            <ul class="en-list" style="margin-top:6px;">
+              <li>Range: [&minus;1, 1] (or [0, 1] for non-negative count vectors); higher = more similar, independent of vector magnitude/document length.</li>
+              <li>Used directly on embeddings or on rows extracted from a word–context <strong>co-occurrence table</strong>.</li>
+            </ul>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>点积 &divide; 模长之积。共现表题先把每个词那一整行抽出来当向量，点击上方按钮直达手算 #2。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 10 -->
+      <article class="study-card hl-card" data-master-id="hl-10" data-cat="llms">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">10</span>
+            <h3>Language Modeling, Transformer, BERT &amp; GPT</h3>
+            <span class="tag-pill tag-blue">Transformers &amp; LLMs</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-3')">🧮 直达手算题 #3</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-10', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <ul class="en-list">
+              <li><strong class="term">Transformer Layers:</strong> Positional Encoding, Multi-Head Self-Attention, Residual Connections + Layer Norm, Position-wise FFN (Decoder adds Masked Self-Attention + Cross-Attention).</li>
+              <li><strong class="term">Scaled Dot-Product Attention:</strong>
+                <div class="math-block">Attention(Q, K, V) = softmax(<span class="frac"><span class="frac-num">QK<sup>T</sup></span><span class="frac-den">&radic;d<sub>k</sub></span></span>) V</div>
+                <strong>Why &divide; &radic;d<sub>k</sub>?</strong> Prevents dot products from growing too large in high dimensions, avoiding vanishing softmax gradients.
+              </li>
+              <li><strong class="term">Why Multi-Head Attention?</strong> Jointly attends to information from <strong>different representation subspaces at different positions in parallel</strong> (e.g., syntax + coreference + semantics).</li>
+            </ul>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Feature</th><th>BERT</th><th>GPT</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Architecture</strong></td><td>Encoder-only Transformer</td><td>Decoder-only Transformer</td></tr>
+                  <tr><td><strong>Masking / Direction</strong></td><td>Bidirectional (no causal mask)</td><td>Unidirectional / Autoregressive (causal mask)</td></tr>
+                  <tr><td><strong>Pretraining</strong></td><td>Masked Language Modeling (MLM) + NSP</td><td>Causal / Next-Token Prediction</td></tr>
+                  <tr><td><strong>Best For</strong></td><td>Understanding (Classification, NER, QA)</td><td>Generation (Completion, Dialogue, Summarization)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>Multi-Head 必背 <em>different representation subspaces in parallel</em>；BERT = Encoder 双向完形填空，GPT = Decoder 单向续写接龙。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 11 -->
+      <article class="study-card hl-card" data-master-id="hl-11" data-cat="prob">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">11</span>
+            <h3>Naïve Bayes Classifier</h3>
+            <span class="tag-pill tag-sage">Probabilistic Models</span>
+            <button type="button" class="btn btn-soft-blue btn-sm jump-drill-btn no-print" onclick="jumpToDrill('drill-4')">🧮 直达手算题 #4</button>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-11', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <div class="math-block">
+              &ccirc; = argmax<sub>c&isin;C</sub> P(c) &prod;<sub>i=1..n</sub> P(w<sub>i</sub> | c), &nbsp;&nbsp;
+              P<sub>Add-1</sub>(w<sub>i</sub> | c) = <span class="frac"><span class="frac-num">count(w<sub>i</sub>, c) + 1</span><span class="frac-den">&Sigma;<sub>w&isin;V</sub> count(w, c) + |V|</span></span>
+            </div>
+            <ul class="en-list" style="margin-top:6px;">
+              <li><strong class="term">Variables:</strong> P(c) = prior (N<sub>c</sub>/N); P(w<sub>i</sub>|c) = word likelihood; |V| = unique training vocabulary size.</li>
+              <li><strong class="term">Two "Naïve" Assumptions:</strong> (1) <strong>Bag-of-Words</strong> (position ignored); (2) <strong>Conditional Independence</strong> of words given class c.</li>
+            </ul>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>为什么叫 Naïve？就答 <strong>Conditional Independence assumption</strong>；手算一定加 Add-1 平滑防零乘，点击上方直达手算 #4。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 12 -->
+      <article class="study-card hl-card" data-master-id="hl-12" data-cat="vectors">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">12</span>
+            <h3>Word Embedding, Skip-gram, CBOW &amp; GloVe</h3>
+            <span class="tag-pill tag-terra">Vectors &amp; Attention</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-12', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <ul class="en-list">
+              <li><strong class="term">Why Dense Embeddings &amp; Assumption:</strong> Replaces high-dimensional sparse orthogonal one-hot vectors with low-dimensional dense vectors encoding similarity. Based on the <strong>Distributional Hypothesis</strong> (<em>"words in similar contexts have similar meanings"</em>).</li>
+              <li><strong class="term">Skip-gram Loss &amp; Softmax:</strong>
+                <div class="math-block">
+                  J(&theta;) = &minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den">T</span></span> &Sigma;<sub>t=1..T</sub> &Sigma;<sub>&minus;m&le;j&le;m, j&ne;0</sub> log P(w<sub>t+j</sub>|w<sub>t</sub>), &nbsp;&nbsp;
+                  P(o|c) = <span class="frac"><span class="frac-num">exp(u<sub>o</sub><sup>T</sup> v<sub>c</sub>)</span><span class="frac-den">&Sigma;<sub>w&isin;V</sub> exp(u<sub>w</sub><sup>T</sup> v<sub>c</sub>)</span></span>
+                </div>
+              </li>
+              <li><strong class="term">Why Negative Sampling?</strong> Full softmax denominator sums over entire vocabulary V (too expensive). Negative Sampling converts it to binary logistic regression (1 true context word vs. K noise words):
+                <div class="math-block">J<sub>neg-sample</sub> = &minus;log &sigma;(u<sub>o</sub><sup>T</sup> v<sub>c</sub>) &minus; &Sigma;<sub>k=1..K</sub> log &sigma;(&minus;u<sub>k</sub><sup>T</sup> v<sub>c</sub>)</div>
+              </li>
+              <li><strong class="term">Skip-gram vs. CBOW:</strong> <strong>Skip-gram</strong> predicts surrounding context from center word (better for rare words); <strong>CBOW</strong> predicts center word from context bag (faster, better for frequent words).</li>
+              <li><strong class="term">GloVe (Global Vectors):</strong> Combines global corpus co-occurrence counts + local window methods:
+                <div class="math-block">J = &Sigma;<sub>i,j=1..V</sub> f(X<sub>ij</sub>)(w<sub>i</sub><sup>T</sup> w&#771;<sub>j</sub> + b<sub>i</sub> + b&#771;<sub>j</sub> &minus; log X<sub>ij</sub>)<sup>2</sup></div>
+                Variables: X<sub>ij</sub> = global co-occurrence count; f(X<sub>ij</sub>) = weighting function capping very frequent pairs &amp; setting f(0)=0; w<sub>i</sub>, w&#771;<sub>j</sub> = word/context vectors; b<sub>i</sub>, b&#771;<sub>j</sub> = biases.
+              </li>
+            </ul>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>录音问极细！背清三个公式的每个字母含义：Skip-gram Softmax、Negative Sampling（省全词表求和）、GloVe（全局计数 + 局部窗口）。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 13 -->
+      <article class="study-card hl-card" data-master-id="hl-13" data-cat="llms">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">13</span>
+            <h3>LLM Pretraining &amp; RAG (Retrieval-Augmented Generation)</h3>
+            <span class="tag-pill tag-blue">Transformers &amp; LLMs</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-13', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <div class="blur-target" onclick="peekBlur(this)">
+            <ul class="en-list">
+              <li><strong class="term">LLM Pretraining (How &amp; Why):</strong> Self-supervised learning on massive unlabeled corpora — Encoder-only (MLM), Decoder-only (causal next-token prediction), Encoder-Decoder (span denoising). <strong>Why:</strong> Learns general syntax, semantics, reasoning, and world knowledge, enabling strong transfer with minimal labeled data.</li>
+              <li><strong class="term">RAG — 3 Main Components (Exam Must-Know):</strong>
+                <div class="svg-box">
+                  <svg viewBox="0 0 680 105" style="max-width:660px;" role="img" aria-label="RAG 3 components flow diagram">
+                    <defs><marker id="arrRag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#B45309"/></marker></defs>
+                    <rect x="6" y="28" width="96" height="44" rx="8" fill="#fff" stroke="#555D57" stroke-width="1.6"/>
+                    <text x="54" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2421">User Query</text>
+                    <line x1="102" y1="50" x2="136" y2="50" stroke="#B45309" stroke-width="2" marker-end="url(#arrRag)"/>
+
+                    <rect x="140" y="22" width="114" height="56" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+                    <text x="197" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">1. Retriever</text>
+                    <text x="197" y="64" text-anchor="middle" font-size="10" fill="#1E40AF">BM25 / Dense</text>
+
+                    <line x1="254" y1="50" x2="294" y2="50" stroke="#B45309" stroke-width="2" marker-start="url(#arrRag)" marker-end="url(#arrRag)"/>
+                    <rect x="298" y="22" width="130" height="56" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
+                    <text x="363" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">2. Knowledge Base</text>
+                    <text x="363" y="64" text-anchor="middle" font-size="10" fill="#065F46">External Corpus</text>
+
+                    <line x1="428" y1="50" x2="478" y2="50" stroke="#B45309" stroke-width="2" marker-end="url(#arrRag)"/>
+                    <text x="453" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Top-k Docs</text>
+
+                    <rect x="482" y="22" width="114" height="56" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+                    <text x="539" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">3. Reader/LLM</text>
+                    <text x="539" y="64" text-anchor="middle" font-size="10" fill="#B45309">Generator</text>
+
+                    <line x1="596" y1="50" x2="620" y2="50" stroke="#B45309" stroke-width="2" marker-end="url(#arrRag)"/>
+                    <rect x="624" y="28" width="52" height="44" rx="8" fill="#1F2421"/>
+                    <text x="650" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF8F5">Ans</text>
+                  </svg>
+                </div>
+                (1) <strong>Knowledge Base</strong> (up-to-date/domain corpus); (2) <strong>Retriever</strong> (fetches top-k relevant docs); (3) <strong>Reader / Generator LLM</strong> (reads query + top-k docs to generate grounded answer).
+              </li>
+              <li><strong class="term">Advantages:</strong> Reduces hallucinations, injects up-to-date/private knowledge without retraining, provides verifiable citations.</li>
+              <li><strong class="term">Challenges &amp; Solutions:</strong> Retrieval noise &rarr; hybrid search + cross-encoder re-ranking; Context window / "lost in the middle" &rarr; chunking &amp; filtering; Unfaithful generation &rarr; grounding prompts &amp; self-verification.</li>
+            </ul>
+          </div>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>老师板书点名 RAG 三大组件：<strong>Retriever + Knowledge Base + Reader/Generator</strong>，背熟流程图一句话串下来稳拿分。</div>
+        </div>
+      </article>
+
+      <!-- HIGHLIGHT 14 -->
+      <article class="study-card hl-card" data-master-id="hl-14" data-cat="llms">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="card-index blue-idx">14</span>
+            <h3>Applications of LLMs (Open Questions)</h3>
+            <span class="tag-pill tag-blue">Transformers &amp; LLMs</span>
+          </div>
+          <label class="master-label no-print"><input type="checkbox" onchange="toggleMastered('hl-14', this.checked)" /><span>已掌握</span></label>
+        </div>
+        <div class="card-body">
+          <ul class="en-list blur-target" onclick="peekBlur(this)">
+            <li><strong class="term">3 Concrete Application Domains:</strong>
+              <ul>
+                <li><strong>Software Engineering &amp; Coding:</strong> Code generation, debugging, refactoring, autonomous coding agents.</li>
+                <li><strong>Healthcare &amp; Science:</strong> Clinical note summarization, RAG-based medical literature QA, hypothesis generation.</li>
+                <li><strong>Education &amp; Tutoring:</strong> Adaptive Q&amp;A, essay feedback, personalized language learning.</li>
+              </ul>
+            </li>
+            <li><strong class="term">Language Agents (4 Pillars):</strong> Combine LLM core with <strong>Reasoning &amp; Planning</strong> + <strong>Memory</strong> + <strong>Tool Use</strong> (search, APIs, calculators) + <strong>Data &amp; Evaluation</strong>.</li>
+            <li><strong class="term">Key Limitations (High-Score Ending):</strong> Hallucinations &amp; factual reliability, data privacy &amp; security, compute/energy cost, social bias, and evaluation pitfalls (data contamination &amp; benchmark saturation).</li>
+          </ul>
+          <div class="chinese-tip"><strong class="tip-head">💡 中文速记与答题思路</strong>开放题无标准答案，采用「3 个具体场景 + Agent 四支柱 + 挑战反思（Hallucination, Privacy, Bias）」模板最显专业度。</div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================
+       State & LocalStorage Persistence (Safe with try/catch)
+       ========================================================= */
+    const STORAGE_KEY = 'nlp_final_handbook_mastery_v2';
+    const TOTAL_ITEMS = 20; // 6 Section B Drills + 14 Highlights
+    let masteredIds = new Set();
+    let activeHlCategory = 'all';
+
+    function loadMastery() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) masteredIds = new Set(arr);
+        }
+      } catch (e) {
+        console.warn('Storage load skipped:', e);
+      }
+    }
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredIds)));
+      } catch (e) {
+        console.warn('Storage save skipped:', e);
+      }
+    }
+
+    function updateProgressUI() {
+      const cards = document.querySelectorAll('[data-master-id]');
+      cards.forEach((card) => {
+        const id = card.dataset.masterId;
+        const isDone = masteredIds.has(id);
+        card.classList.toggle('mastered', isDone);
+        const cb = card.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = isDone;
+      });
+
+      const done = masteredIds.size;
+      const pct = Math.round((done / TOTAL_ITEMS) * 100);
+      document.getElementById('progressLabel').textContent = `${done} / ${TOTAL_ITEMS} (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function toggleMastered(id, checked) {
+      if (checked) masteredIds.add(id);
+      else masteredIds.delete(id);
+      saveMastery();
+      updateProgressUI();
+    }
+
+    /* =========================================================
+       Tab Switching & Jump-to-Drill Navigation
+       ========================================================= */
+    function switchTab(tab) {
+      const isDrills = tab === 'drills';
+      document.getElementById('view-drills').classList.toggle('active', isDrills);
+      document.getElementById('view-highlights').classList.toggle('active', !isDrills);
+
+      const btnD = document.getElementById('tabBtnDrills');
+      const btnH = document.getElementById('tabBtnHighlights');
+      btnD.classList.toggle('active', isDrills);
+      btnH.classList.toggle('active', !isDrills);
+      btnD.setAttribute('aria-selected', String(isDrills));
+      btnH.setAttribute('aria-selected', String(!isDrills));
+    }
+
+    function jumpToDrill(drillId) {
+      switchTab('drills');
+      setTimeout(() => {
+        const el = document.getElementById(drillId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+
+    /* =========================================================
+       Recall Blur Mode (Click individual items to peek)
+       ========================================================= */
+    function toggleBlurMode() {
+      const on = document.body.classList.toggle('blur-mode');
+      const btn = document.getElementById('blurToggleBtn');
+      if (on) {
+        btn.textContent = '👁️ 退出遮罩模式';
+        btn.classList.remove('btn-soft-terracotta');
+        btn.classList.add('btn-terracotta');
+        document.querySelectorAll('.blur-target').forEach((el) => el.classList.remove('peeked'));
+      } else {
+        btn.textContent = '🙈 背诵遮罩模式';
+        btn.classList.remove('btn-terracotta');
+        btn.classList.add('btn-soft-terracotta');
+      }
+    }
+
+    function peekBlur(el) {
+      if (document.body.classList.contains('blur-mode')) {
+        el.classList.toggle('peeked');
+      }
+    }
+
+    /* =========================================================
+       Step-by-Step Reveal Controls for Drills
+       ========================================================= */
+    function updateStepCounter(drillId) {
+      const list = document.getElementById(`steps-${drillId}`);
+      if (!list) return;
+      const items = list.querySelectorAll('.step-item');
+      const shown = list.querySelectorAll('.step-item:not(.step-hidden)').length;
+      const counter = document.getElementById(`counter-${drillId}`);
+      if (counter) counter.textContent = `已展开 ${shown} / ${items.length} 步`;
+    }
+
+    function revealNextStep(drillId) {
+      const list = document.getElementById(`steps-${drillId}`);
+      if (!list) return;
+      const nextHidden = list.querySelector('.step-item.step-hidden');
+      if (nextHidden) nextHidden.classList.remove('step-hidden');
+      updateStepCounter(drillId);
+    }
+
+    function revealAllSteps(drillId) {
+      const list = document.getElementById(`steps-${drillId}`);
+      if (!list) return;
+      list.querySelectorAll('.step-item').forEach((item) => item.classList.remove('step-hidden'));
+      updateStepCounter(drillId);
+    }
+
+    function resetSteps(drillId) {
+      const list = document.getElementById(`steps-${drillId}`);
+      if (!list) return;
+      const items = list.querySelectorAll('.step-item');
+      items.forEach((item, idx) => {
+        item.classList.toggle('step-hidden', idx > 0);
+      });
+      updateStepCounter(drillId);
+    }
+
+    /* =========================================================
+       Self-Check Answer Validator
+       ========================================================= */
+    function checkAnswer(inputId, feedbackId, acceptedList, successText) {
+      const input = document.getElementById(inputId);
+      const fb = document.getElementById(feedbackId);
+      if (!input || !fb) return;
+
+      const raw = input.value.trim().replace(/\s+/g, '').toLowerCase();
+      if (!raw) {
+        fb.className = 'feedback-msg show err';
+        fb.textContent = '请先输入你的计算结果再点击验证。';
+        return;
+      }
+
+      const normalizedAccepted = acceptedList.map((a) => a.toLowerCase());
+      let isMatch = normalizedAccepted.includes(raw);
+
+      // Also allow numeric float match within 0.002 tolerance
+      if (!isMatch) {
+        const userVal = parseFractionOrFloat(raw);
+        if (!isNaN(userVal)) {
+          for (const acc of normalizedAccepted) {
+            const accVal = parseFractionOrFloat(acc);
+            if (!isNaN(accVal) && Math.abs(userVal - accVal) <= 0.002) {
+              isMatch = true;
+              break;
+            }
+          }
+        }
+      }
+
+      if (isMatch) {
+        fb.className = 'feedback-msg show ok';
+        fb.textContent = '✅ ' + successText;
+      } else {
+        fb.className = 'feedback-msg show err';
+        fb.textContent = `❌ 还没算对哦（你填的是 "${input.value.trim()}"）。提示：可以点上方「显示下一步」核对算式后再试！`;
+      }
+    }
+
+    function parseFractionOrFloat(str) {
+      if (str.includes('/')) {
+        const parts = str.split('/');
+        if (parts.length === 2) {
+          const n = parseFloat(parts[0]);
+          const d = parseFloat(parts[1]);
+          if (!isNaN(n) && !isNaN(d) && d !== 0) return n / d;
+        }
+      }
+      return parseFloat(str);
+    }
+
+    /* =========================================================
+       Interactive Mini Tool 1: Live Softmax Row Calculator
+       ========================================================= */
+    function presetSoftmax(val) {
+      document.getElementById('softmaxInput').value = val;
+      runSoftmaxCalc();
+    }
+
+    function runSoftmaxCalc() {
+      const raw = document.getElementById('softmaxInput').value.trim();
+      const out = document.getElementById('softmaxOut');
+      const tokens = raw.split(/[\s,，;]+/).filter(Boolean);
+      const nums = tokens.map(Number);
+
+      if (nums.length < 2 || nums.length > 6 || nums.some((n) => isNaN(n))) {
+        out.innerHTML = '<span style="color:var(--trap);">请输入 2 到 6 个有效数字，用逗号或空格分隔（例如：<code>2, 0</code> 或 <code>1, 0, -1</code>）。</span>';
+        return;
+      }
+
+      const exps = nums.map((x) => Math.exp(x));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      const weights = exps.map((v) => v / sum);
+
+      const step1 = nums.map((x, i) => `e^(${x}) = ${exps[i].toFixed(3)}`).join(', &nbsp; ');
+      const step2 = `${exps.map((v) => v.toFixed(3)).join(' + ')} = <strong>${sum.toFixed(3)}</strong>`;
+      const step3 = `[ ${weights.map((w) => `<strong>${w.toFixed(4)}</strong>`).join(', ')} ]`;
+      const pcts = weights.map((w) => `${(w * 100).toFixed(1)}%`).join(' / ');
+
+      out.innerHTML = `
+        <div><strong>① 全员套 e：</strong>${step1}</div>
+        <div><strong>② 求和作分母：</strong>${step2}</div>
+        <div><strong>③ 各自除分母（最终权重）：</strong>${step3} <span style="color:var(--sage);">(${pcts}，总和 = 1.0000)</span></div>
+      `;
+    }
+
+    /* =========================================================
+       Interactive Mini Tool 2: Live FSA String Tester
+       ========================================================= */
+    function presetFsa(model, str) {
+      document.getElementById('fsaModelSelect').value = model;
+      document.getElementById('fsaStrInput').value = str;
+      runFsaTest();
+    }
+
+    function runFsaTest() {
+      const model = document.getElementById('fsaModelSelect').value;
+      const str = document.getElementById('fsaStrInput').value;
+      const out = document.getElementById('fsaOut');
+
+      // Deterministic transition tables
+      const machines = {
+        baa: {
+          regex: '/baa+!/',
+          start: 'q0',
+          accept: new Set(['q4']),
+          delta: {
+            q0: { b: 'q1' },
+            q1: { a: 'q2' },
+            q2: { a: 'q3' },
+            q3: { a: 'q3', '!': 'q4' },
+            q4: {}
+          }
+        },
+        abcd: {
+          regex: '/a(b|c)*d/',
+          start: 'q0',
+          accept: new Set(['q2']),
+          delta: {
+            q0: { a: 'q1' },
+            q1: { b: 'q1', c: 'q1', d: 'q2' },
+            q2: {}
+          }
+        }
+      };
+
+      const m = machines[model];
+      let state = m.start;
+      const trace = [state];
+      let stuckAt = null;
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const next = m.delta[state] ? m.delta[state][ch] : undefined;
+        if (!next) {
+          stuckAt = { index: i + 1, char: ch, state };
+          break;
+        }
+        trace.push(`--(${ch})--> ${next}`);
+        state = next;
+      }
+
+      const accepted = !stuckAt && m.accept.has(state);
+      const statusHtml = accepted
+        ? `<span style="color:var(--sage);font-weight:800;">✅ ACCEPTED（通过！停在终态 ${state}）</span>`
+        : `<span style="color:var(--trap);font-weight:800;">❌ REJECTED（拒绝）</span>`;
+
+      let reason = '';
+      if (stuckAt) {
+        reason = `<div style="color:var(--trap);margin-top:4px;">卡死原因：在状态 <strong>${stuckAt.state}</strong> 读取第 ${stuckAt.index} 个字符 <code>'${stuckAt.char}'</code> 时没有合法转移边。</div>`;
+      } else if (!accepted) {
+        reason = `<div style="color:var(--trap);margin-top:4px;">失败原因：字符串读完了，但停在非终态 <strong>${state}</strong>（未到达双圈终态）。</div>`;
+      }
+
+      out.innerHTML = `
+        <div><strong>自动机 ${m.regex}</strong> | 输入 <code>"${str}"</code> &rarr; ${statusHtml}</div>
+        <div style="margin-top:5px;color:var(--blue);"><strong>状态轨迹：</strong>${trace.join(' ')}</div>
+        ${reason}
+      `;
+    }
+
+    /* =========================================================
+       View 2: Highlights Search & Category Filter
+       ========================================================= */
+    function setHlCategory(cat) {
+      activeHlCategory = cat;
+      document.querySelectorAll('#hlChipGroup .filter-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      filterHighlights();
+    }
+
+    function filterHighlights() {
+      const q = document.getElementById('hlSearch').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.hl-card');
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchesCat = activeHlCategory === 'all' || card.dataset.cat === activeHlCategory;
+        const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+        const show = matchesCat && matchesQuery;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      document.getElementById('hlEmptyState').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    /* =========================================================
+       Initialize Everything on Load
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadMastery();
+      updateProgressUI();
+      runSoftmaxCalc();
+      runFsaTest();
+    });
+  </script>
+</body>
+</html>

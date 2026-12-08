@@ -1,0 +1,1940 @@
+/* ---------------------------------------------------------------------------
+   Case-study replica
+
+   The layout of estellecai.com's case pages, rebuilt for this site's project
+   pages. Every rule is scoped to `.ec`, so nothing here reaches the rest of
+   the site, and nothing outside `.ec` is styled by it. Sizes are in px, as
+   the reference sets them, so the page keeps its geometry whatever the site's
+   root font scale is.
+
+   Tokens are the reference's measured values. Each project adds one very pale
+   tint of its own (`--ec-tint`), which the warm sections and the hero fade
+   are mixed from, and three hues for the cards and steps that code a kind of
+   work: `--ec-c*` fills, `--ec-t*` the text-safe versions of the same hues.
+   --------------------------------------------------------------------------- */
+.ec {
+  --ec-bg: var(--case-ground);
+  --ec-surface: #ffffff;
+  --ec-ink: #1d1d1f;
+  --ec-muted: #6e6e73;
+  --ec-line: #e4e4e0;
+  --ec-chip: #2b2b2d;
+  --ec-chip-ink: #ffffff;
+  --ec-select: #2563eb;
+  --ec-shadow: 0 1px 2px rgba(20, 20, 30, 0.06), 0 8px 24px rgba(20, 20, 30, 0.08);
+  --ec-shadow-lg: 0 2px 4px rgba(20, 20, 30, 0.06), 0 24px 48px rgba(20, 20, 30, 0.14);
+  --ec-window-shadow: 0 1px 2px rgba(60, 40, 20, 0.08), 0 24px 56px rgba(60, 40, 20, 0.16);
+
+  --ec-tint: #fff5ed;
+  --ec-paper: color-mix(in srgb, var(--ec-tint) 80%, var(--ec-bg));
+  --ec-c1: #ffa052;
+  --ec-t1: #a84b00;
+  --ec-c2: #27a1ff;
+  --ec-t2: #0b66b0;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #1f7a55;
+  --ec-accent: var(--ec-t1);
+
+  --ec-f-sans: var(--font-ec-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --ec-f-mono: var(--font-ec-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* One spacing scale, one value per kind of distance. A narrow screen takes
+     the smaller set (see the 860px block at the end of this file). */
+  --ec-gap-label: 14px;
+  --ec-gap-head: 24px;
+  --ec-gap-body: 40px;
+  --ec-gap-block: 64px;
+  --ec-gap-note: 24px;
+
+  background-color: var(--ec-bg);
+  color: var(--ec-ink);
+  font-family: var(--ec-f-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PaperCraft: warm paper, and the product's own orange for the model. */
+.ec[data-ec='papercraft'] {
+  --ec-tint: #fff5ed;
+  --ec-c1: #ffa052;
+  --ec-t1: #a84b00;
+  --ec-c2: #27a1ff;
+  --ec-t2: #0b66b0;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #1f7a55;
+}
+
+/* Spokely: beige, with its vermilion. */
+.ec[data-ec='spokely'] {
+  --ec-tint: #f8f1e3;
+  --ec-c1: #e8694a;
+  --ec-t1: #a63a22;
+  --ec-c2: #c79a5b;
+  --ec-t2: #7a5520;
+  --ec-c3: #6f9a8a;
+  --ec-t3: #2f6654;
+}
+
+/* Film-title research: a cool grey-blue. */
+.ec[data-ec='grounded-transcreation'] {
+  --ec-tint: #eef3f8;
+  --ec-c1: #5b9be6;
+  --ec-t1: #1d5aa6;
+  --ec-c2: #8a93a6;
+  --ec-t2: #474f61;
+  --ec-c3: #58b0a0;
+  --ec-t3: #1f6b5d;
+}
+
+/* Film-title corpus: a pale rose. */
+.ec[data-ec='transcreation'] {
+  --ec-tint: #fbeff1;
+  --ec-c1: #e58aa0;
+  --ec-t1: #a8324f;
+  --ec-c2: #c79a8a;
+  --ec-t2: #7d4a3a;
+  --ec-c3: #8f8fc4;
+  --ec-t3: #4a4a8c;
+}
+
+/* IELTS Coach: a pale violet. */
+.ec[data-ec='ielts-coach'] {
+  --ec-tint: #f3f0fa;
+  --ec-c1: #9a82e0;
+  --ec-t1: #5535a8;
+  --ec-c2: #6fa8dc;
+  --ec-t2: #1f5f96;
+  --ec-c3: #d98fb0;
+  --ec-t3: #9c3562;
+}
+
+.dark .ec {
+  --ec-bg: var(--case-ground);
+  --ec-surface: #1d1d20;
+  --ec-ink: #f2f2f0;
+  --ec-muted: #a0a0a6;
+  --ec-line: #2e2e33;
+  --ec-chip: #f2f2f0;
+  --ec-chip-ink: #141416;
+  --ec-select: #6b9bff;
+  --ec-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --ec-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.5);
+  --ec-window-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 56px rgba(0, 0, 0, 0.5);
+  --ec-tint: #2a211b;
+  --ec-c1: #ffa052;
+  --ec-t1: #ffb277;
+  --ec-c2: #27a1ff;
+  --ec-t2: #7cc4ff;
+  --ec-c3: #3dbe8b;
+  --ec-t3: #7fd9b4;
+}
+
+/* Each project keeps its own hues in the dark theme: the fills (--ec-c*) as
+   they are in the light theme, the text versions (--ec-t*) lightened. */
+.dark .ec[data-ec='spokely'] {
+  --ec-tint: #2b241a;
+  --ec-c1: #e8694a;
+  --ec-t1: #f2a08c;
+  --ec-c2: #c79a5b;
+  --ec-t2: #dcb784;
+  --ec-c3: #6f9a8a;
+  --ec-t3: #9cc7b8;
+}
+
+.dark .ec[data-ec='grounded-transcreation'] {
+  --ec-tint: #1b222b;
+  --ec-c1: #5b9be6;
+  --ec-t1: #9cc4f2;
+  --ec-c2: #8a93a6;
+  --ec-t2: #b4bccb;
+  --ec-c3: #58b0a0;
+  --ec-t3: #8fd0c3;
+}
+
+.dark .ec[data-ec='transcreation'] {
+  --ec-tint: #2b1f22;
+  --ec-c1: #e58aa0;
+  --ec-t1: #f0a9b8;
+  --ec-c2: #c79a8a;
+  --ec-t2: #d9b3a5;
+  --ec-c3: #8f8fc4;
+  --ec-t3: #b4b4dc;
+}
+
+.dark .ec[data-ec='ielts-coach'] {
+  --ec-tint: #221f2e;
+  --ec-c1: #9a82e0;
+  --ec-t1: #bcaaf0;
+  --ec-c2: #6fa8dc;
+  --ec-t2: #9cc4ea;
+  --ec-c3: #d98fb0;
+  --ec-t3: #eaaec8;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+.ec *,
+.ec *::before,
+.ec *::after {
+  box-sizing: border-box;
+}
+
+.ec :where(h1, h2, h3, p, ul, ol, dl, dd, dt, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+.ec :where(ul, ol) {
+  list-style: none;
+}
+
+.ec :where(h1, h2, h3) {
+  font-family: inherit;
+  font-variation-settings: normal;
+}
+
+.ec img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ec a {
+  color: inherit;
+}
+
+.ec :focus-visible {
+  outline: 2px solid var(--ec-select);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.ec em {
+  font-style: italic;
+}
+
+/* The content column is the site's own: every `.ec-wrap` also carries the
+   `canvas` class, so the page, the header and the footer share one left edge.
+   This file sets nothing on it. */
+
+/* ---------------------------------------------------------------------------
+   Hero: the title on the left, the lede and the role chips on the right, and
+   the product's own screen in a window under them.
+   --------------------------------------------------------------------------- */
+.ec-hero {
+  padding-block: clamp(28px, 5vw, 56px) clamp(56px, 8vw, 96px);
+  background: linear-gradient(180deg, var(--ec-bg) 0%, var(--ec-paper) 100%);
+}
+
+.ec-back {
+  display: inline-block;
+  color: var(--ec-muted);
+  font-size: 15px;
+  text-decoration: none;
+  /* The link keeps its place and its look, and its hit area grows to 42px. */
+  padding-block: 9px;
+  margin-block: -9px;
+}
+
+.ec-back:hover {
+  color: var(--ec-ink);
+}
+
+.ec-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  margin: 18px 0 clamp(36px, 5vw, 56px);
+}
+
+.ec-title {
+  font-size: clamp(54px, 7vw, 92px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* A longer name steps down a size so it stays in its column. */
+.ec-title[data-fit='m'] {
+  font-size: clamp(46px, 5.4vw, 76px);
+}
+
+.ec-title[data-fit='s'] {
+  font-size: clamp(32px, 3.8vw, 48px);
+  line-height: 1.02;
+}
+
+.ec-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ec-lede {
+  max-width: 34ch;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.ec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ec-tags li {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ec-c1) 18%, var(--ec-surface));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Product screens sit in a light window frame, never a device mockup. */
+.ec-window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ec-tint);
+  box-shadow: var(--ec-window-shadow);
+}
+
+/* The hero arrives once, in reading order: the title, the lede, the role
+   chips, then the window, whose picture settles from slightly large. These
+   are plain CSS animations, so they play once on load and never replay; the
+   keyframes read literal values only. */
+@keyframes ec-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ec-settle {
+  from {
+    transform: scale(1.04);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.ec-title,
+.ec-lede,
+.ec-tags,
+.ec-hero-stage {
+  animation: ec-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ec-lede {
+  animation-delay: 80ms;
+}
+
+.ec-tags {
+  animation-delay: 160ms;
+}
+
+.ec-hero-stage {
+  animation-delay: 240ms;
+}
+
+.ec-hero-stage .ec-window img {
+  animation: ec-settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------------------------------------------------------------------------
+   What I did: a note on the page between the hero and the first section. It
+   belongs to no chapter, so it takes no tone of its own; its ground is the
+   one the hero fades to, and a hairline sets it off from the hero above.
+   --------------------------------------------------------------------------- */
+.ec-did {
+  padding-bottom: clamp(40px, 5vw, 64px);
+  background: linear-gradient(180deg, var(--ec-paper) 0%, var(--ec-paper) 55%, var(--ec-bg) 100%);
+}
+
+.ec-did .ec-wrap {
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-did-items {
+  display: grid;
+  gap: 16px;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .ec-did-items {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 32px;
+    font-size: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Chapters: one row of links, fixed at the foot of the window once the reader
+   is past the hero. The current chapter takes the chip colour.
+   --------------------------------------------------------------------------- */
+.ec-chapters {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  display: flex;
+  max-width: calc(100vw - 24px);
+  padding: 5px 8px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ec-surface) 72%, transparent);
+  box-shadow: var(--ec-shadow);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* The chips, in a row that scrolls sideways where it is wider than the pill,
+   without a bar. */
+.ec-chapters-row {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.ec-chapters-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Where the row is wider than the pill, the end with more beyond it fades,
+   so a chip cut by the pill's round end reads as more to come. */
+.ec-chapters[data-edge='end'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+
+.ec-chapters[data-edge='start'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+
+.ec-chapters[data-edge='both'] .ec-chapters-row {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+.ec-chapters[data-show='true'] {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The reader has stopped scrolling: the pill steps aside so the text under it can be read. */
+.ec-chapters[data-show='true'][data-rest='true'] {
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ec-chapters a {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ec-muted);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ec-chapters a:hover {
+  color: var(--ec-ink);
+}
+
+.ec-chapters a[aria-current='true'] {
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Sections and their heads
+   --------------------------------------------------------------------------- */
+.ec-sec {
+  /* The ground a section's own elements sit on, for the ring a road's dot
+     cuts out of the dashed line. */
+  --ec-ground: var(--ec-bg);
+  --ec-fade: clamp(72px, 10vw, 128px);
+  padding-block: clamp(72px, 10vw, 128px);
+  scroll-margin-top: 72px;
+}
+
+/* A warm section is a pool of the project's tint, not a band: its ground
+   comes up from the canvas over the section's own padding and goes back down
+   to it over the padding at its foot, so no edge of colour crosses the page. */
+.ec-sec[data-tone='warm'] {
+  --ec-ground: var(--ec-paper);
+  background: linear-gradient(
+    180deg,
+    var(--ec-bg) 0,
+    var(--ec-paper) var(--ec-fade),
+    var(--ec-paper) calc(100% - var(--ec-fade)),
+    var(--ec-bg) 100%
+  );
+}
+
+.ec-label {
+  display: block;
+  margin-bottom: var(--ec-gap-label);
+  color: var(--ec-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ec-statement {
+  max-width: 20ch;
+  margin-bottom: var(--ec-gap-head);
+  font-size: clamp(32px, 4.6vw, 58px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ec-statement em {
+  color: var(--ec-accent);
+  font-weight: 500;
+}
+
+.ec-h2 {
+  max-width: 20ch;
+  margin-bottom: var(--ec-gap-head);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ec-sec-lede {
+  max-width: 57ch;
+  margin-bottom: var(--ec-gap-body);
+  color: var(--ec-muted);
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.ec-body {
+  max-width: 52ch;
+  margin-bottom: var(--ec-gap-body);
+  color: var(--ec-muted);
+  font-size: clamp(18px, 1.8vw, 20px);
+  line-height: 1.6;
+}
+
+.ec-body p + p {
+  margin-top: 0.9em;
+}
+
+/* Two paragraphs side by side under a statement. */
+.ec-body[data-cols='2'] {
+  max-width: none;
+  columns: 2;
+  column-gap: 48px;
+}
+
+.ec-body[data-cols='2'] p {
+  break-inside: avoid;
+}
+
+/* The three tiers, marked where the model is set out: the band where each is
+   defined, the weight alone where it is referred back to. */
+.ec [data-chapter='framework'] .ec-body strong {
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+
+.ec [data-chapter='framework'] .ec-body p:first-child strong {
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--ec-c1) 34%, transparent) 58%);
+}
+
+.ec [data-chapter='framework'] .ec-body p + p strong {
+  background: none;
+}
+
+.ec-h3 {
+  margin-bottom: 8px;
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* A section's blocks. The wrapper is its own formatting context, so the
+   head's bottom margin stops at its edge and every block after the first
+   is spaced by the scale rather than by whichever margins happen to meet. */
+.ec-blocks {
+  display: flow-root;
+}
+
+.ec-blocks > * + * {
+  margin-top: var(--ec-gap-block);
+}
+
+.ec-caption {
+  margin-top: var(--ec-gap-note);
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reveal: content is visible by default; a scripted page fades each marked
+   element up as it enters, and a reduced-motion reader sees no movement.
+   --------------------------------------------------------------------------- */
+.js .ec [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+.js .ec [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Card grid: a big figure, what it counts, a title, and rows under a rule.
+   --------------------------------------------------------------------------- */
+.ec-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ec-cards[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Four figures in a row: the figure and the title step down so each still
+   fits its card. */
+.ec-cards[data-cols='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ec-cards[data-cols='4'] .ec-card-num {
+  font-size: clamp(34px, 3.2vw, 46px);
+}
+
+.ec-cards[data-cols='4'] .ec-card h3 {
+  font-size: 19px;
+}
+
+.ec-card > p {
+  max-width: min(48ch, 34em);
+}
+
+.ec-card {
+  --c: var(--ec-c1);
+  --t: var(--ec-t1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--ec-line);
+  border-radius: 28px;
+  background: var(--ec-surface);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* A soft disc of the card's hue in the corner. */
+.ec-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  pointer-events: none;
+  transition: transform 0.5s ease;
+}
+
+.ec-card:hover,
+.ec-card:focus-visible {
+  border-color: var(--c);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--c) 18%, transparent);
+  outline: none;
+  transform: translateY(-4px);
+}
+
+.ec-card:hover::after,
+.ec-card:focus-visible::after {
+  transform: scale(1.4);
+}
+
+.ec-card[data-hue='b'] {
+  --c: var(--ec-c2);
+  --t: var(--ec-t2);
+}
+
+.ec-card[data-hue='c'] {
+  --c: var(--ec-c3);
+  --t: var(--ec-t3);
+}
+
+.ec-card-num {
+  color: var(--t);
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec-card-cap {
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec-card h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ec-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ec-line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.ec-rows small {
+  flex: none;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+/* A road of cards: numbered dots joined by a dashed line. */
+.ec-cards[data-road='true'] {
+  position: relative;
+  gap: clamp(16px, 3vw, 32px);
+  padding-top: 8px;
+}
+
+.ec-cards[data-road='true']::before {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ec-c1) 0 6px, transparent 6px 12px);
+}
+
+.ec-cards[data-road='true'] .ec-card {
+  padding-top: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.ec-cards[data-road='true'] .ec-card::after {
+  display: none;
+}
+
+.ec-cards[data-road='true'] .ec-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+.ec-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 6px var(--ec-ground);
+  color: #2b1408;
+  font-weight: 600;
+}
+
+.ec-cards[data-road='true'] .ec-card h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 28px);
+}
+
+.ec-cards[data-road='true'] .ec-card p {
+  max-width: 34ch;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------------------
+   Split: the head and its body in one column, the figure in the other.
+   --------------------------------------------------------------------------- */
+.ec-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.ec-split[data-flip='true'] .ec-split-media {
+  order: -1;
+}
+
+.ec-split-text .ec-body:last-child {
+  margin-bottom: 0;
+}
+
+/* A title beside a figure shares its column with the prose, so it sets one
+   size down from a title that has the page's width. */
+.ec-split-text .ec-h2 {
+  font-size: clamp(34px, 3.4vw, 44px);
+}
+
+.ec-split-media {
+  --c: var(--ec-c1);
+  margin: 0;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--c) 12%, var(--ec-paper));
+}
+
+/* A bare node brings its own ground, or none: nothing is drawn around it. */
+.ec-split-media[data-bare='true'] {
+  padding: 0;
+  background: none;
+}
+
+.ec-split-media[data-bare='true'] img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ec-split-media[data-hue='b'] {
+  --c: var(--ec-c2);
+}
+
+.ec-split-media[data-hue='c'] {
+  --c: var(--ec-c3);
+}
+
+.ec-split-media img {
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+}
+
+/* The caption sits on the tinted panel, where the muted grey falls short of
+   the contrast the page's own ground gives it. */
+.ec-split-media .ec-caption {
+  color: color-mix(in srgb, var(--ec-ink) 70%, var(--ec-paper));
+}
+
+/* ---------------------------------------------------------------------------
+   Full-width visual, and the notes under it
+   --------------------------------------------------------------------------- */
+.ec-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  margin-top: var(--ec-gap-note);
+  padding-top: 22px;
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-notes[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ec-notes p {
+  color: var(--ec-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ec-notes b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   Steps: one fixed figure, and the steps that scroll past it. The step
+   nearest the reading line is the current one, and the figure shows it.
+   --------------------------------------------------------------------------- */
+.ec-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+
+.ec-steps-list {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  /* A little room after the last step, so it can come up to the reading line
+     before the panel leaves with the section. */
+  padding-block: 4vh 12vh;
+}
+
+.ec-step {
+  --c: var(--ec-c1);
+  --t: var(--ec-t1);
+  padding-top: 16px;
+  border-top: 1px solid var(--ec-line);
+  transition: opacity 0.3s ease;
+}
+
+.ec-step[data-hue='b'] {
+  --c: var(--ec-c2);
+  --t: var(--ec-t2);
+}
+
+.ec-step[data-hue='c'] {
+  --c: var(--ec-c3);
+  --t: var(--ec-t3);
+}
+
+.ec-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.ec-step-num {
+  color: var(--ec-muted);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.ec-step-tag {
+  color: var(--t);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Only the step's own title and body take these; a figure inside the step
+   keeps its own type. */
+.ec-step > h3 {
+  margin-bottom: 8px;
+  color: color-mix(in srgb, var(--ec-ink) 64%, var(--ec-bg));
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  transition: color 0.2s ease;
+}
+
+.ec-step > p {
+  max-width: 40ch;
+  color: var(--ec-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ec-step[data-on='true'] .ec-step-num,
+.ec-step[data-on='true'] > h3 {
+  color: var(--t);
+}
+
+.ec-step[data-on='true'] {
+  border-top-color: var(--c);
+}
+
+/* The panel sits at the height of the reading line, the middle of the window,
+   for as long as the section is on screen: the step being read and its
+   picture are side by side, and the switch happens in the middle of the
+   window rather than at its top. Its height is set on the element by Steps,
+   so the offset is half the window less half the panel; at the end of the
+   list the panel then leaves with the last step instead of being pushed out
+   early, and before the list it never reaches up into the text above. */
+.ec-steps-stage {
+  position: sticky;
+  top: calc(50vh - var(--stage-h, 0px) / 2);
+}
+
+.ec-steps-stack {
+  display: grid;
+  padding: clamp(16px, 2.4vw, 32px);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ec-c1) 12%, var(--ec-paper));
+}
+
+.ec-steps-frame {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease;
+}
+
+.ec-steps-frame[data-on='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* An image step sits centred in the frame, whatever the tallest step's height. */
+.ec-steps-frame[data-figure='true'] {
+  display: grid;
+  align-content: center;
+}
+
+.ec-steps-frame > * {
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+}
+
+/* Without scripting, and on a narrow screen, which has no room for a fixed
+   figure beside the steps, each step carries its own figure, so nothing
+   depends on the scroll position. */
+.ec-step-figure {
+  display: block;
+  margin-top: 16px;
+}
+
+.ec-steps-stage {
+  display: none;
+}
+
+.js .ec-step-figure {
+  display: none;
+}
+
+.js .ec-steps-stage {
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Before / after: the copy in one column, a draggable comparison in the other.
+   The line is thin and white, the handle a white disc with two chevrons, and
+   each side's label is a pill that hides when its side is the smaller part.
+   --------------------------------------------------------------------------- */
+.ec-chg {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.ec-chg-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ec-chg-n {
+  color: var(--ec-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ec-chg-copy .ec-card-num {
+  color: var(--ec-accent);
+  font-size: clamp(48px, 5.4vw, 72px);
+}
+
+.ec-chg-copy h3 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ec-chg-copy p {
+  color: var(--ec-muted);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.ec-ba {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: var(--ec-surface);
+  box-shadow: var(--ec-window-shadow);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ec-ba-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ec-ba-before {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.ec-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 2;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  transform: translateX(-1px);
+}
+
+.ec-ba-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.ec-ba[data-held='true'] .ec-ba-handle::after {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.ec-ba:focus-within .ec-ba-handle::after {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.ec-ba-range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.ec-ba-label {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.72);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ec-ba-label.l {
+  left: 14px;
+}
+
+.ec-ba-label.r {
+  right: 14px;
+}
+
+.ec-ba[data-show='after'] .ec-ba-label.l {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.ec-ba[data-show='before'] .ec-ba-label.r {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+/* The board a comparison shows: the same items in both states, one cell each,
+   with the count each state makes. */
+.ec-board {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(12px, 1.6vw, 20px);
+  height: 100%;
+  padding: clamp(48px, 6vw, 64px) clamp(20px, 3vw, 36px) clamp(20px, 3vw, 32px);
+}
+
+.ec-board-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(5px, 0.8vw, 10px);
+  min-height: 0;
+}
+
+.ec-board-cells i {
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--ec-ink) 8%, var(--ec-surface));
+  transition: background-color 0.3s ease;
+}
+
+.ec-board-cells i[data-lit='true'] {
+  background: var(--ec-c1);
+}
+
+.ec-board-read {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec-board-read[data-side='r'] {
+  justify-content: flex-end;
+}
+
+.ec-board-read b {
+  color: var(--ec-t1);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A board of text rows: the two states are stacked in the grid rather than
+   laid over a fixed frame, so the frame takes its height from the rows. */
+.ec-ba[data-lines='true'] {
+  display: grid;
+  aspect-ratio: auto;
+}
+
+.ec-ba[data-lines='true'] .ec-ba-layer {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.ec-board-lines {
+  display: grid;
+  gap: 8px;
+  padding: 56px 20px 20px;
+}
+
+.ec-board-lines li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ec-ink) 6%, var(--ec-surface));
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* The rows span the frame so the two states' rows line up; each state's text
+   sits on its own side of the handle. */
+.ec-board-lines[data-side='r'] li {
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------------------
+   Table, expandable list, references
+   --------------------------------------------------------------------------- */
+.ec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+}
+
+.ec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ec-table th,
+.ec-table td {
+  padding: 14px 18px;
+  border-top: 1px solid var(--ec-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ec-table thead th {
+  border-top: 0;
+  color: var(--ec-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ec-table tbody th {
+  font-weight: 600;
+}
+
+.ec-table td {
+  color: var(--ec-muted);
+}
+
+.ec-expand {
+  padding-inline: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+}
+
+.ec-expand li + li {
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec-expand button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ec-expand button:hover .ec-expand-label {
+  color: var(--ec-t1);
+}
+
+.ec-expand-label {
+  font-size: 17px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.ec-expand-state {
+  flex: none;
+  color: var(--ec-muted);
+  font-size: 14px;
+}
+
+.ec-expand-detail {
+  max-width: 68ch;
+  padding-bottom: 16px;
+  color: var(--ec-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ec-refs {
+  display: grid;
+  gap: 14px;
+  counter-reset: ec-ref;
+}
+
+.ec-refs li {
+  position: relative;
+  max-width: 58ch;
+  padding-left: 36px;
+  color: var(--ec-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ec-refs li::before {
+  content: counter(ec-ref, decimal-leading-zero);
+  counter-increment: ec-ref;
+  position: absolute;
+  top: 2px;
+  left: 0;
+  color: var(--ec-accent);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+}
+
+.ec-refs a {
+  text-decoration-color: var(--ec-line);
+  text-underline-offset: 3px;
+}
+
+.ec-refs a:hover {
+  color: var(--ec-ink);
+  text-decoration-color: currentColor;
+}
+
+/* ---------------------------------------------------------------------------
+   The foot of the page: the project's own links, then the next project.
+   --------------------------------------------------------------------------- */
+.ec-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 72px;
+}
+
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+  color: var(--ec-ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ec-btn:hover {
+  box-shadow: var(--ec-shadow);
+  transform: translateY(-1px);
+}
+
+.ec-btn.dark {
+  border-color: var(--ec-chip);
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+.ec-mono {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ec-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-block: 32px 96px;
+  padding: 28px;
+  border: 1px solid var(--ec-line);
+  border-radius: 24px;
+  background: var(--ec-surface);
+  text-decoration: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.ec-next:hover {
+  box-shadow: var(--ec-shadow-lg);
+}
+
+.ec-next b {
+  display: block;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* ---------------------------------------------------------------------------
+   Chinese: Han glyphs take no negative tracking and want a taller line.
+   --------------------------------------------------------------------------- */
+:lang(zh) .ec :is(.ec-title, .ec-statement, .ec-h2, .ec-h3, .ec-card h3, .ec-step h3, .ec-next b, .ec-lede) {
+  letter-spacing: 0;
+}
+
+:lang(zh) .ec .ec-title {
+  line-height: 1.08;
+}
+
+:lang(zh) .ec .ec-statement {
+  max-width: 15em;
+  line-height: 1.2;
+}
+
+:lang(zh) .ec .ec-h2 {
+  max-width: 17em;
+  line-height: 1.18;
+}
+
+:lang(zh) .ec .ec-step h3 {
+  line-height: 1.15;
+}
+
+:lang(zh) .ec :is(.ec-lede, .ec-body, .ec-sec-lede) {
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Narrow screens, at the reference's own breakpoints
+   --------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .ec-chg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ec-cards[data-cols='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  /* The smaller set of the spacing scale. */
+  .ec {
+    --ec-gap-label: 12px;
+    --ec-gap-head: 20px;
+    --ec-gap-body: 32px;
+    --ec-gap-block: 40px;
+    --ec-gap-note: 20px;
+  }
+
+  .ec-body[data-cols='2'] {
+    columns: 1;
+    /* One column at this width runs to a 96-character line; hold it to a
+       reading measure. */
+    max-width: min(48ch, 34em);
+  }
+
+  .ec-notes p {
+    max-width: min(48ch, 34em);
+  }
+
+  .ec-hero-head,
+  .ec-cards,
+  .ec-cards[data-cols='3'],
+  .ec-cards[data-cols='4'],
+  .ec-split,
+  .ec-notes,
+  .ec-notes[data-cols='3'],
+  .ec-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ec-split[data-flip='true'] .ec-split-media {
+    order: 0;
+  }
+
+  .ec-chapters a {
+    padding: 10px 12px;
+  }
+
+  /* The road turns: the dashed line runs down the left edge. */
+  .ec-cards[data-road='true'] {
+    gap: 28px;
+  }
+
+  .ec-cards[data-road='true']::before {
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--ec-c1) 0 6px, transparent 6px 12px);
+  }
+
+  .ec-cards[data-road='true'] .ec-card {
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .ec-cards[data-road='true'] .ec-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* No fixed figure beside the steps: each step shows its own. */
+  .ec-steps-list {
+    gap: 48px;
+    padding-block: 0;
+  }
+
+  .js .ec-steps-stage {
+    display: none;
+  }
+
+  .js .ec-step-figure {
+    display: block;
+  }
+
+  .ec-step-figure > * {
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgba(60, 40, 20, 0.06), 0 20px 44px rgba(60, 40, 20, 0.16);
+  }
+}
+
+@media (max-width: 900px) {
+  /* A comparison of sentences has nothing to gain from a handle that cuts
+     them in half. On a narrow screen the two states stand one above the
+     other, each under its own label, with no handle and no slider. */
+  .ec-ba[data-lines='true'] {
+    display: grid;
+    grid-template-areas:
+      'label-before'
+      'before'
+      'label-after'
+      'after';
+    gap: 8px;
+    padding: 16px;
+    aspect-ratio: auto;
+    user-select: auto;
+    touch-action: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-layer {
+    position: static;
+    grid-area: auto;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-before {
+    grid-area: before;
+    clip-path: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-after {
+    grid-area: after;
+  }
+
+  /* Both labels stay: the rules that hide the smaller side's label are
+     written for the slider, and these outrank them. */
+  .ec-ba[data-lines='true'] .ec-ba-label.l,
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    position: static;
+    justify-self: start;
+    opacity: 1;
+    transform: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.l {
+    grid-area: label-before;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-label.r {
+    grid-area: label-after;
+    margin-top: 8px;
+  }
+
+  .ec-ba[data-lines='true'] .ec-ba-handle,
+  .ec-ba[data-lines='true'] .ec-ba-range {
+    display: none;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines {
+    padding: 0;
+  }
+
+  .ec-ba[data-lines='true'] .ec-board-lines[data-side='r'] li {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  /* A table too narrow for its columns: each row becomes a small block. The
+     row's first cell is the block's title, and every other cell is labelled
+     with its column name, so nothing has to scroll sideways. */
+  .ec-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .ec-table,
+  .ec-table tbody {
+    display: block;
+  }
+
+  /* The column names move into the cells; the header stays for assistive
+     technology only. Its rows and cells are blocks too, so the hidden header
+     is one pixel wide and nothing in it reaches past the table. */
+  .ec-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ec-table thead tr,
+  .ec-table thead th {
+    display: block;
+  }
+
+  .ec-table tbody tr {
+    display: block;
+    padding: 18px 0;
+  }
+
+  .ec-table tbody tr + tr {
+    border-top: 1px solid var(--ec-line);
+  }
+
+  .ec-table tbody th,
+  .ec-table td {
+    display: block;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .ec-table tbody th {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+
+  .ec-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 4px 0;
+    font-size: 16px;
+  }
+
+  .ec-table td::before {
+    content: attr(data-label);
+    color: var(--ec-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+
+  .ec-ba-handle::after {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ec-next {
+    margin-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .ec [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ec *,
+  .ec *::before,
+  .ec *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The end of a case page
+
+   The links and the next project's card close the page. The room under the
+   card belongs to the page's own ground: as a margin it would fall outside
+   the page and be painted in the site's paper, so the card would read as
+   sitting on the footer.
+   --------------------------------------------------------------------------- */
+.ec > .ec-wrap:last-child {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+
+/* The footer goes on from the page's own ground: no band of the site's canvas
+   and no rule between the last block and it. */
+main:has(.ec) + .site-footer {
+  margin-top: 0;
+  border-top: 0;
+  background: var(--case-ground);
+}
+
+/* ---------------------------------------------------------------------------
+   A figure at full size: the viewer it opens in.
+   --------------------------------------------------------------------------- */
+/* A figure opens at full size when it is clicked, tapped or keyed. The
+   button is the figure's own box and shows nothing of a button; its focus
+   ring is drawn inside the picture, since the window around it clips. */
+.ec .ec-zoom-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+.ec .ec-zoom-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ec .ec-zoom-open:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--ec-t1);
+}
+
+/* A recording of the product at work, in place of a still of it. */
+.ec .ec-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0b0d;
+}
+
+.ec-zoom {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(14, 14, 18, 0.94);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ec-zoom::backdrop {
+  background: transparent;
+}
+
+.ec-zoom img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  cursor: zoom-out;
+}
+
+.ec-zoom-close {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(20, 20, 24, 0.72);
+  cursor: pointer;
+}
+
+.ec-zoom-close::before,
+.ec-zoom-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background: #ffffff;
+}
+
+.ec-zoom-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ec-zoom-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.ec > .ec-wrap:last-child .ec-next {
+  margin-bottom: 0;
+}
+
+/* The references list keeps the first few open and folds the rest, so the
+   foot of a case page ends on its argument rather than on a bibliography. */
+.ec-refs-block {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.ec-refs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--ec-ink);
+  font-size: 15px;
+  text-align: left;
+}
+
+.ec-refs-more span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  color: var(--ec-muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ec-refs-more:hover span {
+  border-color: var(--ec-ink);
+}
+
+@media (max-width: 640px) {
+  /* The interview screenshots are wide strips; at phone width their type is
+     too small to read, and each step's question and answer are already set
+     as text above the image. */
+  .ec[data-ec='ielts-coach'] .ec-step-figure {
+    display: none;
+  }
+}

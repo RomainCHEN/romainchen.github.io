@@ -1,0 +1,338 @@
+/* ---------------------------------------------------------------------------
+   Spokely's case body.
+
+   The page says what Spokely says: a script read as a score. The display face
+   is Instrument Serif, the interface Geist. The score keeps the studio's own
+   inks and five tone colours (spokely.css, docs/visual-grammar.md), restated
+   here because the body is drawn outside .sp-stage and the score must look
+   the same in both places.
+
+   Grounds, containers and type are the case body's own system
+   (app/case-body.css): each band is a .cb-band on one of two grounds, every
+   container is a .cb-card, and the four type sizes are the system's. This
+   file names them for the body so that the parts below read in one scale.
+   --------------------------------------------------------------------------- */
+.spb {
+  --spb-ink: var(--w-ink, #191510);
+  --spb-soft: var(--w-ink-soft, #554c3f);
+  /* Inactive text: the world's soft ink, which passes 4.5:1 on the ground. */
+  --spb-idle: var(--spb-soft);
+  --spb-muted: var(--cb-muted);
+  --spb-line: var(--cb-line);
+  --spb-line-strong: color-mix(in srgb, var(--spb-ink) 28%, transparent);
+  --spb-accent: var(--w-accent-ink, #a63a22);
+  --spb-fill: var(--w-accent, #d8462a);
+  /* The one surface a container wears is the system's. */
+  --spb-panel: var(--cb-surface);
+  --spb-shadow: var(--cb-shadow);
+  --spb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spb-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  /* The case body's scale, under the names this body has always used. */
+  --t-lede: var(--cb-lead);
+  --t-h2: var(--cb-h2);
+  --t-h3: var(--cb-lead);
+  --t-body: var(--cb-body);
+  --t-small: var(--cb-small);
+  --t-num: var(--cb-num);
+
+  /* The score, in the studio's inks. */
+  --sp-ink: var(--spb-ink);
+  --sp-ink-soft: var(--spb-soft);
+  --sp-muted: var(--spb-muted);
+  --sp-rule: var(--w-rule, #d9cdb9);
+  --sp-accent: var(--spb-accent);
+  --sp-link: #2e5b4e;
+  --sp-fall: #a63a22;
+  --sp-rise: #2e5b4e;
+  --sp-fall-rise: #8f5a12;
+  --sp-rise-fall: #2f5f80;
+  --sp-ease: var(--spb-ease);
+
+  color: var(--spb-ink);
+  font-family: var(--font-sans);
+}
+
+.dark .spb {
+  --sp-link: #8fd3bd;
+  --sp-fall: #ff8a6b;
+  --sp-rise: #8fd3bd;
+  --sp-fall-rise: #f0bf6a;
+  --sp-rise-fall: #9ec7ea;
+}
+
+/* ---------------------------------------------------------------- grid */
+/* One left edge, the canvas's own: every block starts on the field's first
+   line. Text runs at most 40rem from it; a plate, grid or table takes the
+   twelve columns from it and may run to the canvas's right edge. */
+.spb-band {
+  position: relative;
+}
+
+.spb-band > .canvas > .field {
+  align-items: start;
+}
+
+.spb-band > .canvas > .field > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Size, weight and leading are .cb-h2's; the world's display face stays. */
+.spb-head {
+  grid-row: 1;
+  max-width: 22em;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--spb-ink);
+}
+
+:lang(zh) .spb-head {
+  max-width: 18em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.spb-prose {
+  max-width: 40rem;
+  color: var(--spb-soft);
+}
+
+:lang(zh) .spb-prose {
+  line-height: 1.75;
+}
+
+.spb-prose > p + p {
+  margin-top: 1.1em;
+}
+
+.spb-prose strong {
+  font-weight: 600;
+  color: var(--spb-ink);
+}
+
+.spb-prose em {
+  font-style: italic;
+}
+
+.spb-caption {
+  margin-top: 0.85rem;
+  color: var(--cb-muted);
+}
+
+.spb-table-head {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 5fr);
+  gap: 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--spb-line-strong);
+  font-size: var(--t-small);
+  color: var(--spb-muted);
+}
+
+/* ------------------------------------------------------------ spreads */
+/* Text and plate side by side: the prose keeps the left edge and the reading
+   measure, and the plate takes the five columns on the right. */
+.spb-split-plate {
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .spb-band[data-form='split'] > .canvas > .field > .spb-split-text {
+    grid-column: 1 / 8;
+    grid-row: 2;
+  }
+
+  .spb-band[data-form='split'] > .canvas > .field > .spb-split-plate {
+    grid-column: 8 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  /* The marks: the toggles enlarged over eight columns, the six marks under
+     them, and the whole panel beside them for context. */
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks-strip,
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks {
+    grid-column: 1 / 9;
+  }
+
+  .spb-band[data-form='marks'] > .canvas > .field > .spb-marks-panel {
+    grid-column: 9 / -1;
+  }
+}
+
+.spb-marks-strip {
+  margin-bottom: 2rem;
+}
+
+/* ------------------------------------------------------------- figures */
+/* A figure takes seven columns from the left edge and its caption the four
+   on the right, centred on the figure's height; a figure with no caption
+   leaves those columns empty. The figure's own grid repeats the field's
+   columns, so the caption's left edge is the field's ninth line. */
+.spb-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.85rem;
+  margin: 0;
+}
+
+.spb-figure .case-figure-frame {
+  max-width: var(--box);
+}
+
+.spb-figure .case-caption {
+  max-width: var(--box);
+  margin-top: 0;
+  font-size: var(--cb-small);
+  line-height: 1.5;
+  color: var(--cb-muted);
+}
+
+/* A picture never floats on the ground: it carries the system's hairline. */
+.spb-figure .srb-frame {
+  border: 1px solid var(--cb-line);
+}
+
+/* Size is .cb-lead's; the world's display face and the ink stay. */
+.spb-figure-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--spb-ink);
+  text-wrap: balance;
+}
+
+:lang(zh) .spb-figure-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.spb-figure-note {
+  margin-top: 0.6rem;
+}
+
+/* A band that holds nothing but a figure: the picture takes seven of the
+   twelve columns from the left edge and its title and note the four beside
+   it, centred on the picture's height. Below the breakpoint the note sits
+   under the picture, where the width is all the picture can have. */
+@media (min-width: 1024px) {
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    align-items: center;
+  }
+
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure > .case-figure-frame {
+    grid-column: 1 / 8;
+  }
+
+  .spb-band[data-form='figure'] > .canvas > .field > .spb-figure > .spb-figure-text {
+    grid-column: 9 / -1;
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+/* A view shows one rectangle of the source, in the source's own pixels, at
+   the frame's width: the image is laid out at the scale that makes the
+   rectangle fill the frame, and the frame clips the rest. */
+.spb-figure-view > .case-figure-frame {
+  position: relative;
+  max-width: none;
+  aspect-ratio: var(--vw) / var(--vh);
+}
+
+.spb-figure-view .case-figure-img {
+  position: absolute;
+  top: calc(-100% * var(--vy) / var(--vh));
+  left: calc(-100% * var(--vx) / var(--vw));
+  width: calc(100% * var(--src-w) / var(--vw));
+  max-width: none;
+  height: auto;
+}
+
+
+/* --------------------------------------------------------------- refs */
+.spb-refs summary {
+  position: relative;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.spb-refs summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The disclosure arrow is drawn here rather than left to the browser, whose
+   marker sits outside the canvas on a phone. It hangs in the margin the
+   canvas keeps, so the summary's words stay on the body's left edge. */
+.spb-refs summary::before {
+  content: '';
+  position: absolute;
+  top: calc(0.55em - 0.32rem);
+  right: 100%;
+  margin-right: 0.5rem;
+  border-block: 0.32rem solid transparent;
+  border-left: 0.5rem solid var(--spb-accent);
+}
+
+.spb-refs[open] summary::before {
+  transform: rotate(90deg);
+}
+
+:lang(zh) .spb-refs summary::before {
+  top: calc(0.65em - 0.32rem);
+}
+
+.spb-refs ol {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 40rem;
+  counter-reset: ref;
+}
+
+.spb-refs li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  font-size: var(--t-small);
+  line-height: 1.55;
+  color: var(--spb-soft);
+}
+
+.spb-refs li::before {
+  counter-increment: ref;
+  content: counter(ref);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--spb-muted);
+}
+
+.spb-refs a {
+  text-decoration: underline;
+  text-decoration-color: var(--spb-line-strong);
+  text-underline-offset: 0.16em;
+}
+
+.spb-refs a:hover {
+  color: var(--spb-ink);
+}
+
+/* --------------------------------------------------------------- print */
+@media print {
+  .spb-band {
+    padding-block: 1rem;
+  }
+
+  /* A printed page has no twelve-column field to repeat. */
+  .spb-figure,
+  .spb-lede {
+    display: block;
+  }
+}

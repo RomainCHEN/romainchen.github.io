@@ -1,0 +1,447 @@
+/* ---------------------------------------------------------------------------
+   Spokely's pipeline device (the case study's Pipeline section)
+
+   Five stations in a row and, under them, the panel that shows one real
+   passage at the selected station. The stations are a tab list; the panel is
+   its tab panel. Everything is scoped to `.ec` and to `spokely-device-` names.
+   --------------------------------------------------------------------------- */
+.ec .spokely-device {
+  display: grid;
+  gap: 16px;
+}
+
+/* The stations: a row of five, the current one outlined. */
+.ec .spokely-device-stations {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ec .spokely-device-station {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 84px;
+  padding: 12px 14px;
+  border: 1px solid var(--ec-line);
+  border-radius: 16px;
+  background: var(--ec-surface);
+  color: var(--ec-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ec .spokely-device-station:hover {
+  border-color: color-mix(in srgb, var(--ec-ink) 32%, var(--ec-line));
+}
+
+.ec .spokely-device-station[aria-selected='true'] {
+  border-color: var(--ec-t1);
+  background: color-mix(in srgb, var(--ec-c1) 10%, var(--ec-surface));
+}
+
+.ec .spokely-device-station-n {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.ec .spokely-device-station[aria-selected='true'] .spokely-device-station-n {
+  color: var(--ec-t1);
+}
+
+.ec .spokely-device-station-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* The panel: the station's title, the passage, the artefact, and the stage's
+   own words under it. */
+.ec .spokely-device-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 20px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--ec-line);
+  border-radius: 20px;
+  background: var(--ec-surface);
+}
+
+/* The tallest station sets the panel's height, so the page below does not
+   move each time the reader changes station; a shorter station's artefact
+   sits in the middle of the room it has. */
+@media (min-width: 1024px) {
+  .ec .spokely-device-panel {
+    min-height: 45rem;
+  }
+}
+
+.ec .spokely-device-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ec .spokely-device-head h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.ec .spokely-device-n {
+  color: var(--ec-t1);
+  font-family: var(--ec-f-mono);
+  font-size: 13px;
+}
+
+.ec .spokely-device-passage {
+  margin-left: auto;
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+}
+
+/* The artefact sits on the page's paper, inside the panel. */
+@keyframes spokely-device-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ec .spokely-device-art {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 14px;
+  background: var(--ec-paper);
+  animation: spokely-device-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ec .spokely-device-body {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ec .spokely-device-arthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.ec .spokely-device-arthead span {
+  color: var(--ec-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ec .spokely-device-arthead code {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+}
+
+/* Tokens: the index the model is given, then the token itself. */
+.ec .spokely-device-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ec .spokely-device-tokens li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--ec-line);
+  border-radius: 8px;
+  background: var(--ec-surface);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.ec .spokely-device-tokens i {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .spokely-device-tokens b {
+  color: var(--ec-t3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ec .spokely-device-tokens li[data-bad] {
+  border-color: var(--ec-t1);
+}
+
+.ec .spokely-device-tokens li[data-bad] b {
+  color: var(--ec-t1);
+}
+
+/* The sample's four chunks, as wide as each one's token count. Where the
+   label and the cells cannot share a line, the cells take the next one. */
+.ec .spokely-device-chunks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.ec .spokely-device-chunks > span {
+  color: var(--ec-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ec .spokely-device-chunks ol {
+  display: flex;
+  flex: 1 1 12rem;
+  min-width: 0;
+  gap: 4px;
+}
+
+.ec .spokely-device-chunks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-basis: 0;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ec-ink) 7%, var(--ec-surface));
+  /* The muted ink on this tinted cell is 4.41:1; a little of the ink clears 4.5. */
+  color: color-mix(in srgb, var(--ec-muted) 78%, var(--ec-ink));
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .spokely-device-chunks li[data-on] {
+  background: var(--ec-t1);
+  color: var(--ec-surface);
+}
+
+.ec .spokely-device-chunks b {
+  font-weight: 600;
+}
+
+/* The model's reply, as it wrote it. */
+.ec .spokely-device-json {
+  margin: 0;
+  color: var(--ec-ink);
+  font-family: var(--ec-f-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* On a phone the reply is taller than the panel should be, so it scrolls
+   inside its own box. */
+@media (max-width: 767px) {
+  .ec .spokely-device-json {
+    max-height: 22rem;
+    overflow: auto;
+  }
+}
+
+/* Groups: the span, the tokens by stress, then tone, pause and confidence. */
+.ec .spokely-device-groups {
+  display: grid;
+  gap: 6px;
+}
+
+.ec .spokely-device-groups li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ec-surface);
+}
+
+.ec .spokely-device-groups li[data-repaired],
+.ec .spokely-device-groups li[data-flag] {
+  border-color: var(--ec-t1);
+}
+
+.ec .spokely-device-range {
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .spokely-device-line {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ec .spokely-device-line span[data-stress='0'] {
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .spokely-device-line span[data-nucleus] {
+  color: var(--ec-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--ec-t1);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ec .spokely-device-line span[data-anchor] {
+  color: var(--ec-ink);
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--ec-muted);
+  text-underline-offset: 4px;
+}
+
+.ec .spokely-device-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ec-muted);
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ec .spokely-device-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ec-c1) 16%, var(--ec-surface));
+  color: var(--ec-t1);
+  font-family: var(--ec-f-sans);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.ec .spokely-device-issue {
+  grid-column: 2 / -1;
+  color: var(--ec-t1);
+  font-family: var(--ec-f-mono);
+  font-size: 12.5px;
+}
+
+/* What the normaliser reported, and the client's verdict. */
+.ec .spokely-device-warnings,
+.ec .spokely-device-verdict {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ec-line);
+  color: var(--ec-muted);
+  font-size: 13px;
+}
+
+.ec .spokely-device-warnings {
+  font-family: var(--ec-f-mono);
+}
+
+.ec .spokely-device-warnings li::before {
+  content: '› ';
+  color: var(--ec-t1);
+}
+
+.ec .spokely-device-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 15px;
+}
+
+.ec .spokely-device-verdict b {
+  color: var(--ec-t3);
+  font-family: var(--ec-f-mono);
+  font-weight: 600;
+}
+
+/* The stage's own words: what it does, and why it matters. */
+.ec .spokely-device-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 40px;
+}
+
+.ec .spokely-device-notes dt {
+  margin-bottom: 4px;
+  color: var(--ec-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ec .spokely-device-notes dd {
+  color: var(--ec-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------------------------------------------------------------------------
+   A phone: five stations in a row would leave three of them off the screen
+   with nothing to say so, so the line folds into two columns and the last
+   station takes its row. Each group's meta line moves under its tokens.
+   --------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .ec .spokely-device-stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ec .spokely-device-station {
+    min-height: 76px;
+  }
+
+  .ec .spokely-device-station:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ec .spokely-device-passage {
+    margin-left: 0;
+  }
+
+  .ec .spokely-device-groups li {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .ec .spokely-device-meta,
+  .ec .spokely-device-issue {
+    grid-column: 2;
+  }
+
+  .ec .spokely-device-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,227 @@
+/* PaperCraft's case-study body. It reads the world's tokens (--w-*) and the
+   shared case-body system (app/case-body.css): the bands, the one card
+   surface, the four type sizes and the pills. What is left here is the
+   world's own face, the reading measure, and the product's own palette for
+   the artefacts it draws. */
+
+.pcb {
+  --pc-ink: var(--w-ink, var(--ink));
+  --pc-soft: var(--w-ink-soft, var(--ink-soft));
+  /* The reading column and the widest plate: prose stays on the measure in
+     the middle of the field, a table or a screen may break out of it, and
+     nothing is offset to one side. */
+  --measure: 40rem;
+  --spread: 64rem;
+  --pc-line: color-mix(in srgb, var(--pc-ink) 14%, transparent);
+  --pc-line-strong: color-mix(in srgb, var(--pc-ink) 26%, transparent);
+  --pc-display: var(--w-display, var(--font-display));
+  --pc-display-track: var(--w-display-track, -0.02em);
+  --pc-ui: var(--w-ui, var(--font-sans));
+  --pc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Product ink, for the artefact panels: one light palette, both themes. */
+  --o: #c44d20;
+  --o-ink: #a83f18;
+  --o-soft: #fbf0ea;
+  --g: #1b6b4a;
+  --g-soft: #eaf5ef;
+  --b: #2563eb;
+  --b-soft: #eff4fe;
+  --cream: #fafaf8;
+  --warm: #f7f5f2;
+  --div: #e8e5e0;
+  --prod-ink: #1a1a1a;
+  --prod-soft: #4a4a4a;
+  --prod-mut: #6b6660;
+  --frame-ground: #fff;
+  --frame-rule: #e8e5e0;
+  --frame-chrome: #f7f5f2;
+  --frame-muted: #6b6660;
+  color: var(--pc-ink);
+  font-family: var(--pc-ui);
+}
+
+/* The band system paints the grounds and sets the rhythm; a band remembers
+   which of the two it is on, for anything that has to hide what passes
+   beneath it. */
+.cb-band {
+  --cb-under: var(--cb-ground);
+}
+
+.cb-band[data-tone='tint'] {
+  --cb-under: var(--cb-band);
+}
+
+/* The product's artefacts are cards like any other, on the product's own
+   white, which it has in both themes. */
+.pcb-item,
+.pcb-card,
+.pcb-loop-stack {
+  --cb-surface: #fff;
+}
+
+/* --------------------------------------------------------------- type */
+
+/* Sizes and weights are the case-body system's (.cb-h2, .cb-lead, .cb-prose,
+   .cb-small); what is left here is the world's own face and the measure. */
+.pcb-h {
+  margin: 0;
+  font-family: var(--pc-display);
+  letter-spacing: var(--pc-display-track);
+  color: var(--pc-ink);
+  text-wrap: balance;
+}
+
+.pcb-h2 {
+  max-width: 22em;
+}
+
+/* Chinese breaks between any two characters, which splits words; where the
+   markup marks word boundaries, a line breaks only there. Every element
+   listed here has its text marked (blocks.tsx, zhBreaks). */
+:lang(zh) .pcb-h,
+:lang(zh) .pcb-prose p,
+:lang(zh) .pcb-lede,
+:lang(zh) .pcb-intro,
+:lang(zh) .pcb-caption,
+:lang(zh) .pcb-loop-body,
+:lang(zh) .pcb-verdict,
+:lang(zh) .pcb-table tbody th,
+:lang(zh) .pcb-table td,
+:lang(zh) .pcb-limits dt,
+:lang(zh) .pcb-limits dd,
+:lang(zh) .pcb-badge-label,
+:lang(zh) .pcb-badge-detail,
+:lang(zh) .pcb-stages p,
+:lang(zh) .pcb-board-ringcard .pcb-board-note {
+  word-break: keep-all;
+}
+
+:lang(zh) .pcb-h2 {
+  max-width: 18em;
+  line-height: 1.3;
+}
+
+.pcb-h3 {
+  font-size: var(--cb-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pcb-lede {
+  margin: 0;
+  max-width: 40em;
+}
+
+:lang(zh) .pcb-lede {
+  font-family: var(--pc-ui);
+  line-height: 1.75;
+}
+
+.pcb-h2 + p,
+.pcb-h2 + .pcb-prose,
+.pcb-h2 + .pcb-intro {
+  margin-top: 1.2rem;
+}
+
+.pcb-lede + .pcb-prose {
+  margin-top: 1.4rem;
+}
+
+.pcb-prose {
+  max-width: 58ch;
+}
+
+:lang(zh) .pcb-prose {
+  max-width: 34em;
+  line-height: 1.75;
+}
+
+.pcb-prose > p + p {
+  margin-top: 1em;
+}
+
+.pcb-intro {
+  margin-top: 1.1rem;
+  max-width: 60ch;
+}
+
+:lang(zh) .pcb-intro {
+  max-width: 32em;
+  line-height: 1.75;
+}
+
+.pcb-caption {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------- grid */
+
+/* The body reads in one column centred on the page. A section's heading and
+   prose take the reading measure; a table, a screen or the six-step loop may
+   break out to the wider spread, still centred, so the space left and right
+   stays equal at every size. */
+.pcb-label {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.pcb .field {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.pcb .field > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.pcb .field > .pcb-label,
+.pcb .field > .pcb-lede {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* Visual blocks: a plate, a table, a board, a loop, the pilot's cards, the
+   gallery. Each takes the spread width and centres on the same axis as the
+   reading column. */
+.pcb .field > div:not(.pcb-label),
+.pcb .field > .pcb-plate {
+  width: 100%;
+  max-width: var(--spread);
+  margin-inline: auto;
+}
+
+/* The evidence limits and the references are text, not plates: they keep the
+   reading measure, and the references, set at the small size, a little under
+   it, from the measure's own left edge. */
+.pcb .field > .pcb-limits {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.pcb .field > .pcb-refs {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: max(0px, calc((100% - var(--measure)) / 2)) auto;
+}
+
+@media (min-width: 1024px) {
+  [data-band='problem'] .pcb-problem {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pcb-problem {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}

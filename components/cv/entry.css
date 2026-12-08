@@ -1,0 +1,141 @@
+/* A row that opens in place. Shared by the CV and the about page's timeline,
+   so both read as the same kind of object. */
+
+.xp {
+  --xp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --xp-ms: 320ms;
+}
+
+.xp-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.xp-sum {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.xp-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease-flow),
+    background-color 160ms var(--ease-flow),
+    color 160ms var(--ease-flow);
+}
+
+/* The whole row opens the entry. */
+.xp-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* The space a row without a button keeps in its place. */
+.xp-toggle-gap {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.xp-head:hover .xp-toggle,
+.xp-toggle:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.xp-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.xp-plus {
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--xp-ms) var(--xp-ease);
+}
+
+.xp-plus::before,
+.xp-plus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.xp-plus::after {
+  transform: rotate(90deg);
+}
+
+.xp[data-open='true'] > .xp-head .xp-plus {
+  transform: rotate(135deg);
+}
+
+/* Height through a grid track, so it animates to the content's own height. */
+.xp-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--xp-ms) var(--xp-ease),
+    opacity var(--xp-ms) var(--xp-ease);
+}
+
+.xp[data-open='true'] > .xp-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.xp-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* On a phone the + is a 44px target, the size of the tile beside it. */
+@media (max-width: 639px) {
+  .xp-toggle,
+  .xp-toggle-gap {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-plus,
+  .xp-panel {
+    transition: none;
+  }
+}
+
+@media print {
+  .xp-head {
+    display: block;
+  }
+
+  .xp-panel {
+    display: block;
+    opacity: 1 !important;
+  }
+
+  .xp-panel-inner {
+    overflow: visible;
+  }
+}

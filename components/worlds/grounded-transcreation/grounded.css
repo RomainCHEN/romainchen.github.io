@@ -1,0 +1,336 @@
+/* ---------------------------------------------------------------------------
+   Grounded Transcreation's stage
+
+   The palette is the world's (app/worlds.css, [data-world='grounded']): night
+   #0d1620, ice #cfe3ea, the sodium-lamp orange #f29b38 of Black Coal, Thin
+   Ice. Chinese titles in the site's Han face (Noto Serif SC on Chinese
+   pages, the system serif on English ones, see --font-han), English titles
+   in Newsreader italic.
+   --------------------------------------------------------------------------- */
+.gt-stage {
+  --gt-night: #122130;
+  --gt-deep: #08101a;
+  --gt-ice: #cfe3ea;
+  --gt-ink: #eef5f7;
+  --gt-soft: #a9c3cf;
+  --gt-sodium: #f29b38;
+  --gt-rule: #26384a;
+  --gt-dot: #1f3142;
+  --gt-some: #56708a;
+  --gt-all: #a9c3cf;
+  --gt-han: var(--font-han);
+  --gt-latin: var(--font-newsreader), Georgia, serif;
+  position: relative;
+  color: var(--gt-ink);
+  font-family: var(--w-ui);
+}
+
+.gt-stage .stage-layer {
+  display: grid;
+}
+
+/* The corpus behind the card, as its ground: the legend clear above the
+   card, the field running behind it. Its width is capped so that the field,
+   three times as wide as it is tall, stays inside the first 420px of the
+   stage however wide the stage is made. */
+.gt-screen {
+  grid-area: 1 / 1;
+  margin: 0 0 0 auto;
+  width: min(92%, 56rem);
+  padding: 22px 24px 24px;
+  border: 1px solid var(--gt-rule);
+  border-radius: 14px;
+  background: var(--gt-deep);
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.7);
+}
+
+.gt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: var(--gt-soft);
+}
+
+.gt-share {
+  margin-right: auto;
+  color: var(--gt-ink);
+}
+
+.gt-share b {
+  font-family: var(--gt-latin);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--gt-sodium);
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-key::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.gt-key[data-tier='some']::before {
+  background: var(--gt-some);
+}
+
+.gt-key[data-tier='all']::before {
+  background: var(--gt-all);
+}
+
+.gt-field {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  opacity: 0.85;
+}
+
+.gt-field circle {
+  fill: var(--gt-dot);
+  transition:
+    fill 600ms var(--ease-out),
+    r 600ms var(--ease-pop);
+  transition-delay: calc(var(--k) * 2.2ms);
+}
+
+.gt-field[data-lit='true'] circle[data-tier='none'] {
+  fill: var(--gt-sodium);
+}
+
+.gt-field[data-lit='true'] circle[data-tier='some'] {
+  fill: var(--gt-some);
+  r: 2.4px;
+}
+
+.gt-field[data-lit='true'] circle[data-tier='all'] {
+  fill: var(--gt-all);
+  r: 2.4px;
+}
+
+/* The title card, in front: the subject of the stage. It starts below the
+   legend and a band of the field, and holds its height through a run, so
+   nothing under it moves. The band is deep enough for a legend that wraps
+   to two lines on a narrow stage, and the card with its release title then
+   still ends inside the first 420px of the stage. */
+.gt-card {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 64%;
+  min-height: 26rem;
+  margin-top: 6rem;
+  padding: 26px 32px 24px;
+  border: 1px solid var(--gt-rule);
+  border-radius: 14px;
+  background: var(--gt-night);
+  box-shadow:
+    0 50px 90px -30px rgb(0 0 0 / 0.85),
+    0 14px 30px rgb(0 0 0 / 0.4);
+}
+
+.gt-pane {
+  animation: gt-enter 700ms var(--ease-out) both;
+}
+
+@keyframes gt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.gt-medium {
+  display: inline-block;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gt-soft);
+}
+
+.gt-source {
+  margin-top: 6px;
+  font-family: var(--gt-han);
+  font-weight: 600;
+  font-size: clamp(34px, 3.2vw, 48px);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--gt-ice);
+}
+
+.gt-label {
+  display: block;
+  font-family: var(--w-ui);
+  font-style: normal;
+  font-size: 14px;
+  color: var(--gt-soft);
+}
+
+.gt-literal,
+.gt-released {
+  margin-top: 14px;
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.gt-literal-text {
+  position: relative;
+  display: inline-block;
+  font-family: var(--gt-latin);
+  font-size: clamp(19px, 1.5vw, 23px);
+  color: var(--gt-soft);
+}
+
+/* The strike: an orange stroke drawn across the literal title. */
+.gt-strike {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 55%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--gt-sodium);
+  transform-origin: left center;
+  transform: rotate(-1.2deg) scaleX(0);
+  transition: transform 600ms var(--ease-out);
+}
+
+.gt-released em {
+  display: block;
+  font-family: var(--gt-latin);
+  font-style: italic;
+  font-size: clamp(30px, 2.9vw, 44px);
+  line-height: 1.1;
+  color: var(--gt-ink);
+  text-wrap: balance;
+}
+
+.gt-released::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--gt-sodium);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-out) 120ms;
+}
+
+/* Phases: 0 source · 1 literal · 2 struck · 3 released. */
+.gt-pane[data-phase='0'] .gt-literal,
+.gt-pane[data-phase='0'] .gt-released,
+.gt-pane[data-phase='1'] .gt-released,
+.gt-pane[data-phase='2'] .gt-released {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.gt-pane[data-phase='0'] .gt-released::after,
+.gt-pane[data-phase='1'] .gt-released::after,
+.gt-pane[data-phase='2'] .gt-released::after {
+  transform: scaleX(0);
+}
+
+.gt-pane[data-phase='2'] .gt-strike,
+.gt-pane[data-phase='3'] .gt-strike {
+  transform: rotate(-1.2deg) scaleX(1);
+}
+
+.gt-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.gt-stage[data-operable='false'] .gt-picks button {
+  pointer-events: none;
+}
+
+.gt-picks button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--gt-rule);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--gt-soft);
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-pop);
+}
+
+.gt-picks button [lang] {
+  font-family: var(--gt-han);
+  font-weight: 600;
+}
+
+.gt-pick-medium {
+  font-size: 14px;
+}
+
+.gt-picks button[aria-pressed='true'] {
+  border-color: var(--gt-sodium);
+  color: var(--gt-ink);
+}
+
+.gt-picks button:active {
+  transform: scale(0.96);
+}
+
+.gt-stage :focus-visible {
+  outline: 2px solid var(--gt-sodium);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .gt-stage .stage-layer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .gt-screen {
+    order: 2;
+    width: 100%;
+    padding: 18px;
+  }
+
+  .gt-card {
+    width: 100%;
+    min-height: 23.5rem;
+    margin-top: 0;
+    padding: 20px;
+  }
+}
+
+/* Before the first run: the film's Chinese title alone, the field unlit. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .gt-literal,
+  .js .stage[data-run='0'] .gt-released {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .js .stage[data-run='0'] .gt-strike {
+    transform: rotate(-1.2deg) scaleX(0);
+  }
+
+  .js .stage[data-run='0'] .gt-field circle {
+    fill: var(--gt-dot);
+    r: 3px;
+  }
+}

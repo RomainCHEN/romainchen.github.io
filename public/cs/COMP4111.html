@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<title>COMP4111 Final Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+
+<style>
+/* ============================================================
+   Tokens — MPU slide green, carried over from the midterm page
+   so the two review documents read as a set.
+   ============================================================ */
+:root{
+  --paper:#f2f6f4; --surface:#ffffff; --surface-2:#f8fbfa;
+  --ink:#14211d; --ink-soft:#54665f;
+  --rule:#d3e0db; --rule-soft:#e6eeeb;
+
+  --green:#3b977e;
+  --green-deep:#1f5d4c;
+  --green-solid:#1f5d4c;
+  --green-wash:#ddffde;
+  --navy:#0b1e6a;
+  --blue-wash:#dbe5f1;
+
+  --amber:#9a6410; --amber-wash:#fdf4e3;
+  --red:#a3312f; --red-wash:#fdeceb;
+
+  --font-display:'Archivo',system-ui,-apple-system,sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-zh:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif;
+
+  --measure:44rem;
+  --shell:60rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d1412; --surface:#151f1c; --surface-2:#1a2622;
+    --ink:#e3ece8; --ink-soft:#9aada6; --rule:#26362f; --rule-soft:#1e2c27;
+    --green:#5cc9a8; --green-deep:#8fe0c6; --green-solid:#256a55; --green-wash:#15332a;
+    --navy:#b8ccf7; --blue-wash:#1b2a3a;
+    --amber:#e2ac52; --amber-wash:#2c2413;
+    --red:#ec8b86; --red-wash:#331b19;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d1412; --surface:#151f1c; --surface-2:#1a2622;
+  --ink:#e3ece8; --ink-soft:#9aada6; --rule:#26362f; --rule-soft:#1e2c27;
+  --green:#5cc9a8; --green-deep:#8fe0c6; --green-solid:#256a55; --green-wash:#15332a;
+  --navy:#b8ccf7; --blue-wash:#1b2a3a;
+  --amber:#e2ac52; --amber-wash:#2c2413;
+  --red:#ec8b86; --red-wash:#331b19;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+.shell{max-width:var(--shell);margin:0 auto;
+  padding-inline:clamp(16px,4vw,32px);padding-block:0 80px}
+
+/* masthead */
+.masthead{position:relative;margin-inline:calc(-1 * clamp(16px,4vw,32px));
+  padding:30px clamp(16px,4vw,32px) 26px;background:var(--green-solid);color:#fff}
+.masthead .kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.84;margin:0 0 8px}
+.masthead h1{font-family:var(--font-display);font-weight:700;
+  font-size:clamp(26px,4.8vw,40px);line-height:1.08;letter-spacing:-.02em;
+  margin:0 0 10px;text-wrap:balance;max-width:26ch}
+.masthead .sub{margin:0;max-width:60ch;font-size:15px;opacity:.93;line-height:1.5}
+.scopechips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.scopechips span{font-family:var(--font-mono);font-size:11px;letter-spacing:.03em;
+  padding:4px 9px;border-radius:2px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.24)}
+.themebtn{position:absolute;top:16px;right:clamp(16px,4vw,32px);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;cursor:pointer;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.34);border-radius:3px;padding:5px 11px}
+.themebtn:hover{background:rgba(255,255,255,.26)}
+@media (max-width:560px){.themebtn{position:static;display:inline-block;margin-bottom:12px}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:1060px){.layout{grid-template-columns:176px minmax(0,1fr);gap:40px;align-items:start}}
+.rail{position:sticky;top:0;z-index:6;margin-inline:calc(-1 * clamp(16px,4vw,32px));
+  padding:9px clamp(16px,4vw,32px);background:var(--paper);
+  border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+@media (min-width:1060px){.rail{flex-direction:column;gap:1px;top:24px;margin-inline:0;
+  padding:0;border-bottom:0;overflow:visible}}
+.rail a{font-size:12.5px;font-family:var(--font-display);font-weight:600;color:var(--ink-soft);
+  text-decoration:none;padding:6px 9px;border-radius:3px;white-space:nowrap;
+  border-left:2px solid transparent}
+@media (min-width:1060px){.rail a{white-space:normal;border-left:2px solid var(--rule-soft)}}
+.rail a:hover{color:var(--green-deep);background:var(--surface-2)}
+.rail a.on{color:var(--green-deep);border-left-color:var(--green);background:var(--surface-2)}
+main{min-width:0}
+main :is(p,ul,ol,.callout,.lede){max-width:var(--measure)}
+
+/* type */
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.2vw,26px);
+  letter-spacing:-.014em;line-height:1.18;margin:46px 0 6px;text-wrap:balance;scroll-margin-top:66px}
+h3{font-family:var(--font-display);font-weight:600;font-size:16.5px;margin:26px 0 7px;scroll-margin-top:66px}
+h4{font-family:var(--font-display);font-weight:600;font-size:12.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft);margin:20px 0 7px}
+p{margin:0 0 11px}
+.lede{font-size:16.5px;color:var(--ink-soft);margin-bottom:16px}
+.part{display:flex;align-items:baseline;gap:12px;margin:50px 0 4px;
+  padding-bottom:8px;border-bottom:2px solid var(--green)}
+.part .n{font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.1em;color:var(--green-deep)}
+.part h2{margin:0;font-size:clamp(20px,3.3vw,27px)}
+code,.mono{font-family:var(--font-mono);font-size:.93em}
+p code,li code,td code{background:var(--surface-2);border:1px solid var(--rule-soft);
+  border-radius:3px;padding:1px 5px}
+.f{font-family:var(--font-mono);font-size:14.5px}
+a{color:var(--green-deep)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* figures */
+.fig{margin:16px 0 20px}
+.scroll{overflow-x:auto;padding-bottom:4px}
+.fig svg{display:block;width:100%;height:auto;min-width:480px}
+.cap{margin:8px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);max-width:var(--measure)}
+.cap b{color:var(--green-deep);font-weight:600}
+.shape{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.arrow{fill:var(--ink);stroke:none}
+.box-fill{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.8}
+.box-alt{fill:var(--green-wash);stroke:var(--green-deep);stroke-width:1.8}
+svg text{font-family:var(--font-mono);font-size:12px;fill:var(--ink)}
+svg .t-lbl{font-family:var(--font-display);font-weight:600;font-size:12px}
+svg .t-sm{font-size:10px;fill:var(--ink-soft)}
+svg .t-key{fill:var(--green-deep);font-weight:600}
+
+/* tables */
+.dt{width:100%;border-collapse:collapse;font-size:14px;min-width:440px}
+.dt th,.dt td{border-bottom:1px solid var(--rule-soft);padding:7px 10px;text-align:left;vertical-align:top}
+.dt thead th{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);border-bottom:1.5px solid var(--rule);white-space:nowrap}
+.dt td.m{font-family:var(--font-mono);font-size:13px;white-space:nowrap}
+.dt tbody tr:hover td{background:var(--surface-2)}
+.dt.compact td{padding:4px 10px}
+.dt .tot td{font-weight:600;border-top:1.5px solid var(--rule)}
+
+/* callouts */
+.callout{border-left:3px solid var(--green);background:var(--surface);padding:12px 16px;
+  margin:16px 0;border-radius:0 4px 4px 0}
+.callout.warn{border-left-color:var(--amber);background:var(--amber-wash)}
+.callout.err{border-left-color:var(--red);background:var(--red-wash)}
+.callout.tip{border-left-color:var(--green);background:var(--green-wash)}
+.callout h4{margin:0 0 5px;color:var(--ink);font-size:11.5px;letter-spacing:.08em}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout ul{margin:0;padding-left:18px}
+.callout li{margin-bottom:3px}
+ul,ol{margin:0 0 11px;padding-left:20px}
+li{margin-bottom:4px}
+li::marker{color:var(--green-deep)}
+
+/* Chinese layer */
+.zh{border-left:3px solid var(--amber);background:var(--amber-wash);border-radius:0 4px 4px 0;
+  padding:12px 16px 13px;margin:14px 0;font-family:var(--font-zh);font-size:14.5px;
+  line-height:1.75;color:var(--ink)}
+.zh > .zhh{display:block;margin:0 0 7px;font-family:var(--font-zh);font-size:12px;font-weight:700;
+  letter-spacing:.04em;color:var(--amber)}
+.zh > .zhh::before{content:"中文";display:inline-block;background:var(--amber);color:#fff;
+  border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:1px 6px;
+  margin-right:7px;vertical-align:1px}
+.zh :is(p,ul,ol){max-width:var(--measure);margin:0 0 8px}
+.zh :is(p,ul,ol):last-child{margin-bottom:0}
+.zh ul,.zh ol{padding-left:19px}
+.zh li{margin-bottom:3px}
+.zh .m{font-family:var(--font-mono);font-size:13px;
+  background:color-mix(in srgb,var(--amber) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--amber) 24%,var(--surface));
+  border-radius:3px;padding:0 5px}
+.zh b{color:var(--ink)}
+.zhsteps{margin:0;padding:0;list-style:none;counter-reset:z}
+.zhsteps>li{counter-increment:z;position:relative;padding-left:28px;margin-bottom:6px}
+.zhsteps>li::before{content:counter(z);position:absolute;left:0;top:2px;width:19px;height:19px;
+  border-radius:50%;background:var(--amber);color:#fff;font-family:var(--font-mono);
+  font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.zhtable{width:100%;border-collapse:collapse;font-size:13.5px;margin:5px 0 9px;min-width:400px}
+.zhtable th,.zhtable td{border-bottom:1px solid color-mix(in srgb,var(--amber) 26%,var(--surface));
+  padding:4px 8px;text-align:left;vertical-align:top}
+.zhtable th{font-family:var(--font-zh);font-weight:700;font-size:12px;color:var(--amber);white-space:nowrap}
+.zhtable td.c{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.zhtable tbody tr:last-child td{border-bottom:0}
+
+/* worked blocks */
+.wk{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:13px 15px;margin:14px 0 18px}
+.wk h4{margin:0 0 9px;color:var(--green-deep)}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;
+  padding:5px 0;border-bottom:1px solid var(--rule-soft)}
+.row:last-child{border-bottom:0}
+.row .k{font-size:13px;color:var(--ink-soft)}
+.row .v{font-family:var(--font-mono);font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+.row.hi .v{color:var(--green-deep);font-weight:600}
+.res{background:var(--green-solid);color:#fff;border-radius:3px;padding:8px 12px;margin-top:9px;
+  font-family:var(--font-mono);font-size:14px}
+.res.alt{background:var(--navy)}
+
+/* predicted answers */
+.drill{border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:0 4px 4px 0;
+  background:var(--surface);padding:12px 15px 13px;margin-bottom:10px}
+.drill .qh{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;
+  color:var(--green-deep);margin:0 0 6px}
+.drill .qtext{font-size:15px;margin:0 0 9px}
+.drill .qtext:last-child{margin-bottom:0}
+.drill details summary{cursor:pointer;list-style:none;font-family:var(--font-mono);font-size:11px;
+  font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep)}
+.drill details summary::-webkit-details-marker{display:none}
+.drill details summary::before{content:"\25B8\00a0"}
+.drill details[open] summary::before{content:"\25BE\00a0"}
+.drill .ansbody{border-top:1px dashed var(--rule);margin-top:8px;padding-top:9px}
+.drill .ansbody :is(p,ul,ol,.rows,.dt){max-width:var(--measure)}
+.drill .ansbody p:last-child{margin-bottom:0}
+.hitline{font-size:13px;line-height:1.65;background:color-mix(in srgb,var(--green) 9%,transparent);
+  border-left:2px solid var(--green);border-radius:0 3px 3px 0;padding:5px 10px;margin:0 0 9px;
+  max-width:var(--measure)}
+.hitline b{color:var(--green-deep);margin-right:6px}
+.pts{margin:0;padding:0;list-style:none;max-width:var(--measure)}
+.pts>li{position:relative;padding:4px 0 4px 14px;margin:0;border-bottom:1px solid var(--rule-soft)}
+.pts>li:last-child{border-bottom:0}
+.pts>li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;
+  border-radius:50%;background:var(--green)}
+.pts .mk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--green-deep);
+  white-space:nowrap;margin-right:6px}
+.pts .mk::before{content:"["}
+.pts .mk::after{content:"]"}
+
+/* recap */
+.recap{background:var(--surface);border:2px solid var(--green-deep);border-radius:5px;
+  padding:18px 20px 20px;margin-top:20px}
+.recapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 26px;margin-top:12px}
+.recapgrid h4{margin:0 0 7px;color:var(--green-deep)}
+.recapgrid ul{margin:0;padding-left:17px;font-size:13.5px}
+.recapgrid li{margin-bottom:3px}
+.kv{font-family:var(--font-mono);font-size:12.5px;line-height:1.75}
+.kv span{color:var(--ink-soft);display:inline-block;min-width:3ch}
+
+/* matrix cell */
+.mx{border-collapse:collapse;font-family:var(--font-mono);font-size:14px}
+.mx td{border:1px solid var(--rule);padding:5px 11px;text-align:center;background:var(--surface)}
+.mx td.hd{background:var(--blue-wash);color:var(--navy);font-weight:600}
+
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:12.5px;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="shell">
+
+<header class="masthead">
+  <button class="themebtn" id="themeBtn" type="button">Dark mode</button>
+  <p class="kicker">COMP4111 Computer Security · Final</p>
+  <h1>Final Exam Review</h1>
+  <p class="sub">Built from the Final Exam Booklet's coverage list, the lecture decks, and the popup quizzes. Two question types — knowledge and practice — and they are marked very differently.</p>
+  <div class="scopechips">
+    <span>Security basics</span>
+    <span>Vigenère · Playfair</span>
+    <span>DES · AES</span>
+    <span>RSA · DH</span>
+    <span>Auth · biometrics</span>
+    <span>Key mgmt · PGP · IPsec</span>
+    <span>Law &amp; society</span>
+  </div>
+</header>
+
+<div class="layout">
+
+<nav class="rail" aria-label="Contents">
+  <a href="#scope">Scope &amp; strategy</a>
+  <a href="#formulas">Formula sheet</a>
+  <a href="#basics">1 · Security basics</a>
+  <a href="#classical">2 · Classical ciphers</a>
+  <a href="#modern">3 · DES &amp; AES</a>
+  <a href="#publickey">4 · RSA &amp; DH</a>
+  <a href="#auth">5 · Authentication</a>
+  <a href="#bio">6 · Biometrics</a>
+  <a href="#hash">7 · Hash &amp; digest</a>
+  <a href="#keymgt">8 · Key management</a>
+  <a href="#proto">9 · PGP · IPsec · Wi-Fi</a>
+  <a href="#society">10 · DR &amp; law</a>
+  <a href="#predict">Predicted questions</a>
+  <a href="#recap">Last-hour recap</a>
+</nav>
+
+<main>
+
+<!-- ================= SCOPE ================= -->
+<section id="scope">
+  <h2>Scope &amp; strategy</h2>
+
+  <div class="callout warn">
+    <h4>Read the booklet's own warning</h4>
+    <p><strong>The booklet only <em>partially</em> covers the final exam.</strong> Its cover slide says students must study "more enough to cover all scope". Use it as a clue for <em>what kind of question</em> is asked — not as the whole syllabus.</p>
+  </div>
+
+  <p>The actual scope is the <strong>Final Exam Coverage</strong> slide, reproduced here in full:</p>
+
+  <div class="scroll">
+  <table class="dt">
+    <thead><tr><th>Knowledge based questions</th><th>Practice based questions</th></tr></thead>
+    <tbody>
+      <tr><td>Security Basics</td><td>Classical Ciphers — Vigenère, Playfair</td></tr>
+      <tr><td>Public Key Encryption (RSA, DH-Key)</td><td>Modern Ciphers — DES, AES</td></tr>
+      <tr><td>Authentication / Biometric / EEG / ECG</td><td>Asymmetric key cryptography (RSA, DH-Key)</td></tr>
+      <tr><td>Key Management / PGP / IPsec / Wireless</td><td></td></tr>
+      <tr><td>Cybersecurity and Society</td><td></td></tr>
+      <tr><td>Final Exam Booklet</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="zh"><span class="zhh">两类题，两种拿分方式</span>
+  <table class="zhtable">
+    <thead><tr><th>类型</th><th>怎么考</th><th>怎么拿分</th></tr></thead>
+    <tbody>
+      <tr><td><b>Knowledge</b></td><td>定义、列举、解释为什么</td><td>背<b>清单</b>。评分就是数点：X.800 五个服务、MAC 三条要求、hash 五个性质……写够条数就有分。</td></tr>
+      <tr><td><b>Practice</b></td><td>给你数字，手算</td><td>背<b>流程</b>。Vigenère、Playfair、RSA、DH 都是机械步骤，练到不用想。</td></tr>
+    </tbody>
+  </table>
+  <p><b>建议顺序：</b>先把 Practice 的四种算法练熟（这部分分最稳），再背 Knowledge 的清单。Knowledge 题千万别写长篇散文 —— <b>按点答，一点一行</b>。</p>
+  <p><b>一句话：</b>Practice 题丢分几乎都是「步骤漏了一步」；Knowledge 题丢分几乎都是「条数没写够」。</p>
+  </div>
+</section>
+
+<!-- ================= FORMULAS ================= -->
+<div class="part"><span class="n">REF</span><h2 id="formulas">Formula sheet</h2></div>
+
+<p class="lede">Every formula the practice questions can need, on one screen.</p>
+
+<div class="scroll">
+<table class="dt">
+  <thead><tr><th>Topic</th><th>Formula</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>Vigenère encrypt</td><td class="m">C = (P + K) mod 26</td><td>Repeat the key; skip non-letters</td></tr>
+    <tr><td>Vigenère decrypt</td><td class="m">P = (C − K) mod 26</td><td>Same key, subtract</td></tr>
+    <tr><td>RSA modulus</td><td class="m">n = p × q</td><td>n is the key size</td></tr>
+    <tr><td>Euler totient</td><td class="m">φ(n) = (p − 1)(q − 1)</td><td>Only when n = pq, p≠q prime</td></tr>
+    <tr><td>RSA key relation</td><td class="m">e × d ≡ 1 (mod φ(n))</td><td>gcd(e, φ) must be 1</td></tr>
+    <tr><td>RSA encrypt</td><td class="m">C = M<sup>e</sup> mod n</td><td>M &lt; n</td></tr>
+    <tr><td>RSA decrypt</td><td class="m">M = C<sup>d</sup> mod n</td><td></td></tr>
+    <tr><td>Euler's theorem</td><td class="m">a<sup>φ(n)</sup> ≡ 1 (mod n)</td><td>Requires gcd(a,n) = 1</td></tr>
+    <tr><td>Fermat's little theorem</td><td class="m">a<sup>p−1</sup> ≡ 1 (mod p)</td><td>p prime, p ∤ a</td></tr>
+    <tr><td>Modular inverse</td><td class="m">a · a<sup>−1</sup> ≡ 1 (mod n)</td><td>Exists iff gcd(a,n) = 1</td></tr>
+    <tr><td>DH public key</td><td class="m">y<sub>A</sub> = a<sup>x<sub>A</sub></sup> mod p</td><td>a is a primitive root mod p</td></tr>
+    <tr><td>DH shared key</td><td class="m">K = y<sub>B</sub><sup>x<sub>A</sub></sup> = y<sub>A</sub><sup>x<sub>B</sub></sup> mod p</td><td>Both sides give the same K</td></tr>
+    <tr><td>MAC distribution</td><td class="m">P(C<sub>K</sub>(M) = C<sub>K</sub>(M′)) = 2<sup>−n</sup></td><td>n = MAC length in bits</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">公式怎么记：只记「谁和谁是一对」</span>
+<p><b>三对关系记牢，剩下都是变形：</b></p>
+<ul>
+  <li><b>e 和 d 是一对</b>：<span class="m">e·d ≡ 1 mod φ(n)</span>。给 e 求 d，就是算模逆。</li>
+  <li><b>p、q 和 φ 是一对</b>：<span class="m">φ=(p−1)(q−1)</span>。只有 p、q 都是质数且不相等时才对。</li>
+  <li><b>加解密是一对</b>：加密乘 e 次，解密乘 d 次，模 n。</li>
+</ul>
+<p><b>DH 只记一句：</b>两人各有一个秘密 x，各自算出公开的 <span class="m">y=a^x mod p</span> 交换；共享密钥 = <b>对方的 y 再乘自己的 x 次</b>。</p>
+</div>
+
+<!-- ================= 1 BASICS ================= -->
+<div class="part"><span class="n">01</span><h2 id="basics">Security basics</h2></div>
+
+<p class="lede">Pure memory. These come as "define", "list", or "explain the difference" — answer in numbered points.</p>
+
+<h3>CIA triad</h3>
+
+<div class="fig">
+<div class="scroll">
+<svg viewBox="0 0 460 300" role="img" aria-label="The CIA triad: confidentiality, integrity, availability around data and services">
+  <path class="shape" d="M 230 30 L 70 280 L 390 280 Z"/>
+  <text class="t-lbl" x="95" y="145" text-anchor="middle">Confidentiality</text>
+  <text class="t-lbl" x="365" y="145" text-anchor="middle">Integrity</text>
+  <text class="t-lbl" x="230" y="262" text-anchor="middle">Availability</text>
+  <text class="t-sm" x="230" y="196" text-anchor="middle">Data and</text>
+  <text class="t-sm" x="230" y="212" text-anchor="middle">services</text>
+</svg>
+</div>
+<p class="cap"><b>Fig 1.</b> The three objectives every security service is judged against.</p>
+</div>
+
+<div class="scroll">
+<table class="dt">
+  <thead><tr><th>Objective</th><th>Definition to reproduce</th><th>Split into</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Confidentiality</strong></td><td>Private or confidential information is not made available or disclosed to unauthorized individuals.</td><td>Data confidentiality · Privacy (individuals control what is collected, stored, and to whom disclosed)</td></tr>
+    <tr><td><strong>Integrity</strong></td><td>Information and programs are changed only in a specified and authorized manner.</td><td>Data integrity · System integrity (performs its intended function unimpaired)</td></tr>
+    <tr><td><strong>Availability</strong></td><td>Systems work promptly and service is not denied to authorized users.</td><td>—</td></tr>
+    <tr><td>+ Authenticity</td><td>The property of being genuine and able to be verified and trusted.</td><td>—</td></tr>
+    <tr><td>+ Accountability</td><td>Actions of an entity can be traced uniquely to that entity.</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>X.800 security services — memorise all five</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Service</th><th>One-line definition</th></tr></thead>
+  <tbody>
+    <tr><td>Confidentiality</td><td>Protection of data from unauthorized disclosure</td></tr>
+    <tr><td>Integrity</td><td>Assurance that data received is as sent by an authorized entity</td></tr>
+    <tr><td>Authentication</td><td>Assurance that the communicating entity is the one claimed</td></tr>
+    <tr><td>Access control</td><td>Prevention of the unauthorized use of a resource</td></tr>
+    <tr><td>Non-repudiation</td><td>Protection against denial by one of the parties in a communication</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">五个服务怎么背：C I A A N</span>
+<p><b>C-I-A-A-N</b>：Confidentiality、Integrity、Authentication、Access control、Non-repudiation。</p>
+<p>前三个是 CIA 的延伸，后两个是「谁能用」和「不能赖账」。<b>Access control 和 Non-repudiation 最容易漏</b>，答题时先默写这五个缩写再展开。</p>
+</div>
+
+<h3>OSI security architecture — three terms, don't mix them</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Security attack</strong></td><td>Any action that compromises the security of information owned by an organization.</td></tr>
+    <tr><td><strong>Security mechanism</strong></td><td>A process (or a device incorporating such a process) designed to detect, prevent, or recover from a security attack.</td></tr>
+    <tr><td><strong>Security service</strong></td><td>A processing or communication service that enhances the security of data processing systems and information transfers, countering attacks by using one or more mechanisms.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Attacks — passive vs active</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Class</th><th>Attacks</th><th>Property</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Passive</strong></td><td>Release of message contents · Traffic analysis</td><td>Eavesdropping; does not modify data; hard to detect — so aim to <em>prevent</em>, not detect</td></tr>
+    <tr><td><strong>Active</strong></td><td>Masquerade · Replay · Modification of messages · Denial of service</td><td>Modifies data or the data stream; detectable but harder to prevent</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">四类主动攻击怎么记</span>
+<p><b>M-R-M-D</b>：Masquerade（冒充）、Replay（重放）、Modification（篡改）、Denial of service（拒绝服务）。</p>
+<p>被动攻击只有两个：<b>看内容</b>和<b>看流量</b>。判断题问「哪个是被动攻击」，答案永远是这两个之一。</p>
+</div>
+
+<h3>Encryption vocabulary</h3>
+<p><strong>Encipher</strong> — converting plaintext to ciphertext using a cipher and a key. <strong>Decipher</strong> — the reverse. <strong>Cryptography</strong> — the study of secret writing. <strong>Cipher</strong> — an algorithm transforming an intelligible message into an unintelligible one by transposition and/or substitution.</p>
+<p>Unconditional security: the ciphertext gives insufficient information to determine the plaintext, however much computing power is available. Computational security: breaking it requires impractical resources.</p>
+
+<!-- ================= 2 CLASSICAL ================= -->
+<div class="part"><span class="n">02</span><h2 id="classical">Classical ciphers</h2></div>
+
+<p class="lede">Two hand ciphers are examinable, and both are pure procedure. Learn the steps and they cannot surprise you.</p>
+
+<h3>Vigenère cipher</h3>
+
+<p>A multiple Caesar cipher: each plaintext letter is shifted by the corresponding key letter, and the key repeats.</p>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Step</th><th>Do this</th></tr></thead>
+  <tbody>
+    <tr><td class="m">1</td><td>Write the plaintext and repeat the key underneath, letter for letter.</td></tr>
+    <tr><td class="m">2</td><td>Convert letters to numbers <span class="m">A=0 … Z=25</span>.</td></tr>
+    <tr><td class="m">3</td><td>Add: <span class="m">C = (P + K) mod 26</span>. Convert back.</td></tr>
+    <tr><td class="m">4</td><td>Decrypt with subtraction: <span class="m">P = (C − K) mod 26</span>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="wk">
+  <h4>Worked — Popup Quiz #2</h4>
+  <p style="font-size:14px;margin:0 0 9px">Plain <span class="f">CARPE DIEM</span>, key <span class="f">AMANG</span>. Spaces and punctuation are skipped; the key advances only on letters.</p>
+  <div class="scroll">
+  <table class="dt compact" style="min-width:560px">
+    <thead><tr><th>Plain</th><th>C</th><th>A</th><th>R</th><th>P</th><th>E</th><th>D</th><th>I</th><th>E</th><th>M</th></tr></thead>
+    <tbody>
+      <tr><td>P</td><td class="m">2</td><td class="m">0</td><td class="m">17</td><td class="m">15</td><td class="m">4</td><td class="m">3</td><td class="m">8</td><td class="m">4</td><td class="m">12</td></tr>
+      <tr><td>K (repeat AMANG)</td><td class="m">0</td><td class="m">12</td><td class="m">0</td><td class="m">13</td><td class="m">6</td><td class="m">0</td><td class="m">12</td><td class="m">0</td><td class="m">13</td></tr>
+      <tr><td>P+K mod 26</td><td class="m">2</td><td class="m">12</td><td class="m">17</td><td class="m">2</td><td class="m">10</td><td class="m">3</td><td class="m">20</td><td class="m">4</td><td class="m">25</td></tr>
+      <tr><td><strong>Cipher</strong></td><td class="m"><strong>C</strong></td><td class="m"><strong>M</strong></td><td class="m"><strong>R</strong></td><td class="m"><strong>C</strong></td><td class="m"><strong>K</strong></td><td class="m"><strong>D</strong></td><td class="m"><strong>U</strong></td><td class="m"><strong>E</strong></td><td class="m"><strong>Z</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="res">Ciphertext: <b>CMRCK DUEZ</b></div>
+</div>
+
+<div class="zh"><span class="zhh">Vigenère 最容易错的三处</span>
+<ol class="zhsteps">
+  <li><b>密钥要循环，但只对字母前进。</b>空格、标点不算一个字母，密锣位置不前进。</li>
+  <li><b>所有运算 mod 26。</b>加法超过 25 要减 26；减法得到负数要加 26。</li>
+  <li><b>解密用减不是用加。</b>很多人加密对了，解密顺手又加了。</li>
+</ol>
+</div>
+
+<h3>Playfair cipher</h3>
+
+<p>Encrypts <strong>pairs</strong> of letters using a 5×5 matrix built from a keyword. It is the standard "draw the matrix and apply three rules" question.</p>
+
+<h4>Build the matrix — 4 steps</h4>
+<ol>
+  <li>Write the keyword, <strong>removing duplicate letters</strong>.</li>
+  <li>Continue with the rest of the alphabet in order, skipping letters already used.</li>
+  <li><strong>I and J share one cell</strong> (usually J is dropped).</li>
+  <li>Fill the 5×5 grid left to right, top to bottom.</li>
+</ol>
+
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin:12px 0 18px">
+<table class="mx">
+  <tbody>
+    <tr><td>M</td><td>O</td><td>N</td><td>A</td><td>R</td></tr>
+    <tr><td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td></tr>
+    <tr><td>E</td><td>F</td><td>G</td><td>I/J</td><td>K</td></tr>
+    <tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr>
+    <tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr>
+  </tbody>
+</table>
+<p class="cap" style="margin:6px 0 0;flex:1;min-width:200px"><b>Key: Monarchy.</b> Keyword letters M,O,N,A,R,C,H,Y, then the remaining alphabet (B,D,E,F,G,I,K,L,P,Q,S,T,U,V,W,X,Z). This exact matrix is used in the lecture examples.</p>
+</div>
+
+<h4>The three rules</h4>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Case</th><th>Rule</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Same row</strong></td><td>Replace each letter with the one to its <strong>right</strong>, wrapping round</td></tr>
+    <tr><td><strong>Same column</strong></td><td>Replace each letter with the one <strong>beneath</strong>, wrapping round</td></tr>
+    <tr><td><strong>Rectangle</strong></td><td>Each letter is replaced by the one in <strong>its own row and the other letter's column</strong></td></tr>
+    <tr><td><strong>Preparing</strong></td><td>Split into pairs. If a pair is a <strong>double letter</strong>, insert <strong>X</strong> between them. If the last pair is short, pad with <strong>X</strong>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="wk">
+  <h4>Worked — "Nice to meet you", key Monarchy</h4>
+  <div class="rows">
+    <div class="row"><span class="k">Prepare pairs</span><span class="v">NI CE TO ME ET YO UX</span></div>
+    <div class="row"><span class="k">NI — rectangle</span><span class="v">A G</span></div>
+    <div class="row"><span class="k">CE — same column, down</span><span class="v">E L</span></div>
+    <div class="row"><span class="k">TO — rectangle</span><span class="v">P R</span></div>
+    <div class="row"><span class="k">ME — same column, down</span><span class="v">C L</span></div>
+    <div class="row"><span class="k">ET — rectangle</span><span class="v">K L</span></div>
+    <div class="row"><span class="k">YO — rectangle</span><span class="v">H N</span></div>
+    <div class="row"><span class="k">UX — same row, right</span><span class="v">V Z</span></div>
+  </div>
+  <div class="res">Ciphertext: <b>AG EL PR CL KL HN VZ</b></div>
+</div>
+
+<div class="wk">
+  <h4>Worked backwards — lecture practice</h4>
+  <p style="font-size:14px;margin:0 0 9px">Ciphertext <span class="f">FN RH ON MA GA IW</span>, same key. Decrypt by shifting <em>left</em> / <em>up</em> instead of right / down.</p>
+  <div class="res alt">Plaintext: <b>GO OD MO RN IN GX</b> → "GOOD MORNING" (X is padding)</div>
+</div>
+
+<div class="zh"><span class="zhh">Playfair 三个动作顺序</span>
+<ol class="zhsteps">
+  <li><b>先建矩阵</b>：关键词去重 → 补全字母表 → I/J 合并 → 填 5×5。这一步错了后面全错，建完<b>检查一遍字母有没有重复或漏掉</b>。</li>
+  <li><b>再处理明文</b>：两两分组；遇到 <span class="m">LL</span> 这种重复对，中间插 X；最后落单补 X。</li>
+  <li><b>最后一对一对查规则</b>：<b>同行右移、同列下移、其余画矩形换列</b>。解密方向全部反过来（左移、上移）。</li>
+</ol>
+<p><b>口诀：同行走右边，同列走下边，不同行不同列就换列。</b></p>
+</div>
+
+<!-- ================= 3 MODERN ================= -->
+<div class="part"><span class="n">03</span><h2 id="modern">DES &amp; AES</h2></div>
+
+<p class="lede">Mostly knowledge questions — parameters, structure, and the names of the stages. Learn the numbers cold.</p>
+
+<div class="scroll">
+<table class="dt">
+  <thead><tr><th></th><th>DES</th><th>AES</th></tr></thead>
+  <tbody>
+    <tr><td>Block size</td><td class="m">64 bits</td><td class="m">128 bits</td></tr>
+    <tr><td>Key size</td><td class="m">56 bits (from a 64-bit key)</td><td class="m">128 / 192 / 256 bits</td></tr>
+    <tr><td>Rounds</td><td class="m">16</td><td class="m">10 / 12 / 14 (by key length)</td></tr>
+    <tr><td>Structure</td><td>Feistel network</td><td>Substitution–permutation network (not Feistel)</td></tr>
+    <tr><td>Round operations</td><td>Expansion, key XOR, 8 S-boxes, P-box</td><td>ByteSub · ShiftRow · MixColumn · AddRoundKey</td></tr>
+    <tr><td>Selected in</td><td>1970s, IBM → NBS</td><td>Rijndael, AES competition (late 1990s)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>DES round</h3>
+
+<div class="fig">
+<div class="scroll">
+<svg viewBox="0 0 540 230" role="img" aria-label="One DES Feistel round: round function F, XOR with the left half, new halves">
+  <rect class="box-fill" x="40" y="18" width="80" height="32" rx="3"/>
+  <text x="80" y="39" text-anchor="middle">L (32)</text>
+  <rect class="box-fill" x="190" y="18" width="80" height="32" rx="3"/>
+  <text x="230" y="39" text-anchor="middle">R (32)</text>
+
+  <path class="flow" d="M 230 50 V 78"/>
+  <rect class="box-alt" x="180" y="78" width="100" height="32" rx="3"/>
+  <text x="230" y="99" text-anchor="middle">F(R, K)</text>
+  <path class="flow" d="M 300 94 H 326"/>
+  <text class="t-sm" x="332" y="98">round key K (48)</text>
+
+  <path class="flow" d="M 230 110 V 141"/>
+  <circle class="box-fill" cx="230" cy="155" r="14"/>
+  <path class="flow" d="M 220 145 L 240 165 M 220 165 L 240 145"/>
+
+  <path class="flow" d="M 70 50 V 155 H 216"/>
+  <text class="t-sm" x="78" y="146">L</text>
+
+  <path class="flow" d="M 230 169 V 194"/>
+  <text class="t-key" x="230" y="212" text-anchor="middle">new R = L &#8853; F(R, K)</text>
+
+  <path class="flow" d="M 270 34 H 318 V 66"/>
+  <path class="arrow" d="M 312 58 L 318 68 L 324 58 Z"/>
+  <text class="t-key" x="330" y="40">new L = R</text>
+  <text class="t-sm" x="330" y="54">R passes through untouched</text>
+</svg>
+</div>
+<p class="cap"><b>Fig 2.</b> One Feistel round. The right half is left untouched; only the left half is XORed with F(R, K). That is why decryption is the same machine with the keys reversed.</p>
+</div>
+
+<h3>AES round — four operations in order</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Operation</th><th>What it does</th><th>Layer</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ByteSub</strong></td><td>Applies an S-box to every byte — AES's equivalent of DES S-boxes</td><td>Nonlinear (confusion)</td></tr>
+    <tr><td><strong>ShiftRow</strong></td><td>Cyclic left shift of each row (0, 1, 2, 3 bytes)</td><td>Linear mixing</td></tr>
+    <tr><td><strong>MixColumn</strong></td><td>Shifts and XORs within each column (a big lookup table)</td><td>Diffusion</td></tr>
+    <tr><td><strong>AddRoundKey</strong></td><td>XORs the round subkey into the block</td><td>Key addition</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">DES 和 AES 的对比题怎么答</span>
+<p>考点永远是这几组数字：<b>DES 64/56/16，AES 128/128·192·256/10·12·14</b>。</p>
+<p><b>结构差别一句话：</b>DES 是 Feistel（只动一半），AES 是 SPN（每轮四个操作全动）。AES 不是 Feistel cipher —— 这句常考。</p>
+<p><b>为什么 AES 取代 DES：</b>DES 的 56 位密钥太短，2<sup>56</sup> 已经可以暴力破解；AES 支持 128/192/256 位。</p>
+</div>
+
+<h3>Block cipher modes</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Mode</th><th>Idea</th><th>Property</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ECB</strong></td><td>Each block encrypted independently, <span class="m">Cᵢ = E(Pᵢ, K)</span></td><td>Identical plaintext blocks give identical ciphertext → patterns leak</td></tr>
+    <tr><td><strong>CBC</strong></td><td>XOR each plaintext block with the previous ciphertext, <span class="m">Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁, K)</span>, <span class="m">C₀ = IV</span></td><td>Each ciphertext depends on all earlier blocks → hides patterns; needs an IV</td></tr>
+    <tr><td><strong>CFB</strong></td><td>Treats data as a stream; feeds ciphertext back, <span class="m">Cᵢ = Pᵢ ⊕ E(Cᵢ₋₁, K)</span></td><td>Stream mode; block cipher used in encryption mode at both ends</td></tr>
+    <tr><td><strong>OFB</strong></td><td>Feeds the <em>output</em> of the cipher back, independent of the message</td><td>No error propagation; can be computed in advance</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="fig">
+<div class="scroll">
+<svg viewBox="0 0 520 300" role="img" aria-label="CBC encryption and CFB decryption block diagrams">
+  <text class="t-lbl" x="20" y="20">CBC encryption</text>
+
+  <text class="t-sm" x="158" y="30">IV</text>
+  <path class="flow" d="M 165 36 V 62"/>
+  <path class="arrow" d="M 159 54 L 165 64 L 171 54 Z"/>
+
+  <rect class="box-fill" x="55" y="60" width="70" height="30" rx="3"/>
+  <text x="90" y="80" text-anchor="middle">P₁</text>
+  <circle class="box-fill" cx="165" cy="75" r="13"/>
+  <path class="flow" d="M 156 66 L 174 84 M 156 84 L 174 66"/>
+  <rect class="box-fill" x="200" y="60" width="70" height="30" rx="3"/>
+  <text x="235" y="80" text-anchor="middle">E</text>
+
+  <path class="flow" d="M 125 75 H 152"/>
+  <path class="flow" d="M 178 75 H 200"/>
+  <path class="flow" d="M 270 75 H 340"/>
+  <text class="t-sm" x="296" y="68">C₁</text>
+  <text class="t-sm" x="20" y="112">C₁ also feeds the next block's XOR (chaining)</text>
+
+  <text class="t-lbl" x="20" y="170">CFB decryption</text>
+
+  <rect class="box-fill" x="55" y="215" width="70" height="30" rx="3"/>
+  <text x="90" y="235" text-anchor="middle">C₁</text>
+  <rect class="box-fill" x="170" y="215" width="70" height="30" rx="3"/>
+  <text x="205" y="235" text-anchor="middle">E</text>
+  <circle class="box-fill" cx="285" cy="230" r="13"/>
+  <path class="flow" d="M 276 221 L 294 239 M 276 239 L 294 221"/>
+
+  <path class="flow" d="M 125 230 H 170"/>
+  <path class="flow" d="M 240 230 H 272"/>
+  <path class="flow" d="M 298 230 H 355"/>
+  <text class="t-sm" x="325" y="223">P₁</text>
+
+  <path class="flow" d="M 90 215 V 192 H 285 V 214"/>
+  <path class="arrow" d="M 279 206 L 285 216 L 291 206 Z"/>
+  <text class="t-sm" x="120" y="186">feedback: the ciphertext block</text>
+</svg>
+</div>
+<p class="cap"><b>Fig 3.</b> The two diagrams Quiz #4 asked for. In CBC the <em>plaintext</em> is chained through the cipher; in CFB the <em>ciphertext</em> is fed back into it.</p>
+</div>
+
+<!-- ================= 4 PUBLIC KEY ================= -->
+<div class="part"><span class="n">04</span><h2 id="publickey">RSA &amp; Diffie-Hellman</h2></div>
+
+<p class="lede">The heaviest practice block. RSA and DH are both fully mechanical once you can do two things: a modular inverse, and fast exponentiation.</p>
+
+<h3>The two tools you need first</h3>
+
+<div class="wk">
+  <h4>Modular inverse — Popup Quiz #5c</h4>
+  <p style="font-size:14px;margin:0 0 9px">Find <span class="f">a</span> such that <span class="f">35a ≡ 1 (mod 13)</span>.</p>
+  <div class="rows">
+    <div class="row"><span class="k">Reduce first</span><span class="v">35 mod 13 = 9, so 9a ≡ 1 (mod 13)</span></div>
+    <div class="row"><span class="k">Try multiples of 9</span><span class="v">9×2=18≡5 · 9×3=27≡1 ✓</span></div>
+  </div>
+  <div class="res">a = <b>3</b> &nbsp; (check: 35 × 3 = 105 = 8×13 + 1)</div>
+</div>
+
+<div class="zh"><span class="zhh">模逆怎么快速算</span>
+<ol class="zhsteps">
+  <li><b>先做一次取模</b>，把大数变小：35 mod 13 = 9。</li>
+  <li><b>小数字直接试乘</b>：从 2 开始乘，看哪个 ≡ 1。数字小的时候比扩展欧几里得还快。</li>
+  <li><b>数字大就用扩展欧几里得</b>（课件里的表格法），最后一行 y₂ 就是答案（负数加模数）。</li>
+</ol>
+<p><b>判据：</b>只有 <span class="m">gcd(a, n)=1</span> 时逆才存在。题目如果给了一个不互质的数，答案就是「不存在」。</p>
+</div>
+
+<h3>RSA</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Step</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Choose two primes</td><td class="m">p, q &nbsp;(p ≠ q)</td></tr>
+    <tr><td>2 · Modulus</td><td class="m">n = p × q</td></tr>
+    <tr><td>3 · Totient</td><td class="m">φ(n) = (p − 1)(q − 1)</td></tr>
+    <tr><td>4 · Public exponent</td><td class="m">1 &lt; e &lt; φ(n), gcd(e, φ(n)) = 1</td></tr>
+    <tr><td>5 · Private exponent</td><td class="m">d ≡ e<sup>−1</sup> (mod φ(n))</td></tr>
+    <tr><td>Public key</td><td class="m">KU = {e, n}</td></tr>
+    <tr><td>Private key</td><td class="m">KR = {d, n}</td></tr>
+    <tr><td>Encrypt</td><td class="m">C = M<sup>e</sup> mod n</td></tr>
+    <tr><td>Decrypt</td><td class="m">M = C<sup>d</sup> mod n</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="wk">
+  <h4>Worked — Popup Quiz #6, all three pairs</h4>
+  <div class="scroll">
+  <table class="dt compact" style="min-width:620px">
+    <thead><tr><th>p, q</th><th>n = pq</th><th>φ = (p−1)(q−1)</th><th>e</th><th>d = e<sup>−1</sup> mod φ</th><th>Public</th><th>Private</th></tr></thead>
+    <tbody>
+      <tr><td class="m">7, 11</td><td class="m">77</td><td class="m">60</td><td class="m">7</td><td class="m">43</td><td class="m">{7, 77}</td><td class="m">{43, 77}</td></tr>
+      <tr><td class="m">11, 19</td><td class="m">209</td><td class="m">180</td><td class="m">7</td><td class="m">103</td><td class="m">{7, 209}</td><td class="m">{103, 209}</td></tr>
+      <tr><td class="m">13, 19</td><td class="m">247</td><td class="m">216</td><td class="m">11</td><td class="m">59</td><td class="m">{11, 247}</td><td class="m">{59, 247}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin:9px 0 0;font-size:13.5px;color:var(--ink-soft)"><strong>e is your free choice</strong> — any e with gcd(e, φ)=1 works, so a different valid e gives a different but equally correct answer. Check: 7×43 = 301 = 5×60 + 1 ✓ · 7×103 = 721 = 4×180 + 1 ✓ · 11×59 = 649 = 3×216 + 1 ✓</p>
+</div>
+
+<div class="wk">
+  <h4>Worked — the lecture's owned example</h4>
+  <p style="font-size:14px;margin:0 0 9px">p = 13, q = 19, e = 11, message M = 14.</p>
+  <div class="rows">
+    <div class="row"><span class="k">n, φ(n)</span><span class="v">247, 216</span></div>
+    <div class="row"><span class="k">d</span><span class="v">11<sup>−1</sup> mod 216 = 59</span></div>
+    <div class="row"><span class="k">Encrypt</span><span class="v">C = 14<sup>11</sup> mod 247 = 222</span></div>
+    <div class="row hi"><span class="k">Decrypt</span><span class="v">M = 222<sup>59</sup> mod 247 = 14</span></div>
+  </div>
+</div>
+
+<div class="zh"><span class="zhh">RSA 五步，一步都不能跳</span>
+<ol class="zhsteps">
+  <li><b>n = p×q</b></li>
+  <li><b>φ = (p−1)(q−1)</b> —— 别写成 p×q−1</li>
+  <li><b>选 e</b>，要求 1&lt;e&lt;φ 且 gcd(e,φ)=1（题目通常直接给 e）</li>
+  <li><b>求 d</b>，使 e·d ≡ 1 mod φ —— 这是模逆，用上面的方法</li>
+  <li><b>加密 C=M^e mod n，解密 M=C^d mod n</b></li>
+</ol>
+<p><b>最容易丢分：</b>把 φ 算错。φ 是 (p−1)(q−1)，不是 pq−1。算完可以用 <span class="m">e·d mod φ = 1</span> 自查。</p>
+<p><b>大指数怎么算：</b>用「平方-乘」法 —— 把指数写成二进制，反复平方，只在对应位为 1 时乘进结果。中间结果随时取模。</p>
+</div>
+
+<h3>RSA security — the three attacks</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Attack</th><th>How</th><th>Countermeasure</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Brute force</strong></td><td>Try every possible private key</td><td>Large key size</td></tr>
+    <tr><td><strong>Mathematical attack</strong></td><td>Factor n into p and q (then φ and d follow)</td><td>Large p, q; p and q similar in length; p−1 and q−1 should have large prime factors</td></tr>
+    <tr><td><strong>Timing attack</strong></td><td>Measure how long decryption takes; the time leaks bits of d</td><td>Constant exponentiation time · random delay · <strong>blinding</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Diffie–Hellman key exchange</h3>
+
+<div class="fig">
+<div class="scroll">
+<svg viewBox="0 0 620 250" role="img" aria-label="Diffie-Hellman key exchange between Alice and Bob">
+  <rect class="box-fill" x="40" y="20" width="160" height="34" rx="3"/>
+  <text x="120" y="42" text-anchor="middle">Alice</text>
+  <rect class="box-fill" x="420" y="20" width="160" height="34" rx="3"/>
+  <text x="500" y="42" text-anchor="middle">Bob</text>
+
+  <text class="t-sm" x="120" y="76" text-anchor="middle">public: a, p</text>
+  <text class="t-sm" x="500" y="76" text-anchor="middle">public: a, p</text>
+  <text class="t-sm" x="120" y="94" text-anchor="middle">secret: xA</text>
+  <text class="t-sm" x="500" y="94" text-anchor="middle">secret: xB</text>
+
+  <text class="t-key" x="120" y="122" text-anchor="middle">yA = a^xA mod p</text>
+  <text class="t-key" x="500" y="122" text-anchor="middle">yB = a^xB mod p</text>
+
+  <path class="flow" d="M 200 140 H 420"/>
+  <path class="arrow" d="M 410 134 L 422 140 L 410 146 Z"/>
+  <text class="t-sm" x="310" y="132" text-anchor="middle">send yA</text>
+  <path class="flow" d="M 420 166 H 200"/>
+  <path class="arrow" d="M 210 160 L 198 166 L 210 172 Z"/>
+  <text class="t-sm" x="310" y="186" text-anchor="middle">send yB</text>
+
+  <text class="t-key" x="120" y="216" text-anchor="middle">K = yB^xA mod p</text>
+  <text class="t-key" x="500" y="216" text-anchor="middle">K = yA^xB mod p</text>
+  <text class="t-sm" x="310" y="240" text-anchor="middle">both arrive at the same K</text>
+</svg>
+</div>
+<p class="cap"><b>Fig 4.</b> The public values a, p, yA, yB travel openly. An attacker who has them must solve a discrete logarithm to recover xA or xB.</p>
+</div>
+
+<div class="wk">
+  <h4>Worked — lecture example</h4>
+  <div class="rows">
+    <div class="row"><span class="k">Public parameters</span><span class="v">p = 97, a = 5</span></div>
+    <div class="row"><span class="k">Alice: xA = 36</span><span class="v">yA = 5³⁶ mod 97 = 50</span></div>
+    <div class="row"><span class="k">Bob: xB = 58</span><span class="v">yB = 5⁵⁸ mod 97 = 44</span></div>
+    <div class="row hi"><span class="k">Shared key</span><span class="v">44³⁶ mod 97 = 50⁵⁸ mod 97 = 75</span></div>
+  </div>
+  <p style="margin:9px 0 0;font-size:13.5px;color:var(--ink-soft)">Alice computes with Bob's public value; Bob computes with Alice's. Both land on 75 — that is the check that your arithmetic is right.</p>
+</div>
+
+<div class="zh"><span class="zhh">DH 题怎么下手</span>
+<ol class="zhsteps">
+  <li><b>先把公开参数抄下来</b>：p 和 a（原根）。</li>
+  <li><b>各自算公开值</b>：<span class="m">y = a^x mod p</span>。题目给谁 x 就算谁。</li>
+  <li><b>算共享密钥</b>：用<b>对方的 y</b> 和<b>自己的 x</b> —— <span class="m">K = y_对方^x_自己 mod p</span>。</li>
+  <li><b>两边各算一次</b>，结果必须相同。这就是自查。</li>
+</ol>
+<p><b>常见坑：</b>共享密钥不是 <span class="m">a^(xA·xB)</span> 直接用，而是<b>用对方的公开值做底数</b>。两个 y 别搞反。</p>
+</div>
+
+<div class="callout">
+  <h4>Why DH cannot encrypt messages</h4>
+  <p>DH is a <strong>key distribution</strong> scheme: it establishes a shared secret. It cannot encrypt an arbitrary message, and it does not authenticate either party — it is safe against passive eavesdropping but not against an active man-in-the-middle.</p>
+</div>
+
+<!-- ================= 5 AUTHENTICATION ================= -->
+<div class="part"><span class="n">05</span><h2 id="auth">Authentication</h2></div>
+
+<p class="lede">Quiz #7 came from here — learn the MAC requirements and hash properties as numbered lists.</p>
+
+<h3>Message authentication</h3>
+
+<p>Verifies the integrity of a message: that the data received are exactly as sent (no modification, insertion, deletion or replay) and that the purported identity of the sender is valid.</p>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Requirement it must stop</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Masquerade</td><td>Message comes from a fraudulent source</td></tr>
+    <tr><td>Content modification</td><td>Changes to the contents of a message</td></tr>
+    <tr><td>Sequence modification</td><td>Modification to a sequence of messages</td></tr>
+    <tr><td>Timing modification</td><td>Delay or replay of a message</td></tr>
+    <tr><td>Source repudiation</td><td>Sender denies sending it</td></tr>
+    <tr><td>Destination repudiation</td><td>Receiver denies receiving it</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Requirements for a MAC — Quiz #7, part 1</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>#</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td class="m">1</td><td>Given M and C<sub>K</sub>(M), it must be <strong>computationally infeasible</strong> to construct M′ with C<sub>K</sub>(M′) = C<sub>K</sub>(M).</td></tr>
+    <tr><td class="m">2</td><td>C<sub>K</sub>(M) should be <strong>uniformly distributed</strong>: for random M, M′, P(C<sub>K</sub>(M) = C<sub>K</sub>(M′)) = 2<sup>−n</sup>, where n is the MAC length in bits.</td></tr>
+    <tr><td class="m">3</td><td>If M′ is a <strong>known transformation</strong> of M (M′ = f(M), e.g. inverting a bit), then P(C<sub>K</sub>(M) = C<sub>K</sub>(M′)) = 2<sup>−n</sup>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Properties of a hash function — Quiz #7, part 2</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>#</th><th>Property</th></tr></thead>
+  <tbody>
+    <tr><td class="m">1</td><td>H can be applied to a block of data of <strong>any size</strong></td></tr>
+    <tr><td class="m">2</td><td>H produces a <strong>fixed-length</strong> output</td></tr>
+    <tr><td class="m">3</td><td>H(x) is <strong>easy to compute</strong> for any given x</td></tr>
+    <tr><td class="m">4</td><td>H is <strong>one-way</strong></td></tr>
+    <tr><td class="m">5</td><td>H is <strong>collision resistant</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">这两道题就是 Quiz #7，按点写</span>
+<p><b>MAC 三条</b>：① 给定 M 和 MAC，造不出另一个 M′ 得到同一个 MAC；② 均匀分布，碰撞概率 2<sup>−n</sup>；③ 对 M 做已知变换后，碰撞概率仍是 2<sup>−n</sup>。</p>
+<p><b>Hash 五条</b>：任意长度输入 · 固定长度输出 · 易计算 · 单向 · 抗碰撞。</p>
+<p><b>最多人漏的一条</b>：hash 的「抗碰撞」和「单向」是两条不同的性质，别合并成一条写。MAC 的第 3 条也常被漏。</p>
+</div>
+
+<h3>Digital signature</h3>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Properties</th><th>Requirements</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>
+        · Verifies the author, date and time<br>
+        · Authenticates the contents at signing time<br>
+        · Verifiable by third parties (resolves disputes)
+      </td>
+      <td>
+        · A bit pattern that depends on the message<br>
+        · Uses information unique to the sender (prevents forgery and denial)<br>
+        · Relatively easy to produce<br>
+        · Relatively easy to recognise and verify<br>
+        · Computationally infeasible to forge<br>
+        · Retainable in storage for later reference
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>RSA signature:</strong> the <em>private</em> key signs, the <em>public</em> key verifies. It signs the <strong>hash</strong> of the message, not the whole message; the receiver decrypts the signature and compares it with its own hash — equal means verified.</p>
+
+<div class="zh"><span class="zhh">签名为什么用私钥签、公钥验</span>
+<p>因为只有<b>私钥持有者</b>能生成签名（不可伪造），而<b>任何人都能拿公钥验证</b>（可公开核验）。这和加密正好相反：加密用<b>对方公钥</b>，解密用<b>自己私钥</b>。</p>
+<p><b>一句话记：</b>加密 = 用别人的公钥锁；签名 = 用自己的私钥盖章。</p>
+</div>
+
+<!-- ================= 6 BIOMETRICS ================= -->
+<div class="part"><span class="n">06</span><h2 id="bio">Biometrics</h2></div>
+
+<p class="lede">Definition-level knowledge plus the two error rates. ECG and EEG are named in the coverage list, so know what they measure.</p>
+
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Concept</th><th>Answer</th></tr></thead>
+  <tbody>
+    <tr><td>Biometrics</td><td>The science of verifying and establishing the identity of an individual through <strong>physiological features or behavioural characteristics</strong>.</td></tr>
+    <tr><td>Physiological (static)</td><td>Based on measurement of a part of a person's anatomy — fingerprint, iris, retina, face.</td></tr>
+    <tr><td>Behavioural (dynamic)</td><td>Based on a person's actions — signature, gait, voice, <strong>ECG, EEG</strong>.</td></tr>
+    <tr><td><strong>Type I error — FAR</strong></td><td>False Acceptance Rate: an impostor is wrongly accepted.</td></tr>
+    <tr><td><strong>Type II error — FRR</strong></td><td>False Rejection Rate: a genuine user is wrongly rejected.</td></tr>
+    <tr><td>EER</td><td>Equal Error Rate: the point where FAR = FRR — used to compare systems.</td></tr>
+    <tr><td>ECG</td><td>Electrocardiogram — electrical activity of the <strong>heart</strong>.</td></tr>
+    <tr><td>EEG</td><td>Electroencephalogram — electrical activity of the <strong>brain</strong>; waves classified as alpha, beta, theta, delta, gamma.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">FAR / FRR 别记反</span>
+<p><b>Type I = False Acceptance = 放错人进来</b>（冒名者被接受）。<br>
+<b>Type II = False Reject = 把好人挡外面</b>（本人被拒绝）。</p>
+<p>记法：<b>I 是「进」</b>（accept），<b>II 是「出」</b>（reject）。数字上，安全性要求高的系统会调低 FAR，代价是 FRR 升高。</p>
+<p><b>ECG 是心，EEG 是脑</b> —— 一个字母之差，考试常拿来做干扰项。</p>
+</div>
+
+<!-- ================= 7 HASH ================= -->
+<div class="part"><span class="n">07</span><h2 id="hash">Hash &amp; message digest</h2></div>
+
+<div class="scroll">
+<table class="dt">
+  <thead><tr><th></th><th>MD5</th><th>SHA-1</th></tr></thead>
+  <tbody>
+    <tr><td>Digest length</td><td class="m">128 bits</td><td class="m">160 bits</td></tr>
+    <tr><td>Input block</td><td class="m">512 bits</td><td class="m">512 bits</td></tr>
+    <tr><td>Buffer</td><td class="m">4 × 32-bit registers</td><td class="m">5 × 32-bit registers (A–E)</td></tr>
+    <tr><td>Steps</td><td class="m">64</td><td class="m">80 (4 rounds × 20)</td></tr>
+    <tr><td>Strength</td><td>Faster</td><td>Stronger against brute force (160 vs 128)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>MD5 procedure:</strong> ① append padding bits so length ≡ 448 mod 512 · ② append the 64-bit original length · ③ initialise the 128-bit buffer · ④ process each 512-bit block through four auxiliary functions.</p>
+<p><strong>Hash vs MAC:</strong> a hash function is public and <strong>not keyed</strong>; a MAC <strong>is keyed</strong>. Encrypting a hash value gives authentication — that is a digital signature.</p>
+<p><strong>HMAC:</strong> a keyed-hash MAC; any iterative hash (MD5, SHA-1) can be used, giving HMAC-MD5 or HMAC-SHA-1.</p>
+
+<div class="zh"><span class="zhh">MD5 / SHA-1 只背四个数</span>
+<p><b>MD5：128 位输出、512 位块、64 步。</b><br>
+<b>SHA-1：160 位输出、512 位块、80 步。</b></p>
+<p>两者输入块都是 512 位 —— 这是共同点，别记混。输出位数决定抗暴力强度，所以 SHA-1 更强。</p>
+</div>
+
+<!-- ================= 8 KEY MANAGEMENT ================= -->
+<div class="part"><span class="n">08</span><h2 id="keymgt">Key management</h2></div>
+
+<h3>Distributing public keys — four approaches</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Approach</th><th>Weakness / property</th></tr></thead>
+  <tbody>
+    <tr><td>Public announcement</td><td>Anyone can forge an announcement and impersonate a user</td></tr>
+    <tr><td>Publicly available directory</td><td>Needs a trusted entity to maintain it; more secure</td></tr>
+    <tr><td>Public-key authority</td><td>Each participant knows the authority's public key; on-line lookup with timestamps and nonces</td></tr>
+    <tr><td><strong>Public-key certificates</strong></td><td>No need to contact the authority each time — the certificate itself carries the binding, signed by a CA</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>X.509 certificate</h3>
+<p>An ITU-T standard defining the format of public-key certificates, used in many Internet protocols. Fields to know: <strong>version · serial number · signature algorithm identifier · issuer name · validity period · subject name · subject public-key information · issuer unique ID · subject unique ID · extensions · signature</strong>.</p>
+<p>The signature is the <strong>hash of all other fields, encrypted with the CA's private key</strong>.</p>
+
+<p><strong>Certificate chain:</strong> if A trusts CA1 and B's certificate is from CA2, A can obtain B's key through the chain <span class="f">CA1&lt;&lt;CA2&gt;&gt; CA2&lt;&lt;B&gt;&gt;</span>. <strong>Revocation:</strong> a certificate may be revoked before expiry (private key compromised, user no longer certified, CA compromised); each CA publishes a <strong>CRL</strong>.</p>
+
+<h3>SSL / TLS</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Layer / protocol</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>SSL</td><td>Provides basic security to higher-layer protocols; <strong>two layers above TCP</strong></td></tr>
+    <tr><td>Record protocol</td><td>Fragments, compresses, MACs and encrypts data</td></tr>
+    <tr><td>Handshake protocol</td><td>Authenticates each other, negotiates cipher suite and keys</td></tr>
+    <tr><td>Change Cipher Spec</td><td>Copies the pending state to the current state</td></tr>
+    <tr><td>Alert protocol</td><td>Two bytes: severity (warning / fatal) + alert code</td></tr>
+    <tr><td>Session state</td><td>Session identifier, peer certificate, compression method, cipher spec, master secret</td></tr>
+    <tr><td>Connection state</td><td>Server/client random, MAC secrets, write keys, IVs, sequence numbers</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Kerberos</h3>
+<p>A trusted authentication <strong>key server</strong> system from MIT. The server shares a unique secret key with each client and negotiates keys on behalf of clients. Objects: <strong>ticket</strong> (issued by the ticket-granting service for access to a server), <strong>authenticator</strong> (built by the client to prove identity and currency), <strong>session key</strong>. Two exchanges: <strong>AS</strong> (get the TGS ticket) then <strong>TGS</strong> (get the service ticket).</p>
+
+<div class="zh"><span class="zhh">Key management 只背三样</span>
+<ol class="zhsteps">
+  <li><b>四种分发方式的弱点</b>：公开宣布（可伪造）→ 目录（要可信实体）→ 权威机构（每次要联系）→ 证书（一次签名，谁都能验）。</li>
+  <li><b>证书里签的是什么</b>：<b>其他所有字段的 hash，用 CA 私钥加密</b>。这一句常直接考。</li>
+  <li><b>SSL 两句话</b>：两层协议在 TCP 之上；握手协议负责认证和协商密钥，记录协议负责加密数据。</li>
+</ol>
+</div>
+
+<!-- ================= 9 PROTOCOLS ================= -->
+<div class="part"><span class="n">09</span><h2 id="proto">PGP · IPsec · Wi-Fi</h2></div>
+
+<h3>PGP</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Function</th><th>Algorithm</th></tr></thead>
+  <tbody>
+    <tr><td>Digital signature</td><td>DSS/SHA or RSA/SHA</td></tr>
+    <tr><td>Message encryption</td><td>CAST-128, IDEA or 3DES with Diffie–Hellman (ElGamal) or RSA</td></tr>
+    <tr><td>Compression</td><td>ZIP</td></tr>
+    <tr><td>Email compatibility</td><td>Radix 64</td></tr>
+    <tr><td>Session key</td><td>One-time random 128-bit K<sub>S</sub>, generated per message</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Why compress after signing?</strong> The signature is generated before compression, and compression is applied to the message + signature. This is more secure because the compressed message is harder to attack, and it saves space.</p>
+
+<h3>IPsec</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th></th><th>AH (Authentication Header)</th><th>ESP (Encapsulating Security Payload)</th></tr></thead>
+  <tbody>
+    <tr><td>Provides</td><td>Data integrity + authentication (MAC); guards against replay</td><td><strong>Confidentiality</strong> (encryption), plus optional authentication</td></tr>
+    <tr><td>Encrypts payload?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Transport mode</td><td>Authenticates IP payload + selected header fields</td><td>Encrypts IP payload</td></tr>
+    <tr><td>Tunnel mode</td><td>Authenticates the entire inner IP packet + outer header fields</td><td>Encrypts the entire inner IP packet</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>SA (Security Association):</strong> a one-way logical connection identified by <strong>SPI + IP destination + security protocol</strong>. Key management is either manual or automated (Oakley, based on Diffie–Hellman; ISAKMP/IKE).</p>
+
+<h3>Wireless</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Standard</th><th>Key facts</th></tr></thead>
+  <tbody>
+    <tr><td><strong>WEP</strong> (1999)</td><td>Originally 64-bit because of US export restrictions; later 128/256-bit. Numerous flaws — passwords cracked in minutes. <strong>Retired by the Wi-Fi Alliance in 2004.</strong></td></tr>
+    <tr><td><strong>WPA</strong></td><td>Direct replacement for WEP. WPA-PSK key is 256-bit. Uses <strong>TKIP</strong>, which wraps WEP and is based on <strong>RC4</strong>. Adds a message integrity check, IV sequencing with hashing, per-packet key mixing, and re-keying every 10,000 packets.</td></tr>
+    <tr><td><strong>WPA2</strong></td><td>Mandatory <strong>AES</strong>; introduces <strong>CCMP</strong> (Counter Mode with CBC-MAC Protocol).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="zh"><span class="zhh">Wi-Fi 三代只记三个关键词</span>
+<p><b>WEP → RC4 + 已被淘汰（2004）</b><br>
+<b>WPA → TKIP + RC4</b><br>
+<b>WPA2 → AES + CCMP</b></p>
+<p>考点最爱问「WPA2 强制用什么算法」→ <b>AES</b>。以及「WEP 哪年被淘汰」→ <b>2004</b>。</p>
+</div>
+
+<!-- ================= 10 SOCIETY ================= -->
+<div class="part"><span class="n">10</span><h2 id="society">Disaster recovery &amp; society</h2></div>
+
+<h3>Disaster recovery</h3>
+<p>A set of policies, tools and procedures enabling the recovery or continuation of vital technology infrastructure after a disaster. The slides split IT managerial security into three levels:</p>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Level</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Prevention</strong></td><td>Minimum-vulnerable operating system that makes hacking or viral destruction difficult</td></tr>
+    <tr><td><strong>Defense</strong></td><td>Any defense against an attack once the wall is broken (antivirus, firewalls)</td></tr>
+    <tr><td><strong>Disaster Recovery Management</strong> (contingency plan)</td><td>The plan and actions when damage has occurred: back-up system, repair of failed components. The <em>least explored</em> area of global security.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Network architecture security</strong> improves availability by choosing components, standby type and topology. Backup types: <strong>hot-standby</strong> (recovered without booting) vs <strong>cold-standby</strong> (boot/backup time required). Network type: intranet (private, isolated) vs internet (cloud, e.g. AWS).</p>
+
+<h3>Macau Personal Data Protection Act</h3>
+<div class="scroll">
+<table class="dt compact">
+  <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Controller</strong></td><td>A natural or legal person, public entity or body which has the capacity to decide — independently or with others — the <strong>purposes</strong> and the <strong>means</strong> of personal data processing.</td></tr>
+    <tr><td><strong>Processor</strong></td><td>Processes personal data on behalf of the controller; must provide adequate technical and organisational measures.</td></tr>
+    <tr><td><strong>Article 15</strong></td><td>General security measures: the controller must implement appropriate technical and organisational measures to protect personal data against accidental or unlawful destruction, loss, alteration, or unauthorised disclosure — with a level of security appropriate to the risk.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The example the slides use: departments that merely follow management decisions and have no say over purposes or means are <strong>not</strong> controllers — they process data but do not decide why or how.</p>
+
+<div class="zh"><span class="zhh">Controller vs Processor 一句话分清</span>
+<p><b>Controller 决定「为什么处理」和「怎么处理」；Processor 只是按要求处理。</b></p>
+<p>判断口诀：<b>有决定权的才是 controller。</b>会计部按指令付款、IT 部按指令维护系统 —— 都没有决定权，所以都不是 controller。</p>
+</div>
+
+<!-- ================= PREDICTED ================= -->
+<div class="part"><span class="n">EXAM</span><h2 id="predict">Predicted questions</h2></div>
+
+<p class="lede">Drawn from the coverage list and the exercise slides. Answers are marked in points, not prose.</p>
+
+<div class="drill">
+  <p class="qh">Q1 · Vigenère <span style="color:var(--ink-soft)">[6]</span></p>
+  <p class="qtext">Encrypt <span class="f">CARPE DIEM</span> with key <span class="f">AMANG</span>, then decrypt it back.</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>key alignment · mod-26 addition · ciphertext · correct inverse</p>
+    <ul class="pts">
+      <li><span class="mk">1</span>Key repeats over letters only: A M A N G A M A N.</li>
+      <li><span class="mk">2</span>Add mod 26: C+A=2, A+M=12, R+A=17, P+N=2, E+G=10, D+A=3, I+M=20, E+A=4, M+N=25.</li>
+      <li><span class="mk">2</span><b>CMRCK DUEZ</b></li>
+      <li><span class="mk">1</span>Decrypt with subtraction: (C−K) mod 26 returns CARPE DIEM.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q2 · Playfair <span style="color:var(--ink-soft)">[8]</span></p>
+  <p class="qtext">Build the Playfair matrix for key <span class="f">MONARCHY</span> and encrypt <span class="f">NICE TO MEET YOU</span>. State the three rules.</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>matrix · pair preparation · three rules · ciphertext</p>
+    <ul class="pts">
+      <li><span class="mk">2</span>Matrix: MONAR / CHYBD / EFGIK / LPQST / UVWXZ (I and J share a cell).</li>
+      <li><span class="mk">2</span>Pairs: NI CE TO ME ET YO UX — no double letters, final X pads the odd letter.</li>
+      <li><span class="mk">2</span>Rules: same row → right; same column → down; rectangle → own row, other's column (all wrapping).</li>
+      <li><span class="mk">2</span><b>AG EL PR CL KL HN VZ</b></li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q3 · RSA key generation <span style="color:var(--ink-soft)">[8]</span></p>
+  <p class="qtext">Generate an RSA key pair for p = 7, q = 11, and encrypt M = 5.</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>n · φ · e condition · d · key pair · ciphertext</p>
+    <ul class="pts">
+      <li><span class="mk">2</span>n = 77, φ(n) = 6 × 10 = 60.</li>
+      <li><span class="mk">2</span>Choose e with gcd(e, 60) = 1, e.g. e = 7.</li>
+      <li><span class="mk">2</span>d = 7<sup>−1</sup> mod 60 = 43 (7 × 43 = 301 = 5×60 + 1). Public {7, 77}, private {43, 77}.</li>
+      <li><span class="mk">2</span>C = 5<sup>7</sup> mod 77 = 47; decrypt 47<sup>43</sup> mod 77 = 5 ✓</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q4 · Diffie–Hellman <span style="color:var(--ink-soft)">[6]</span></p>
+  <p class="qtext">p = 11, a = 2. Alice's secret is xA = 9. Her public value? If Bob's public value is 3, what is the shared key?</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>public value formula · correct yA · shared key uses the other party's y</p>
+    <ul class="pts">
+      <li><span class="mk">2</span>yA = a<sup>xA</sup> mod p = 2<sup>9</sup> mod 11 = <b>6</b>.</li>
+      <li><span class="mk">4</span>K = yB<sup>xA</sup> mod p = 3<sup>9</sup> mod 11 = <b>4</b>. Check: 3<sup>9</sup> = 19683 = 1789×11 + 4.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q5 · MAC and hash requirements <span style="color:var(--ink-soft)">[8]</span></p>
+  <p class="qtext">What are the requirements of a MAC? What are the properties of a hash function?</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>3 MAC points · 5 hash points — count them out</p>
+    <ul class="pts">
+      <li><span class="mk">3</span>MAC: infeasible to find M′ with C<sub>K</sub>(M′) = C<sub>K</sub>(M) given M and C<sub>K</sub>(M); C<sub>K</sub>(M) uniformly distributed so P(collision) = 2<sup>−n</sup>; for a known transformation M′ = f(M), collision probability is still 2<sup>−n</sup>.</li>
+      <li><span class="mk">5</span>Hash: any-size input; fixed-length output; easy to compute; one-way; collision resistant.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q6 · RSA security <span style="color:var(--ink-soft)">[6]</span></p>
+  <p class="qtext">What are the three possible attacks on RSA, and how do you defend against them?</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>three named attacks · one defence each</p>
+    <ul class="pts">
+      <li><span class="mk">2</span><strong>Brute force</strong> — try all private keys. Defence: large key size.</li>
+      <li><span class="mk">2</span><strong>Mathematical attack</strong> — factor n into p and q, then φ and d follow. Defence: large p and q of similar length; p−1 and q−1 with large prime factors.</li>
+      <li><span class="mk">2</span><strong>Timing attack</strong> — decryption time leaks bits of d. Defence: constant exponentiation time, random delay, or <strong>blinding</strong>.</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="drill">
+  <p class="qh">Q7 · Knowledge sweep <span style="color:var(--ink-soft)">[10]</span></p>
+  <p class="qtext">(a) List the X.800 security services. (b) Distinguish passive and active attacks with one example each. (c) Why can DH not be used to encrypt a message?</p>
+  <details><summary>Answer</summary><div class="ansbody">
+    <p class="hitline"><b>Marks</b>five services · two attack classes with examples · DH purpose</p>
+    <ul class="pts">
+      <li><span class="mk">5</span>Confidentiality, Integrity, Authentication, Access control, Non-repudiation — one line each.</li>
+      <li><span class="mk">3</span>Passive: eavesdropping — release of message contents, traffic analysis. Active: modification — masquerade, replay, message modification, DoS.</li>
+      <li><span class="mk">2</span>DH only establishes a shared secret key for a later symmetric cipher; it cannot encrypt an arbitrary message, and it does not authenticate the parties.</li>
+    </ul>
+  </div></details>
+</div>
+
+<!-- ================= RECAP ================= -->
+<div class="part"><span class="n">RECAP</span><h2 id="recap">Last-hour recap</h2></div>
+
+<div class="recap">
+  <div class="recapgrid">
+    <div>
+      <h4>Numbers to know cold</h4>
+      <div class="kv">
+        <div>DES &nbsp;64 block · 56 key · 16 rounds</div>
+        <div>AES &nbsp;128 block · 128/192/256 key · 10/12/14</div>
+        <div>MD5 &nbsp;128 out · 512 block · 64 steps</div>
+        <div>SHA-1 &nbsp;160 out · 512 block · 80 steps</div>
+        <div>WEP retired &nbsp;2004</div>
+        <div>WPA-PSK &nbsp;256-bit</div>
+      </div>
+    </div>
+    <div>
+      <h4>Lists that get marked</h4>
+      <ul>
+        <li>X.800: <strong>5</strong> services</li>
+        <li>MAC: <strong>3</strong> requirements</li>
+        <li>Hash: <strong>5</strong> properties</li>
+        <li>Attack classes: passive <strong>2</strong>, active <strong>4</strong></li>
+        <li>RSA attacks: <strong>3</strong></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Vigenère / Playfair</h4>
+      <div class="kv">
+        <div><span>C</span>(P+K) mod 26</div>
+        <div><span>P</span>(C−K) mod 26</div>
+        <div>行列：同行右 · 同列下 · 矩形换列</div>
+        <div>重复对插 X · 落单补 X</div>
+      </div>
+    </div>
+    <div>
+      <h4>RSA / DH</h4>
+      <div class="kv">
+        <div><span>n</span>p × q</div>
+        <div><span>φ</span>(p−1)(q−1)</div>
+        <div><span>e·d</span>≡ 1 mod φ</div>
+        <div><span>C</span>M<sup>e</sup> mod n · <span>M</span>C<sup>d</sup> mod n</div>
+        <div><span>DH</span>K = y_other ^ x_self mod p</div>
+      </div>
+    </div>
+    <div>
+      <h4>Traps</h4>
+      <ul>
+        <li>φ(n) = (p−1)(q−1), not pq−1.</li>
+        <li>In DH the base is the <em>other</em> party's y.</li>
+        <li>FAR = accept (Type I); FRR = reject (Type II).</li>
+        <li>Hash is not keyed; MAC is.</li>
+        <li>Signature: private signs, public verifies.</li>
+        <li>ECG = heart, EEG = brain.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Answer style</h4>
+      <p style="font-size:13.5px;margin:0">Knowledge → numbered points, one per mark. Practice → show every line of working; a wrong final answer with correct steps still scores.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>COMP4111 Computer Security · Final review · Scope taken from the Final Exam Coverage slide in <em>05_FinalExamBooklets</em>; content from the lecture decks; question styles from the popup quizzes. Every worked number in this page was recomputed independently and matches the lecture examples.</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var btn=document.getElementById('themeBtn');
+  function apply(t){
+    document.documentElement.setAttribute('data-theme',t);
+    btn.textContent=(t==='dark')?'Light mode':'Dark mode';
+    try{localStorage.setItem('cs-final-theme',t);}catch(e){}
+  }
+  btn.addEventListener('click',function(){
+    apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+  try{ if(localStorage.getItem('cs-final-theme')==='dark') apply('dark'); }catch(e){}
+
+  var links=document.querySelectorAll('.rail a'), targets=[];
+  for(var i=0;i<links.length;i++){
+    var el=document.querySelector(links[i].getAttribute('href'));
+    if(el) targets.push({a:links[i],el:el});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){
+        if(!es[i].isIntersecting) continue;
+        for(var j=0;j<targets.length;j++)
+          targets[j].a.classList.toggle('on', targets[j].el===es[i].target);
+      }
+    },{rootMargin:'-15% 0px -70% 0px'});
+    for(var k=0;k<targets.length;k++) io.observe(targets[k].el);
+  }
+})();
+</script>
+</html>

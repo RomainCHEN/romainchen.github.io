@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+.vercel
+
+# env / secrets — never commit
+.env
+.env.*
+!.env.example
+
+# editor
+.idea/
+.vscode/
+
+# intake form may contain access tokens
+INTAKE.md
+
+# local QA / AI scratch / copy handoff output
+.qa/
+.review/
+.oil-ui/
+.scratch/
+*.log
+site-copy.md
+
+# local private configs and phone-bearing résumé — never commit
+scripts/*.local.*
+resume-zh-private.pdf
+
+# working files: tools, tests, asset sources and notes. They stay on the
+# machine they are used on; the repository holds what the site runs on.
+AGENTS.md
+CV.md
+assets-src/
+scripts/
+tests/
+vitest.config.mts
+eslint.config.mjs
+components/worlds/README.md
+public/brand/SOURCES.md
+public/devices/SOURCES.md
+
+# scratch
+.scratch/

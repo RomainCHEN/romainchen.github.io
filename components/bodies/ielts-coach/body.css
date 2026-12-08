@@ -1,0 +1,91 @@
+/* IELTS Coach's case body: one learner's season. Grounds, surfaces, type and
+   labels are the shared case-body system (app/case-body.css); what stays
+   local is the study site's own palette on the marks and the bank squares,
+   and the recorded screen inside the phone. */
+
+.ie-body {
+  --ie-ink: var(--cb-ink);
+  --ie-soft: var(--cb-muted);
+  /* Inactive text: the soft ink the system uses for secondary text. */
+  --ie-idle: var(--cb-muted);
+  --ie-line: var(--cb-line);
+  --ie-line-strong: color-mix(in srgb, var(--cb-ink) 26%, transparent);
+  --ie-navy: #1a237e;
+  --ie-indigo: #3949ab;
+  --ie-gold: #ffc107;
+  --ie-coral: #c2185b;
+  --ie-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font-family: var(--w-ui, 'Segoe UI', 'PingFang SC', system-ui, sans-serif);
+  color: var(--cb-ink);
+}
+
+.ie-body section {
+  position: relative;
+}
+
+/* The body starts at the canvas's left edge, the same line as the home
+   page's cards and the work page, and text runs to 40rem at most. */
+.ie-in {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .ie-body .col-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.ie-body .cb-h2,
+.ie-body .cb-prose,
+.ie-body .ie-lede {
+  max-width: 40rem;
+}
+
+.ie-body .cb-prose p + p {
+  margin-top: 0.9em;
+}
+
+.ie-body .cb-prose strong {
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+
+.ie-body :is(.cb-prose, .cb-small, .cb-pill) code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.ie-body .cb-prose code {
+  padding: 0.05em 0.35em;
+  border-radius: 0.3em;
+  background: color-mix(in srgb, var(--cb-ink) 8%, transparent);
+}
+
+.ie-lede {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* The learner's own words, marked where the form supplied them. */
+.ie-mark {
+  padding: 0 0.18em;
+  border-radius: 4px;
+  background: var(--ie-gold);
+  color: var(--ie-navy);
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ie-rise {
+      animation: ie-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  @keyframes ie-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+}

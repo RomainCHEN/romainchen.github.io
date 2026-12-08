@@ -1,0 +1,334 @@
+/* ---------------------------------------------------------------------------
+   IELTS Coach: seasonal speaking bank proportional distribution & 100-topic
+   waffle grid. Scoped strictly to `.ec` with `.ib-*` class names.
+   --------------------------------------------------------------------------- */
+
+.ec .ib-wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.ec .ib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.ec .ib-heading {
+  display: grid;
+  gap: 10px;
+}
+
+.ec .ib-heading .ec-h3 {
+  margin-bottom: 0;
+}
+
+.ec .ib-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ec .ib-stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.ec .ib-stamp b {
+  font-family: var(--ec-f-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .ib-stamp[data-tone='main'] {
+  background: color-mix(in srgb, var(--ec-c1) 18%, var(--ec-surface));
+  color: var(--ec-t1);
+}
+
+.ec .ib-stamp[data-tone='carry'] {
+  background: color-mix(in srgb, var(--ec-c2) 18%, var(--ec-surface));
+  color: var(--ec-t2);
+}
+
+.ec .ib-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ec .ib-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--ec-line);
+  border-radius: 999px;
+  background: var(--ec-surface);
+  color: var(--ec-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ec .ib-filter-btn:hover {
+  border-color: color-mix(in srgb, var(--ec-ink) 32%, var(--ec-line));
+  color: var(--ec-ink);
+}
+
+.ec .ib-filter-btn[aria-pressed='true'] {
+  border-color: var(--ec-chip);
+  background: var(--ec-chip);
+  color: var(--ec-chip-ink);
+}
+
+.ec .ib-filter-count {
+  font-family: var(--ec-f-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.ec .ib-card {
+  display: grid;
+  gap: 22px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--ec-line);
+  border-radius: 22px;
+  background: var(--ec-surface);
+}
+
+/* Proportional stacked bar */
+.ec .ib-bar-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.ec .ib-bar {
+  display: flex;
+  gap: 3px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ec-paper);
+}
+
+.ec .ib-seg {
+  border-radius: 999px;
+  transition: opacity 0.2s ease;
+}
+
+.ec .ib-seg[data-dim='true'],
+.ec .ib-cell[data-dim='true'] {
+  opacity: 0.2;
+}
+
+/* Six topic-category swatches derived strictly from project hues */
+.ec [data-kind='p1-new'] {
+  background: var(--ec-c1);
+}
+
+.ec [data-kind='p1-ret'] {
+  background: color-mix(in srgb, var(--ec-c1) 52%, var(--ec-paper));
+}
+
+.ec [data-kind='p1-ess'] {
+  background: var(--ec-t1);
+}
+
+.ec [data-kind='p23-new'] {
+  background: var(--ec-c2);
+}
+
+.ec [data-kind='p23-ret'] {
+  background: color-mix(in srgb, var(--ec-c2) 52%, var(--ec-paper));
+}
+
+.ec [data-kind='non'] {
+  background: var(--ec-c3);
+}
+
+.ec .ib-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--ec-muted);
+  font-size: 13px;
+}
+
+.ec .ib-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ec .ib-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Two-column lower stage: 10x10 topic grid + verified 4-row ledger */
+.ec .ib-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ec .ib-grid-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ec-paper);
+}
+
+.ec .ib-grid-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ec .ib-grid-head span {
+  color: var(--ec-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ec .ib-grid-head small {
+  color: var(--ec-muted);
+  font-size: 12px;
+}
+
+.ec .ib-waffle {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  max-width: 280px;
+  width: 100%;
+}
+
+.ec .ib-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.ec .ib-ledger-panel {
+  display: grid;
+  align-content: start;
+}
+
+.ec .ib-ledger-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--ec-line);
+  color: var(--ec-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ec .ib-rows {
+  display: grid;
+}
+
+.ec .ib-row + .ib-row {
+  border-top: 1px solid var(--ec-line);
+}
+
+.ec .ib-row-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ec-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ec .ib-row-btn:hover {
+  background: color-mix(in srgb, var(--ec-paper) 75%, var(--ec-surface));
+}
+
+.ec .ib-row[data-active='true'] .ib-row-btn {
+  background: color-mix(in srgb, var(--ec-c1) 14%, var(--ec-surface));
+}
+
+.ec .ib-row-title {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ec .ib-row-val {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--ec-f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ec .ib-row-val b {
+  color: var(--ec-t1);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ec .ib-row-val small {
+  color: var(--ec-muted);
+  font-size: 12.5px;
+}
+
+@media (max-width: 860px) {
+  .ec .ib-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .ec .ib-waffle {
+    max-width: 100%;
+  }
+
+  .ec .ib-row-btn {
+    flex-wrap: wrap;
+    padding: 14px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec .ib-filter-btn,
+  .ec .ib-seg,
+  .ec .ib-cell,
+  .ec .ib-row-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP Final Exam Quick-Reference Study Guide | NLP 期末考试复习速记清单</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Base typography and smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Offline Academic Math Styling */
+    .math-block {
+      font-family: "Georgia", "Cambria", "Times New Roman", Times, serif;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #4f46e5;
+      border-radius: 0.5rem;
+      padding: 0.85rem 1rem;
+      margin: 0.65rem 0;
+      overflow-x: auto;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #1e293b;
+    }
+
+    .math-inline {
+      font-family: "Georgia", "Cambria", "Times New Roman", Times, serif;
+      font-size: 1.02em;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .m-var {
+      font-style: italic;
+    }
+
+    .m-op {
+      font-style: normal;
+      font-family: "Georgia", "Cambria", serif;
+      padding: 0 0.12em;
+    }
+
+    /* Stacked fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25em;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .frac-num {
+      border-bottom: 1.25px solid #1e293b;
+      padding: 0 0.35em 0.12em 0.35em;
+    }
+
+    .frac-den {
+      padding: 0.12em 0.35em 0 0.35em;
+    }
+
+    /* Summation / Product / Argmax with under/over limits */
+    .big-op {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.2em;
+    }
+
+    .big-op .op-top {
+      font-size: 0.68em;
+      margin-bottom: 0.05em;
+    }
+
+    .big-op .op-sym {
+      font-size: 1.35em;
+      font-style: normal;
+    }
+
+    .big-op .op-bot {
+      font-size: 0.68em;
+      margin-top: 0.05em;
+    }
+
+    .big-op.argmax .op-sym {
+      font-size: 0.98em;
+      font-weight: 600;
+    }
+
+    /* Self-Test Blur Mode */
+    body.self-test-mode .answer-blur-target {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+      cursor: pointer;
+    }
+
+    body.self-test-mode .answer-blur-target:hover,
+    body.self-test-mode .answer-blur-target.revealed {
+      filter: blur(0);
+      user-select: text;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print / Export PDF Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-full {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .topic-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14px !important;
+      }
+
+      .card-body {
+        display: block !important;
+      }
+
+      body.self-test-mode .answer-blur-target {
+        filter: none !important;
+      }
+
+      .math-block {
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .chinese-tip {
+        background: #fffbeb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden no-print" onclick="toggleMobileDrawer(false)"></div>
+
+  <!-- Top Sticky Header & Toolbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <!-- Exam Overview Banner -->
+    <div class="bg-indigo-600 text-white px-4 py-2 text-xs sm:text-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 font-medium">
+          <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          <span>下周一期末考（必须出席，缺考计 0 分）</span>
+          <span class="hidden md:inline text-indigo-200">|</span>
+          <span class="hidden md:inline">Section A: ~10道简答题 (Short Answer)</span>
+          <span class="hidden md:inline text-indigo-200">|</span>
+          <span class="hidden md:inline">Section B: 综合大题、手算/画图题 + 1–2道 LLM 开放题 (Open Questions)</span>
+        </div>
+        <div class="md:hidden text-indigo-100 text-xs">
+          Section A: ~10简答 | Section B: 手算/画图 + 1–2开放题
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Toolbar -->
+    <div class="max-w-7xl mx-auto px-4 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title & Mobile Drawer Button -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileDrawer(true)" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="打开目录">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">NLP Final Exam Quick-Reference Study Guide</h1>
+            <p class="text-xs text-slate-500">NLP 期末考试复习速记清单 · 英文必背得分点 + 中文速记防坑</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="selfTestBtn" type="button" onclick="toggleSelfTest()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5">
+            <span>🙈</span>
+            <span id="selfTestLabel">背诵遮罩模式</span>
+          </button>
+          <button id="toggleAllBtn" type="button" onclick="toggleExpandAll()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            收起全部
+          </button>
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>打印 / 导出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search, Filters & Progress Row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search & Filter Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+          <div class="relative w-full sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="searchInput" type="text" placeholder="搜索中英文关键词 (如 HMM, RAG, 公式)..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition" oninput="applyFilters()" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="filterPills">
+            <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-600 text-white transition">全部 (14)</button>
+            <button type="button" data-filter="section-a" onclick="setFilter('section-a')" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">概念与简答 (Section A)</button>
+            <button type="button" data-filter="section-b" onclick="setFilter('section-b')" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">核心手算/画图 (Section B)</button>
+            <button type="button" data-filter="comparison" onclick="setFilter('comparison')" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">必背对比表</button>
+            <button type="button" data-filter="unmastered" onclick="setFilter('unmastered')" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">未掌握</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center gap-3 min-w-[190px]">
+          <div class="flex-1">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+              <span>复习进度</span>
+              <span id="progressText" class="text-indigo-600 font-semibold">0 / 14 已掌握</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl mx-auto px-4 py-6 flex gap-6 items-start">
+
+    <!-- Left Sticky Sidebar (Table of Contents) -->
+    <aside id="sidebarDrawer" class="fixed lg:sticky top-0 lg:top-[152px] left-0 z-50 lg:z-20 h-full lg:h-[calc(100vh-170px)] w-72 lg:w-64 bg-white lg:bg-transparent border-r lg:border-r-0 border-slate-200 p-4 lg:p-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto no-print shrink-0">
+      <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-slate-200">
+        <span class="font-bold text-slate-900">考点目录 (14 Highlights)</span>
+        <button type="button" onclick="toggleMobileDrawer(false)" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 px-2 mb-2">14 大必考知识点</div>
+        <nav id="tocList" class="space-y-1 text-xs">
+          <!-- Populated dynamically from cards -->
+        </nav>
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <a href="#section-b-checklist" onclick="toggleMobileDrawer(false)" class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">
+            <span>🧮</span>
+            <span>Section B 五大手算自查表</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 space-y-5 print-full">
+
+      <!-- Print-only Header -->
+      <div class="hidden print:block mb-4 pb-3 border-b-2 border-slate-800">
+        <h1 class="text-xl font-bold text-slate-900">NLP Final Exam Quick-Reference Study Guide (NLP 期末考试复习速记清单)</h1>
+        <p class="text-xs text-slate-600 mt-1">下周一期末考（必须出席，缺考计 0 分）| Section A: ~10道简答题 | Section B: 综合大题、手算/画图题 + 1–2道 LLM 开放题</p>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden bg-white rounded-xl border border-slate-200 p-10 text-center">
+        <div class="text-3xl mb-2">🔍</div>
+        <h3 class="text-base font-semibold text-slate-800">未找到匹配的考点</h3>
+        <p class="text-sm text-slate-500 mt-1">请尝试更换搜索关键词或切换顶部分类筛选标签。</p>
+      </div>
+
+      <!-- ==================== TOPIC 01 ==================== -->
+      <article id="topic-01" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="01" data-tags="section-a" data-title="01. Definition & Applications of NLP, Sentiment Analysis">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">01</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Definition &amp; Applications of NLP, Sentiment Analysis</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="01" onchange="toggleMastered('01', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Definition of NLP (Own Words):</strong> Natural Language Processing (NLP) is a subfield of artificial intelligence and computer science that enables computers to understand, interpret, analyze, and generate human language in a meaningful and useful way.</li>
+              <li><strong class="text-indigo-700">3 Specific Applications:</strong> Machine Translation (e.g., English to Chinese), Sentiment Analysis (classifying reviews as positive/negative), Question Answering / Information Retrieval / Text Summarization / Spam Detection.</li>
+              <li><strong class="text-indigo-700">Sentiment Analysis:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Definition:</strong> Automatically identifying and extracting subjective attitudes, opinions, or emotional polarity expressed in text.</li>
+                  <li><strong>Input:</strong> A piece of raw text (e.g., sentence, movie review, tweet).</li>
+                  <li><strong>Output:</strong> A sentiment label (Positive / Negative / Neutral) or a continuous polarity score.</li>
+                  <li><strong>At least 3 Models / Algorithms:</strong> (1) Lexicon-based / Rule-based methods; (2) Traditional ML classifiers: Naïve Bayes, SVM, Logistic Regression (with BoW/TF-IDF); (3) Deep Learning / Pre-trained Models: RNN/LSTM, CNN, fine-tuned BERT / LLMs.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师强调 NLP 定义用自己的话写；Sentiment Analysis 必问 Input/Output 和至少 3 个模型（按“词典规则 → NB/SVM → BERT/LLM”演进顺序背）。若题目考 Semantic Analysis，只需把 Output 改为 <em>structured semantic representation (intent, meaning, semantic roles)</em>。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 02 ==================== -->
+      <article id="topic-02" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="02" data-tags="section-a" data-title="02. Tokenization, Stop-words, Corpus in NLP">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">02</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Tokenization, Stop-words, Corpus in NLP</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="02" onchange="toggleMastered('02', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Tokenization:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Definition:</strong> Splitting raw continuous text into smaller discrete units called tokens (words, subwords, or punctuation).</li>
+                  <li><strong>Example:</strong> <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">"I don't love NLP!"</code> &rarr; <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 text-xs">["I", "do", "n't", "love", "NLP", "!"]</code> (or subword BPE tokens).</li>
+                  <li><strong>Why / Advantages:</strong> Converts unstructured strings into structured, countable units for building vocabularies, mapping to numerical IDs/vectors, and standardizing input.</li>
+                </ul>
+              </li>
+              <li><strong class="text-indigo-700">Stop-words:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Definition:</strong> Extremely frequent function words carrying little standalone semantic meaning (e.g., "the", "is", "at", "in", "of").</li>
+                  <li><strong>Why Remove:</strong> Reduces vocabulary size and feature dimensionality, removes noise, lowers compute/memory cost, focuses model on content words. <em>(Keep them when syntax/negation/style matters, e.g., "not" in sentiment analysis or authorship attribution.)</em></li>
+                </ul>
+              </li>
+              <li><strong class="text-indigo-700">Standard Corpus:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Definition:</strong> A large, structured, curated (often annotated) collection of texts used to train and evaluate NLP models.</li>
+                  <li><strong>Why Needed:</strong> Ensures fair, reproducible, standardized benchmarking across models and avoids costly data collection from scratch.</li>
+                  <li><strong>Famous Corpora:</strong> Penn Treebank, Brown Corpus, Wikipedia Corpus, IMDb, SQuAD, GLUE / MMLU.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">Tokenization 记“定义 + 带缩写的例子 (don't) + 为什么做”。Corpus 记“fair comparison + reproducibility”，背 3 个经典名字（Penn Treebank, Wikipedia, SQuAD/IMDb）。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 03 ==================== -->
+      <article id="topic-03" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="03" data-tags="section-a" data-title="03. N-gram Language Model">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">03</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">N-gram Language Model</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="03" onchange="toggleMastered('03', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Language Modeling:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Definition:</strong> Probabilistic model estimating likelihood of a word sequence or predicting the next upcoming word given context.</li>
+                  <li><strong>Input:</strong> Preceding context words <span class="math-inline">(<span class="m-var">w</span><sub>1</sub>, &hellip;, <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span> or full sentence.</li>
+                  <li><strong>Output:</strong> Probability distribution over vocabulary for next word <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub>1</sub>&hellip;<span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>, or sentence probability <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub>1</sub>&hellip;<span class="m-var">w</span><sub><span class="m-var">n</span></sub>)</span>.</li>
+                  <li><strong>Why Needed:</strong> Distinguishes fluent/plausible sentences in speech recognition, machine translation, spelling correction, and generation.</li>
+                </ul>
+              </li>
+              <li><strong class="text-indigo-700">N-gram Language Model:</strong> Based on the <strong>Markov assumption</strong>—approximates word probability using only the preceding <strong>N&minus;1</strong> words:
+                <div class="math-block">
+                  <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub>1</sub>, &hellip;, <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>) &approx; <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;<span class="m-var">N</span>+1</sub>, &hellip;, <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)
+                </div>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Types:</strong> Unigram (<span class="math-inline"><span class="m-var">N</span>=1</span>, independent: <span class="math-inline">&prod; <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub>)</span>); Bigram (<span class="math-inline"><span class="m-var">N</span>=2</span>, 1 previous word: <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>); Trigram (<span class="math-inline"><span class="m-var">N</span>=3</span>, 2 previous words: <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;2</sub>, <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>).</li>
+                  <li><strong>Smoothing / Backoff:</strong> Handles zero probabilities from data sparsity—smoothing (e.g., Add-1/Laplace) shifts small probability mass to unseen events; backoff falls back to lower-order (<span class="math-inline"><span class="m-var">N</span>&minus;1</span>)-grams when counts are 0.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">看到 N-gram 必写 <strong>Markov assumption</strong>（只看前 N&minus;1 个词）。问缺点/零概率直接答 <strong>data sparsity</strong> 和 <strong>smoothing / backoff</strong>。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 04 ==================== -->
+      <article id="topic-04" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="04" data-tags="section-a comparison" data-title="04. POS Tagging, HMM, Forward Algorithm, Viterbi Algorithm">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">04</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">POS Tagging, HMM, Forward Algorithm, Viterbi Algorithm</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-teal-50 text-teal-700 border border-teal-100">必背对比</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="04" onchange="toggleMastered('04', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">POS Tagging:</strong> Assigning grammatical categories (NN, VB, JJ) to each word. <strong>Input:</strong> word sequence <span class="math-inline"><span class="m-var">W</span> = (<span class="m-var">w</span><sub>1</sub>&hellip;<span class="m-var">w</span><sub><span class="m-var">T</span></sub>)</span>. <strong>Output:</strong> POS tag sequence <span class="math-inline"><span class="m-var">T</span> = (<span class="m-var">t</span><sub>1</sub>&hellip;<span class="m-var">t</span><sub><span class="m-var">T</span></sub>)</span>.</li>
+              <li><strong class="text-indigo-700">Hidden Markov Model (HMM):</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Why "Hidden"?</strong> The state sequence (POS tags) is unobserved and must be inferred from observed words.</li>
+                  <li><strong>Variables:</strong> Hidden variables = POS tags (<span class="math-inline"><span class="m-var">t</span><sub><span class="m-var">i</span></sub></span>); Observed variables = words (<span class="math-inline"><span class="m-var">w</span><sub><span class="m-var">i</span></sub></span>).</li>
+                  <li><strong>Two Core Assumptions:</strong>
+                    (1) <strong>Markov Assumption (Transition):</strong> current state depends only on immediately preceding state <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">t</span><sub><span class="m-var">i</span></sub> | <span class="m-var">t</span><sub>1:<span class="m-var">i</span>&minus;1</sub>) &approx; <span class="m-var">P</span>(<span class="m-var">t</span><sub><span class="m-var">i</span></sub> | <span class="m-var">t</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>;
+                    (2) <strong>Output Independence Assumption (Emission):</strong> current word depends only on current state <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">t</span><sub>1:<span class="m-var">T</span></sub>, <span class="m-var">w</span><sub>1:<span class="m-var">T</span></sub>) &approx; <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">t</span><sub><span class="m-var">i</span></sub>)</span>.
+                  </li>
+                </ul>
+              </li>
+            </ul>
+
+            <!-- Comparison Table: Forward vs Viterbi -->
+            <div class="overflow-x-auto rounded-lg border border-slate-200 mt-2">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="px-3.5 py-2.5 font-semibold">Dimension</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-indigo-700">Forward Algorithm (Evaluation)</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-teal-700">Viterbi Algorithm (Decoding)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Goal</td>
+                    <td class="px-3.5 py-2.5">Compute total observation likelihood <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">O</span> | &lambda;)</span></td>
+                    <td class="px-3.5 py-2.5">Find single most likely hidden state (tag) sequence <span class="math-inline">argmax<sub><span class="m-var">Q</span></sub> <span class="m-var">P</span>(<span class="m-var">Q</span> | <span class="m-var">O</span>, &lambda;)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Input</td>
+                    <td class="px-3.5 py-2.5">Observed word sequence <span class="math-inline"><span class="m-var">O</span></span> + HMM parameters <span class="math-inline">&lambda;=(<span class="m-var">A</span>, <span class="m-var">B</span>, &pi;)</span></td>
+                    <td class="px-3.5 py-2.5">Observed word sequence <span class="math-inline"><span class="m-var">O</span></span> + HMM parameters <span class="math-inline">&lambda;=(<span class="m-var">A</span>, <span class="m-var">B</span>, &pi;)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Output</td>
+                    <td class="px-3.5 py-2.5">Single scalar probability <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">O</span> | &lambda;)</span></td>
+                    <td class="px-3.5 py-2.5">Optimal sequence of hidden states (POS tags) via backtracking</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Core Operation</td>
+                    <td class="px-3.5 py-2.5"><strong>Sum (&Sigma;)</strong> over all previous states</td>
+                    <td class="px-3.5 py-2.5"><strong>Max (max)</strong> over all previous states + store backpointers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师录音反复追问 Forward 和 Viterbi 的 Goal/Input/Output！两者 Input 一样；<strong>Forward 做加法 (Sum) 求总概率</strong>，<strong>Viterbi 取最大 (Max) 找最优路径</strong>。HMM 两假设口诀：“状态只看前一个，词只看当前标签”。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 05 ==================== -->
+      <article id="topic-05" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="05" data-tags="section-a" data-title="05. Representing Documents, Bag-of-Words (BoW)">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">05</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Representing Documents, Bag-of-Words (BoW)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="05" onchange="toggleMastered('05', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Why Vectors Instead of Raw Text?</strong> ML algorithms need numerical inputs for math operations; vectors map text into geometric space to compute similarity (e.g., Cosine Similarity) and train models.</li>
+              <li><strong class="text-indigo-700">Bag-of-Words (BoW) Assumption:</strong> Represents a document as an unordered multiset of words (recording only presence/frequency), completely ignoring word order, grammar, and syntax.</li>
+              <li><strong class="text-indigo-700">Why Make This Assumption?</strong> Simplifies documents into fixed-length vectors, reduces model complexity, fast effective baseline for topic/spam classification.</li>
+              <li><strong class="text-indigo-700">Limitations:</strong> Loses word order (<em>"dog bites man"</em> = <em>"man bites dog"</em>), high-dimensional &amp; sparse, cannot capture semantic similarity between synonyms.</li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">记住老师的两个 Why：① 为什么向量化？答 <strong>compute similarity &amp; math operations</strong>；② 为什么用 BoW？答 <strong>simplifies into fixed-length vectors &amp; lowers complexity</strong>，顺手补缺点（丢语序、稀疏）。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 06 ==================== -->
+      <article id="topic-06" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="06" data-tags="section-a" data-title="06. Attention in NLP Applications">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">06</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Attention in NLP Applications</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="06" onchange="toggleMastered('06', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">What is Attention?</strong> A learned weighted averaging mechanism (or soft lookup table) where a query dynamically assigns weights <span class="math-inline">&alpha;<sub><span class="m-var">ij</span></sub> &isin; [0, 1]</span> to all input positions and outputs weighted sum:
+                <div class="math-block">
+                  <span class="m-var">o</span><sub><span class="m-var">i</span></sub> =
+                  <span class="big-op"><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">j</span></span></span>
+                  &alpha;<sub><span class="m-var">ij</span></sub> <span class="m-var">v</span><sub><span class="m-var">j</span></sub>
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Why Do We Need Attention (e.g., Machine Translation)?</strong>
+                <ol class="list-decimal pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Eliminates Information Bottleneck:</strong> Traditional Seq2Seq compresses the entire source sentence into one fixed-length context vector, losing information for long sentences.</li>
+                  <li><strong>Dynamic Alignment:</strong> Decoder dynamically focuses on the most relevant source words at each generation step.</li>
+                  <li><strong>Captures Long-Range Dependencies:</strong> Direct connections between distant tokens mitigate vanishing gradients and improve translation quality.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师连问四遍“为什么机器翻译需要 Attention”！三步黄金逻辑：<strong>破除固定长度瓶颈 (fixed-length bottleneck)</strong> &rarr; <strong>生成时动态对齐 (dynamically focus on)</strong> &rarr; <strong>解决长距离依赖 (long-range dependencies)</strong>。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 07 ==================== -->
+      <article id="topic-07" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="07" data-tags="section-a section-b" data-title="07. Regular Expression & Finite State Automata (FSA)">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">07</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Regular Expression &amp; Finite State Automata (FSA)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-100">Section B 手算</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="07" onchange="toggleMastered('07', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Formal 5-Tuple Definition:</strong> <span class="math-inline">(<span class="m-var">Q</span>, &Sigma;, <span class="m-var">q</span><sub>0</sub>, <span class="m-var">F</span>, &delta;)</span> — <span class="math-inline"><span class="m-var">Q</span></span> = finite set of states, <span class="math-inline">&Sigma;</span> = input alphabet, <span class="math-inline"><span class="m-var">q</span><sub>0</sub></span> = start state, <span class="math-inline"><span class="m-var">F</span></span> = set of final/accepting states (double circles), <span class="math-inline">&delta;</span> = transition function mapping <span class="math-inline">(state, symbol) &rarr; next state</span>.</li>
+              <li><strong class="text-indigo-700">Classic Slide FSA Diagram for <code class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 text-xs">/baa+!/</code>:</strong>
+                <!-- Inline SVG Diagram: FSA for /baa+!/ -->
+                <div class="my-2 p-3 bg-slate-50 border border-slate-200 rounded-lg overflow-x-auto">
+                  <svg viewBox="0 0 640 130" class="w-full max-w-[620px] h-auto mx-auto" role="img" aria-label="FSA diagram for regular expression /baa+!/">
+                    <defs>
+                      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+                      </marker>
+                    </defs>
+                    <!-- Start arrow -->
+                    <line x1="15" y1="80" x2="54" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="16" y="70" font-size="11" fill="#64748b" font-family="sans-serif">start</text>
+
+                    <!-- q0 -->
+                    <circle cx="80" cy="80" r="22" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                    <text x="80" y="85" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="#0f172a">q₀</text>
+
+                    <!-- q0 --b--> q1 -->
+                    <line x1="102" y1="80" x2="174" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="138" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5" font-family="monospace">b</text>
+
+                    <!-- q1 -->
+                    <circle cx="200" cy="80" r="22" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                    <text x="200" y="85" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="#0f172a">q₁</text>
+
+                    <!-- q1 --a--> q2 -->
+                    <line x1="222" y1="80" x2="294" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="258" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5" font-family="monospace">a</text>
+
+                    <!-- q2 -->
+                    <circle cx="320" cy="80" r="22" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                    <text x="320" y="85" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="#0f172a">q₂</text>
+
+                    <!-- q2 --a--> q3 -->
+                    <line x1="342" y1="80" x2="414" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="378" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5" font-family="monospace">a</text>
+
+                    <!-- q3 -->
+                    <circle cx="440" cy="80" r="22" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                    <text x="440" y="85" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="#0f172a">q₃</text>
+
+                    <!-- Self-loop on q3: a -->
+                    <path d="M 426 62 C 412 22, 468 22, 454 62" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5" font-family="monospace">a</text>
+
+                    <!-- q3 --!--> q4 -->
+                    <line x1="462" y1="80" x2="532" y2="80" stroke="#4f46e5" stroke-width="2" marker-end="url(#arrow)" />
+                    <text x="497" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5" font-family="monospace">!</text>
+
+                    <!-- q4 (Accepting double circle) -->
+                    <circle cx="562" cy="80" r="24" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+                    <circle cx="562" cy="80" r="19" fill="#ffffff" stroke="#4f46e5" stroke-width="2" />
+                    <text x="562" y="85" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-style="italic" fill="#0f172a">q₄</text>
+                  </svg>
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Essential Regex Symbols:</strong>
+                <code class="px-1 bg-slate-100 rounded">*</code> (0 or more),
+                <code class="px-1 bg-slate-100 rounded">+</code> (1 or more),
+                <code class="px-1 bg-slate-100 rounded">?</code> (0 or 1),
+                <code class="px-1 bg-slate-100 rounded">|</code> (OR),
+                <code class="px-1 bg-slate-100 rounded">[a-z]</code> (char class),
+                <code class="px-1 bg-slate-100 rounded">[^a]</code> (negation),
+                <code class="px-1 bg-slate-100 rounded">^</code> / <code class="px-1 bg-slate-100 rounded">$</code> (start/end),
+                <code class="px-1 bg-slate-100 rounded">.</code> (any single char),
+                <code class="px-1 bg-slate-100 rounded">\d</code> (digit).
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">考法同 Midterm，必考三件事：给需求写正则、给正则画 FSA（起点画箭头、终点画<strong>双圈</strong>，<code class="px-1 bg-amber-100 rounded">*</code> &ge; 0，<code class="px-1 bg-amber-100 rounded">+</code> &ge; 1）、给 FSA 反推正则。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 08 ==================== -->
+      <article id="topic-08" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="08" data-tags="section-b" data-title="08. Bigram Probabilities">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">08</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Bigram Probabilities</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-100">Section B 手算</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="08" onchange="toggleMastered('08', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Definition &amp; Formula:</strong> Conditional probability of word <span class="math-inline"><span class="m-var">w</span><sub><span class="m-var">i</span></sub></span> immediately following <span class="math-inline"><span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub></span>:
+                <div class="math-block">
+                  <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>) =
+                  <span class="frac">
+                    <span class="frac-num"><span class="m-var">C</span>(<span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>, <span class="m-var">w</span><sub><span class="m-var">i</span></sub>)</span>
+                    <span class="frac-den"><span class="m-var">C</span>(<span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>
+                  </span>
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Sentence Probability Calculation:</strong> Multiply conditional bigram probabilities along the sentence (include <code class="px-1 bg-slate-100 rounded">&lt;s&gt;</code> and <code class="px-1 bg-slate-100 rounded">&lt;/s&gt;</code> if provided in the table):
+                <div class="math-block text-sm">
+                  <span class="m-var">P</span>(&lt;s&gt; I like MPU &lt;/s&gt;) = <span class="m-var">P</span>(I | &lt;s&gt;) &times; <span class="m-var">P</span>(like | I) &times; <span class="m-var">P</span>(MPU | like) &times; <span class="m-var">P</span>(&lt;/s&gt; | MPU)
+                </div>
+                <p class="text-xs text-slate-500">(If no <code>&lt;s&gt;</code>/<code>&lt;/s&gt;</code> given, start with <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub>1</sub>)</span> and multiply consecutive <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span>.)</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师直接举了 <code class="px-1 bg-amber-100 rounded">I / like / MPU</code> 概率表的例子！防坑核心：先看清表头哪一维是条件（通常是<strong>行 = 前词，列 = 后词</strong>，即 P(col | row)），千万别查反。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 09 ==================== -->
+      <article id="topic-09" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="09" data-tags="section-b" data-title="09. Cosine Similarities Among Words">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">09</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Cosine Similarities Among Words</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-100">Section B 手算</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="09" onchange="toggleMastered('09', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Definition &amp; Formula:</strong> Cosine of the angle between two non-zero vectors <span class="math-inline"><b>A</b></span> and <span class="math-inline"><b>B</b></span> (range <span class="math-inline">[&minus;1, 1]</span>, or <span class="math-inline">[0, 1]</span> for count vectors; independent of vector magnitude/length):
+                <div class="math-block">
+                  Cosine Similarity(<b>A</b>, <b>B</b>) =
+                  <span class="frac">
+                    <span class="frac-num"><b>A</b> &middot; <b>B</b></span>
+                    <span class="frac-den">||<b>A</b>|| ||<b>B</b>||</span>
+                  </span>
+                  =
+                  <span class="frac">
+                    <span class="frac-num">
+                      <span class="big-op"><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">i</span></span></span>
+                      <span class="m-var">A</span><sub><span class="m-var">i</span></sub><span class="m-var">B</span><sub><span class="m-var">i</span></sub>
+                    </span>
+                    <span class="frac-den">
+                      &radic;(&Sigma; <span class="m-var">A</span><sub><span class="m-var">i</span></sub><sup>2</sup>) &middot; &radic;(&Sigma; <span class="m-var">B</span><sub><span class="m-var">i</span></sub><sup>2</sup>)
+                    </span>
+                  </span>
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Two Exam Scenarios:</strong> (1) Directly given word/document vectors; (2) Given a <strong>Co-occurrence Statistics Table</strong> &rarr; extract each target word's row as its vector, then apply formula.</li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">答题三步走：① 算点积（对应位相乘相加）&rarr; ② 分别算两向量模长（平方和开根号）&rarr; ③ 点积 &divide; 模长之积。保留过程拿满步骤分。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 10 ==================== -->
+      <article id="topic-10" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="10" data-tags="section-a section-b comparison" data-title="10. Language Modeling, Transformer, BERT and GPT">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">10</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Language Modeling, Transformer, BERT and GPT</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-100">Section B 手算</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-teal-50 text-teal-700 border border-teal-100">必背对比</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="10" onchange="toggleMastered('10', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Transformer Architecture:</strong> Built entirely on Self-Attention (Encoder stack + Decoder stack). Key layers: Positional Encoding, Multi-Head Self-Attention, Residual Connections + Layer Normalization, Position-wise FFN (Decoder adds Masked Self-Attention + Cross-Attention).</li>
+              <li><strong class="text-indigo-700">Scaled Dot-Product Attention Formula:</strong>
+                <div class="math-block">
+                  Attention(<span class="m-var">Q</span>, <span class="m-var">K</span>, <span class="m-var">V</span>) = softmax<span class="m-op">(</span>
+                  <span class="frac">
+                    <span class="frac-num"><span class="m-var">Q</span><span class="m-var">K</span><sup>T</sup></span>
+                    <span class="frac-den">&radic;<span class="m-var">d</span><sub><span class="m-var">k</span></sub></span>
+                  </span>
+                  <span class="m-op">)</span> <span class="m-var">V</span>
+                </div>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Q (Query):</strong> what current token looks for; <strong>K (Key):</strong> what each token advertises; <strong>V (Value):</strong> actual content aggregated by weights.</li>
+                  <li><strong>Why divide by &radic;d<sub>k</sub>?</strong> Prevents large dot products in high dimensions that push softmax into vanishing gradient regions.</li>
+                </ul>
+              </li>
+              <li><strong class="text-indigo-700">Why Multi-Head Attention?</strong> Jointly attends to information from <strong>different representation subspaces at different positions</strong> in parallel (e.g., syntax + coreference + semantics), enhancing expressive power.</li>
+            </ul>
+
+            <!-- Comparison Table: BERT vs GPT -->
+            <div class="overflow-x-auto rounded-lg border border-slate-200 mt-2">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="px-3.5 py-2.5 font-semibold">Feature</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-indigo-700">BERT</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-teal-700">GPT</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Architecture</td>
+                    <td class="px-3.5 py-2.5">Encoder-only</td>
+                    <td class="px-3.5 py-2.5">Decoder-only</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Directionality / Masking</td>
+                    <td class="px-3.5 py-2.5">Bidirectional (no causal mask)</td>
+                    <td class="px-3.5 py-2.5">Unidirectional / Autoregressive (causal mask)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Pretraining Objective</td>
+                    <td class="px-3.5 py-2.5">Masked Language Modeling (MLM) (+ NSP)</td>
+                    <td class="px-3.5 py-2.5">Causal / Next-Token Prediction</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3.5 py-2.5 font-medium text-slate-800">Primary Strength</td>
+                    <td class="px-3.5 py-2.5">Language Understanding (classification, NER, QA)</td>
+                    <td class="px-3.5 py-2.5">Language Generation (completion, dialogue, summarization)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师点名要会：① 说清 Transformer 层；② 给小型 Q, K, V 矩阵手算输出（算 QK<sup>T</sup> &rarr; 除以 &radic;d<sub>k</sub> &rarr; <strong>按行</strong>做 softmax &rarr; 乘 V）；③ Multi-Head 动机背 <em>different representation subspaces in parallel</em>；④ BERT 双向理解 vs GPT 单向生成。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 11 ==================== -->
+      <article id="topic-11" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="11" data-tags="section-b" data-title="11. Naïve Bayes Classifier">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">11</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Naïve Bayes Classifier</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-100">Section B 手算</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="11" onchange="toggleMastered('11', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Objective / Decision Rule:</strong>
+                <div class="math-block">
+                  <span class="m-var">&ccirc;</span> =
+                  <span class="big-op argmax"><span class="op-sym">argmax</span><span class="op-bot"><span class="m-var">c</span> &isin; <span class="m-var">C</span></span></span>
+                  <span class="m-var">P</span>(<span class="m-var">c</span> | <span class="m-var">d</span>) =
+                  <span class="big-op argmax"><span class="op-sym">argmax</span><span class="op-bot"><span class="m-var">c</span> &isin; <span class="m-var">C</span></span></span>
+                  <span class="m-var">P</span>(<span class="m-var">c</span>)
+                  <span class="big-op"><span class="op-top"><span class="m-var">n</span></span><span class="op-sym">&prod;</span><span class="op-bot"><span class="m-var">i</span>=1</span></span>
+                  <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">c</span>)
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Variables:</strong> <span class="math-inline"><span class="m-var">c</span></span> = candidate class; <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">c</span>)</span> = prior probability (<span class="math-inline"><span class="m-var">N</span><sub><span class="m-var">c</span></sub> / <span class="m-var">N</span></span>); <span class="math-inline"><span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">c</span>)</span> = likelihood of word <span class="math-inline"><span class="m-var">w</span><sub><span class="m-var">i</span></sub></span> in class <span class="math-inline"><span class="m-var">c</span></span>.</li>
+              <li><strong class="text-indigo-700">Add-1 (Laplace) Smoothing:</strong>
+                <div class="math-block">
+                  <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">c</span>) =
+                  <span class="frac">
+                    <span class="frac-num">count(<span class="m-var">w</span><sub><span class="m-var">i</span></sub>, <span class="m-var">c</span>) + 1</span>
+                    <span class="frac-den">&Sigma;<sub><span class="m-var">w</span>&isin;<span class="m-var">V</span></sub> count(<span class="m-var">w</span>, <span class="m-var">c</span>) + |<span class="m-var">V</span>|</span>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500">where <span class="math-inline">|<span class="m-var">V</span>|</span> is total unique words in the training vocabulary.</p>
+              </li>
+              <li><strong class="text-indigo-700">Two Core Assumptions ("Why Naïve?"):</strong> (1) Bag-of-Words (word position ignored); (2) Conditional Independence of words given class <span class="math-inline"><span class="m-var">c</span></span>.</li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">录音明确会考极简数据集手算分类！防坑四步：① 数清不重复词数 |V|；② 遇到 0 计数词用 Add-1 平滑；③ 训练集完全没见过的词 (OOV) 直接忽略；④ 分别算 P(+)&prod;P(w|+) 和 P(&minus;)&prod;P(w|&minus;) 比大小选大的类。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 12 ==================== -->
+      <article id="topic-12" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="12" data-tags="section-a comparison" data-title="12. Word Embedding, Skip-gram Model, CBOW & GloVe">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">12</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Word Embedding, Skip-gram Model, CBOW &amp; GloVe</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-teal-50 text-teal-700 border border-teal-100">必背对比</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="12" onchange="toggleMastered('12', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Why Word Embeddings &amp; Assumption:</strong> Replaces high-dimensional sparse orthogonal one-hot vectors with low-dimensional dense continuous vectors capturing semantic similarity. Based on the <strong>Distributional Hypothesis</strong> (<em>"words in similar contexts have similar meanings"</em>).</li>
+              <li><strong class="text-indigo-700">Skip-gram Objective &amp; Components:</strong>
+                <div class="math-block">
+                  <span class="m-var">J</span>(&theta;) = &minus;<span class="frac"><span class="frac-num">1</span><span class="frac-den"><span class="m-var">T</span></span></span>
+                  <span class="big-op"><span class="op-top"><span class="m-var">T</span></span><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">t</span>=1</span></span>
+                  <span class="big-op"><span class="op-top">&minus;<span class="m-var">m</span>&le;<span class="m-var">j</span>&le;<span class="m-var">m</span></span><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">j</span>&ne;0</span></span>
+                  log <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">t</span>+<span class="m-var">j</span></sub> | <span class="m-var">w</span><sub><span class="m-var">t</span></sub>; &theta;), &nbsp;&nbsp;
+                  <span class="m-var">P</span>(<span class="m-var">o</span> | <span class="m-var">c</span>) =
+                  <span class="frac">
+                    <span class="frac-num">exp(<span class="m-var">u</span><sub><span class="m-var">o</span></sub><sup>T</sup> <span class="m-var">v</span><sub><span class="m-var">c</span></sub>)</span>
+                    <span class="frac-den">&Sigma;<sub><span class="m-var">w</span>&isin;<span class="m-var">V</span></sub> exp(<span class="m-var">u</span><sub><span class="m-var">w</span></sub><sup>T</sup> <span class="m-var">v</span><sub><span class="m-var">c</span></sub>)</span>
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600">Variables: <span class="math-inline"><span class="m-var">T</span></span> = corpus length, <span class="math-inline"><span class="m-var">m</span></span> = window size, <span class="math-inline"><span class="m-var">c</span></span> = center word (<span class="math-inline"><span class="m-var">v</span><sub><span class="m-var">c</span></sub></span>), <span class="math-inline"><span class="m-var">o</span></span> = outside word (<span class="math-inline"><span class="m-var">u</span><sub><span class="m-var">o</span></sub></span>), <span class="math-inline"><span class="m-var">V</span></span> = vocabulary, <span class="math-inline">&theta; &isin; &#8477;<sup>2<span class="m-var">dV</span></sup></span>.</p>
+              </li>
+              <li><strong class="text-indigo-700">Why Negative Sampling?</strong> Full softmax sums over entire vocabulary <span class="math-inline"><span class="m-var">V</span></span> (computationally expensive). Negative Sampling converts it into binary logistic regression distinguishing 1 true outside word from <span class="math-inline"><span class="m-var">K</span></span> random noise words:
+                <div class="math-block">
+                  <span class="m-var">J</span><sub>neg-sample</sub> = &minus;log &sigma;(<span class="m-var">u</span><sub><span class="m-var">o</span></sub><sup>T</sup> <span class="m-var">v</span><sub><span class="m-var">c</span></sub>) &minus;
+                  <span class="big-op"><span class="op-top"><span class="m-var">K</span></span><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">k</span>=1</span></span>
+                  log &sigma;(&minus;<span class="m-var">u</span><sub><span class="m-var">k</span></sub><sup>T</sup> <span class="m-var">v</span><sub><span class="m-var">c</span></sub>)
+                </div>
+              </li>
+              <li><strong class="text-indigo-700">Skip-gram vs. CBOW:</strong> <strong>Skip-gram</strong> predicts surrounding context words from center word (better for rare words / small corpora); <strong>CBOW</strong> predicts center word from sum/average of context words (faster, better for frequent words).</li>
+              <li><strong class="text-indigo-700">GloVe (Global Vectors):</strong> Combines global corpus co-occurrence counts + local window methods.
+                <div class="math-block">
+                  <span class="m-var">J</span> =
+                  <span class="big-op"><span class="op-top"><span class="m-var">V</span></span><span class="op-sym">&Sigma;</span><span class="op-bot"><span class="m-var">i,j</span>=1</span></span>
+                  <span class="m-var">f</span>(<span class="m-var">X</span><sub><span class="m-var">ij</span></sub>) (<span class="m-var">w</span><sub><span class="m-var">i</span></sub><sup>T</sup> <span class="m-var">w&#771;</span><sub><span class="m-var">j</span></sub> + <span class="m-var">b</span><sub><span class="m-var">i</span></sub> + <span class="m-var">b&#771;</span><sub><span class="m-var">j</span></sub> &minus; log <span class="m-var">X</span><sub><span class="m-var">ij</span></sub>)<sup>2</sup>
+                </div>
+                <p class="text-xs text-slate-600">Variables: <span class="math-inline"><span class="m-var">X</span><sub><span class="m-var">ij</span></sub></span> = global co-occurrence count; <span class="math-inline"><span class="m-var">f</span>(<span class="m-var">X</span><sub><span class="m-var">ij</span></sub>)</span> = weighting function capping very frequent pairs and zeroing <span class="math-inline"><span class="m-var">X</span><sub><span class="m-var">ij</span></sub>=0</span>; <span class="math-inline"><span class="m-var">w</span><sub><span class="m-var">i</span></sub>, <span class="m-var">w&#771;</span><sub><span class="m-var">j</span></sub></span> = target &amp; context vectors; <span class="math-inline"><span class="m-var">b</span><sub><span class="m-var">i</span></sub>, <span class="m-var">b&#771;</span><sub><span class="m-var">j</span></sub></span> = biases.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">必背三个公式的变量含义：Skip-gram Softmax、Negative Sampling 动机（全词表多分类变 K+1 次二分类）、GloVe 目标函数（全局计数 + 局部窗口，f(X<sub>ij</sub>) 抑制高频词权重）。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 13 ==================== -->
+      <article id="topic-13" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="13" data-tags="section-a" data-title="13. LLM Pretraining & RAG (Retrieval-Augmented Generation)">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">13</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">LLM Pretraining &amp; RAG (Retrieval-Augmented Generation)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="13" onchange="toggleMastered('13', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">LLM Pretraining:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>How (Self-supervised on massive unlabeled text):</strong> Encoder-only (BERT: MLM), Decoder-only (GPT/LLMs: causal next-token prediction), Encoder-Decoder (T5: span denoising).</li>
+                  <li><strong>Why:</strong> Learns syntax, semantics, reasoning, and broad world knowledge from trillions of unlabeled tokens, enabling strong downstream transfer with minimal labeled data.</li>
+                </ul>
+              </li>
+              <li><strong class="text-indigo-700">RAG — Three Main Components:</strong>
+                <!-- Clean RAG Visual Flow Diagram -->
+                <div class="my-2.5 p-3 bg-slate-50 border border-slate-200 rounded-lg overflow-x-auto">
+                  <svg viewBox="0 0 700 120" class="w-full max-w-[680px] h-auto mx-auto" role="img" aria-label="RAG pipeline flow diagram">
+                    <defs>
+                      <marker id="ragArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+                      </marker>
+                    </defs>
+                    <!-- User Query -->
+                    <rect x="8" y="34" width="104" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5" />
+                    <text x="60" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">User Query</text>
+
+                    <line x1="112" y1="56" x2="146" y2="56" stroke="#4f46e5" stroke-width="2" marker-end="url(#ragArrow)" />
+
+                    <!-- Retriever -->
+                    <rect x="150" y="28" width="112" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+                    <text x="206" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">1. Retriever</text>
+                    <text x="206" y="69" text-anchor="middle" font-size="10" fill="#4f46e5">BM25 / Dense</text>
+
+                    <!-- Knowledge Base below/linked -->
+                    <line x1="262" y1="56" x2="302" y2="56" stroke="#4f46e5" stroke-width="2" marker-start="url(#ragArrow)" marker-end="url(#ragArrow)" />
+                    <rect x="306" y="28" width="126" height="56" rx="8" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.8" />
+                    <text x="369" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">2. Knowledge Base</text>
+                    <text x="369" y="69" text-anchor="middle" font-size="10" fill="#0f766e">External Corpus</text>
+
+                    <!-- Arrow to Reader/Generator -->
+                    <line x1="432" y1="56" x2="480" y2="56" stroke="#4f46e5" stroke-width="2" marker-end="url(#ragArrow)" />
+                    <text x="456" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#4f46e5">Top-k Docs</text>
+
+                    <!-- Reader / Generator LLM -->
+                    <rect x="484" y="28" width="116" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+                    <text x="542" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">3. Reader / LLM</text>
+                    <text x="542" y="69" text-anchor="middle" font-size="10" fill="#4f46e5">Generator</text>
+
+                    <line x1="600" y1="56" x2="626" y2="56" stroke="#4f46e5" stroke-width="2" marker-end="url(#ragArrow)" />
+
+                    <!-- Grounded Answer -->
+                    <rect x="630" y="34" width="64" height="44" rx="8" fill="#0f172a" />
+                    <text x="662" y="53" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">Grounded</text>
+                    <text x="662" y="67" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">Answer</text>
+                  </svg>
+                </div>
+                <ol class="list-decimal pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Knowledge Base / External Corpus:</strong> Up-to-date or domain-specific document repository.</li>
+                  <li><strong>Retriever:</strong> Identifies top-<span class="math-inline"><span class="m-var">k</span></span> most relevant documents for the query (BM25 or dense embeddings).</li>
+                  <li><strong>Reader / Generator (LLM):</strong> Reads query + top-<span class="math-inline"><span class="m-var">k</span></span> retrieved documents to generate a grounded answer.</li>
+                </ol>
+              </li>
+              <li><strong class="text-indigo-700">Advantages:</strong> Reduces hallucinations, accesses up-to-date/private knowledge without retraining, improves verifiability/citations.</li>
+              <li><strong class="text-indigo-700">Challenges &amp; Solutions:</strong> (1) Retrieval noise/misses &rarr; hybrid search + cross-encoder re-ranking; (2) Context limits / "lost in the middle" &rarr; smart chunking &amp; top-<span class="math-inline"><span class="m-var">k</span></span> filtering; (3) Hallucination despite retrieval &rarr; strict grounding prompts, citations &amp; self-verification.</li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">老师录音亲自点名 RAG 三大组件：<strong>Retriever + Knowledge Base + Reader/Generator</strong>。流程一句话背下来：<em>Retriever fetches top-k docs from Knowledge Base &rarr; Reader/Generator reads them to generate the answer.</em></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== TOPIC 14 ==================== -->
+      <article id="topic-14" class="topic-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-id="14" data-tags="section-a" data-title="14. Applications of LLMs (Open Questions)">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-slate-50/70 transition" onclick="toggleCardBody(this)">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs shrink-0">14</span>
+            <h2 class="text-base font-bold text-slate-900 truncate">Applications of LLMs (Open Questions)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Section A</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer shrink-0 no-print" onclick="event.stopPropagation()">
+            <input type="checkbox" class="master-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" data-topic="14" onchange="toggleMastered('14', this.checked)" />
+            <span>已掌握</span>
+          </label>
+        </div>
+
+        <div class="card-body p-5 space-y-4">
+          <div class="answer-blur-target space-y-3 text-sm leading-relaxed text-slate-700" onclick="revealTarget(this)">
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong class="text-indigo-700">Exam Strategy:</strong> 1–2 open-ended questions with no single standard answer; graded on clarity, concrete examples, and critical thinking.</li>
+              <li><strong class="text-indigo-700">High-Scoring English Framework:</strong>
+                <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                  <li><strong>Software Engineering &amp; Coding Assistants:</strong> Code generation, debugging, refactoring, autonomous coding agents.</li>
+                  <li><strong>Healthcare &amp; Scientific Research:</strong> Clinical note summarization, RAG-assisted literature retrieval, hypothesis generation.</li>
+                  <li><strong>Education &amp; Personalized Tutoring:</strong> Adaptive Q&amp;A, essay feedback, interactive language learning.</li>
+                  <li><strong>Enterprise &amp; Language Agents:</strong> LLM core + Reasoning/Planning + Memory + Tool Use (APIs, search, databases) for workflow automation.</li>
+                  <li><strong>Key Limitations (Bonus Ending):</strong> Hallucination, data privacy/security, compute/energy cost, social bias, evaluation issues (data contamination &amp; benchmark saturation).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="chinese-tip bg-amber-50 border border-amber-200/80 rounded-lg p-3.5 text-sm text-amber-950">
+            <div class="font-semibold text-amber-900 mb-1">💡 中文答题思路 &amp; 速记防坑</div>
+            <p class="leading-relaxed">开放题用“总—分—反思”结构：举 2–3 个具体领域（自然带入 RAG、Tool use 等课程词），最后补 2 句挑战（Hallucination, Privacy, Bias）收尾。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BOTTOM SUMMARY: SECTION B CHECKLIST ==================== -->
+      <section id="section-b-checklist" class="bg-white rounded-xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-indigo-50/70 border-b border-indigo-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-indigo-950">🧮 Section B 五大手算/画图题考前自查表</h2>
+            <p class="text-xs text-indigo-700 mt-0.5">考前最后 5 分钟必扫一遍，守住全部步骤分</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3 font-semibold">题型</th>
+                <th class="px-4 py-3 font-semibold">核心公式 / 规则</th>
+                <th class="px-4 py-3 font-semibold">考场防扣分要点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">1. Regex &harr; FSA</td>
+                <td class="px-4 py-3"><span class="math-inline">5-tuple (<span class="m-var">Q</span>, &Sigma;, <span class="m-var">q</span><sub>0</sub>, <span class="m-var">F</span>, &delta;)</span></td>
+                <td class="px-4 py-3">起点标箭头，终点画<strong>双圈</strong>；分清 <code class="px-1 bg-slate-100 rounded">*</code> (&ge;0) 与 <code class="px-1 bg-slate-100 rounded">+</code> (&ge;1)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">2. Bigram 句概率</td>
+                <td class="px-4 py-3"><span class="math-inline">&prod; <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">w</span><sub><span class="m-var">i</span>&minus;1</sub>)</span></td>
+                <td class="px-4 py-3">确认表头方向 <span class="math-inline"><span class="m-var">P</span>(后词 | 前词)</span>，注意是否含 <code class="px-1 bg-slate-100 rounded">&lt;s&gt;</code> 和 <code class="px-1 bg-slate-100 rounded">&lt;/s&gt;</code></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">3. Cosine Similarity</td>
+                <td class="px-4 py-3"><span class="math-inline">(<b>A</b> &middot; <b>B</b>) / (||<b>A</b>|| ||<b>B</b>||)</span></td>
+                <td class="px-4 py-3">若给共现表，先提取每行作向量，再算点积除以模长积</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">4. Transformer Attention</td>
+                <td class="px-4 py-3"><span class="math-inline">softmax(<span class="m-var">QK</span><sup>T</sup> / &radic;<span class="m-var">d</span><sub><span class="m-var">k</span></sub>) <span class="m-var">V</span></span></td>
+                <td class="px-4 py-3"><span class="math-inline"><span class="m-var">d</span><sub><span class="m-var">k</span></sub></span> 是 <span class="math-inline"><span class="m-var">Q</span>/<span class="m-var">K</span></span> 列数；softmax <strong>按行</strong>归一化后再乘 <span class="math-inline"><span class="m-var">V</span></span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">5. Naïve Bayes 分类</td>
+                <td class="px-4 py-3"><span class="math-inline">argmax<sub><span class="m-var">c</span></sub> <span class="m-var">P</span>(<span class="m-var">c</span>) &prod; <span class="m-var">P</span>(<span class="m-var">w</span><sub><span class="m-var">i</span></sub> | <span class="m-var">c</span>)</span></td>
+                <td class="px-4 py-3">先算 <span class="math-inline">|<span class="m-var">V</span>|</span>（训练集总不重复词数），记得加 Add-1 平滑防零乘</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-slate-400 py-4 no-print">
+        祝期末考试顺利满分 · NLP Final Exam Quick-Reference Study Guide
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // State management
+    const STORAGE_KEY = 'nlp_final_mastered_topics_v1';
+    let masteredSet = new Set();
+    let activeFilter = 'all';
+    let allExpanded = true;
+
+    // Load mastered topics from localStorage safely
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            masteredSet = new Set(parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('localStorage unavailable:', err);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(masteredSet)));
+      } catch (err) {
+        console.warn('Could not persist progress:', err);
+      }
+    }
+
+    // Build Table of Contents dynamically from topic cards
+    function buildTOC() {
+      const tocList = document.getElementById('tocList');
+      const cards = document.querySelectorAll('.topic-card');
+      tocList.innerHTML = '';
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const title = card.dataset.title;
+        const isMastered = masteredSet.has(id);
+
+        const link = document.createElement('a');
+        link.href = `#topic-${id}`;
+        link.dataset.tocId = id;
+        link.onclick = () => toggleMobileDrawer(false);
+        link.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition';
+        link.innerHTML = `
+          <span class="truncate">${title}</span>
+          <span class="toc-check text-emerald-600 font-bold shrink-0 ${isMastered ? '' : 'hidden'}">✓</span>
+        `;
+        tocList.appendChild(link);
+      });
+    }
+
+    // Sync checkboxes, TOC checkmarks, and progress bar
+    function updateProgressUI() {
+      const total = document.querySelectorAll('.topic-card').length;
+      const count = masteredSet.size;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${count} / ${total} 已掌握`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      document.querySelectorAll('.master-checkbox').forEach((cb) => {
+        cb.checked = masteredSet.has(cb.dataset.topic);
+      });
+
+      document.querySelectorAll('[data-toc-id]').forEach((link) => {
+        const check = link.querySelector('.toc-check');
+        if (check) {
+          check.classList.toggle('hidden', !masteredSet.has(link.dataset.tocId));
+        }
+      });
+    }
+
+    function toggleMastered(topicId, checked) {
+      if (checked) {
+        masteredSet.add(topicId);
+      } else {
+        masteredSet.delete(topicId);
+      }
+      saveProgress();
+      updateProgressUI();
+      if (activeFilter === 'unmastered') {
+        applyFilters();
+      }
+    }
+
+    // Filter pills
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const isSelected = btn.dataset.filter === filter;
+        btn.className = isSelected
+          ? 'filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-indigo-600 text-white transition'
+          : 'filter-pill px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      applyFilters();
+    }
+
+    // Search + Category filter
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.topic-card');
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const tags = (card.dataset.tags || '').split(' ');
+        const text = card.textContent.toLowerCase();
+
+        let matchesFilter = true;
+        if (activeFilter === 'unmastered') {
+          matchesFilter = !masteredSet.has(id);
+        } else if (activeFilter !== 'all') {
+          matchesFilter = tags.includes(activeFilter);
+        }
+
+        const matchesSearch = !query || text.includes(query);
+        const show = matchesFilter && matchesSearch;
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    // Self-Test Blur Mode
+    function toggleSelfTest() {
+      const isActive = document.body.classList.toggle('self-test-mode');
+      const btn = document.getElementById('selfTestBtn');
+      const label = document.getElementById('selfTestLabel');
+
+      if (isActive) {
+        label.textContent = '退出遮罩模式';
+        btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
+        btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        // Reset individual reveals
+        document.querySelectorAll('.answer-blur-target').forEach((el) => el.classList.remove('revealed'));
+      } else {
+        label.textContent = '背诵遮罩模式';
+        btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+        btn.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
+      }
+    }
+
+    function revealTarget(el) {
+      if (document.body.classList.contains('self-test-mode')) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Expand / Collapse individual card or all cards
+    function toggleCardBody(headerEl) {
+      const body = headerEl.nextElementSibling;
+      if (body) {
+        body.classList.toggle('hidden');
+      }
+    }
+
+    function toggleExpandAll() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.card-body').forEach((body) => {
+        body.classList.toggle('hidden', !allExpanded);
+      });
+      document.getElementById('toggleAllBtn').textContent = allExpanded ? '收起全部' : '展开全部';
+    }
+
+    // Mobile drawer toggle
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('sidebarDrawer');
+      const backdrop = document.getElementById('mobileBackdrop');
+      if (open) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      buildTOC();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>

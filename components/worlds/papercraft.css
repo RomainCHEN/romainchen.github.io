@@ -1,0 +1,530 @@
+/* PaperCraft's world: the review workspace and the teacher loop, rebuilt from
+   the product's own tokens (src/app/globals.css in the PaperCraft repo:
+   cream #FAFAF8, paper #FFF, warm #F7F5F2, surface #F2F0ED, divider #E8E5E0,
+   orange #C44D20, green #1B6B4A, blue #2563EB, radii 8/12/16, shadows e1-e4).
+   The artefact keeps its own light palette in both site themes, as the product
+   has only one. Every text is 14px or more. */
+
+.pc-stage,
+.pc-walk {
+  --o: #c44d20;
+  --o-ink: #a83f18;
+  --o-soft: #fbf0ea;
+  --g: #1b6b4a;
+  --g-soft: #eaf5ef;
+  --b: #2563eb;
+  --b-soft: #eff4fe;
+  --amber: #b45309;
+  --amber-soft: #fdf3e7;
+  --cream: #fafaf8;
+  --warm: #f7f5f2;
+  --surface: #f2f0ed;
+  --div: #e8e5e0;
+  --ink: #1a1a1a;
+  --ink-2: #4a4a4a;
+  --mut: #6b6660;
+  --e1: 0 1px 2px rgb(45 42 38 / 0.04), 0 1px 3px rgb(45 42 38 / 0.05);
+  --e3: 0 8px 24px rgb(45 42 38 / 0.09), 0 2px 6px rgb(45 42 38 / 0.05);
+  --frame-ground: var(--cream);
+  --frame-rule: var(--div);
+  --frame-chrome: var(--warm);
+  --frame-muted: var(--mut);
+  font-family: var(--font-pc-ui), 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+/* The head of a case study shows this window in the first screen, up to the
+   proposal's buttons, so the window is set tight: the chrome, the draft, the
+   trace and the proposal all sit closer than the product's own spacing. */
+.pc-window .frame-chrome {
+  height: 28px;
+}
+
+.pc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px;
+}
+
+.pc-card {
+  background: #fff;
+  border: 1px solid var(--div);
+  border-radius: 12px;
+  box-shadow: var(--e1);
+}
+
+.pc-draft {
+  padding: 5px 12px;
+}
+
+.pc-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pc-badge {
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.pc-window .pc-badge {
+  padding: 2px 9px;
+}
+
+.pc-badge-blue {
+  color: var(--b);
+  background: var(--b-soft);
+}
+
+.pc-badge-orange {
+  color: var(--o-ink);
+  background: var(--o-soft);
+}
+
+.pc-draft-no {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.pc-passage {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pc-window .pc-passage {
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.pc-gap {
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+  color: var(--o-ink);
+  background: var(--o-soft);
+}
+
+.pc-options {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 6px;
+}
+
+.pc-window .pc-options {
+  margin-top: 6px;
+  gap: 4px;
+}
+
+.pc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  padding: 6px 12px;
+  border: 1px solid var(--div);
+  border-radius: 8px;
+  background: #fff;
+  transition:
+    border-color 600ms var(--ease-out),
+    background-color 600ms var(--ease-out);
+}
+
+.pc-option-key {
+  border-color: rgb(27 107 74 / 0.4);
+  background: rgb(234 245 239 / 0.6);
+}
+
+.pc-window .pc-option {
+  padding: 2px 10px;
+  line-height: 20px;
+}
+
+.pc-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.pc-window .pc-letter {
+  width: 20px;
+  height: 20px;
+}
+
+.pc-key {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--g);
+}
+
+.pc-old {
+  position: relative;
+  transition: color 600ms var(--ease-out);
+}
+
+.pc-old::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: var(--o);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}
+
+.pc-new {
+  color: var(--g);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+[data-edited='true'] .pc-old,
+.pc-option[data-edit='true'] .pc-old {
+  color: var(--mut);
+}
+
+[data-edited='true'] .pc-old::after,
+.pc-option[data-edit='true'] .pc-old::after {
+  transform: scaleX(1);
+}
+
+[data-edited='true'] .pc-new,
+.pc-option[data-edit='true'] .pc-new {
+  opacity: 1;
+  transform: none;
+}
+
+.pc-option[data-edit='true'] {
+  border-color: #f0c9b8;
+  background: #fffbf8;
+}
+
+.pc-log {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: var(--ink-2);
+  background: var(--warm);
+  border-radius: 8px;
+  padding: 4px 10px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.pc-log span {
+  display: block;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 2px;
+}
+
+[data-edited='true'] .pc-log {
+  opacity: 1;
+  transform: none;
+}
+
+/* The trace: "How this was made", one check per row. */
+.pc-trace {
+  padding: 10px 12px 4px;
+}
+
+.pc-trace-h {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pc-trace ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+
+.pc-trace li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 4px 0;
+  border-top: 1px solid var(--div);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.pc-trace li b {
+  font-weight: 600;
+}
+
+.pc-trace li em {
+  grid-column: 2;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.pc-tick {
+  grid-row: span 2;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--div);
+  transition:
+    background-color 600ms var(--ease-out),
+    border-color 600ms var(--ease-out);
+}
+
+.pc-tick::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2.5px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 600ms var(--ease-pop);
+}
+
+[data-ok='true'] > .pc-tick {
+  background: var(--g);
+  border-color: var(--g);
+}
+
+[data-ok='true'] > .pc-tick::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* The proposal card: orange while it waits for the teacher, green in force. */
+.pc-rule {
+  margin: 0 10px 6px;
+  border: 1.5px solid var(--o);
+  border-radius: 12px;
+  background: #fdf8f4;
+  padding: 6px 12px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 800ms var(--ease-out),
+    border-color 600ms var(--ease-out),
+    background-color 600ms var(--ease-out);
+}
+
+[data-proposed='true'] .pc-rule {
+  opacity: 1;
+  transform: none;
+}
+
+.pc-rule-h {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--o-ink);
+  transition: color 600ms var(--ease-out);
+}
+
+.pc-rule-t {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.pc-rule-s {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--g);
+}
+
+.pc-rule-a {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pc-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--div);
+  background: #fff;
+  color: var(--ink-2);
+  transition:
+    transform 120ms,
+    opacity 200ms,
+    border-color 200ms;
+}
+
+.pc-btn-green {
+  background: var(--g);
+  border-color: var(--g);
+  color: #fff;
+}
+
+.pc-btn[data-press='true'] {
+  transform: scale(0.96);
+}
+
+[data-in-force='true'] .pc-rule {
+  border-color: var(--g);
+  background: var(--g-soft);
+}
+
+[data-in-force='true'] .pc-rule-h {
+  color: var(--g);
+}
+
+[data-refused='true'] .pc-rule {
+  border-color: var(--div);
+  background: var(--warm);
+}
+
+[data-refused='true'] .pc-rule-h,
+[data-refused='true'] .pc-rule-t {
+  color: var(--mut);
+}
+
+/* Operable: the buttons are real; the one not chosen steps back. */
+[data-operable='true'] .pc-btn {
+  cursor: pointer;
+}
+
+[data-operable='true'] .pc-btn:hover:not(:disabled) {
+  border-color: rgb(26 26 26 / 0.3);
+}
+
+[data-operable='true'] .pc-btn-green:hover:not(:disabled) {
+  border-color: var(--g);
+  opacity: 0.9;
+}
+
+[data-operable='true'] .pc-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+[data-operable='true'] .pc-btn:disabled {
+  cursor: default;
+}
+
+.pc-btn:focus-visible,
+.pc-replay-btn:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 2px;
+}
+
+.pc-replay {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.pc-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--w-rule);
+  background: transparent;
+  color: var(--w-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 200ms;
+}
+
+.pc-replay-btn::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
+
+.pc-replay-btn:hover {
+  border-color: var(--w-ink);
+}
+
+/* Before the first run, with scripting on, the stage shows the draft as it
+   arrives: no ticks, no edit, no proposal. The server renders the finished
+   workspace, which is what a reader without scripting sees. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage[data-run='0'] .pc-tick {
+    background: transparent;
+    border-color: var(--div);
+  }
+
+  .js .stage[data-run='0'] .pc-tick::after {
+    transform: rotate(45deg) scale(0);
+  }
+
+  .js .stage[data-run='0'] .pc-old {
+    color: inherit;
+  }
+
+  .js .stage[data-run='0'] .pc-old::after {
+    transform: scaleX(0);
+  }
+
+  .js .stage[data-run='0'] .pc-new,
+  .js .stage[data-run='0'] .pc-log,
+  .js .stage[data-run='0'] .pc-rule {
+    opacity: 0;
+  }
+
+  .js .stage[data-run='0'] .pc-option[data-edit] {
+    border-color: var(--div);
+    background: #fff;
+  }
+}
+
+/* Narrow: the trace goes under the draft; nothing is left out. */
+@media (max-width: 639px) {
+  .pc-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .pc-rule {
+    margin: 0 14px 14px;
+  }
+}

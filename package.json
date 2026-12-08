@@ -1,0 +1,49 @@
+{
+  "name": "z-chen-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal academic site of Zeming (Romain) Chen",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "assets": "node scripts/build-assets.mjs",
+    "check": "npm run lint && npm test && node scripts/chinese-audit.mjs && npm run build && node scripts/qa.mjs && node scripts/layout-audit.mjs",
+    "cv": "npm run build && node scripts/build-cv.mjs && node scripts/build-resume-zh.mjs",
+    "qa": "npm run build && node scripts/qa.mjs",
+    "review": "npm run build && node scripts/review.mjs",
+    "layout": "npm run build && node scripts/layout-audit.mjs",
+    "overlap": "npm run build && node scripts/overlap-audit.mjs",
+    "zh": "node scripts/chinese-audit.mjs",
+    "copy": "tsx scripts/export-copy.ts",
+    "copy:import": "tsx scripts/import-copy.ts",
+    "resume": "node scripts/build-resume-zh.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "simple-icons": "16.38.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.6",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "24.9.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.2.12",
+    "puppeteer-core": "^24.28.0",
+    "sharp": "0.35.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

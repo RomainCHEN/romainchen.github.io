@@ -1,0 +1,64 @@
+/* The device frame: Apple's bezel image on top of the screen content.
+   Positions and sizes come from lib/devices.ts through inline styles. */
+
+.device {
+  position: relative;
+  flex: none;
+}
+
+.device-screen {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff;
+}
+
+.device-bezel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The box is the bezel's own ratio (Device.tsx), so the image fills it
+     exactly; contain keeps it at its ratio if a box is ever given a height
+     of its own, rather than stretching the bezel off the screen area. */
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.device-bar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.device-bar[data-tone='dark'] {
+  color: #000;
+}
+
+.device-bar[data-tone='light'] {
+  color: #fff;
+}
+
+.device-glyphs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.device-glyphs > svg {
+  display: block;
+  flex: none;
+}

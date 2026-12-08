@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMP4121 期末应试速记与 Quiz 原题攻略</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* Subtle scrollbar for horizontal nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* KaTeX display spacing */
+    .katex-display { margin: 0.35rem 0 !important; overflow-x: auto; overflow-y: hidden; }
+
+    /* Active Recall / Mask Mode */
+    body.mask-on .key {
+      filter: blur(5.5px);
+      background-color: rgba(79, 70, 229, 0.14);
+      color: transparent !important;
+      text-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+      border-radius: 0.3rem;
+      padding: 0 0.25rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s ease;
+    }
+    body.mask-on .key:hover {
+      background-color: rgba(79, 70, 229, 0.24);
+    }
+    body.mask-on .key.revealed {
+      filter: none;
+      background-color: rgba(16, 185, 129, 0.16);
+      color: inherit !important;
+      text-shadow: none;
+      user-select: text;
+    }
+
+    body.mask-on .mask-math {
+      cursor: pointer;
+    }
+    body.mask-on .mask-math > * {
+      filter: blur(7px);
+      transition: filter 0.18s ease;
+      user-select: none;
+    }
+    body.mask-on .mask-math.revealed > * {
+      filter: none;
+      user-select: text;
+    }
+
+    /* Filter states */
+    body.hot-only .tier-mid { display: none !important; }
+    .search-hidden { display: none !important; }
+
+    /* Custom details arrow */
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(90deg); }
+
+    /* Print optimization */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .tab-panel { display: block !important; margin-bottom: 1.5rem; }
+      body.mask-on .key, body.mask-on .mask-math > * {
+        filter: none !important;
+        color: inherit !important;
+        background: transparent !important;
+        text-shadow: none !important;
+      }
+      details { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-900 dark:selection:text-indigo-100">
+
+  <!-- ================= STICKY TOP HEADER & UTILITY BAR ================= -->
+  <header class="no-print sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <!-- Row 1: Brand + Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xs tracking-tight shadow-sm">MT</div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">COMP4121 期末应试速记攻略</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Quiz 3–6 原题分类 · 诊断纠错 · 整段论述 · 录音特调</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 flex-1 justify-end">
+          <!-- Search -->
+          <div class="relative w-full sm:w-52 md:w-60">
+            <input id="searchInput" type="search" placeholder="搜索 (Back-off, AER, TTS...)"
+              class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:bg-white dark:focus:bg-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <!-- Hot Only Toggle -->
+          <button id="btnHotOnly" type="button"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+            🔥 只看期末必考
+          </button>
+
+          <!-- Mask Mode Toggle -->
+          <button id="btnMask" type="button"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition">
+            🧠 背诵遮罩
+          </button>
+
+          <!-- Expand All -->
+          <button id="btnExpand" type="button"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+            📂 展开答案
+          </button>
+
+          <!-- Theme -->
+          <button id="btnTheme" type="button" aria-label="Toggle Theme"
+            class="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition text-xs">
+            🌙
+          </button>
+
+          <!-- Print -->
+          <button id="btnPrint" type="button"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+            🖨️ PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Clean Section Nav Pills + Progress -->
+      <div class="flex items-center justify-between gap-4 pb-2.5">
+        <nav id="topNav" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-xs font-medium">
+          <a href="#sec-0" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">00 战略分层</a>
+          <a href="#sec-1" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">01 公式卡片</a>
+          <a href="#sec-2" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">02 诊断纠错</a>
+          <a href="#sec-3" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">03 Quiz原题库</a>
+          <a href="#sec-4" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">04 开放论述</a>
+          <a href="#sec-5" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">05 高仿自测</a>
+          <a href="#sec-6" class="nav-pill px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/50 whitespace-nowrap transition">06 考前红线</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <div class="w-24 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="progressText" class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">0/7</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
+
+    <!-- Search Result Banner -->
+    <div id="searchBanner" class="no-print hidden bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200 px-4 py-2.5 rounded-2xl text-sm flex items-center justify-between">
+      <span id="searchBannerText"></span>
+      <button id="clearSearchBtn" type="button" class="text-xs font-bold underline">清除搜索</button>
+    </div>
+
+    <!-- ==================== SECTION 0: STRATEGY ==================== -->
+    <section id="sec-0" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Section 00 · High-ROI Strategy</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">应试战略分层：期中避重 vs. Quiz 原题押注</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-0" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <!-- Compact Chinese Strategy Tip -->
+      <div class="bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 rounded-2xl px-4 py-3 text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+        <strong class="text-amber-700 dark:text-amber-400">💡 核心备考策略：</strong>期中考过的常规算题（基础熵、Add-One、简单2阶 BLEU）期末几乎不会原样重考；真正高概率出原题的是<strong>期中之后的 Quiz 5–6、Quiz 3 的 AER/EM 原理、诊断纠错新题型、1–3段开放论述</strong>及<strong>复习课录音板书重点</strong>。点击顶部「🔥 只看期末必考」可一键隐藏保底内容。
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Tier 1 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-rose-200/80 dark:border-rose-900/60 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800">🔥 Tier 1 · 投入 80% 精力</span>
+            <span class="text-xs font-mono text-slate-400">High Probability</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">期末极高概率原题 &amp; 新题型</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+            <li><strong class="text-slate-900 dark:text-white">Diagnosis &amp; Correction</strong> (Quiz 5 Q3 / Quiz 6 Q3): 1+1 marking; pinpoint error + write complete accurate correction + consequence.</li>
+            <li><strong class="text-slate-900 dark:text-white">Open-Ended Essays</strong> (1–3 full paragraphs): Compare IBM Model 1, RNN, LSTM, CNN, Transformer &amp; LLM with claim, example &amp; trade-off.</li>
+            <li><strong class="text-slate-900 dark:text-white">Quiz 5 Core</strong>: Transformer A–E labelling, embeddings distance, <span class="font-mono text-xs">0.0625</span> gradient decay, <span class="font-mono text-xs">output gate = 0</span>, singular/plural gates.</li>
+            <li><strong class="text-slate-900 dark:text-white">Quiz 6 Core</strong>: LLM museum 4-part prompt, Back-Translation direction, Speech cascade diagnosis, negation reversal BLEU/LM trap, "bank" context disambiguation.</li>
+            <li><strong class="text-slate-900 dark:text-white">Quiz 3 + Recording Exclusives</strong>: AER formula, EM Joint table &amp; "What/Why", Back-Off 3 rules, Dot-Product geometry, Speech End-to-End Fine-Tuning.</li>
+          </ul>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="searchable tier-mid bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">📌 Tier 2 · 投入 20% 精力</span>
+            <span class="text-xs font-mono text-slate-400">Midterm Safety Net</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">期中已考内容（记牢分母防丢基础分）</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-4">
+            <li><strong class="text-slate-900 dark:text-white">Entropy &amp; Perplexity</strong>: Base-2 log for bits; low entropy/PP reflects confidence, not translation faithfulness.</li>
+            <li><strong class="text-slate-900 dark:text-white">Add-One &amp; Good–Turing</strong>: Add-One denominator adds vocabulary size $V$; Good–Turing $r^*$ is an adjusted count, not a probability.</li>
+            <li><strong class="text-slate-900 dark:text-white">Basic WER &amp; BLEU</strong>: WER denominator $N$ is reference length; BLEU exam focus shifts to <em>diagnostic limitations</em> (overlap &ne; meaning).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: FORMULAS ==================== -->
+    <section id="sec-1" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Section 01 · Formula &amp; Denominator Wall</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">防错公式卡片墙（一眼记牢分母与避坑点）</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-1" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- F1: Back-Off -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Back-Off Language Model</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 录音+W3Q2</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+              $$P_{\text{bo}}(w_i \mid w_{i-n+1}^{i-1}) = \begin{cases} P^*(w_i \mid w_{i-n+1}^{i-1}) & c > 0 \\ d_n(h) \cdot P_{\text{bo}}(w_i \mid w_{i-n+2}^{i-1}) & c = 0 \end{cases}$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3 space-y-1">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 录音三细节：</strong>
+            ① 分支看 <span class="key">raw count $c$</span>；② 回退后依然是 <span class="key">recursive 2-branch</span>；③ $c>0$ 用 <span class="key">adjusted smoothed $P^*$</span>（Add-One/Good–Turing），非 raw MLE。
+          </div>
+        </div>
+
+        <!-- F2: AER -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">AER (Alignment Error Rate)</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 3</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+              $$\text{AER} = 1 - \frac{|A \cap S| + |A \cap P|}{|A| + |S|}$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 易错分母：</strong>分母是 <span class="key">$|A| + |S|$</span>（<strong>不是 $|A|+|P|$</strong>），分子两个交集缺一不可，数的是对齐 link 个数。
+          </div>
+        </div>
+
+        <!-- F3: IBM Model 1 EM -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">IBM Model 1 (E-step &amp; M-step)</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 3+录音</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
+              $$\gamma(f_i \mid e) = \frac{t(e \mid f_i)}{\sum_k t(e \mid f_k)}, \quad t_{\text{new}}(e \mid f) = \frac{c(e,f)}{\sum_{e'} c(e',f)}$$
+              $$p(a \mid e, f) = \frac{p(e, a \mid f)}{\sum_{a'} p(e, a' \mid f)}$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 归一化轴别反：</strong>E-step 固定目标词 $e$ <span class="key">按行归一</span>；M-step 固定源词 $f$ <span class="key">按列归一</span>。给联合概率表时先全部相加得 $p(e|f)$。
+          </div>
+        </div>
+
+        <!-- F4: LSTM Cell & Decay -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">LSTM Cell &amp; BPTT Decay</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 5</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
+              $$\text{memory}^t = f_t \odot \text{memory}^{t-1} + i_t \odot g_t$$
+              $$h^t = o_t \odot \tanh(\text{memory}^t), \quad 1 \times 0.5^4 = 0.0625$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 核心机制：</strong>Cell state 是 <span class="key">additive path</span>；<span class="key">$o_t=0$ 只隐藏不删除</span>；$0.0625$ 是训练信号衰减，非硬性 4 词上限。
+          </div>
+        </div>
+
+        <!-- F5: Attention & Dot Product -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Attention &amp; Dot Product</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 录音+NMT</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
+              $$\text{score}(\text{cat},\text{dog}) = x_1 x_2 + y_1 y_2$$
+              $$\alpha_{ij} = \frac{\exp(a(s_{i-1}, h_j))}{\sum_k \exp(a(s_{i-1}, h_k))}, \quad c_i = \sum_j \alpha_{ij} h_j$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 关键性质：</strong>固定输出步 $i$，所有源词权重 <span class="key">sum to 1</span>；语义相近词在 Embedding 空间距离近，点积更高。
+          </div>
+        </div>
+
+        <!-- F6: Positional Encoding & Softmax -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Positional Encoding &amp; Softmax</h3>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 5</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
+              $$\text{input}_j = E_w x_j + E_p j \quad (\text{vector addition})$$
+              $$\text{softmax}(z_i) = \frac{\exp(z_i)}{\sum_j \exp(z_j)}$$
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-3">
+            <strong class="text-amber-800 dark:text-amber-300">⚠️ 易错点：</strong>位置编码是 <span class="key">Add（相加）</span> 不是拼接；Softmax 输出归一化概率分布（和为 1），不是 loss。
+          </div>
+        </div>
+
+        <!-- Tier 2 F7: Add-One -->
+        <div class="searchable tier-mid bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Add-One (Laplace) Smoothing</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">📌 期中保底</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+              $$P_{\text{add-1}}(w_i \mid w_{i-1}) = \frac{c(w_{i-1}, w_i) + 1}{c(w_{i-1}) + V}$$
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">分母加词表大小 <span class="key">$V$</span>（distinct types），不是加 1。</p>
+        </div>
+
+        <!-- Tier 2 F8: Good-Turing -->
+        <div class="searchable tier-mid bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Good–Turing Smoothing</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">📌 期中保底</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+              $$r^* = (r + 1)\frac{N_{r+1}}{N_r}$$
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">$r^*$ 是 <span class="key">adjusted count</span>（非概率）；$N_r$ 数的是 distinct types。</p>
+        </div>
+
+        <!-- Tier 2 F9: Entropy & Perplexity -->
+        <div class="searchable tier-mid bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">Entropy &amp; Perplexity</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">📌 期中保底</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-sm">
+              $$H(X) = -\sum_x p(x)\log_2 p(x), \quad PP = 2^{H(W)}$$
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">单位 bits 用 $\log_2$；低熵/低 PP 只说明自信，不保证忠实。</p>
+        </div>
+
+        <!-- Tier 2 F10: WER & BLEU -->
+        <div class="searchable tier-mid bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-3 print-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">WER &amp; BLEU</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">📌 期中保底</span>
+            </div>
+            <div class="mask-math bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
+              $$\text{WER} = \frac{S+D+I}{N}, \quad \text{BLEU} = BP \cdot \exp\left(\sum_n w_n \ln p_n\right)$$
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">WER 分母 <span class="key">$N$ = reference length</span>；$BP = 1$ if $c>r$ else $\exp(1-r/c)$。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: DIAGNOSIS & CORRECTION ==================== -->
+    <section id="sec-2" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">Section 02 · New Final Format (1+1 Marking)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">题型一：Diagnosis &amp; Correction 满分套路</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-2" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <!-- 3-Step Visual Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">STEP 1 · 1 MARK</span>
+          <p class="font-bold text-sm mt-1">Diagnose Error Family</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">点名错因类别（切忌只写 "Wrong"）：<em>"This confuses A with B / assigns X to the wrong component."</em></p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">STEP 2 · 1 MARK</span>
+          <p class="font-bold text-sm mt-1">Rewrite Complete Statement</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">写出完整正确的技术句；原句若有 2 处错，2 处都要改。</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm">
+          <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">STEP 3 · BONUS SAFETY</span>
+          <p class="font-bold text-sm mt-1">Mechanism / Consequence</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">补一句底层机制或后果，彻底锁死满分。</p>
+        </div>
+      </div>
+
+      <!-- 6 Error Families Compact Pills -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>1. Component/Direction</strong> (Enc vs Dec; ASR vs TTS)</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>2. Attention Path</strong> (Self vs Cross)</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>3. Memory/Gates</strong> (Output=0 vs Forget=0)</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>4. Estimation</strong> (Count vs Prob; E/M Axis)</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>5. Evaluation</strong> (BLEU/LM ≠ Adequacy)</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"><strong>6. Data/Search</strong> (Back-Trans; Beam Size)</span>
+      </div>
+
+      <!-- 12 Collapsible Drill Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- D1 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q3.1</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“In an encoder–decoder translation model, the encoder is the component that generates the target sentence.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Assigns <span class="key">target generation to the wrong component</span>.</p>
+              <p><strong>Correct:</strong> The <span class="key">encoder builds representations of the source sentence</span>, while the <span class="key">decoder generates the target sentence</span> one word at a time.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D2 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q3.2</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“In a Transformer decoder, self-attention looks directly at the source sentence.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Confuses <span class="key">decoder self-attention with cross-attention</span>.</p>
+              <p><strong>Correct:</strong> Decoder <span class="key">self-attention attends only to previous output words</span> (causal); <span class="key">cross-attention</span> attends to the encoder states (source sentence).</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D3 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q3.3</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“Max pooling with a block size of two adds the two values in each block.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Confuses <span class="key">max pooling with summation</span>.</p>
+              <p><strong>Correct:</strong> Max pooling <span class="key">selects the maximum (largest) value</span> in each block (e.g., $[1,3,2,5] \to [3,5]$).</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D4 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q3.4</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“A translation uses different wording from the reference and receives a lower BLEU score. This proves that it conveys the source meaning incorrectly.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Wrongly treats <span class="key">lower BLEU as proof of a meaning error</span>.</p>
+              <p><strong>Correct:</strong> BLEU measures <span class="key">surface n-gram overlap</span>; a <span class="key">valid paraphrase</span> can score lower while preserving meaning. Verify adequacy directly against the source.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D5 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q3.5</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“In a cascaded speech translation system, the translated text is correct but the final speech mispronounces a word. This error must have been introduced by ASR.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Blames the <span class="key">wrong stage</span> (ASR transcribes source speech to source text).</p>
+              <p><strong>Correct:</strong> Because translated text is correct, check <span class="key">TTS (Text-to-Speech)</span>, which synthesizes target text into target audio.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D6 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 6 Q3.2–3.3</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Source: “The hall is not open on Sundays.” → Output: “The hall is open on Sundays.” Approved due to high BLEU &amp; high English LM score.</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Dropping negation causes a severe <span class="key">adequacy error</span>.</p>
+              <p><strong>Correct:</strong> BLEU rewards overlapping phrases (“open on Sundays”) despite reversing meaning; the English LM only checks <span class="key">target fluency</span> without seeing the source.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D7 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q2.4</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“Setting the LSTM output gate to zero erases the information stored in the cell state.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Confuses <span class="key">exposure control with memory erasure</span>.</p>
+              <p><strong>Correct:</strong> A zero <span class="key">output gate</span> only hides memory from the current hidden state; it does <span class="key">not erase the cell state</span> (which is controlled by the forget gate).</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D8 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 5 Q2.3</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“Because the gradient shrinks to 0.0625 after four steps, a basic RNN has a hard limit of remembering only four words.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> Confuses a <span class="key">training difficulty</span> with a hard architectural memory limit.</p>
+              <p><strong>Correct:</strong> An RNN can in principle carry older history, but <span class="key">vanishing gradients</span> make the early-word learning signal very weak.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D9 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 mb-2">🎙️ Recording Trap</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“Count smoothing gives distinct probabilities to unseen n-grams; and Back-Off's $c>0$ branch uses raw MLE.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Error 1:</strong> Count smoothing gives all zero-count n-grams the <span class="key">exact same probability</span>; <span class="key">Back-Off</span> differentiates them via lower-order context.</p>
+              <p><strong>Error 2:</strong> The $c>0$ branch uses <span class="key">adjusted smoothed probabilities $P^*$</span>, not raw MLE.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D10 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 mb-2">🔥 Quiz 6 Q1.3</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“For EN→FR back-translation, translate English monolingual text into French and treat French as synthetic target data.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Diagnose:</strong> <span class="key">Direction and synthetic side are reversed</span>.</p>
+              <p><strong>Correct:</strong> Translate <span class="key">French target monolingual text back into English (FR→EN)</span> to create a <span class="key">synthetic English source</span> paired with the real French target.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D11 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 mb-2">🎙️ Slides/Recording</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“Larger beam size always improves quality; CNNs capture distant full context at every hidden layer.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Error 1:</strong> A larger <span class="key">beam size does NOT guarantee better translation</span>.</p>
+              <p><strong>Error 2:</strong> <span class="key">CNNs use local filters</span> over nearby positions, so distant context requires deep stacking and is unavailable in lower layers.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- D12 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 mb-2">Quiz 3 Trap</span>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">“IBM Model 1 E-step normalises over output words per source word; Good–Turing $r^*$ is already a probability.”</p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看满分英文答法
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>Error 1:</strong> <span class="key">E-step fixes one output word</span> and normalises over source positions (M-step fixes one source word).</p>
+              <p><strong>Error 2:</strong> $r^*$ is an <span class="key">adjusted count</span> and still requires normalisation.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: QUIZ 3-6 THEMATIC BANK ==================== -->
+    <section id="sec-3" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Section 03 · High-Probability Quiz Bank</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">题型二：Quiz 3–6 原题与录音特调五大专题</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-3" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <!-- Clean Segmented Tab Bar -->
+      <div class="no-print flex flex-wrap gap-2 bg-slate-200/60 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <button type="button" class="tab-btn flex-1 min-w-[120px] px-3 py-2 text-xs font-semibold rounded-xl bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm transition" data-tab="tab-a">A. Transformer A–E</button>
+        <button type="button" class="tab-btn flex-1 min-w-[120px] px-3 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="tab-b">B. RNN / LSTM 门控</button>
+        <button type="button" class="tab-btn flex-1 min-w-[120px] px-3 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="tab-c">C. Speech 级联微调</button>
+        <button type="button" class="tab-btn flex-1 min-w-[120px] px-3 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="tab-d">D. LLM &amp; 回译</button>
+        <button type="button" class="tab-btn flex-1 min-w-[120px] px-3 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition" data-tab="tab-e">E. EM / AER / Back-Off</button>
+      </div>
+
+      <!-- TAB A: Transformer -->
+      <div id="tab-a" class="tab-panel searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Transformer A–E 标注 &amp; 三条 Attention 路径</h3>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 5 Q1 + 录音</span>
+        </div>
+
+        <!-- Clean Modern SVG -->
+        <div class="overflow-x-auto bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200/70 dark:border-slate-800 p-4">
+          <svg viewBox="0 0 840 310" class="w-full min-w-[580px] h-auto" role="img" aria-label="Transformer A to E Diagram">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+              </marker>
+            </defs>
+            <!-- Encoder -->
+            <rect x="40" y="34" width="240" height="40" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="160" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">[B] Encoder States</text>
+
+            <rect x="40" y="98" width="240" height="40" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="160" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="#312e81">1. Encoder Self-Attention</text>
+
+            <rect x="40" y="162" width="240" height="36" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="160" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">[E] Add (Word Emb + Pos Enc)</text>
+
+            <rect x="40" y="222" width="240" height="40" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="160" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">[A] Input Word Embeddings</text>
+            <text x="160" y="286" text-anchor="middle" font-size="11" fill="#64748b">Source Sentence (Full Bidirectional Context)</text>
+
+            <line x1="160" y1="222" x2="160" y2="202" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="160" y1="162" x2="160" y2="142" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="160" y1="98" x2="160" y2="78" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Decoder -->
+            <rect x="530" y="20" width="265" height="34" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+            <text x="662" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95">Softmax → Output Probabilities</text>
+
+            <rect x="530" y="72" width="265" height="36" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="662" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">[D] Decoder States</text>
+
+            <rect x="530" y="126" width="265" height="38" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+            <text x="662" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">3. Cross-Attention (= Alignment)</text>
+
+            <rect x="530" y="182" width="265" height="36" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="662" y="205" text-anchor="middle" font-size="11.5" font-weight="600" fill="#312e81">2. Masked Self-Attention (Causal)</text>
+
+            <rect x="530" y="236" width="265" height="38" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="662" y="260" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">[C] Output Emb + [E] Add Pos</text>
+            <text x="662" y="295" text-anchor="middle" font-size="11" fill="#64748b">Previous Target Words (Left-to-Right)</text>
+
+            <line x1="662" y1="236" x2="662" y2="222" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="662" y1="182" x2="662" y2="168" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="662" y1="126" x2="662" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="662" y1="72" x2="662" y2="58" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Bridge -->
+            <path d="M 280 54 C 380 54, 420 145, 524 145" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-indigo)"/>
+            <text x="405" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4f46e5">K, V from Encoder</text>
+            <text x="405" y="105" text-anchor="middle" font-size="10.5" fill="#64748b">Q from Decoder</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white block mb-1">1. Positional Embedding</strong>
+            Restores <span class="key">word order</span> lost when removing RNN time steps, via <span class="key">vector addition</span> ($E_w x_j + E_p j$).
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white block mb-1">2. Self-Attention replaces RNN</strong>
+            Computes an all-pairs <span class="key">correlation matrix</span> in parallel in one step—no sequential recurrence.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white block mb-1">3. Cross-Attention ↔ IBM Model 1</strong>
+            Focuses each target word on specific source words—the <span class="key">same motivation as word alignment</span>.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white block mb-1">4. Length Cost Trade-off</strong>
+            Pairwise attention scales quadratically with <span class="key">sentence length ($O(n^2)$)</span>; decoding remains sequential.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: Embeddings, RNN & LSTM -->
+      <div id="tab-b" class="tab-panel hidden searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Quiz 5 Q2 五连问原题 + 录音点积几何解释</h3>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 4 &amp; 5 + 录音</span>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Q2.1 Embedding Distance]</strong> <em>Dog</em> is closest to <em>cat</em> ($\sqrt{0.1^2+0.1^2} = 0.141$ vs. <em>train</em> $1.887$). Proximity reflects <span class="key">similar contexts/semantics</span>, but does <span class="key">not guarantee interchangeability</span>—source context decides.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Q2.2 Long-Distance Agreement]</strong> Missing word: <span class="key">is</span> (controlled by singular subject <span class="key">box</span>). Basic RNNs struggle to retain long-range dependencies.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Q2.3 Gradient Decay]</strong> $1 \times 0.5^4 = 0.0625$. The <span class="key">early-word learning signal becomes very weak</span>—a vanishing-gradient training difficulty, <span class="key">NOT a hard 4-word memory limit</span>.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Q2.4 Output Gate = 0]</strong> <span class="key">No</span>, it does not erase memory. It only hides cell state from the <span class="key">current hidden state</span>; memory can be exposed later when the gate reopens.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Q2.5 Singular → Plural Switch]</strong> Set <span class="key">forget gate $\approx 0$</span> (drop old singular value) and <span class="key">input gate $\approx 1$</span> (write new plural candidate).
+          </li>
+          <li class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+            <strong class="text-emerald-700 dark:text-emerald-300">[🎙️ 录音独家 · Dot-Product Attention]</strong> For $\text{cat}=(x_1,y_1)$ and $\text{dog}=(x_2,y_2)$, $\text{dot product} = x_1x_2 + y_1y_2$. Because related words lie close in continuous embedding space, their dot product is naturally higher, simplifying attention weight computation.
+          </li>
+        </ul>
+      </div>
+
+      <!-- TAB C: Speech Translation -->
+      <div id="tab-c" class="tab-panel hidden searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Speech Translation 级联排查 &amp; 端到端联合微调</h3>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 6 Q2 + 录音</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">1. ASR: Source Speech → Source Text</span>
+          <span class="text-slate-400">→</span>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">2. MT: Source Text → Target Text</span>
+          <span class="text-slate-400">→</span>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">3. TTS: Target Text → Target Audio</span>
+        </div>
+
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white">Diagnostic Test (Quiz 6 Q2.2 — “lights off” vs. “on”):</strong>
+            <span class="key">Replace the stored ASR transcript</span> (“lights on” → “lights off”) and <span class="key">rerun MT and TTS</span>. If French text and audio become “lights off”, then MT &amp; TTS merely passed on the mistake and <span class="key">ASR introduced the first error</span>.
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-slate-900 dark:text-white">TTS Fault Check (Quiz 6 Q2.3 — “Wait outside” vs. “inside”):</strong>
+            If French text means “Wait outside” (correct) but French audio says “Wait inside” (wrong), investigate <span class="key">TTS first</span> by comparing the text sent to TTS with the audio returned.
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+            <strong class="text-emerald-700 dark:text-emerald-300">🎙️ 录音独家 · End-to-End Fine-Tuning:</strong>
+            Independently pre-trained modules (e.g., movie audio + subtitles) suffer from <span class="key">error propagation</span>. Solution: perform <span class="key">end-to-end fine-tuning using paired source-audio and target-audio data</span> to adjust parameters across all three modules simultaneously for consistency.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB D: LLM & Back-Translation -->
+      <div id="tab-d" class="tab-panel hidden searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">LLM Prompt 四件套、Back-Translation &amp; 语境消歧</h3>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 6 Q1 &amp; Q3.4</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 text-sm space-y-2">
+          <p class="font-bold text-indigo-900 dark:text-indigo-200">Quiz 6 Q1 博物馆通知 Prompt 满分四件套模板（Draft A 多加 "after 10 a.m." = hallucination；Draft B 漏 "to the exit desk" = omission）：</p>
+          <p class="text-slate-700 dark:text-slate-200 italic leading-relaxed">
+            “<span class="key">[1. Task/Lang]</span> Translate both English notices into formal French. <span class="key">[2. Format]</span> Output only the two short translations with no extra commentary. <span class="key">[3. Faithfulness]</span> Preserve all source details including collection and return locations, and do not add any time or detail absent from the source. <span class="key">[4. Glossary]</span> Consistently translate ‘audio guide’ as ‘audioguide’ in both notices.”
+          </p>
+        </div>
+
+        <!-- Back-Translation Flow SVG -->
+        <div class="overflow-x-auto bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200/70 dark:border-slate-800 p-4">
+          <svg viewBox="0 0 820 110" class="w-full min-w-[560px] h-auto" role="img" aria-label="Back-Translation Flow">
+            <rect x="10" y="20" width="175" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="97" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">French Monolingual</text>
+            <text x="97" y="64" text-anchor="middle" font-size="10.5" fill="#047857">(Real Target Data)</text>
+
+            <rect x="225" y="20" width="145" height="60" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+            <text x="297" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Reverse MT</text>
+            <text x="297" y="64" text-anchor="middle" font-size="10.5" fill="#c2410c">FR → EN (e.g. SMT)</text>
+
+            <rect x="410" y="20" width="185" height="60" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="502" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Synthetic EN Source</text>
+            <text x="502" y="64" text-anchor="middle" font-size="10.5" fill="#b45309">+ Original Real FR Target</text>
+
+            <rect x="635" y="20" width="175" height="60" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="722" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">Train Forward NMT</text>
+            <text x="722" y="64" text-anchor="middle" font-size="10.5" fill="#4338ca">EN → FR System</text>
+
+            <line x1="185" y1="50" x2="220" y2="50" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="370" y1="50" x2="405" y2="50" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="595" y1="50" x2="630" y2="50" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+          <strong class="text-slate-900 dark:text-white">Disambiguation (Quiz 6 Q3.4 — “bank”):</strong>
+          Passage A (“loan officer”) → <span class="key">financial institution</span>; Passage B (“boat, river”) → <span class="key">river's edge</span>. Fix: <span class="key">include the preceding sentence (document-level context)</span> during translation.
+        </div>
+      </div>
+
+      <!-- TAB E: IBM Model 1 & Back-Off -->
+      <div id="tab-e" class="tab-panel hidden searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">IBM Model 1 (EM 原理 / Joint / AER) &amp; Back-Off 算例</h3>
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">🔥 Quiz 3 + W3Q2 + 录音</span>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Why EM is Needed]</strong> Parallel sentences lack explicit word alignments (<span class="key">latent variables</span>), creating a circular dependency with $t(e|f)$. <span class="key">E-step</span> computes expected fractional counts; <span class="key">M-step</span> normalises them to update $t(e|f)$ iteratively.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Quiz 3 Joint Table]</strong> Joint probs $0.560, 0.035, 0.080, 0.005 \to \text{sum } p(e|f)=0.680 \to$ posteriors $0.8235, 0.0515, 0.1176, 0.0074 \to$ for <em>maison</em>: $c(\text{the}|\text{maison})=0.125$, $c(\text{house}|\text{maison})=0.9412$, total $1.0662 \to t_{\text{new}} = 0.117 / 0.883$.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Quiz 3 AER]</strong> $A=\{(1,1),(2,2),(3,3),(4,5)\}$, $S=\{(1,1),(2,2),(3,3)\}$, $P=\{(1,1),(2,2),(3,3),(4,4)\} \to |A\cap S|=3, |A\cap P|=3, |A|=4, |S|=3 \to \text{AER} = 1 - \frac{3+3}{4+3} = \frac{1}{7} \approx 0.143$.
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800">
+            <strong class="text-indigo-600 dark:text-indigo-400">[Week 3 Quiz 2 GT + Back-Off]</strong> 10 distinct bigrams ($N_1=6, N_2=2$) $\to r^* = 2 \times \frac{2}{6} = \frac{2}{3}$. Unseen trigram $c(\text{neural, translation, model})=0 \to$ lower-order $p(\text{model}|\text{translation})=\frac{1}{6} \to P^{\text{BO}} = 0.6 \times \frac{1}{6} = 0.10$.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: OPEN-ENDED ESSAY STUDIO ==================== -->
+    <section id="sec-4" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Section 04 · Open-Ended Essay Studio</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">题型三：1–3 段万能高分范文与模型总表</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-4" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <!-- 6-Model Comparison Table -->
+      <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden print-avoid">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider">
+                <th class="p-3.5 font-bold">Model</th>
+                <th class="p-3.5 font-bold">Alignment / Context</th>
+                <th class="p-3.5 font-bold">Key Strength</th>
+                <th class="p-3.5 font-bold">Key Limitation / Trade-off</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-slate-600 dark:text-slate-300">
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">IBM Model 1</td>
+                <td class="p-3.5">Explicit <span class="key">word alignment</span> via EM; lexical $t(e|f)$</td>
+                <td class="p-3.5">Interpretable; low compute/data</td>
+                <td class="p-3.5">Ignores word order &amp; sentence context</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">Basic RNN</td>
+                <td class="p-3.5">Sequential hidden state ($x_t, h_{t-1}$)</td>
+                <td class="p-3.5">Models word order naturally</td>
+                <td class="p-3.5">Sequential; <span class="key">vanishing gradient</span> on long text</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">LSTM + Bi-RNN + Attn</td>
+                <td class="p-3.5">Additive <span class="key">cell state + 3 gates</span>; dynamic attention</td>
+                <td class="p-3.5">Mitigates vanishing gradient; full context</td>
+                <td class="p-3.5">Still sequential across time steps</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">CNN</td>
+                <td class="p-3.5">Local filters over <span class="key">nearby positions</span></td>
+                <td class="p-3.5">Fast, straightforward, <span class="key">parallelizable</span></td>
+                <td class="p-3.5"><span class="key">No distant full context</span> in lower layers</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">Transformer</td>
+                <td class="p-3.5"><span class="key">Self-Attn + Cross-Attn + Pos Enc</span></td>
+                <td class="p-3.5">Global $O(1)$ path; parallel training</td>
+                <td class="p-3.5"><span class="key">$O(n^2)$ length cost</span>; data-hungry</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                <td class="p-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">LLM</td>
+                <td class="p-3.5">Pre-trained generative model via <span class="key">prompts</span></td>
+                <td class="p-3.5">High fluency; broad/document context</td>
+                <td class="p-3.5"><span class="key">Hallucination</span>, terminology drift, high cost</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 Essay Cards -->
+      <div class="space-y-4">
+        <!-- Essay 1 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-slate-900 dark:text-white">范文 1：机构翻译服务选型与全模型对比</h3>
+              <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">Claim → Comparison → Example → Trade-off</span>
+            </div>
+            <button type="button" class="copy-btn no-print px-3 py-1 text-xs font-semibold rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition" data-target="essay-1">📋 复制范文</button>
+          </div>
+          <div id="essay-1" class="text-sm leading-7 text-slate-700 dark:text-slate-200 bg-slate-50/80 dark:bg-slate-950/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 space-y-3">
+            <p>When selecting a machine translation architecture for both short notices and long domain-specific documents, the decision should be guided by long-sentence quality, terminology consistency, training-data size, latency, and hardware budget. Although statistical models like IBM Model 1 provide interpretable word-level alignment via the EM algorithm, they ignore word order and broader sentence semantics. Among neural architectures, a basic RNN models sequential order but suffers from the vanishing gradient problem on long texts; an LSTM mitigates this through an additive cell state and three gates (forget, input, and output), yet remains sequential across time steps. In contrast, a CNN enables parallel computation by combining nearby positions with local filters, but struggles to capture distant full-sentence context without deep stacking. A Transformer overcomes both sequential bottlenecks and limited context windows by combining parallel Self-Attention, Positional Embeddings (added to word embeddings), and Cross-Attention (which fulfills the same alignment motivation as IBM Model 1).</p>
+            <p>Therefore, I recommend a Transformer (or an LLM constrained by explicit prompts and glossaries when parallel data are scarce) for this mixed workload. For example, in a long course description or exhibition catalogue with stacked modifiers and fixed terminology, Cross-Attention preserves long-range dependencies and aligns domain terms reliably, while a short notice such as “Pick up your audio guide at the entrance” is handled effortlessly by the same unified system. However, the key trade-off is higher computational and memory cost—since attention scales quadratically with sentence length—and larger parallel-data requirements, which can be mitigated via back-translation and human evaluation of adequacy and fluency.</p>
+          </div>
+        </div>
+
+        <!-- Essay 2 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">范文 2：IBM Model 1 vs. Transformer Cross-Attention</h3>
+            <button type="button" class="copy-btn no-print px-3 py-1 text-xs font-semibold rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition" data-target="essay-2">📋 复制范文</button>
+          </div>
+          <div id="essay-2" class="text-sm leading-7 text-slate-700 dark:text-slate-200 bg-slate-50/80 dark:bg-slate-950/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800">
+            IBM Model 1 and Transformer Cross-Attention share the same core motivation: relating each target output word to relevant positions in the source sentence by distributing soft weights across multiple candidates rather than forcing a rigid one-to-one mapping. However, their underlying mechanisms differ fundamentally. IBM Model 1 is a lexical statistical model that treats word alignment as a latent variable and uses the EM algorithm to estimate lexical translation probabilities t(e|f) without contextual representations. In contrast, Transformer Cross-Attention takes contextualized queries from the decoder and retrieves keys and values from the encoder’s full-context hidden states, weighting them via dot-product similarity in a continuous embedding space. Importantly, the analogy has a clear limit: attention weights are soft contextual weightings learned for prediction rather than exact linguistic word alignments, allowing Cross-Attention to disambiguate context-dependent words (such as “bank” in a finance versus river passage) that purely lexical IBM Model 1 cannot resolve.
+          </div>
+        </div>
+
+        <!-- Essay 3 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">范文 3：RNN 梯度消失与 LSTM 门控机制</h3>
+            <button type="button" class="copy-btn no-print px-3 py-1 text-xs font-semibold rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition" data-target="essay-3">📋 复制范文</button>
+          </div>
+          <div id="essay-3" class="text-sm leading-7 text-slate-700 dark:text-slate-200 bg-slate-50/80 dark:bg-slate-950/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800">
+            In a basic RNN, a single hidden state must simultaneously carry historical context and compute the current prediction through repeated weighted combinations and non-linear activations. During backpropagation through time, gradients are multiplied across every time step; when derivatives are below one (for example, shrinking as 0.5⁴ = 0.0625 over four steps), the learning signal for early words vanishes exponentially, making long-distance dependencies such as subject–verb agreement difficult to learn. An LSTM resolves this bottleneck by introducing a dedicated cell state that updates additively along a direct path, regulated by three gates with values in [0, 1]. Specifically, the forget gate decides what past information to retain or discard, the input gate controls what new candidate information to write, and the output gate controls what part of memory to expose to the current hidden state without erasing the cell state. When the forget gate stays open near 1, historical signals and gradients persist over long sequences, although gates do not guarantee perfect retention and sequential computation limits training parallelism compared with Transformers.
+          </div>
+        </div>
+
+        <!-- Essay 4 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-3 print-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">范文 4：机器翻译六大挑战与评估局限（Week 15 Slides）</h3>
+            <button type="button" class="copy-btn no-print px-3 py-1 text-xs font-semibold rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition" data-target="essay-4">📋 复制范文</button>
+          </div>
+          <div id="essay-4" class="text-sm leading-7 text-slate-700 dark:text-slate-200 bg-slate-50/80 dark:bg-slate-950/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800">
+            Modern machine translation quality is constrained not merely by model architecture, but by six persistent challenges in data, context, and output control. First, limited parallel data and domain mismatch degrade performance in low-resource languages and specialized fields, often requiring back-translation of target-language monolingual data into synthetic source sentences. Second, noisy parallel corpora—such as misaligned pairs or untranslated text—harm training, making filtering and training-data ordering essential. Third, sentence-level models struggle with robustness, social bias, dialects, and document-level context needed to resolve pronouns or ambiguous terms like “bank”. Fourth, strict output control is critical because minor errors in names, numbers, or negation can invert meaning; for instance, translating “The hall is not open on Sundays” as “The hall is open on Sundays” yields a fluent sentence with high BLEU overlap and a high language-model score, yet commits a severe adequacy failure. Finally, increasing beam search size does not guarantee better translations, so reliable deployment combines constrained decoding or prompt glossaries with human evaluation of both adequacy and fluency, trading extra compute and verification effort for faithfulness.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: HIGH-YIELD MOCK ==================== -->
+    <section id="sec-5" class="scroll-mt-28 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Section 05 · Fresh-Number Self-Test</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">精选非期中高频模拟自测（4 道核心大题）</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-5" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Mock 1 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Mock 1 · Good–Turing + Back-Off · 9 marks</span>
+          </div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 mb-3">
+            Mini-corpus: (1) red car runs; (2) red car stops; (3) blue bus runs; (4) blue bus stops; (5) green car moves; (6) green bus moves.<br>
+            (a) Find $N_1, N_2$ for distinct bigrams and compute Good–Turing $r^*$ for $r=1$. [4]<br>
+            (b) For unseen trigram “green car stops” with $d(\text{green, car})=0.7$, compute $P^{\text{BO}}(\text{stops} \mid \text{green, car})$ and explain why Back-Off uses adjusted probability $P^*$ when $c>0$. [5]
+          </p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看评分标准与答案
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>(a) [4 marks]:</strong> 10 distinct bigrams (<em>red car</em>: 2, <em>blue bus</em>: 2, 8 singletons) $\to N_1=8, N_2=2$. $r^* = (1+1)\times\frac{2}{8} = 0.50$ (adjusted count, not yet a probability).</p>
+              <p><strong>(b) [5 marks]:</strong> $c(\text{green, car, stops})=0 \to$ else branch. $c(\text{car, stops})=1, c(\text{car})=3 \to p(\text{stops}|\text{car})=\frac{1}{3} \to P^{\text{BO}} = 0.7 \times \frac{1}{3} \approx 0.233$. Using smoothed $P^*$ in the $c>0$ branch reserves probability mass for unseen n-grams so the total distribution sums to 1.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Mock 2 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Mock 2 · AER + EM Concept · 10 marks</span>
+          </div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 mb-3">
+            (a) Given $A=\{(1,1),(2,2),(3,4),(4,3)\}$, $S=\{(1,1),(2,2),(3,3)\}$, $P=\{(1,1),(2,2),(3,3),(4,4)\}$, compute AER. [5]<br>
+            (b) Why can IBM Model 1 NOT estimate $t(e|f)$ directly by counting from parallel sentences, and what do the E-step and M-step each do? [5]
+          </p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看评分标准与答案
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>(a) [5 marks]:</strong> $|A|=4, |S|=3, |A\cap S|=2, |A\cap P|=2 \to \text{AER} = 1 - \frac{2+2}{4+3} = \frac{3}{7} \approx 0.429$.</p>
+              <p><strong>(b) [5 marks]:</strong> Parallel sentences lack word-level alignment annotations (latent variables). <strong>E-step</strong> computes expected fractional alignment counts using current $t(e|f)$ (normalising over source words per target word); <strong>M-step</strong> normalises those counts over target words per source word to update $t(e|f)$.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Mock 3 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Mock 3 · RNN Decay + LSTM 3-Gate Scenario · 8 marks</span>
+          </div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 mb-3">
+            (a) An RNN multiplies a gradient by $0.4$ for 3 steps starting from $1.0$. Compute the value and explain what it implies about RNN memory. [4]<br>
+            (b) How should an LSTM's forget, input, and output gates behave to <em>keep</em> an older subject, <em>ignore</em> a parenthetical clause, and <em>hide</em> that memory at the current step? [4]
+          </p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看评分标准与答案
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>(a) [4 marks]:</strong> $1.0 \times 0.4^3 = 0.064$. Early-word gradient becomes very weak (vanishing-gradient training difficulty), making long-range dependencies hard to learn—not a hard 3-word architectural limit.</p>
+              <p><strong>(b) [4 marks]:</strong> <strong>Forget gate $\approx 1$</strong> (retain older subject), <strong>input gate $\approx 0$</strong> (ignore parenthetical clause), <strong>output gate $\approx 0$</strong> (hide from current hidden state without erasing cell state).</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Mock 4 -->
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">Mock 4 · Speech Cascade Diagnosis + Fine-Tuning · 8 marks</span>
+          </div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 mb-3">
+            A user speaks “Do not press the red button.” Final translated audio says “Press the red button.”<br>
+            (a) Describe a diagnostic test using stored intermediate texts to determine whether the error originated in ASR, MT, or TTS. [5]<br>
+            (b) Explain how end-to-end fine-tuning addresses error propagation across the three modules. [3]
+          </p>
+          <details class="group">
+            <summary class="flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer select-none">
+              <span class="chev transition-transform inline-block">▸</span> 查看评分标准与答案
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
+              <p><strong>(a) [5 marks]:</strong> Inspect stored ASR transcript and MT text to locate the <strong>first incorrect representation</strong>. If ASR dropped “not”, replace it with “Do not press the red button.” and rerun MT + TTS; if translated text &amp; audio become correct, ASR was the source. If ASR text is right but MT text drops “not”, MT is at fault. If MT text is right but final audio drops “not”, investigate TTS.</p>
+              <p><strong>(b) [3 marks]:</strong> After independent pre-training, fine-tune ASR, MT, and TTS simultaneously using paired source-audio and target-audio data so backpropagation updates parameters jointly for end-to-end consistency.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: LAST 30 MIN CHECKLIST ==================== -->
+    <section id="sec-6" class="scroll-mt-28 space-y-5 pb-12">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Section 06 · Last-30-Minute Red Lines</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">考前 30 分钟必看红线清单</h2>
+        </div>
+        <label class="no-print inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer hover:border-emerald-400 transition select-none">
+          <input type="checkbox" class="sec-chk w-3.5 h-3.5 accent-emerald-600 rounded" data-id="sec-6" />
+          <span>已掌握</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <h3 class="font-bold text-sm text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-2.5">1. 录音易拼错术语（严禁写错）</h3>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <li>听起来像 "back call" → <strong class="text-slate-900 dark:text-white">Back-off</strong></li>
+            <li>听起来像 "Good touring" → <strong class="text-slate-900 dark:text-white">Good–Turing</strong></li>
+            <li>听起来像 "soft mask" → <strong class="text-slate-900 dark:text-white">Softmax</strong></li>
+          </ul>
+        </div>
+
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <h3 class="font-bold text-sm text-indigo-600 dark:text-indigo-400 uppercase tracking-wider mb-2.5">2. 五大「绝对别混淆」配对</h3>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <li><strong>Encoder</strong> (读源语) vs. <strong>Decoder</strong> (写目标语)</li>
+            <li><strong>Decoder Self-Attn</strong> (看过去目标词) vs. <strong>Cross-Attn</strong> (看源语)</li>
+            <li><strong>Output Gate = 0</strong> (隐藏暴露) vs. <strong>Forget Gate = 0</strong> (删除)</li>
+            <li><strong>Adequacy</strong> (对照源句) vs. <strong>Fluency</strong> (单看目标句)</li>
+            <li><strong>E-step</strong> (固定目标词按行) vs. <strong>M-step</strong> (固定源词按列)</li>
+          </ul>
+        </div>
+
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <h3 class="font-bold text-sm text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-2.5">3. 计算题保命 5 步</h3>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <li>先写公式再代入，留住步骤分；</li>
+            <li>不跨句界数 n-gram（除非题干要求）；</li>
+            <li>WER 分母 $N$ = reference 词数；AER 分母 = $|A|+|S|$；</li>
+            <li>Add-One 分母加 $V$；Good–Turing $r^*$ 是调整计数；</li>
+            <li>BLEU 的 $\exp/\sqrt{\cdot}$ 精确形式可以直接保留。</li>
+          </ul>
+        </div>
+
+        <div class="searchable bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm print-avoid">
+          <h3 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-2.5">4. 写作题满分口诀</h3>
+          <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <li><strong>诊断题</strong>：错因类别 + 完整正确句 + 机制/后果。</li>
+            <li><strong>Prompt 题</strong>：任务/语言 + 格式 + 不加不减忠实 + 术语表。</li>
+            <li><strong>开放论述</strong>：写整段！用连接词！Claim + 对比 + 例子 + Trade-off。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-none">
+    已复制！
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render KaTeX
+      const initMath = () => {
+        if (typeof renderMathInElement === 'function') {
+          try {
+            renderMathInElement(document.body, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) { console.error(e); }
+        } else {
+          setTimeout(initMath, 120);
+        }
+      };
+      initMath();
+
+      // 2. Toast helper
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2200);
+      };
+
+      // 3. Theme Toggle
+      const btnTheme = document.getElementById('btnTheme');
+      const applyTheme = (dark) => {
+        document.documentElement.classList.toggle('dark', dark);
+        btnTheme.textContent = dark ? '☀️' : '🌙';
+      };
+      let isDark = false;
+      try { isDark = localStorage.getItem('comp4121_clean_theme') === 'dark'; } catch (e) {}
+      applyTheme(isDark);
+      btnTheme.addEventListener('click', () => {
+        isDark = !isDark;
+        applyTheme(isDark);
+        try { localStorage.setItem('comp4121_clean_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      // 4. Hot-Only Filter
+      const btnHotOnly = document.getElementById('btnHotOnly');
+      let hotOnly = false;
+      btnHotOnly.addEventListener('click', () => {
+        hotOnly = !hotOnly;
+        document.body.classList.toggle('hot-only', hotOnly);
+        btnHotOnly.classList.toggle('bg-rose-600', hotOnly);
+        btnHotOnly.classList.toggle('text-white', hotOnly);
+        btnHotOnly.classList.toggle('bg-rose-50', !hotOnly);
+        btnHotOnly.classList.toggle('text-rose-700', !hotOnly);
+        btnHotOnly.textContent = hotOnly ? '🔥 已隐藏期中保底' : '🔥 只看期末必考';
+        showToast(hotOnly ? '已隐藏期中保底，聚焦期末必考' : '已恢复显示全部内容');
+      });
+
+      // 5. Active Recall Mask Mode
+      const btnMask = document.getElementById('btnMask');
+      let maskOn = false;
+      btnMask.addEventListener('click', () => {
+        maskOn = !maskOn;
+        document.body.classList.toggle('mask-on', maskOn);
+        btnMask.classList.toggle('bg-indigo-600', maskOn);
+        btnMask.classList.toggle('text-white', maskOn);
+        btnMask.classList.toggle('bg-indigo-50', !maskOn);
+        btnMask.classList.toggle('text-indigo-700', !maskOn);
+        btnMask.textContent = maskOn ? '👁️ 退出遮罩' : '🧠 背诵遮罩';
+        if (!maskOn) {
+          document.querySelectorAll('.revealed').forEach(el => el.classList.remove('revealed'));
+        } else {
+          showToast('背诵遮罩已开启，点击模糊项即可单独揭晓');
+        }
+      });
+
+      document.body.addEventListener('click', (e) => {
+        if (!maskOn) return;
+        const target = e.target.closest('.key, .mask-math');
+        if (target) target.classList.toggle('revealed');
+      });
+
+      // 6. Expand / Collapse All Details
+      const btnExpand = document.getElementById('btnExpand');
+      let allOpen = false;
+      btnExpand.addEventListener('click', () => {
+        allOpen = !allOpen;
+        document.querySelectorAll('details').forEach(d => d.open = allOpen);
+        btnExpand.textContent = allOpen ? '📁 折叠答案' : '📂 展开答案';
+      });
+
+      // 7. Print / PDF
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        document.querySelectorAll('details').forEach(d => d.open = true);
+        window.print();
+      });
+
+      // 8. Tabs in Section 3
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          tabBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('dark:bg-slate-800', active);
+            b.classList.toggle('text-indigo-600', active);
+            b.classList.toggle('dark:text-indigo-400', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-slate-600', !active);
+            b.classList.toggle('dark:text-slate-400', !active);
+          });
+          tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== targetId));
+        });
+      });
+
+      // 9. Search across all cards & tabs
+      const searchInput = document.getElementById('searchInput');
+      const searchBanner = document.getElementById('searchBanner');
+      const searchBannerText = document.getElementById('searchBannerText');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchables = document.querySelectorAll('.searchable');
+
+      const runSearch = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          searchables.forEach(el => el.classList.remove('search-hidden'));
+          // Restore active tab view
+          const activeTab = document.querySelector('.tab-btn.shadow-sm')?.dataset.tab || 'tab-a';
+          tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== activeTab));
+          searchBanner.classList.add('hidden');
+          return;
+        }
+        let hits = 0;
+        tabPanels.forEach(p => p.classList.remove('hidden'));
+        searchables.forEach(el => {
+          const match = el.textContent.toLowerCase().includes(q);
+          el.classList.toggle('search-hidden', !match);
+          if (match) {
+            hits++;
+            const det = el.querySelector('details');
+            if (det) det.open = true;
+          }
+        });
+        searchBanner.classList.remove('hidden');
+        searchBannerText.textContent = `找到 ${hits} 个包含 "${searchInput.value.trim()}" 的知识点模块`;
+      };
+      searchInput.addEventListener('input', runSearch);
+      clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; runSearch(); });
+
+      // 10. Copy Essay Buttons (iFrame-safe execCommand)
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.target);
+          if (!el) return;
+          const ta = document.createElement('textarea');
+          ta.value = el.innerText.trim();
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('英文范文已复制到剪贴板！');
+          } catch (e) {
+            showToast('复制失败，请手动选中复制');
+          }
+          document.body.removeChild(ta);
+        });
+      });
+
+      // 11. Mastery Progress
+      const chks = Array.from(document.querySelectorAll('.sec-chk'));
+      const progressBar = document.getElementById('progressBar');
+      const progressText = document.getElementById('progressText');
+      const PROG_KEY = 'comp4121_clean_prog_v1';
+
+      const updateProg = () => {
+        const done = chks.filter(c => c.checked).length;
+        const pct = Math.round((done / chks.length) * 100);
+        progressBar.style.width = `${pct}%`;
+        progressText.textContent = `${done}/${chks.length}`;
+        const state = {};
+        chks.forEach(c => state[c.dataset.id] = c.checked);
+        try { localStorage.setItem(PROG_KEY, JSON.stringify(state)); } catch (e) {}
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROG_KEY) || '{}');
+        chks.forEach(c => { if (saved[c.dataset.id]) c.checked = true; });
+      } catch (e) {}
+      chks.forEach(c => c.addEventListener('change', updateProg));
+      updateProg();
+
+      // 12. Scroll Spy for Top Nav Pills
+      const navPills = document.querySelectorAll('.nav-pill');
+      const secs = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navPills.forEach(a => {
+                const on = a.getAttribute('href') === `#${id}`;
+                a.classList.toggle('bg-indigo-50', on);
+                a.classList.toggle('dark:bg-indigo-950/60', on);
+                a.classList.toggle('text-indigo-600', on);
+                a.classList.toggle('dark:text-indigo-400', on);
+                a.classList.toggle('font-bold', on);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -70% 0px' });
+        secs.forEach(s => obs.observe(s));
+      }
+    });
+  </script>
+</body>
+</html>

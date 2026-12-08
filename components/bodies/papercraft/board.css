@@ -1,0 +1,238 @@
+/* --------------------------------------------------------------- board */
+
+.pcb-board {
+  display: grid;
+  gap: 1rem;
+}
+
+.pcb-card {
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  color: var(--prod-ink);
+}
+
+.pcb-board-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.pcb-board-main .pcb-board-note {
+  margin-top: 0.6rem;
+}
+
+.pcb-board-main .pcb-board-read {
+  margin-top: auto;
+}
+
+.pcb-board-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pcb-board-h {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--cb-body);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--prod-ink);
+}
+
+.pcb-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--warm);
+  border: 1px solid var(--div);
+  font-size: var(--cb-small);
+}
+
+.pcb-switch button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  color: var(--prod-mut);
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--pc-ease),
+    color 240ms var(--pc-ease);
+}
+
+.pcb-switch button[data-on='true'] {
+  background: #fff;
+  color: var(--prod-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.pcb-switch button:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 2px;
+}
+
+.pcb-dots {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pcb-dots i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1px solid var(--div);
+  background: var(--warm);
+  transition:
+    background-color 420ms var(--pc-ease),
+    border-color 420ms var(--pc-ease);
+  transition-delay: calc(var(--i) * 12ms);
+}
+
+.pcb-dots i[data-lit='true'] {
+  background: var(--g);
+  border-color: var(--g);
+}
+
+.pcb-board-read {
+  margin: 1.1rem 0 0;
+  font-family: var(--pc-ui);
+  color: var(--g);
+}
+
+.pcb-board-read .pcb-board-unit {
+  margin-inline-start: 0.6rem;
+  font-size: var(--cb-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--prod-mut);
+}
+
+.pcb-board-unit {
+  display: inline;
+  margin: 0;
+  font-size: var(--cb-small);
+  color: var(--prod-mut);
+}
+
+.pcb-board-note {
+  margin: 0.6rem 0 0;
+  font-size: var(--cb-small);
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--prod-mut);
+}
+
+.pcb-board-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+@media (min-width: 1024px) {
+  .pcb-board {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: stretch;
+  }
+
+  .pcb-board-side {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.pcb-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.pcb-bar-label {
+  grid-column: 1 / -1;
+  font-size: var(--cb-small);
+  color: var(--prod-soft);
+}
+
+.pcb-bar-track {
+  display: block;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--warm);
+  overflow: hidden;
+}
+
+.pcb-bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: 999px;
+  background: var(--o);
+}
+
+.pcb-bar:last-of-type .pcb-bar-fill {
+  background: var(--g);
+}
+
+.pcb-bar-n {
+  font-size: var(--cb-lead);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--prod-ink);
+}
+
+.pcb-board-ringcard {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  text-align: center;
+  align-content: start;
+}
+
+.pcb-ring-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 11rem);
+}
+
+.pcb-ring {
+  width: min(100%, 11rem);
+  height: auto;
+}
+
+.pcb-ring-track {
+  fill: none;
+  stroke: var(--div);
+  stroke-width: 10;
+}
+
+.pcb-ring-arc {
+  fill: none;
+  stroke: var(--g);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.pcb-ring-n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  font-size: var(--cb-lead);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--prod-ink);
+}
+
+.pcb-ring-n span {
+  font-size: var(--cb-small);
+  font-weight: 400;
+  color: var(--prod-mut);
+}
+

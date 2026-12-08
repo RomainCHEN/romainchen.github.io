@@ -1,0 +1,147 @@
+/* PaperCraft's length-cue figure: the 84 items under two checks, one cell each.
+   The counts and the legend stand beside the grid, so the figure is a band
+   across the page rather than a block as tall as the page. */
+.ec .pc-count {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-areas:
+    'head grid'
+    'legend grid'
+    'note grid';
+  grid-template-rows: auto auto 1fr;
+  gap: 0 clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin: 0;
+}
+
+.ec .pc-count-head {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.ec .pc-count-title {
+  margin: 0;
+  max-width: 20ch;
+  color: var(--ec-ink);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.ec .pc-count-num {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  color: var(--ec-t1);
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .pc-count-num b {
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.ec .pc-count-num span {
+  color: var(--ec-muted);
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+
+.ec .pc-count-num small {
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .pc-count-grid {
+  grid-area: grid;
+  align-self: center;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3px, 0.45vw, 6px);
+  width: 100%;
+  max-width: 440px;
+}
+
+.ec .pc-count-grid i,
+.ec .pc-count-legend i {
+  box-sizing: border-box;
+  border-radius: clamp(3px, 0.45vw, 6px);
+  background: color-mix(in srgb, var(--ec-ink) 7%, transparent);
+}
+
+.ec .pc-count-grid i {
+  aspect-ratio: 1;
+}
+
+.ec .pc-count-grid i[data-state='kept'],
+.ec .pc-count-legend i[data-state='kept'] {
+  background: var(--ec-c1);
+}
+
+.ec .pc-count-grid i[data-state='cleared'],
+.ec .pc-count-legend i[data-state='cleared'] {
+  border: 2px solid var(--ec-c1);
+  background: color-mix(in srgb, var(--ec-c1) 14%, transparent);
+}
+
+.ec .pc-count-legend {
+  grid-area: legend;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+.ec .pc-count-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ec .pc-count-legend i {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.ec .pc-count-legend b {
+  color: var(--ec-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec .pc-count-note {
+  grid-area: note;
+  margin: 10px 0 0;
+  color: var(--ec-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .ec .pc-count {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'grid'
+      'legend'
+      'note';
+    grid-template-rows: auto;
+  }
+
+  .ec .pc-count-grid {
+    justify-self: start;
+    margin-top: 22px;
+  }
+}
