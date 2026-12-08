@@ -29,8 +29,9 @@ content/
 
 A case study is a list of sections. Adding one means picking a `kind` from
 `content/types.ts`: `lede`, `prose`, `figure`, `metrics`, `pipeline`, `schemas`,
-`evidence`, `table`, `quote`, `refs`. `SectionRenderer` decides how each is laid
-out, so content files stay free of markup.
+`evidence`, `table`, `quote`, `refs`. Adapters in `components/case-replica/`
+map each project's sections into the case-study layout, so content files stay
+free of markup.
 
 ## Design notes
 
