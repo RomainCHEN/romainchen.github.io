@@ -159,8 +159,8 @@ export const spokely: Project = {
           unit: { en: 's', zh: '秒' },
           label: { en: 'streaming latency on 55–113 word scripts', zh: '55 至 113 词讲稿流式标注耗时' },
           note: {
-            en: 'a repeat request with the same script and settings reuses the stored result in about 0.3 s',
-            zh: '同一稿件、同样设置再次标注时直接复用结果，约 0.3 秒',
+            en: 'a repeat request with the same script and settings can reuse the stored result instead of calling the model again',
+            zh: '同一稿件、同样设置再次标注时，可以直接复用已存结果，不再调用模型',
           },
         },
         {
@@ -320,7 +320,7 @@ export const spokely: Project = {
       body: {
         en: [
           'Twelve repeat Xiaomi MiMo TTS probes showed that stress prompts do not reproduce reliably without a seed, so Spokely guarantees what code controls. A paragraph that fits one request is read as one clip, and the score’s own pause is inserted between clips; edge silence is trimmed (`audio-trim.ts`), and speed scales voice and pauses together from 0.85× to 1.5×. Within a clip the highlighted line follows the voice: across 50 line boundaries checked against forced alignment, the largest gap was about 0.3 s.',
-          'The studio offers four reference voices: Mia and Chloe (female), Milo and Dean (male). Full-line prosody, on by default, asks the voice to stress the nucleus of every group in a line; it is a request to the voice, not a guarantee. In an automated A/B on synthesized clips, it made stressed words more prominent in 21 of 30 groups (p = 0.043), at the cost of clips about 11.5% longer.',
+          'The studio offers four reference voices: Mia and Chloe (female), Milo and Dean (male). Full-line prosody, on by default, asks the voice to stress the nucleus of every group in a line; it is a request to the voice, not a guarantee. An automated acoustic A/B on synthesized clips measured the tagged nucleus as more dominant in 21 of 30 groups (p = 0.043), at the cost of clips about 11.5% longer.',
           'TTS also misreads initialisms (*NYU*) and rare words (*prosody*); every clip passes a MiMo ASR check (`speech-verify.ts`, calibrated on 22 transcripts) before it plays. After a mismatch, retries send the plain request without tone and linking hints, at most five attempts in 50 s. On a line the voice kept misreading, Dean reading “…major at *NYU*.”, the styled request passed 0 of 3 and the plain one 4 of 5. A clip that still fails is re-read in smaller pieces, up to 12 per read, then skipped and marked `!`.',
           'Exports include a speaking score: one self-contained `.svg` that plays the reference reading line by line in a browser and highlights the current line; without audio it is still a complete printable sheet.',
         ],
