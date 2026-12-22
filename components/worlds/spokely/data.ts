@@ -15,7 +15,7 @@ import type { L } from '@/content/types';
  * English in both locales.
  */
 export type Tone = 'fall' | 'rise' | 'fall-rise' | 'rise-fall' | 'level';
-export type Pause = 'micro' | 'breath';
+export type Pause = 'none' | 'micro' | 'breath' | 'beat';
 export type LinkKind = 'liaison' | 'rlink';
 
 export interface Token {
@@ -115,6 +115,35 @@ export const SCORE: Group[][] = [
     },
   ],
 ];
+
+/**
+ * The printed lines of a paragraph, as Spokely's sentenceLines
+ * (src/lib/score/sentence-lines.ts) sets them: a line closes after a group
+ * whose last word ends a sentence or ends with a semicolon or colon, and the
+ * paragraph's end closes its last line. Each line is a run of groups. The
+ * demo script has no abbreviations ("Dr.", "etc."), so the studio's
+ * abbreviation check never applies to it.
+ */
+const SENTENCE_END = /[.!?…]$/u;
+const CLAUSE_END = /[;:]$/u;
+const CLOSERS = /[”"’')\]]+$/u;
+
+export function sentenceLines(groups: Group[]): Group[][] {
+  const lines: Group[][] = [];
+  let line: Group[] = [];
+  groups.forEach((group, index) => {
+    line.push(group);
+    const last = group.tokens.at(-1)?.t.replace(CLOSERS, '') ?? '';
+    if (index === groups.length - 1 || SENTENCE_END.test(last) || CLAUSE_END.test(last)) {
+      lines.push(line);
+      line = [];
+    }
+  });
+  return lines;
+}
+
+/** Faint bars between two groups of a line, by the first group's pause (score-view.tsx, PAUSE_BARS). */
+export const PAUSE_BARS: Record<Pause, number> = { none: 0, micro: 1, breath: 2, beat: 3 };
 
 /** Tone contour shapes (src/components/score/tone-contour.tsx, TONE_PATHS). */
 export const TONE_PATHS: Record<Tone, string> = {

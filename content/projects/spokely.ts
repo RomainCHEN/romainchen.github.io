@@ -4,7 +4,7 @@ import type { Project } from '../types';
  * Spokely. Open-source English prosody score studio (MIT).
  *
  * Evidence discipline: deployed and open-sourced at spokely.z-chen.dev,
- * backed by 136 unit tests, 29 mocked Playwright e2e tests, a six-run
+ * backed by 540 Vitest unit tests, 121 Playwright e2e tests (6 axe specs), a six-run
  * invariant check, and an ASR verifier calibrated on 22 real MiMo transcripts.
  * No expert benchmark or listener comprehensibility study has run yet.
  */
@@ -28,12 +28,12 @@ export const spokely: Project = {
   },
   did: {
     en: [
-      'Built the open-source repository and authored all 116 commits.',
+      'Developed the whole open-source repository on my own.',
       'Maintain the hosted beta and serve as its data controller.',
       'Wrote the research notes, verified every reference DOI, and completed the recency audit.',
     ],
     zh: [
-      '开发开源仓库，独立完成全部 116 次代码提交。',
+      '独立完成开源仓库的全部开发。',
       '担任线上托管测试版的维护者与数据控制者。',
       '撰写研究笔记，核对全部文献 DOI，完成时效审计。',
     ],
@@ -118,15 +118,15 @@ export const spokely: Project = {
     {
       label: { en: 'Audio', zh: '示范音' },
       value: {
-        en: 'Per-group MiMo TTS, 0.85–1.5×, ASR word check',
-        zh: '按意群 MiMo 合成，0.85–1.5× 调速，ASR 逐词核对',
+        en: 'Four MiMo voices, 0.85–1.5×, ASR word check',
+        zh: '四个 MiMo 参考音色，0.85–1.5× 调速，ASR 逐词核对',
       },
     },
     {
       label: { en: 'Tests', zh: '工程测试' },
       value: {
-        en: 'MIT; 136 unit, 29 e2e, 6 live runs',
-        zh: 'MIT 开源；136 单元、29 端到端、6 轮实模核验',
+        en: 'MIT; 540 unit, 121 e2e, 6 live runs',
+        zh: 'MIT 开源；540 单元、121 端到端、6 轮实模核验',
       },
     },
   ],
@@ -160,8 +160,9 @@ export const spokely: Project = {
           label: { en: 'streaming latency on 55–113 word scripts', zh: '55 至 113 词讲稿流式标注耗时' },
         },
         {
-          value: '136 + 29',
+          value: '540 + 121',
           label: { en: 'automated Vitest unit and Playwright e2e tests', zh: '项自动化测试（单元 + 端到端）' },
+          note: { en: 'including 6 axe accessibility checks', zh: '含 6 项 axe 无障碍检查' },
         },
         {
           value: '176 + 40',
@@ -175,12 +176,12 @@ export const spokely: Project = {
       heading: { en: 'How do you show rhythm without scoring accents?', zh: '不评口音，怎么标出说话节奏？' },
       body: {
         en: [
-          'Each line encodes tonality, tonicity and tone (Wells, 2006; Brazil, 1997; Gilbert, 2008). Following Fischer et al. (2026) and Skarnitzl (2026), Spokely caps breath groups at 3–8 words with at most two peaks: a nucleus and an optional earlier anchor.',
-          'Line breaks cue clauses (Buchholz & Hoek, 2026), extra leading marks pauses, and contours sit under the nucleus. Whitelisted clitics (*I’m a*) join visually without altering tokens or spacing (Wynne et al., 2017; Zingler, 2022).',
+          'The score encodes tonality, tonicity and tone (Wells, 2006; Brazil, 1997; Gilbert, 2008), and each breath group carries at most two peaks: a nucleus and an optional earlier anchor (Fischer et al., 2026; Skarnitzl, 2026). A group is one breath: usually 4–12 words, never more than 14, cut only at clause and punctuation boundaries.',
+          'One line is one sentence, so a sentence reads in one go; a faint bar between groups marks where to breathe, and a long sentence wraps inside its line. Contours sit under the nucleus, and whitelisted clitics (*I’m a*) join visually without altering tokens or spacing (Wynne et al., 2017; Zingler, 2022).',
         ],
         zh: [
-          '谱面每行对应意群边界、调核落点和音高走向（Wells, 2006）。参照视觉韵律研究，每组控制在 3 至 8 词，最多标一个调核和一个靠前的次峰。',
-          '换行提示从句切分，行间留白标出停顿，语调线落在调核下方。像 *I’m a* 这类合读词只加细弧，不改动底层词元与空格。',
+          '谱面标出意群边界、调核落点和音高走向（Wells, 2006）。一个意群就是一口气，通常 4 到 12 个词，最多 14 个，只在从句和标点处切开；参照视觉韵律研究，每组最多标一个调核和一个靠前的次峰。',
+          '一行就是一句话，读的时候不必在半句处断开；意群之间用很淡的竖线标出换气处，长句在行内自然折行。语调线落在调核下方，像 *I’m a* 这类合读词只加细弧，不改动底层词元与空格。',
         ],
       },
     },
@@ -228,8 +229,8 @@ export const spokely: Project = {
           { en: 'Orthographic filter and curated clitic whitelist', zh: '连读过拼写过滤，合读限白名单' },
         ],
         [
-          { en: 'Extra space between lines', zh: '行间加宽留白' },
-          { en: 'Pause and breathe at the thought boundary', zh: '在意群边界换气停顿' },
+          { en: 'Faint bar between groups', zh: '意群间的淡竖线' },
+          { en: 'Breathe at the thought boundary: one stroke for a short pause, two for a breath, three for a beat', zh: '在意群边界换气：一道短停，两道换气，三道刻意长停' },
           { en: 'Shared pause lengths drive duration and audio gaps', zh: '同一停顿时长同步驱动预计用时与音频间隔' },
         ],
         [
@@ -275,8 +276,8 @@ export const spokely: Project = {
           id: '03',
           title: { en: 'Deterministic normaliser', zh: '确定性规范修复' },
           what: {
-            en: 'Repairs gaps, enforces 3–8 word groups (9 if no safe split), picks nuclei, caps two peaks and filters links.',
-            zh: '修补覆盖缺口，控制 3 至 8 词意群、选调核、限两峰并过滤连读。',
+            en: 'Repairs gaps, caps groups at 14 words, picks nuclei, limits each group to two peaks and filters links.',
+            zh: '修补覆盖缺口，意群上限 14 词，选调核、限两峰并过滤连读。',
           },
           why: {
             en: 'Structural invariants belong in code rather than prompt reminders.',
@@ -314,12 +315,16 @@ export const spokely: Project = {
       heading: { en: 'Timed pauses and ASR-checked audio', zh: '定时停顿与 ASR 核对示范音' },
       body: {
         en: [
-          'Twelve repeat Xiaomi MiMo TTS probes showed per-group stress prompts do not reproduce reliably without a seed. Spokely therefore guarantees what code controls: per-group synthesis, trimmed edge silence (`audio-trim.ts`), score-timed pauses and proportional 0.85–1.5× scaling.',
-          'Because TTS also misreads initialisms (*NYU*) and rare words (*prosody*), every clip passes MiMo ASR checks (`speech-verify.ts`, calibrated on 22 transcripts) with up to three tries in 50 s; still-wrong lines are skipped and marked `!`.',
+          'Twelve repeat Xiaomi MiMo TTS probes showed that stress prompts do not reproduce reliably without a seed, so Spokely guarantees what code controls. A paragraph that fits one request is read as one clip, and the score’s own pause is inserted between clips; edge silence is trimmed (`audio-trim.ts`), and speed scales voice and pauses together from 0.85× to 1.5×.',
+          'The studio offers four reference voices: Mia and Chloe (female), Milo and Dean (male). Full-line prosody, on by default after two rounds of A/B comparison, asks the voice to stress the nucleus of every group in a line; it is a request to the voice, not a guarantee.',
+          'TTS also misreads initialisms (*NYU*) and rare words (*prosody*), so every clip passes a MiMo ASR check (`speech-verify.ts`, calibrated on 22 transcripts) before it plays. After a mismatch, retries send the plain request without tone and linking hints, at most five attempts in 50 s; on the hardest line found, Dean reading the *NYU* sentence, the styled request passed 0 of 3 and the plain one 4 of 5. A clip that still fails is re-read in smaller pieces, up to 12 per read, then skipped and marked `!`.',
+          'Exports include a speaking score: one self-contained `.svg` that plays the reference reading line by line in a browser and highlights the current line; without audio it is still a complete printable sheet.',
         ],
         zh: [
-          '12 次 MiMo TTS 复测表明，无种子时靠提示词控制重音并不稳定。因此停顿改由代码保证：按意群合成、裁掉首尾静音、按谱面插入停顿，并支持 0.85–1.5× 联动调速。',
-          '合成音还会读错 *NYU*、*prosody* 等词。每段播前过 MiMo ASR 核对（基于 22 份转写校准），50 秒内最多重试三次，仍错则跳过并标叹号。',
+          '12 次 MiMo TTS 复测表明，无种子时靠提示词控制重音并不稳定，所以 Spokely 只保证代码管得住的部分。段落在请求上限内就整段合成，段与段之间插入谱面标的停顿；首尾静音会裁掉，0.85–1.5× 调速时声音和停顿一起变。',
+          '工作台提供四个参考音色：女声 Mia、Chloe，男声 Milo、Dean。全行韵律经两轮 A/B 对比后默认开启，请示范音在每个意群的调核上读得更突出，但这只是对合成的请求，不作保证。',
+          '合成音还会读错 *NYU*、*prosody* 等词，每段播放前都过 MiMo ASR 核对（基于 22 份转写校准）。对不上时，重试改发去掉语调和连读提示的朴素请求，50 秒内最多 5 次：在最难读的一行（Dean 音色读含 *NYU* 的句子）上，原请求 3 次都没通过，朴素请求 5 次通过 4 次。仍不通过的段落拆成更小的片段重读，一次朗读最多 12 段，还不行才跳过并标叹号。',
+          '导出可以选「会说话的谱」：一个自包含的 `.svg`，用浏览器打开就逐行播放示范音并高亮当前行；不带音频时，它仍是一份完整可打印的谱。',
         ],
       },
     },
@@ -329,13 +334,13 @@ export const spokely: Project = {
       w: 2400,
       h: 1500,
       alt: {
-        en: 'The dark-mode rehearsal teleprompter showing the six-group prosody score in large type, with top controls for font size (90%), target duration (0:18), mirror mode, fullscreen, cue toggle and Start button, and a footer stating that rehearsal sends no requests.',
-        zh: '深色排练提词器视图：居中大字显示六组韵律谱，顶栏含字号、目标时长、镜像、全屏和提示开关，底栏注明本地运行不发请求。',
+        en: 'Recording of the Spokely teleprompter on the 37-word demo script: one sentence per line in large type, the reference voice playing a paragraph at a time with the spoken line highlighted, until Esc closes it.',
+        zh: 'Spokely 提词器录屏：37 词示范讲稿大字显示，一行一句，示范音按段播放，正在读的行高亮，最后按 Esc 关闭。',
       },
-      title: { en: 'Local teleprompter', zh: '本地提词器' },
+      title: { en: 'Teleprompter with reference voice', zh: '带示范音的提词器' },
       caption: {
-        en: 'Timed scroll, no network calls.',
-        zh: '按目标时长滚动，不发网络请求。',
+        en: 'The teleprompter plays the reference voice a paragraph at a time and keeps the spoken line in view.',
+        zh: '提词器按段播放示范音，正在读的行高亮并留在屏幕上。',
       },
     },
     {
@@ -409,8 +414,8 @@ export const spokely: Project = {
           label: { en: 'Hosted studio, score engine, teleprompter & exports', zh: '线上工作台、谱面引擎、提词器与导出' },
           state: 'shipped',
           detail: {
-            en: 'Live at spokely.z-chen.dev (MIT, Next.js 16); 136 unit and 29 e2e tests; no script database.',
-            zh: '部署于 spokely.z-chen.dev（MIT），136 单元与 29 端到端测试，无服务端稿件库。',
+            en: 'Live at spokely.z-chen.dev (MIT, Next.js 16); 540 unit and 121 e2e tests; a failing type check or unit test blocks every deploy, and an unstubbed live smoke test calls the real annotation and voice services; no script database.',
+            zh: '部署于 spokely.z-chen.dev（MIT），540 项单元测试与 121 项端到端测试；类型检查或单元测试不通过就不能部署，另有一条不打桩的线上冒烟测试直接调用真实的标注与语音服务；无服务端稿件库。',
           },
         },
         {
