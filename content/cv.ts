@@ -125,12 +125,12 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 540 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
-          'Added ASR-verified MiMo reference playback in four voices with score-timed pauses and 0.85–1.5× speed scaling (calibrated on 22 transcripts), and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
+          'Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 589 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
+          'Added MiMo reference audio in four voices, each clip checked against the script by ASR (calibrated on 22 transcripts) before it plays, with score-timed pauses, 0.85–1.5× speed scaling and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
         ],
         zh: [
-          '构建流式下标标注框架与确定性规范修复层，客户端逐词核验原文完整还原，不改原稿一字即可标注意群、调核、弱读、连读和语调线。实模核验 6 / 6 通过，含 540 个单元测试与 121 个端到端测试。',
-          '实现经 ASR 逐词核对的 MiMo 示范音（四个参考音色，基于 22 份转写校准），按谱面插入停顿，0.85–1.5× 联动调速，并可导出自包含的「会说话的谱」。公开整理 176 篇文献与 40 篇 2023–2026 年审计文献，并在界面列出五项反证边界。',
+          '构建流式下标标注框架与确定性规范修复层，客户端逐词核验原文完整还原，不改原稿一字即可标注意群、调核、弱读、连读和语调线。实模核验 6 / 6 通过，含 589 个单元测试与 121 个端到端测试。',
+          '实现四个参考音色的 MiMo 示范音，每段播放前经 ASR 逐词核对（基于 22 份转写校准）。示范音按谱面插入停顿，支持 0.85–1.5× 联动调速，并可导出自包含的「会说话的谱」。公开整理 176 篇文献与 40 篇 2023–2026 年审计文献，并在界面列出五项反证边界。',
         ],
       },
     },

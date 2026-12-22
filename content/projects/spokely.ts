@@ -4,7 +4,7 @@ import type { Project } from '../types';
  * Spokely. Open-source English prosody score studio (MIT).
  *
  * Evidence discipline: deployed and open-sourced at spokely.z-chen.dev,
- * backed by 540 Vitest unit tests, 121 Playwright e2e tests (6 axe specs), a six-run
+ * backed by 589 Vitest unit tests, 121 Playwright e2e tests (6 axe tests), a six-run
  * invariant check, and an ASR verifier calibrated on 22 real MiMo transcripts.
  * No expert benchmark or listener comprehensibility study has run yet.
  */
@@ -125,8 +125,8 @@ export const spokely: Project = {
     {
       label: { en: 'Tests', zh: '工程测试' },
       value: {
-        en: 'MIT; 540 unit, 121 e2e, 6 live runs',
-        zh: 'MIT 开源；540 单元、121 端到端、6 轮实模核验',
+        en: 'MIT; 589 unit, 121 e2e, 6 live runs',
+        zh: 'MIT 开源；589 单元、121 端到端、6 轮实模核验',
       },
     },
   ],
@@ -158,9 +158,13 @@ export const spokely: Project = {
           value: '1.9–3.5',
           unit: { en: 's', zh: '秒' },
           label: { en: 'streaming latency on 55–113 word scripts', zh: '55 至 113 词讲稿流式标注耗时' },
+          note: {
+            en: 'a repeat request with the same script and settings reuses the stored result in about 0.3 s',
+            zh: '同一稿件、同样设置再次标注时直接复用结果，约 0.3 秒',
+          },
         },
         {
-          value: '540 + 121',
+          value: '589 + 121',
           label: { en: 'automated Vitest unit and Playwright e2e tests', zh: '项自动化测试（单元 + 端到端）' },
           note: { en: 'including 6 axe accessibility checks', zh: '含 6 项 axe 无障碍检查' },
         },
@@ -230,7 +234,7 @@ export const spokely: Project = {
         ],
         [
           { en: 'Faint bar between groups', zh: '意群间的淡竖线' },
-          { en: 'Breathe at the thought boundary: one stroke for a short pause, two for a breath, three for a beat', zh: '在意群边界换气：一道短停，两道换气，三道刻意长停' },
+          { en: 'Breathe at the thought boundary: one bar for a short pause, two for a breath, three for a beat', zh: '在意群边界换气：一道短停，两道换气，三道刻意长停' },
           { en: 'Shared pause lengths drive duration and audio gaps', zh: '同一停顿时长同步驱动预计用时与音频间隔' },
         ],
         [
@@ -315,15 +319,15 @@ export const spokely: Project = {
       heading: { en: 'Timed pauses and ASR-checked audio', zh: '定时停顿与 ASR 核对示范音' },
       body: {
         en: [
-          'Twelve repeat Xiaomi MiMo TTS probes showed that stress prompts do not reproduce reliably without a seed, so Spokely guarantees what code controls. A paragraph that fits one request is read as one clip, and the score’s own pause is inserted between clips; edge silence is trimmed (`audio-trim.ts`), and speed scales voice and pauses together from 0.85× to 1.5×.',
-          'The studio offers four reference voices: Mia and Chloe (female), Milo and Dean (male). Full-line prosody, on by default after two rounds of A/B comparison, asks the voice to stress the nucleus of every group in a line; it is a request to the voice, not a guarantee.',
-          'TTS also misreads initialisms (*NYU*) and rare words (*prosody*), so every clip passes a MiMo ASR check (`speech-verify.ts`, calibrated on 22 transcripts) before it plays. After a mismatch, retries send the plain request without tone and linking hints, at most five attempts in 50 s; on the hardest line found, Dean reading the *NYU* sentence, the styled request passed 0 of 3 and the plain one 4 of 5. A clip that still fails is re-read in smaller pieces, up to 12 per read, then skipped and marked `!`.',
+          'Twelve repeat Xiaomi MiMo TTS probes showed that stress prompts do not reproduce reliably without a seed, so Spokely guarantees what code controls. A paragraph that fits one request is read as one clip, and the score’s own pause is inserted between clips; edge silence is trimmed (`audio-trim.ts`), and speed scales voice and pauses together from 0.85× to 1.5×. Within a clip the highlighted line follows the voice: across 50 line boundaries checked against forced alignment, the largest gap was about 0.3 s.',
+          'The studio offers four reference voices: Mia and Chloe (female), Milo and Dean (male). Full-line prosody, on by default, asks the voice to stress the nucleus of every group in a line; it is a request to the voice, not a guarantee. In an automated A/B on synthesized clips, it made stressed words more prominent in 21 of 30 groups (p = 0.043), at the cost of clips about 11.5% longer.',
+          'TTS also misreads initialisms (*NYU*) and rare words (*prosody*); every clip passes a MiMo ASR check (`speech-verify.ts`, calibrated on 22 transcripts) before it plays. After a mismatch, retries send the plain request without tone and linking hints, at most five attempts in 50 s. On a line the voice kept misreading, Dean reading “…major at *NYU*.”, the styled request passed 0 of 3 and the plain one 4 of 5. A clip that still fails is re-read in smaller pieces, up to 12 per read, then skipped and marked `!`.',
           'Exports include a speaking score: one self-contained `.svg` that plays the reference reading line by line in a browser and highlights the current line; without audio it is still a complete printable sheet.',
         ],
         zh: [
-          '12 次 MiMo TTS 复测表明，无种子时靠提示词控制重音并不稳定，所以 Spokely 只保证代码管得住的部分。段落在请求上限内就整段合成，段与段之间插入谱面标的停顿；首尾静音会裁掉，0.85–1.5× 调速时声音和停顿一起变。',
-          '工作台提供四个参考音色：女声 Mia、Chloe，男声 Milo、Dean。全行韵律经两轮 A/B 对比后默认开启，请示范音在每个意群的调核上读得更突出，但这只是对合成的请求，不作保证。',
-          '合成音还会读错 *NYU*、*prosody* 等词，每段播放前都过 MiMo ASR 核对（基于 22 份转写校准）。对不上时，重试改发去掉语调和连读提示的朴素请求，50 秒内最多 5 次：在最难读的一行（Dean 音色读含 *NYU* 的句子）上，原请求 3 次都没通过，朴素请求 5 次通过 4 次。仍不通过的段落拆成更小的片段重读，一次朗读最多 12 段，还不行才跳过并标叹号。',
+          '12 次 MiMo TTS 复测表明，无种子时靠提示词控制重音并不稳定，所以 Spokely 只保证代码管得住的部分。段落在请求上限内就整段合成，段与段之间插入谱面标的停顿；首尾静音会裁掉，0.85–1.5× 调速时声音和停顿一起变。整段播放时，高亮的当前行跟着声音走：对照强制对齐检查 50 处句子行边界，最大误差约 0.3 秒。',
+          '工作台提供四个参考音色：女声 Mia、Chloe，男声 Milo、Dean。全行韵律默认开启，请示范音在每个意群的调核上读得更突出，但这只是对合成的请求，不作保证。在一次对合成片段的自动 A/B 声学测量中，30 个意群里有 21 个的重读词更突出（p = 0.043），代价是片段平均长约 11.5%。',
+          '合成音还会读错 *NYU*、*prosody* 等词，每段播放前都过 MiMo ASR 核对（基于 22 份转写校准）。对不上时，重试改发去掉语调和连读提示的朴素请求，50 秒内最多 5 次。在一条示范音反复读错的句子上（Dean 音色读「…major at *NYU*.」），原请求 3 次都没通过，朴素请求 5 次通过 4 次。仍不通过的段落拆成更小的片段重读，一次朗读最多重读 12 个片段，还不行才跳过并标叹号。',
           '导出可以选「会说话的谱」：一个自包含的 `.svg`，用浏览器打开就逐行播放示范音并高亮当前行；不带音频时，它仍是一份完整可打印的谱。',
         ],
       },
@@ -414,8 +418,8 @@ export const spokely: Project = {
           label: { en: 'Hosted studio, score engine, teleprompter & exports', zh: '线上工作台、谱面引擎、提词器与导出' },
           state: 'shipped',
           detail: {
-            en: 'Live at spokely.z-chen.dev (MIT, Next.js 16); 540 unit and 121 e2e tests; a failing type check or unit test blocks every deploy, and an unstubbed live smoke test calls the real annotation and voice services; no script database.',
-            zh: '部署于 spokely.z-chen.dev（MIT），540 项单元测试与 121 项端到端测试；类型检查或单元测试不通过就不能部署，另有一条不打桩的线上冒烟测试直接调用真实的标注与语音服务；无服务端稿件库。',
+            en: 'Live at spokely.z-chen.dev (MIT, Next.js 16); 589 unit and 121 e2e tests; a failing type check or unit test blocks every deploy, and an unstubbed live smoke test calls the real annotation and voice services; no script database.',
+            zh: '部署于 spokely.z-chen.dev（MIT），589 项单元测试与 121 项端到端测试；类型检查或单元测试不通过就不能部署，另有一条不打桩的线上冒烟测试直接调用真实的标注与语音服务；无服务端稿件库。',
           },
         },
         {
