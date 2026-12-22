@@ -1,12 +1,13 @@
 import { Fragment } from 'react';
-import { JOIN_PATH, LINK_PATH, TONE_PATHS, type Group, type Layer } from './data';
+import { JOIN_PATH, LINK_PATH, PAUSE_BARS, TONE_PATHS, sentenceLines, type Group, type Layer, type Pause } from './data';
 
 /**
  * The score, drawn with Spokely's own encodings (docs/visual-grammar.md):
- * one line per thought group, weak forms smaller and lighter, the nucleus
- * bold with its tone contour under it (or an accent underline with tones
- * off), the anchor semibold with a hollow dot, the stressed syllable tinted,
- * an arc under each declared link and a tie before each joined word.
+ * one line per sentence (or `;`/`:` clause), faint bars between the thought
+ * groups of a line for their pause, weak forms smaller and lighter, the
+ * nucleus bold with its tone contour under it (or an accent underline with
+ * tones off), the anchor semibold with a hollow dot, the stressed syllable
+ * tinted, an arc under each declared link and a tie before each joined word.
  *
  * Every mark is always in the markup; a layer switches its marks on through
  * a data attribute on the score, so turning a layer on draws its marks in
@@ -24,7 +25,6 @@ export function ScoreView({
   plain?: boolean;
   className?: string;
 }) {
-  let n = 0;
   return (
     <div
       lang="en"
@@ -39,65 +39,98 @@ export function ScoreView({
     >
       {paragraphs.map((groups, p) => (
         <div key={p} className="sp-para">
-          {groups.map((group, g) => {
-            const index = n++;
-            return (
-              <div
-                key={g}
-                className="sp-line"
-                data-pause={group.pause}
-                style={{ '--n': index } as React.CSSProperties}
-              >
-                {group.tokens.map((token, i) => {
-                  const next = group.tokens[i + 1];
-                  return (
-                    <Fragment key={i}>
-                      {token.join ? (
-                        <span className="sp-join" aria-hidden="true">
-                          <svg viewBox="0 0 16 10" fill="none">
-                            <path d={JOIN_PATH} pathLength={1} />
-                          </svg>
-                        </span>
-                      ) : null}
-                      <span
-                        className="sp-t"
-                        data-weak={token.weak ? 'true' : undefined}
-                        data-nucleus={token.nucleus ? 'true' : undefined}
-                        data-anchor={token.anchor ? 'true' : undefined}
-                        data-joined={token.join ? 'true' : undefined}
-                      >
-                        <Peaked text={token.t} peak={token.peak} />
-                        {token.nucleus ? (
-                          <span className="sp-contour" data-tone={group.tone} aria-hidden="true">
-                            <svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none">
-                              <path d={TONE_PATHS[group.tone]} pathLength={1} />
-                            </svg>
-                          </span>
-                        ) : null}
-                      </span>
-                      {token.link ? (
-                        <span className="sp-link" data-kind={token.link} aria-hidden="true">
-                          <svg viewBox="0 0 40 16" fill="none">
-                            <path d={LINK_PATH} pathLength={1} />
-                          </svg>
-                        </span>
-                      ) : null}
-                      {next ? (
-                        // A linked pair and the last two words never break apart
-                        // (Spokely's score-run--linked and score-tail).
-                        <span className={next.join ? 'sp-gap sp-gap-join' : 'sp-gap'}>
-                          {token.link || i === group.tokens.length - 2 ? ' ' : ' '}
-                        </span>
-                      ) : null}
-                    </Fragment>
-                  );
-                })}{' '}
-              </div>
-            );
-          })}
+          {sentenceLines(groups).map((line, l) => (
+            <div key={l} className="sp-line" data-pause={line[line.length - 1].pause}>
+              {line.map((group, g) => (
+                <Fragment key={g}>
+                  {g > 0 ? (
+                    // The studio's separator between two groups of a line: a
+                    // break opportunity, with the bars as the visible space.
+                    <span className="sp-gsep"> </span>
+                  ) : null}
+                  <GroupText group={group} gapAfter={g < line.length - 1 ? group.pause : undefined} />
+                </Fragment>
+              ))}{' '}
+            </div>
+          ))}
         </div>
       ))}
     </div>
+  );
+}
+
+/** One thought group's words, and the bars after it when another group of its line follows. */
+function GroupText({ group, gapAfter }: { group: Group; gapAfter?: Pause }) {
+  return (
+    <span className="sp-group">
+      {group.tokens.map((token, i) => {
+        const next = group.tokens[i + 1];
+        const word = (
+          <span
+            className="sp-t"
+            data-weak={token.weak ? 'true' : undefined}
+            data-nucleus={token.nucleus ? 'true' : undefined}
+            data-anchor={token.anchor ? 'true' : undefined}
+            data-joined={token.join ? 'true' : undefined}
+          >
+            <Peaked text={token.t} peak={token.peak} />
+            {token.nucleus ? (
+              <span className="sp-contour" data-tone={group.tone} aria-hidden="true">
+                <svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none">
+                  <path d={TONE_PATHS[group.tone]} pathLength={1} />
+                </svg>
+              </span>
+            ) : null}
+          </span>
+        );
+        return (
+          <Fragment key={i}>
+            {token.join ? (
+              <span className="sp-join" aria-hidden="true">
+                <svg viewBox="0 0 16 10" fill="none">
+                  <path d={JOIN_PATH} pathLength={1} />
+                </svg>
+              </span>
+            ) : null}
+            {next || !gapAfter ? (
+              word
+            ) : (
+              // The bars sit in the last word's no-wrap tail, so a wrap never
+              // moves them to the next line (Spokely's score-tail).
+              <span className="sp-tail">
+                {word}
+                <GroupGap pause={gapAfter} />
+              </span>
+            )}
+            {token.link ? (
+              <span className="sp-link" data-kind={token.link} aria-hidden="true">
+                <svg viewBox="0 0 40 16" fill="none">
+                  <path d={LINK_PATH} pathLength={1} />
+                </svg>
+              </span>
+            ) : null}
+            {next ? (
+              // A linked pair and the last two words never break apart
+              // (Spokely's score-run--linked and score-tail).
+              <span className={next.join ? 'sp-gap sp-gap-join' : 'sp-gap'}>
+                {token.link || i === group.tokens.length - 2 ? ' ' : ' '}
+              </span>
+            ) : null}
+          </Fragment>
+        );
+      })}
+    </span>
+  );
+}
+
+/** The space after a thought group: one to three faint bars for its pause (score-view.tsx, GroupGap). */
+function GroupGap({ pause }: { pause: Pause }) {
+  return (
+    <span className="sp-pause" data-pause={pause} aria-hidden="true">
+      {Array.from({ length: PAUSE_BARS[pause] }, (_, index) => (
+        <i key={index} />
+      ))}
+    </span>
   );
 }
 

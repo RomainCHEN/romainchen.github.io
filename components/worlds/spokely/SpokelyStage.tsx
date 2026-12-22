@@ -12,7 +12,7 @@ import './spokely.css';
  * Spokely's stage: the studio's score card for its demo script.
  *
  * On a run the score builds the way the product layers it: the plain script,
- * then one line per thought group, then weak forms shrink, the nuclei turn
+ * then one line per sentence with faint bars at its pauses, then weak forms shrink, the nuclei turn
  * bold, their tone contours are drawn, and the declared links and chunk ties
  * join the words. The layer switches under the score follow along. Behind the
  * card, one of the lines sits on the dark rehearsal stage, which shows only

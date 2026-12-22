@@ -34,10 +34,14 @@ function Specimen({ index }: { index: number }) {
         </span>
       );
     case 4:
+      // The same faint bar the score draws between two thought groups (the studio's legend).
       return (
-        <span className="sl-space">
-          <span>Most of us can</span>
-          <span>write the words.</span>
+        <span className="sl-word">
+          word
+          <span className="sl-bar" aria-hidden="true">
+            <i />
+          </span>
+          word
         </span>
       );
     case 5:

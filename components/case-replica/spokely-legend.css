@@ -92,12 +92,22 @@
   color: var(--ec-c1);
 }
 
-.sl-space {
+/* Spokely's .score-gap: a 1px bar, 0.9em high, 0.25em of space each side,
+   in the muted ink at 45%. */
+.sl-bar {
   display: inline-flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 17px;
-  line-height: 1.25;
+  align-self: center;
+  margin: 0 calc(0.25em - 4px);
+  height: 0.9em;
+  color: var(--ec-muted);
+  opacity: 0.45;
+}
+
+.sl-bar i {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: currentColor;
 }
 
 @media (max-width: 760px) {

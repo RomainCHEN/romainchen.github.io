@@ -312,8 +312,54 @@
   margin-bottom: 0.95em;
 }
 
+.sp-score[data-pauses] .sp-line[data-pause='beat'] {
+  margin-bottom: 1.55em;
+}
+
 .sp-score[data-pauses] .sp-line:last-child {
   margin-bottom: 0;
+}
+
+/* Between two thought groups of one sentence line: one (micro), two (breath)
+   or three (beat) faint bars with the same 0.25em of space on each side, as
+   Spokely's .score-gap draws them. The space itself is the separator's, set
+   to no width, so the line can still wrap there; the bars draw in with the
+   pause layer, and with it off the space stays empty, as in the studio. */
+.sp-group {
+  display: inline;
+}
+
+.sp-gsep {
+  font-size: 0;
+}
+
+.sp-tail {
+  white-space: nowrap;
+}
+
+.sp-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.09em;
+  margin: 0 0.25em;
+  height: 0.9em;
+  text-indent: 0;
+  vertical-align: -0.06em;
+  color: var(--sp-muted);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.sp-pause i {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: currentColor;
+}
+
+.sp-score[data-pauses] .sp-pause {
+  opacity: 0.45;
 }
 
 /* The Plain tab: the script as written, one paragraph after another. */
@@ -322,6 +368,14 @@
   padding: 0;
   margin: 0;
   text-indent: 0;
+}
+
+.sp-score[data-plain] .sp-pause {
+  display: none;
+}
+
+.sp-score[data-plain] .sp-gsep {
+  font-size: 1em;
 }
 
 .sp-t {
@@ -578,6 +632,14 @@
 
   .js .stage[data-run='0'] .sp-score .sp-join {
     display: none;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-pause {
+    display: none;
+  }
+
+  .js .stage[data-run='0'] .sp-score .sp-gsep {
+    font-size: 1em;
   }
 
   .js .stage[data-run='0'] .sp-score .sp-gap-join {
