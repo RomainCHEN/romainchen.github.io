@@ -19,7 +19,7 @@ export const spokely: Project = {
   },
   blurb: {
     en: 'An open-source Next.js studio (MIT) that lays breath groups, focus, weak forms, links and pitch contours over your own script, paired with ASR-verified audio and a public counter-evidence audit.',
-    zh: '把英文讲稿标成韵律谱的开源网页工具（MIT），帮助非母语者看清意群、重音、弱读和连读。原稿一字不改，标注直接画在讲稿上；示范音播放前先经语音识别核对，相关反证文献也一并公开。',
+    zh: '把英文讲稿标成韵律谱的开源网页工具（MIT 许可），帮助非母语者看清意群、重音、弱读和连读。原稿一字不改，标注直接画在讲稿上；示范音均用语音识别逐词核对，相关反证文献也一并公开。',
   },
   period: { en: 'Nov to Dec 2026 · Shipped', zh: '2026 年 11 月至 12 月 · 已上线' },
   role: {

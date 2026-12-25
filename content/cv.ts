@@ -80,7 +80,7 @@ export const EDUCATION: CvSection = {
           'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.',
         ],
         zh: [
-          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论。在修翻译数据挖掘与应用。毕业论文研究如何结合官方译名语料及海报、简介，约束大模型的影视片名翻译，指导教师为陈朗教授。',
+          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论。在修翻译数据挖掘与应用。毕业论文研究如何用官方译名语料和海报、简介约束大模型的影视片名翻译，指导教师为陈朗教授。',
           '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、计算机网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析。在修自然语言处理、机器翻译与计算机安全。',
         ],
       },
@@ -108,8 +108,8 @@ export const RESEARCH: CvSection = {
           'Piloted with two teachers; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
         ],
         zh: [
-          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过则最多重试 3 次。同类修改满 3 份后由模型归纳为候选规则，经另一家厂商模型投票审核、教师采纳后，应用于后续出题。',
-          '2026 年 10 月与 2 位一线教师完成 3 轮试点。教师采纳的两条词类规则在 40 组配对话题测试中改变了初稿，经 Holm 校正仍显著。11 月提交结题报告，论文手稿撰写中，拟投 *IEEE TLT*。',
+          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过则最多重试 3 次。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商模型投票审核、教师采纳后用于后续出题。',
+          '2026 年 10 月与 2 位一线教师完成 3 轮试点。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题结果经 Holm 校正仍显著。11 月提交结题报告，论文手稿撰写中，拟投 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
         ],
       },
     },
@@ -129,8 +129,8 @@ export const RESEARCH: CvSection = {
           'Added MiMo reference audio in four voices, each clip checked against the script by ASR (calibrated on 22 transcripts) before it plays, with score-timed pauses, 0.85–1.5× speed scaling and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
         ],
         zh: [
-          '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回词的位置编号，不输出文字，6 轮真实模型测试全部一字不差还原原稿；配套 589 个单元测试和 121 个端到端测试。',
-          '提供四种 MiMo 示范音色，按谱面停顿，支持 0.85–1.5× 调速，每段播放前经语音识别逐词核对。导出的韵律谱可在浏览器中逐行播放；另整理 176 篇文献，根据其中五项反证修订了界面与产品表述。',
+          '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回词的位置编号，不回传原稿里的词；6 轮真实模型测试中，标注结果均一字不差地还原了原稿。配套 589 个单元测试和 121 个端到端测试。',
+          '提供四种 MiMo 示范音色，按谱面停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的韵律谱在浏览器打开即可逐行播放示范音。整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
         ],
       },
     },
@@ -150,8 +150,8 @@ export const RESEARCH: CvSection = {
           'Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.',
         ],
         zh: [
-          '初筛 3,240 部电影和 1,464 部剧集的官方英文片名，其中约 55% 与中文原名无实词重合；另收录 DramaBox 微短剧。在片名和剧情两级记忆测试中，模型对 30 部微短剧均未能识别。',
-          '设计四步大模型翻译流程：检索官方先例、应用三级语料规则、对照简介自检、说明译名依据，另设 4 组对比实验，各移除一个模块或不提供海报。拟先由另一家厂商模型预评，再请中英母语读者以最佳-最差标度法（BWS）盲评。',
+          '初筛英文维基百科收录的 3,240 部电影和 1,464 部剧集，约 55% 的英文片名与中文原名无实词重合，同时收录 DramaBox 微短剧语料。两个受测模型均说不出 30 部微短剧中任何一部的英文片名或剧情。',
+          '设计四步大模型翻译流程：检索官方先例、应用三级语料规则、对照简介自检、说明译名依据。4 组对比实验分别移除其中一个模块或不提供海报。拟先由另一家厂商模型预评，再请中英母语读者用最佳-最差标度法（BWS）盲评。',
         ],
       },
     },
@@ -275,7 +275,7 @@ export const EXPERIENCE: CvSection = {
         ],
         zh: [
           '带领三人小组建立从策划到现场执行的标准化流程，展会期间采访境外采购商，累计交付 20 余条宣传视频。',
-          '其中一条在广交会海外官方账号播放量超过 10 万。另协助筹办颁奖典礼和两项传统文化体验活动。',
+          '其中一条视频在广交会海外官方账号播放量超过 10 万。另协助筹办颁奖典礼和两项传统文化体验活动。',
         ],
       },
     },
