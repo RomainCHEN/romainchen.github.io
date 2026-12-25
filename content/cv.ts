@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-22T12:00';
+export const RESUME_UPDATED = '2026-12-25T18:00';
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -80,8 +80,8 @@ export const EDUCATION: CvSection = {
           'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.',
         ],
         zh: [
-          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论，目前在修翻译数据挖掘与应用。本科毕业论文研究官方译名语料、多模态伴随文本与大模型影视片名译创约束框架（指导教师为陈朗教授）。',
-          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、电脑网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析。目前在修自然语言处理、机器翻译与电脑安全。',
+          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论。在修翻译数据挖掘与应用。毕业论文研究如何结合官方译名语料及海报、简介，约束大模型的影视片名翻译，指导教师为陈朗教授。',
+          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、计算机网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析。在修自然语言处理、机器翻译与计算机安全。',
         ],
       },
     },
@@ -96,7 +96,7 @@ export const RESEARCH: CvSection = {
       when: { en: 'May to Nov 2026', zh: '2026.05 – 2026.11' },
       title: {
         en: 'PaperCraft: a teacher-in-the-loop LLM authoring tool for Cambridge KET/PET',
-        zh: 'PaperCraft：剑桥 KET / PET 教师在环智能出题系统',
+        zh: 'PaperCraft：面向剑桥 KET / PET 的教师在环大模型出题',
       },
       org: {
         en: 'Final year project · sole developer and research design · completed',
@@ -108,8 +108,8 @@ export const RESEARCH: CvSection = {
           'Piloted with two teachers; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
         ],
         zh: [
-          '设计受控的出题运行框架（harness），按固定次序调用模型并执行确定性校验与失败重试。离线归纳闭环覆盖 15 种剑桥题型，规则经另一厂商模型审计与教师采纳后生效。',
-          '与 2 位一线教师完成试点，教师采纳的两条词类规则在各题型 40 组配对话题测试中切实改变了初稿（Holm 校正成立）。2026 年 11 月提交结题报告，拟投稿 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
+          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过则最多重试 3 次。同类修改满 3 份后由模型归纳为候选规则，经另一家厂商模型投票审核、教师采纳后，应用于后续出题。',
+          '2026 年 10 月与 2 位一线教师完成 3 轮试点。教师采纳的两条词类规则在 40 组配对话题测试中改变了初稿，经 Holm 校正仍显著。11 月提交结题报告，论文手稿撰写中，拟投 *IEEE TLT*。',
         ],
       },
     },
@@ -117,11 +117,11 @@ export const RESEARCH: CvSection = {
       when: { en: 'Nov to Dec 2026', zh: '2026.11 – 2026.12' },
       title: {
         en: 'Spokely: open-source English prosody score studio (spokely.z-chen.dev)',
-        zh: 'Spokely：开源英语韵律乐谱工作室（spokely.z-chen.dev）',
+        zh: 'Spokely：把英文讲稿标成韵律谱的开源网页工具',
       },
       org: {
         en: 'Open-source Next.js studio (MIT) · sole developer and literature audit',
-        zh: '开源 Next.js 应用（MIT 许可） · 独立开发与文献证据审计',
+        zh: 'spokely.z-chen.dev · Next.js · MIT 许可 · 独立开发与文献核查',
       },
       points: {
         en: [
@@ -129,8 +129,8 @@ export const RESEARCH: CvSection = {
           'Added MiMo reference audio in four voices, each clip checked against the script by ASR (calibrated on 22 transcripts) before it plays, with score-timed pauses, 0.85–1.5× speed scaling and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
         ],
         zh: [
-          '构建流式下标标注框架与确定性规范修复层，客户端逐词核验原文完整还原，不改原稿一字即可标注意群、调核、弱读、连读和语调线。实模核验 6 / 6 通过，含 589 个单元测试与 121 个端到端测试。',
-          '实现四个参考音色的 MiMo 示范音，每段播放前经 ASR 逐词核对（基于 22 份转写校准）。示范音按谱面插入停顿，支持 0.85–1.5× 联动调速，并可导出自包含的「会说话的谱」。公开整理 176 篇文献与 40 篇 2023–2026 年审计文献，并在界面列出五项反证边界。',
+          '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回词的位置编号，不输出文字，6 轮真实模型测试全部一字不差还原原稿；配套 589 个单元测试和 121 个端到端测试。',
+          '提供四种 MiMo 示范音色，按谱面停顿，支持 0.85–1.5× 调速，每段播放前经语音识别逐词核对。导出的韵律谱可在浏览器中逐行播放；另整理 176 篇文献，根据其中五项反证修订了界面与产品表述。',
         ],
       },
     },
@@ -142,7 +142,7 @@ export const RESEARCH: CvSection = {
       },
       org: {
         en: 'B.A. thesis proposal in Translation Studies, GDUFS · sole author · supervised by Prof. Chen Lang',
-        zh: '广外翻译学本科毕业论文（开题阶段） · 独立作者 · 指导教师为陈朗教授',
+        zh: '广外翻译学本科毕业论文（已开题）· 独立作者 · 指导教师陈朗教授',
       },
       points: {
         en: [
@@ -150,8 +150,8 @@ export const RESEARCH: CvSection = {
           'Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.',
         ],
         zh: [
-          '初筛 3,240 部电影和 1,464 部剧集（约 55% 零实词重合）及 DramaBox 微短剧语料，并完成片名与剧情两级模型记忆探测（30 部微短剧零召回）。',
-          '设计可消融四步大模型约束框架（先例检索、三级语料规则、简介自检与理据说明），拟以跨家族模型评审与中英双语最佳与最差量表盲评检验各模块贡献。',
+          '初筛 3,240 部电影和 1,464 部剧集的官方英文片名，其中约 55% 与中文原名无实词重合；另收录 DramaBox 微短剧。在片名和剧情两级记忆测试中，模型对 30 部微短剧均未能识别。',
+          '设计四步大模型翻译流程：检索官方先例、应用三级语料规则、对照简介自检、说明译名依据，另设 4 组对比实验，各移除一个模块或不提供海报。拟先由另一家厂商模型预评，再请中英母语读者以最佳-最差标度法（BWS）盲评。',
         ],
       },
     },
@@ -159,7 +159,7 @@ export const RESEARCH: CvSection = {
       when: { en: 'Jul to Sep 2026', zh: '2026.07 – 2026.09' },
       title: {
         en: 'IELTS Coach: agent skill for customised IELTS Speaking and Writing preparation',
-        zh: 'IELTS Coach：个性化雅思口语与写作备考 agent skill',
+        zh: 'IELTS Coach：个性化雅思口语与写作备考 Agent Skill',
       },
       org: {
         en: 'Open-source learning tool (MIT) · sole developer',
@@ -170,7 +170,7 @@ export const RESEARCH: CvSection = {
           'Released an MIT-licensed agent skill that interviews learners via a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank), with JSON cross-season state, a validated parser, a sprint-site generator and an MCP vision proxy.',
         ],
         zh: [
-          '开源发布 MIT 许可的备考 agent skill，先以多步表单采集学习者个人经历再对照四项评分标准生成范文（覆盖 2026 年 9–12 月考季 100 个话题）。支持 JSON 跨季持久化、校验式题库解析、一键生成复盘站点与 MCP 视觉代理。',
+          '通过表单收集学习者的真实经历，对照雅思四项评分标准生成范文，覆盖 2026 年 9–12 月考季 100 个口语话题。支持跨会话记录进度，换季时核对题库数量，可调用视觉模型识别图表题，并生成备考网站。',
         ],
       },
     },
@@ -178,18 +178,18 @@ export const RESEARCH: CvSection = {
       when: { en: 'Oct 2025 to present', zh: '2025.10 至今' },
       title: {
         en: 'Transcreation in the age of generative AI: human translators versus LLMs in film title translation',
-        zh: '生成式 AI 时代的译创：电影片名翻译中的人工译者与大语言模型',
+        zh: '生成式 AI 时代的片名译创：人工译者与大语言模型对比',
       },
       org: {
         en: 'Co-authored paper in preparation · three-person faculty-advised team',
-        zh: '合著论文（撰写中）· 三人课题组，导师指导',
+        zh: '合著论文（撰写中）· 三人课题组，由导师指导',
       },
       points: {
         en: [
           'Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations by cognitive load across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.',
         ],
         zh: [
-          '建立三层认知语言学框架与编码手册，在双向 100 对电影片名语料上按认知负荷给四类文化图式操作分级，并论证 BLEU 等字面重合指标为何惩罚专业译创中的合理偏离。',
+          '建立三层认知语言学框架与编码手册，基于中英双向 100 对电影片名，按认知负荷为四类文化图式操作分级。论文同时论证了 BLEU 这类只看字面重合的指标为何会惩罚专业译创中的合理改写。',
         ],
       },
     },
@@ -210,7 +210,7 @@ export const TEACHING: CvSection = {
           'Taught two Cambridge KET classes and New Concept English; authored lesson plans, courseware and weekly practice sets, tracking mastery via periodic assessments.',
         ],
         zh: [
-          '主讲两个剑桥 KET 班及《新概念英语》课程，独立编写教案、课件和每周配套练习，并通过阶段测评跟踪考点掌握情况以调整教学节奏。',
+          '主讲两个剑桥 KET 班和《新概念英语》课程，自编教案、课件和每周练习，用阶段测试跟踪学生对考点的掌握情况，据此调整教学节奏。',
         ],
       },
     },
@@ -230,7 +230,7 @@ export const TEACHING: CvSection = {
           'Supported middle-school English classes; tracked interaction frequency and topic mastery quantitatively to run differentiated tutoring and error-attribution reports for parents.',
         ],
         zh: [
-          '协助主讲教师带中学英语课，量化记录课堂互动频次和知识点掌握情况，据此分层做一对一辅导，并定期向家长反馈错题归因。',
+          '协助主讲教师上中学英语课，逐项记录课堂互动次数和知识点掌握情况，再按学生水平分层辅导，并定期向家长反馈错题原因。',
         ],
       },
     },
@@ -255,14 +255,14 @@ export const EXPERIENCE: CvSection = {
           'Contributed to a RAG knowledge base over internal business documents (preprocessing and ingestion); supported ERP and WMS maintenance and testing.',
         ],
         zh: [
-          '基于 Ollama 在企业内网部署并测试量化开源大模型，对比不同配置下的推理吞吐表现，为模型选型提供实测数据。',
-          '参与搭建基于检索增强生成（RAG）的企业内部知识库，负责业务文档的预处理与入库，并协助维护与测试 ERP、WMS 系统。',
+          '用 Ollama 在公司内网部署并测试量化后的开源大模型，对比不同配置下的推理吞吐量，为模型选型提供实测数据。',
+          '参与搭建基于检索增强生成（RAG）的企业内部知识库，负责业务文档的预处理与入库，并协助维护和测试 ERP、WMS 系统。',
         ],
       },
     },
     {
       when: { en: 'Apr 2025 to May 2025', zh: '2025.04 – 2025.05' },
-      title: { en: 'Intern, Overseas Buyer Vlog Team', zh: '实习生 · 境外采购商 Vlog 工作组' },
+      title: { en: 'Intern, Overseas Buyer Vlog Team', zh: '境外采购商 Vlog 工作组实习生' },
       org: {
         en: 'External Liaison Department, China Foreign Trade Centre (Canton Fair)',
         zh: '中国对外贸易中心集团有限公司（广交会）对外联络部',
@@ -274,8 +274,8 @@ export const EXPERIENCE: CvSection = {
           'One video passed 100,000 views on the Canton Fair’s official overseas accounts. Also helped run the awards ceremony and two cultural-experience activities.',
         ],
         zh: [
-          '带领三人小组建立从策划到现场执行的标准化流程，在展会期间采访境外采购商，累计交付 20 余条宣传视频。',
-          '其中一条视频在广交会官方海外账号播放量破 10 万。另协助筹办颁奖典礼及两项传统文化体验活动。',
+          '带领三人小组建立从策划到现场执行的标准化流程，展会期间采访境外采购商，累计交付 20 余条宣传视频。',
+          '其中一条在广交会海外官方账号播放量超过 10 万。另协助筹办颁奖典礼和两项传统文化体验活动。',
         ],
       },
     },
@@ -330,7 +330,7 @@ export const WRITING_MEDIA: CvSection = {
         en: [
           'Technology and digital-practice articles on a leading Chinese technology platform; four pieces, more than 181,000 cumulative reads.',
         ],
-        zh: ['在国内知名科技媒体少数派发表四篇技术与数字生活类文章，累计阅读量超 18.1 万。'],
+        zh: ['在国内知名科技媒体少数派发表四篇技术与数字生活类文章，累计阅读量超 18 万。'],
       },
     },
     {
@@ -356,7 +356,7 @@ export const WRITING_MEDIA: CvSection = {
           'Wrote and published widely read features; interviewed community figures including the president of the United Chinese Association of Southern California; ran homecoming reception.',
         ],
         zh: [
-          '撰写并发布多篇高阅读量报道，采访美国南加州华人联合总会会长等人士，并负责校友返校接待工作。',
+          '撰写并发布校友报道，采访美国南加州华人联合总会会长等人士，并负责校友返校接待工作。',
         ],
       },
     },
