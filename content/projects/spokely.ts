@@ -15,11 +15,11 @@ export const spokely: Project = {
   titleZh: 'Spokely',
   subtitle: {
     en: 'A readable prosody score over your English script, without changing a word',
-    zh: '不改动原稿一字，把英文讲稿排成一眼能跟着读的韵律谱',
+    zh: '不改动原稿一字，把英文讲稿排成一眼能跟着读的标注稿',
   },
   blurb: {
     en: 'An open-source Next.js studio (MIT) that lays breath groups, focus, weak forms, links and pitch contours over your own script, paired with ASR-verified audio and a public counter-evidence audit.',
-    zh: '把英文讲稿标成韵律谱的开源网页工具（MIT 许可），帮助非母语者看清意群、重音、弱读和连读。原稿一字不改，标注直接画在讲稿上；示范音均用语音识别逐词核对，相关反证文献也一并公开。',
+    zh: '给英文讲稿做朗读标注的开源网页工具（MIT 许可），帮助非母语者看清意群、重音、弱读和连读。原稿一字不改，标注直接画在讲稿上；示范音均用语音识别逐词核对，相关反证文献也一并公开。',
   },
   period: { en: 'Nov to Dec 2026 · Shipped', zh: '2026 年 11 月至 12 月 · 已上线' },
   role: {
@@ -58,7 +58,7 @@ export const spokely: Project = {
     thumb: { src: '/work/spokely/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
       en: 'The Spokely studio on a warm-paper canvas: the 37-word English script and four delivery presets labelled by evidence tier on the left, and the six-group prosody score with layer toggles, playback speed control, rehearsal and export buttons, and notation legend on the right.',
-      zh: '暖纸色调的 Spokely 工作台：左侧为 37 词英文讲稿与四套带证据等级标签的预设，右侧为六组韵律谱、图层开关、语速控制、提词排练、导出按钮及记谱图例。',
+      zh: '暖纸色调的 Spokely 工作台：左侧为 37 词英文讲稿与四套带证据等级标签的预设，右侧为分成六个意群的标注稿、图层开关、语速控制、提词排练、导出按钮及记谱图例。',
     },
   },
   film: {
@@ -196,7 +196,7 @@ export const spokely: Project = {
       h: 1800,
       alt: {
         en: 'Close-up of the Spokely prosody score panel: score and plain view toggle, six layer toggles (Focus, Weak Form, Chunks, Linking, Tone, Breath), full-script and per-paragraph audio controls with 1x speed selector, six annotated breath groups with contours, hollow-dot anchors, weak forms, clitic join and linking arcs, and the six-item legend underneath.',
-        zh: 'Spokely 韵律谱面板特写：含谱面与纯文本切换、六个图层开关、播放与 1× 语速按钮、六组带语调线和连读弧线的意群，以及底部图例。',
+        zh: 'Spokely 标注稿面板特写：含谱面与纯文本切换、六个图层开关、播放与 1× 语速按钮、六组带语调线和连读弧线的意群，以及底部图例。',
       },
       caption: {
         en: 'Score panel with six independent layer toggles.',
