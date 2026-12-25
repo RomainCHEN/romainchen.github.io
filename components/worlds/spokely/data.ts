@@ -191,11 +191,11 @@ export const STUDIO_COPY = {
 export const STAGE_COPY = {
   label: {
     en: 'Spokely’s prosody score for its fictional 37-word demo script, in six thought groups. Layer by layer, weak forms shrink, each line’s nucleus turns bold with a tone contour under it, and arcs join the words the score links. Behind it, two of the lines on the dark rehearsal stage.',
-    zh: 'Spokely 为虚构的 37 词示例讲稿生成的韵律谱，共六个意群。各层标注依次出现：弱读变小，每行的调核加粗，下方画出语调线，标了连读的词之间连上弧线。背后是深色排练舞台上的其中两行。',
+    zh: 'Spokely 为虚构的 37 词示例讲稿生成的标注稿，共六个意群。各层标注依次出现：弱读变小，每行的调核加粗，下方画出语调线，标了连读的词之间连上弧线。背后是深色排练舞台上的其中两行。',
   },
   group: {
     en: 'Spokely’s prosody score for its fictional demo script, with the studio’s layer switches',
-    zh: 'Spokely 示例讲稿的韵律谱，附工作台的图层开关',
+    zh: 'Spokely 为示例讲稿生成的标注稿，附工作台的图层开关',
   },
   plainText: {
     en: 'The script without marks.',

@@ -108,8 +108,8 @@ export const RESEARCH: CvSection = {
           'Piloted with two teachers; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
         ],
         zh: [
-          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过则最多重试 3 次。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商模型投票审核、教师采纳后用于后续出题。',
-          '2026 年 10 月与 2 位一线教师完成 3 轮试点。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题结果经 Holm 校正仍显著。11 月提交结题报告，论文手稿撰写中，拟投 *IEEE Transactions on Learning Technologies*（IEEE TLT）。',
+          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
+          '2026 年 10 月 2 位一线英语教师共试用 3 次，发现了初始校验漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
         ],
       },
     },
@@ -117,7 +117,7 @@ export const RESEARCH: CvSection = {
       when: { en: 'Nov to Dec 2026', zh: '2026.11 – 2026.12' },
       title: {
         en: 'Spokely: open-source English prosody score studio (spokely.z-chen.dev)',
-        zh: 'Spokely：把英文讲稿标成韵律谱的开源网页工具',
+        zh: 'Spokely：把英文讲稿标注成自然口播稿的开源网页工具',
       },
       org: {
         en: 'Open-source Next.js studio (MIT) · sole developer and literature audit',
@@ -130,7 +130,7 @@ export const RESEARCH: CvSection = {
         ],
         zh: [
           '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回词的位置编号，不回传原稿里的词；6 轮真实模型测试中，标注结果均一字不差地还原了原稿。配套 589 个单元测试和 121 个端到端测试。',
-          '提供四种 MiMo 示范音色，按谱面停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的韵律谱在浏览器打开即可逐行播放示范音。整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
+          '提供四种 MiMo 示范音色，按谱面停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的标注稿在浏览器打开即可逐行播放示范音。整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
         ],
       },
     },
