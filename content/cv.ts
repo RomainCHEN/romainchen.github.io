@@ -43,7 +43,10 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-25T18:00';
+export const RESUME_UPDATED = '2026-12-26T18:00';
+
+/** The résumé stamp's date part, which /zh/cv/ shows. */
+export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
 
 /**
  * This is the academic CV, written for graduate admissions in learning
@@ -109,7 +112,7 @@ export const RESEARCH: CvSection = {
         ],
         zh: [
           '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
-          '2026 年 10 月 2 位一线英语教师共试用 3 次，发现了初始校验漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
+          '2026 年 10 月两位一线英语教师共试用 3 次，发现了初始校验漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
         ],
       },
     },

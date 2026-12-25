@@ -6,7 +6,7 @@ import '@/components/brand/brand.css';
 import { Entry } from '@/components/cv/Entry';
 import { LogoTile } from '@/components/cv/LogoTile';
 import '@/components/cv/cv.css';
-import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, SKILLS } from '@/content/cv';
+import { CV_SECTIONS, CV_UPDATED, CV_UPDATED_ON, RESUME_UPDATED, RESUME_UPDATED_ON, SKILLS } from '@/content/cv';
 import { ROLE_LINE, SITE, SOCIAL, UI } from '@/content/site';
 import { skillMarks } from '@/lib/brand';
 import { inline } from '@/lib/inline';
@@ -53,6 +53,9 @@ export async function generateMetadata({
 export default async function CvPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
   const details = locale === 'en' ? 'Details' : '详情';
+  /* The Chinese page is revised with the Chinese résumé, so it carries that
+     document's date; the English page carries the CV's. */
+  const updatedOn = locale === 'en' ? CV_UPDATED_ON : RESUME_UPDATED_ON;
 
   return (
     <div className="cv-page">
@@ -112,7 +115,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
               <span aria-hidden="true">↓</span>
             </a>
             <span className="ml-2 text-aux text-muted">
-              {UI.lastUpdated[locale]} <span className="font-mono text-data tnum">{CV_UPDATED_ON}</span>
+              {UI.lastUpdated[locale]} <span className="font-mono text-data tnum">{updatedOn}</span>
             </span>
           </div>
         </div>
