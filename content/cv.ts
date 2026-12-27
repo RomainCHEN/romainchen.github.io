@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-27T16:30';
+export const CV_UPDATED = '2026-12-28T01:00';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-27T16:30';
+export const RESUME_UPDATED = '2026-12-28T01:00';
 
 /** The résumé stamp's date part, which /zh/cv/ shows. */
 export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
@@ -128,11 +128,11 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Built a streaming index-only LLM annotation harness with deterministic normalisation and client token-reconstruction checks (6 / 6 eval runs exact; 589 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
+          'Built a streaming LLM annotation pipeline where the model returns only positions and labels and the client verifies the text (6 / 6 eval runs exact; 589 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
           'Added MiMo reference audio in four voices, each clip checked against the script by ASR (calibrated on 22 transcripts) before it plays, with score-timed pauses, 0.85–1.5× speed scaling and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
         ],
         zh: [
-          '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回词的位置编号，不回传原稿里的词；6 轮真实模型测试中，标注结果均一字不差地还原了原稿。配套 589 个单元测试和 121 个端到端测试。',
+          '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回位置与标注，不返回正文，程序据此重建原文；6 轮真实模型测试中，重建文本与原文逐字一致。配套 589 个单元测试和 121 个端到端测试。',
           '提供四种 MiMo 示范音色，按谱面停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的标注稿在浏览器打开即可逐行播放示范音。整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
         ],
       },
