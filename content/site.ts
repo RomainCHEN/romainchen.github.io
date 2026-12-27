@@ -71,7 +71,7 @@ export const UI = {
   prevProject: { en: 'Previous', zh: '上一篇' },
   adjacent: { en: 'Adjacent case studies', zh: '前后项目' },
   downloadCv: { en: 'Download CV (PDF)', zh: '下载英文简历（PDF）' },
-  downloadCvZh: { en: 'Chinese résumé (PDF)', zh: '中文简历（PDF）' },
+  downloadCvZh: { en: 'Chinese résumé (PDF)', zh: '下载中文简历（PDF）' },
   lastUpdated: { en: 'Updated', zh: '更新于' },
   notFoundTitle: { en: 'This page is not here', zh: '这个页面找不到了' },
   /*

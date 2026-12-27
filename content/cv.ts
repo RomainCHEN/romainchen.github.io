@@ -1,11 +1,19 @@
 import type { L } from './types';
 
+export interface CvLink {
+  /** The visible text, e.g. fyp.z-chen.dev. */
+  value: string;
+  href: string;
+}
+
 export interface CvEntry {
-  /** Left margin: dates, set in mono. */
-  when: L;
+  /** Left margin: dates, set in mono. Omitted where there is no date to show. */
+  when?: L;
   title: L;
   org?: L;
   place?: L;
+  /** Project links, printed after the organisation line. */
+  links?: CvLink[];
   /** Bullet points. Keep to two or three; a CV is not a diary. */
   points: L<string[]>;
 }
@@ -24,7 +32,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-28T02:10';
+export const CV_UPDATED = '2026-12-28T03:30';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +51,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-28T02:10';
+export const RESUME_UPDATED = '2026-12-28T03:30';
 
 /** The résumé stamp's date part, which /zh/cv/ shows. */
 export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
@@ -102,18 +110,19 @@ export const RESEARCH: CvSection = {
         zh: 'PaperCraft：面向剑桥 KET / PET 的教师在环大模型出题',
       },
       org: {
-        en: 'Final year project at Macao Polytechnic University (completed) · sole developer and research design',
+        en: 'Final year project at Macao Polytechnic University (completed) · sole developer and researcher',
         zh: '澳门理工大学毕业设计（已完成）· 独立开发与研究设计',
       },
+      links: [{ value: 'fyp.z-chen.dev', href: 'https://fyp.z-chen.dev' }],
       points: {
         en: [
-          'Designed a controlled LLM authoring pipeline with a fixed call sequence, deterministic checks and error-aware retry across 15 item types. An offline loop turns repeated teacher edits into candidate rules, which a second model family audits before they reach later drafts.',
-          'Piloted with two teachers in Oct 2026; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). The final report was submitted in Nov 2026, and a manuscript for *IEEE Transactions on Learning Technologies* is drafted but not yet submitted.',
+          'Designed a controlled LLM authoring pipeline with a fixed call sequence, deterministic checks and error-aware retry across 15 reading and writing item types. An offline loop turns repeated teacher edits into candidate rules, which a second model family audits before they reach later drafts.',
+          'Piloted with two teachers in Oct 2026; each session closed with SUS and NASA-TLX questionnaires. In offline tests on 40 paired topics, with the teacher’s four-rule bundle on and off, drafts that spread gap keys over word classes rose from 7 to 36 (Holm-corrected). The final report was submitted in Nov 2026; a manuscript for *IEEE Transactions on Learning Technologies* is drafted but not yet submitted.',
           'A blocking check cut longest-option cues from 31 to 17 of 84 questions at 2.65 times the model calls, so the deployed system warns and leaves the blocking check optional.',
         ],
         zh: [
-          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道检查，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
-          '2026 年 10 月两位一线英语教师共试用 3 次，发现了初始检查漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
+          '按固定顺序调用模型生成 15 种读写题型初稿，交付教师前先经 7 道检查，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
+          '2026 年 10 月两位一线英语教师共试用 3 次，每场结束后填写 SUS 与 NASA-TLX 量表，发现了初始检查漏掉的 4 处问题。离线配对测试中，同一批 40 组配对话题在规则启用前后各生成一份初稿，把考点分散到多个词类的初稿由 7 份增至 36 份（Holm 校正）。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
           '阻断式检查把正确选项偏长的题目从 84 题中的 31 题降到 17 题，模型调用却增至 2.65 倍。系统默认只提示，阻断式检查留作可选。',
         ],
       },
@@ -121,16 +130,20 @@ export const RESEARCH: CvSection = {
     {
       when: { en: 'Nov to Dec 2026', zh: '2026.11 – 2026.12' },
       title: {
-        en: 'Spokely: open-source English prosody score studio (spokely.z-chen.dev)',
+        en: 'Spokely: open-source English prosody score studio',
         zh: 'Spokely：把英文讲稿标注成自然口播稿的开源网页工具',
       },
       org: {
         en: 'Open-source Next.js studio (MIT) · sole developer and literature audit',
-        zh: 'spokely.z-chen.dev · Next.js · MIT 许可 · 独立开发与文献核查',
+        zh: 'Next.js · MIT 许可 · 独立开发与文献核查',
       },
+      links: [
+        { value: 'spokely.z-chen.dev', href: 'https://spokely.z-chen.dev' },
+        { value: 'github.com/RomainCHEN/spokely', href: 'https://github.com/RomainCHEN/spokely' },
+      ],
       points: {
         en: [
-          'Built a streaming LLM annotation pipeline where the model returns only positions and labels and the client verifies the text (6 / 6 eval runs exact; 589 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
+          'Built a streaming LLM annotation pipeline where the model returns only positions and labels and the client verifies the text, marking breath groups, focus, weak forms, links and tone without altering a word. It scored 6 / 6 exact on the evaluation runs and is covered by 589 Vitest unit and 121 Playwright e2e tests.',
           'Added reference audio in four voices; speech recognition checks each clip against the script before it plays, so a misread line is regenerated rather than heard. The score exports as one self-contained SVG that plays in a browser.',
           'A 176-reference review and a 40-paper audit of 2023–2026 work grounded the design, and five counter-findings changed what the product claims.',
         ],
@@ -153,8 +166,8 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Screened 3,240 films and 1,464 series listed on English Wikipedia; about 55% of the English titles share no content word with a CC-CEDICT gloss of the Chinese title. Memorisation probes separated recall from translation: the models reproduced 8 of 8 well-known films but recognised none of 30 DramaBox micro-dramas.',
-          'Designed a four-stage LLM prompting pipeline with an ablation study: precedent retrieval, three-tier corpus rules, synopsis self-check and justification. Evaluation is planned with a cross-family judge and Best–Worst Scaling by first-language English and Chinese readers.',
+          'Screened 3,240 films and 1,464 series listed on English Wikipedia; about 55% of the English titles share no content word with a CC-CEDICT gloss of the Chinese title. Memorisation probes separated recall from translation: the two tested LLMs reproduced 8 of 8 well-known films but recognised none of 30 DramaBox micro-dramas.',
+          'Designed a four-stage LLM prompting pipeline of precedent retrieval, three-tier corpus rules, synopsis self-check and justification; the planned ablation study removes one module at a time or withholds the poster. Evaluation will use a cross-family judge and Best–Worst Scaling by first-language English and Chinese readers.',
         ],
         zh: [
           '初筛英文维基百科收录的 3,240 部电影和 1,464 部剧集，约 55% 的英文片名与中文原名无实词重合，同时收录 DramaBox 微短剧语料。两个受测模型均说不出 30 部微短剧中任何一部的英文片名或剧情，说明模型面对新片名时是在翻译，而不是回忆现成译名。',
@@ -163,26 +176,7 @@ export const RESEARCH: CvSection = {
       },
     },
     {
-      when: { en: 'Jul to Sep 2026', zh: '2026.07 – 2026.09' },
-      title: {
-        en: 'IELTS Coach: Agent Skill for customised IELTS Speaking and Writing preparation',
-        zh: 'IELTS Coach：个性化雅思口语与写作备考 Agent Skill',
-      },
-      org: {
-        en: 'Open-source learning tool (MIT) · sole developer',
-        zh: '开源项目（MIT 许可）· 独立开发',
-      },
-      points: {
-        en: [
-          'Released an MIT-licensed Agent Skill that interviews learners through a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank). It keeps state as JSON across seasons, builds a static study site, and calls a vision model through MCP to read charts before a text model writes the essay.',
-        ],
-        zh: [
-          '通过表单收集学习者的真实经历，对照雅思四项评分标准生成范文，覆盖 2026 年 9–12 月考季 100 个口语话题。支持跨会话记录进度，换季时核对题库数量；写图表作文时先调用视觉模型识别图表，再由文本模型成文，并生成备考网站。',
-        ],
-      },
-    },
-    {
-      when: { en: 'Oct 2025 to present', zh: '2025.10 至今' },
+      when: { en: 'Oct 2025 to present', zh: '2025.10 ‒ 至今' },
       title: {
         en: 'Transcreation in the age of generative AI: human translators versus LLMs in film title translation',
         zh: '生成式 AI 时代的片名译创：人工译者与大语言模型对比',
@@ -200,6 +194,28 @@ export const RESEARCH: CvSection = {
         ],
       },
     },
+    {
+      when: { en: 'Jul to Sep 2026', zh: '2026.07 – 2026.09' },
+      title: {
+        en: 'IELTS Coach: Agent Skill for customised IELTS Speaking and Writing preparation',
+        zh: 'IELTS Coach：个性化雅思口语与写作备考 Agent Skill',
+      },
+      org: {
+        en: 'Open-source learning tool (MIT) · sole developer',
+        zh: '开源项目（MIT 许可）· 独立开发',
+      },
+      links: [
+        { value: 'github.com/RomainCHEN/ielts-coach', href: 'https://github.com/RomainCHEN/ielts-coach' },
+      ],
+      points: {
+        en: [
+          'Released an MIT-licensed Agent Skill that interviews learners through a multi-step form before generating band-calibrated answers across 100 topics (Sep–Dec 2026 bank). It keeps state as JSON across seasons, builds a static study site, and calls a vision model through MCP to read charts before a text model writes the essay.',
+        ],
+        zh: [
+          '通过表单收集学习者的真实经历，对照雅思四项评分标准生成范文，覆盖 2026 年 9–12 月考季 100 个口语话题。支持跨会话记录进度，换季时核对题库数量；写图表作文时先调用视觉模型识别图表，再由文本模型成文，并生成备考网站。',
+        ],
+      },
+    },
   ],
 };
 
@@ -209,7 +225,7 @@ export const TEACHING: CvSection = {
   entries: [
     {
       when: { en: 'May 2024 to Sep 2025', zh: '2024.05 – 2025.09' },
-      title: { en: 'Primary English Teacher, Cambridge KET', zh: '小学英语教师（兼职）' },
+      title: { en: 'Primary English Teacher, Cambridge KET (Part-time)', zh: '小学英语教师（兼职）' },
       org: { en: 'Guangzhou Bella Education Technology', zh: '广州贝拉教育科技有限公司' },
       place: { en: 'Guangzhou', zh: '广州' },
       points: {
@@ -294,7 +310,7 @@ export const AWARDS: CvSection = {
     {
       when: { en: '2025', zh: '2025' },
       title: {
-        en: 'First Place, CIUTI Short Video Contest, on the power of human translation and interpreting in the age of AI',
+        en: 'First Place, CIUTI (International Standing Conference of University Institutes of Translators and Interpreters) Short Video Contest, on the power of human translation and interpreting in the age of AI',
         zh: 'CIUTI（国际大学翻译学院联合会）短视频大赛一等奖（主题：人工智能时代人类翻译的力量）',
       },
       points: { en: [], zh: [] },
@@ -308,9 +324,8 @@ export const AWARDS: CvSection = {
       points: { en: [], zh: [] },
     },
     {
-      when: { en: 'Certification', zh: '证书' },
       title: {
-        en: 'NCRE Level 3, Linux application and development',
+        en: 'National Computer Rank Examination (NCRE) Level 3, Linux application and development',
         zh: '全国计算机等级考试三级（Linux 应用与开发技术）',
       },
       points: { en: [], zh: [] },
@@ -332,7 +347,7 @@ export const WRITING_MEDIA: CvSection = {
       title: { en: 'Contracted author, sspai Matrix', zh: '少数派 Matrix 签约作者' },
       points: {
         en: [
-          'Technology and digital-practice articles on a leading Chinese technology platform; four pieces, more than 180,000 cumulative reads.',
+          'Technology articles on a leading Chinese technology platform; four pieces, more than 180,000 cumulative reads.',
         ],
         zh: ['在国内知名科技媒体少数派发表四篇技术与数字生活类文章，累计阅读量超 18 万。'],
       },
@@ -368,26 +383,31 @@ export const WRITING_MEDIA: CvSection = {
 };
 
 /**
- * The writing record the CV's second page carries: one entry, the readership
- * figure the header's sspai link leads to.
+ * The writing record the CV's second page carries. The 2017 start belongs to
+ * the sspai account alone; the WeChat account's start date is not recorded,
+ * so the two are listed separately.
  */
 export const CV_WRITING: CvSection = {
   id: 'writing',
   heading: { en: 'Writing & media', zh: '写作与传播' },
   entries: [
     {
-      when: { en: 'Since Aug 2017', zh: '2017.08 至今' },
+      when: { en: 'Aug 2017 to present', zh: '2017.08 ‒ 至今' },
+      title: { en: 'Contracted author, sspai Matrix', zh: '少数派 Matrix 签约作者' },
+      points: {
+        en: ['Four technology articles on sspai, more than 180,000 cumulative reads.'],
+        zh: ['在少数派发表四篇技术类文章，累计阅读量超 18 万。'],
+      },
+    },
+    {
+      when: { en: 'Ongoing', zh: '持续进行' },
       title: {
-        en: 'Contracted author, sspai Matrix; “English, Seriously” (WeChat)',
-        zh: '少数派 Matrix 签约作者 · 公众号「一本正经说英语」主理人',
+        en: 'Author, “English, Seriously” (WeChat)',
+        zh: '公众号「一本正经说英语」主理人',
       },
       points: {
-        en: [
-          'Four technology and digital-practice articles on sspai, more than 180,000 cumulative reads; a WeChat column on English etymology and historical linguistics.',
-        ],
-        zh: [
-          '在少数派发表四篇技术与数字生活类文章，累计阅读量超 18 万；公众号撰写英语词源与历史语言学专栏。',
-        ],
+        en: ['A WeChat column on English etymology and historical linguistics.'],
+        zh: ['公众号撰写英语词源与历史语言学专栏。'],
       },
     },
   ],
@@ -401,13 +421,13 @@ export const SKILLS = {
       items: {
         en: [
           'Cantonese (native)',
-          'Mandarin (native)',
+          'Mandarin (native; Putonghua Level 2-A)',
           'English (fluent, IELTS 7.5)',
-          'Japanese (intermediate, JLPT N4)',
+          'Japanese (basic, JLPT N4)',
         ],
         zh: [
           '粤语（母语）',
-          '普通话（母语）',
+          '普通话（母语，二级甲等）',
           '英语（熟练，IELTS 7.5）',
           '日语（JLPT N4）',
         ],

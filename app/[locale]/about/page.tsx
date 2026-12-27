@@ -50,7 +50,7 @@ const T = {
 
 /** The first year in an entry's dates, for the timeline's margin. */
 function year(entry: CvEntry): string {
-  return entry.when.en.match(/\d{4}/)?.[0] ?? entry.when.en;
+  return entry.when?.en.match(/\d{4}/)?.[0] ?? entry.when?.en ?? '';
 }
 
 /**
@@ -206,7 +206,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                         {entry.org?.[locale]}
                         {entry.place ? ` · ${entry.place[locale]}` : ''}
                       </p>
-                      <p className="mt-0.5 font-mono text-data text-muted tnum">{entry.when[locale]}</p>
+                      {entry.when ? (
+                        <p className="mt-0.5 font-mono text-data text-muted tnum">{entry.when[locale]}</p>
+                      ) : null}
                     </>
                   }
                   panel={
@@ -243,7 +245,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   <h3 className="mt-4 font-display text-lg leading-snug text-ink text-pretty">
                     {entry.title[locale]}
                   </h3>
-                  <p className="mt-1 font-mono text-data text-muted tnum">{entry.when[locale]}</p>
+                  {entry.when ? (
+                    <p className="mt-1 font-mono text-data text-muted tnum">{entry.when[locale]}</p>
+                  ) : null}
                   {reads ? (
                     <p className="about-reads mt-4">
                       <span className="font-display tnum">{reads.n}</span>
