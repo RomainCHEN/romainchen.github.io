@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { Fragment, cloneElement, isValidElement, type ReactNode } from 'react';
 import { Reveal } from '@/components/Reveal';
 import { BrandGlyph, OrgLogo } from '@/components/brand/Brand';
 import '@/components/brand/brand.css';
@@ -12,6 +13,33 @@ import { skillMarks } from '@/lib/brand';
 import { inline } from '@/lib/inline';
 import { asLocale, localeParams } from '@/lib/locale';
 import { alternates, social } from '@/lib/meta';
+
+/* A compound word that breaks at its hyphen loses the hyphen when the text is
+   extracted: "Holm-" and "corrected" read back as "Holmcorrected". Compounds
+   stay whole wherever the CV wraps its own text. */
+const COMPOUND = /([A-Za-z]+(?:-[A-Za-z]+)+)/g;
+
+function keepCompounds(node: ReactNode): ReactNode {
+  if (typeof node === 'string') {
+    return node.split(COMPOUND).map((part, i) =>
+      i % 2 ? (
+        <span key={i} className="whitespace-nowrap">
+          {part}
+        </span>
+      ) : (
+        <Fragment key={i}>{part}</Fragment>
+      ),
+    );
+  }
+  if (Array.isArray(node)) {
+    return node.map((child, i) => <Fragment key={i}>{keepCompounds(child)}</Fragment>);
+  }
+  if (isValidElement(node)) {
+    const children = (node.props as { children?: ReactNode }).children;
+    return children === undefined ? node : cloneElement(node, undefined, keepCompounds(children));
+  }
+  return node;
+}
 
 export function generateStaticParams() {
   return localeParams();
@@ -144,7 +172,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                     <>
                       <div className="cv-titlerow flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
                         <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
-                          {entry.title[locale]}
+                          {keepCompounds(entry.title[locale])}
                         </h3>
                         <p data-print-label className="cv-when font-mono text-data text-muted tnum sm:whitespace-nowrap">
                           {entry.when[locale]}
@@ -152,8 +180,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                       </div>
                       {entry.org ? (
                         <p data-print-muted className="cv-org measure mt-1.5 text-aux text-ink-soft text-pretty">
-                          {entry.org[locale]}
-                          {entry.place ? ` · ${entry.place[locale]}` : ''}
+                          {keepCompounds(`${entry.org[locale]}${entry.place ? ` · ${entry.place[locale]}` : ''}`)}
                         </p>
                       ) : null}
                     </>
@@ -166,7 +193,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                         {points.map((point, j) => (
                           <li key={j} className="flex gap-3 text-base leading-relaxed text-ink-soft">
                             <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-rule-strong" />
-                            <span className="text-pretty">{inline(point)}</span>
+                            <span className="text-pretty">{keepCompounds(inline(point))}</span>
                           </li>
                         ))}
                       </ul>
@@ -190,7 +217,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
               exists, the name always. On paper the marks drop out and the
               names run inline with " · " between them (brand.css). */}
           <dl data-skills className="cv-skills">
-            {SKILLS.groups.filter((group) => group.label.en !== 'Languages').map((group) => (
+            {SKILLS.groups.map((group) => (
               <div key={group.label.en} className="cv-skill-group">
                 <dt data-print-label className="cv-label">
                   {group.label[locale]}
