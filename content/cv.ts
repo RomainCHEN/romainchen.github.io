@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-22T12:00';
+export const CV_UPDATED = '2026-12-27T16:30';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-26T18:00';
+export const RESUME_UPDATED = '2026-12-27T16:30';
 
 /** The résumé stamp's date part, which /zh/cv/ shows. */
 export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
@@ -79,12 +79,12 @@ export const EDUCATION: CvSection = {
       },
       points: {
         en: [
-          'Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English; in progress: data mining and B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (Prof. Chen Lang).',
-          'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, software engineering, web development, AI, data science; in progress: NLP, machine translation, computer security.',
+          'Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English, data mining; B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (proposal approved; Prof. Chen Lang).',
+          'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, computer security, software engineering, web development, AI, NLP, machine translation, data science.',
         ],
         zh: [
-          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、语言学导论。在修翻译数据挖掘与应用。毕业论文研究如何用官方译名语料和海报、简介约束大模型的影视片名翻译，指导教师为陈朗教授。',
-          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、计算机网络、软件工程、网页设计与开发、人工智能、数据科学与商业分析。在修自然语言处理、机器翻译与计算机安全。',
+          '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、翻译数据挖掘与应用、语言学导论。毕业论文研究如何用官方译名语料和海报、简介约束大模型的影视片名翻译，指导教师为陈朗教授。',
+          '澳门理工计算机方向：主修数据结构与算法、Python / Java 程序设计、计算机组成原理、数据库设计、离散数学、计算机网络、计算机安全、软件工程、网页设计与开发。人工智能与数据方向修读人工智能、自然语言处理、机器翻译、数据科学与商业分析。',
         ],
       },
     },
