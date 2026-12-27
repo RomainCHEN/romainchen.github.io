@@ -31,5 +31,5 @@ export const EC = {
 
   /** A pilot session card. */
   session: { en: 'Session', zh: '第' } as L,
-  sessionTail: { en: '', zh: ' 轮' } as L,
+  sessionTail: { en: '', zh: ' 次' } as L,
 } as const;
