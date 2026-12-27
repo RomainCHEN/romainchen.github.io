@@ -115,6 +115,14 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
             <a href={`mailto:${SITE.email}`} className="tint hover:text-ink">
               <span className="link-draw">{SITE.email}</span>
             </a>
+            <a
+              href={SITE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tint hover:text-ink"
+            >
+              <span className="link-draw">{SITE.url.replace('https://', '')}</span>
+            </a>
             {/* Printed as the visible URL: a PDF that says only "LinkedIn" is
                 useless on paper. */}
             {SOCIAL.map((s) => (
@@ -134,11 +142,17 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3" data-print="hide">
-            <a href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`} className="btn-ink press">
+            <a
+              href={`/cv-zeming-chen.pdf?v=${CV_UPDATED}`}
+              className={locale === 'zh' ? 'cv-btn-line press' : 'btn-ink press'}
+            >
               {UI.downloadCv[locale]}
               <span aria-hidden="true">↓</span>
             </a>
-            <a href={`/resume-zh.pdf?v=${RESUME_UPDATED}`} className="cv-btn-line press">
+            <a
+              href={`/resume-zh.pdf?v=${RESUME_UPDATED}`}
+              className={locale === 'zh' ? 'btn-ink press' : 'cv-btn-line press'}
+            >
               {UI.downloadCvZh[locale]}
               <span aria-hidden="true">↓</span>
             </a>
@@ -150,7 +164,12 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
       </header>
 
       {CV_SECTIONS.map((section, i) => (
-        <Reveal as="section" key={section.id} className="canvas field py-8" delay={i * 30}>
+        <Reveal
+          as="section"
+          key={section.id}
+          className={`canvas field py-8 cv-section-${section.id}`}
+          delay={i * 30}
+        >
           <div className="col-margin">
             <h2 id={section.id} data-print-label className="sticky cv-label">
               {section.heading[locale]}
@@ -174,13 +193,30 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
                         <h3 className="measure-display font-display text-lg leading-snug text-ink text-pretty">
                           {keepCompounds(entry.title[locale])}
                         </h3>
-                        <p data-print-label className="cv-when font-mono text-data text-muted tnum sm:whitespace-nowrap">
-                          {entry.when[locale]}
-                        </p>
+                        {entry.when ? (
+                          <p data-print-label className="cv-when font-mono text-data text-muted tnum sm:whitespace-nowrap">
+                            {entry.when[locale]}
+                          </p>
+                        ) : null}
                       </div>
-                      {entry.org ? (
+                      {entry.org || entry.links?.length ? (
                         <p data-print-muted className="cv-org measure mt-1.5 text-aux text-ink-soft text-pretty">
-                          {keepCompounds(`${entry.org[locale]}${entry.place ? ` · ${entry.place[locale]}` : ''}`)}
+                          {keepCompounds(
+                            `${entry.org ? entry.org[locale] : ''}${entry.place ? `${entry.org ? ' · ' : ''}${entry.place[locale]}` : ''}`,
+                          )}
+                          {entry.links?.map((link) => (
+                            <Fragment key={link.href}>
+                              {' · '}
+                              <a
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="cv-link"
+                              >
+                                {link.value}
+                              </a>
+                            </Fragment>
+                          ))}
                         </p>
                       ) : null}
                     </>
@@ -206,7 +242,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
         </Reveal>
       ))}
 
-      <Reveal as="section" className="canvas field py-8">
+      <Reveal as="section" className="canvas field py-8 cv-section-skills">
         <div className="col-margin">
           <h2 id="skills" data-print-label className="sticky cv-label">
             {SKILLS.heading[locale]}

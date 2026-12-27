@@ -149,6 +149,37 @@
   color: var(--accent);
 }
 
+/* Links under an entry's organisation line. The row opens the entry through a
+   full-row overlay on the toggle button, so a link sits above it. */
+.cv-link {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-strong);
+  transition:
+    color 160ms var(--ease-flow),
+    text-decoration-color 160ms var(--ease-flow);
+}
+
+.cv-link:hover,
+.cv-link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* The dash before each bullet: a warm grey dark enough to read on the ground
+   (3.69:1 on #f4efe6; dark 4.6:1 on #11100d). Only the CV's own list. */
+.cv-page .cv-points > li > span:first-child {
+  background-color: #857a65;
+}
+
+.dark .cv-page .cv-points > li > span:first-child {
+  background-color: #857c68;
+}
+
 .cv-entry h3 {
   max-width: 40rem;
   transition: color 160ms var(--ease-flow);
@@ -261,7 +292,7 @@
     text-align: left !important;
     padding-top: 0 !important;
     font-weight: 500 !important;
-    letter-spacing: 0.12em !important;
+    letter-spacing: 0.06em !important;
   }
 
   h2.cv-label {
@@ -278,10 +309,13 @@
   .cv-page {
     font-size: 9.2pt !important;
     line-height: 1.45 !important;
+    /* The middle dot separators (" · ") read tight at print size; a little
+       word spacing gives them the room of a normal word gap. */
+    word-spacing: 0.08em !important;
   }
 
   .cv-page > header {
-    padding-block: 0 4pt !important;
+    padding-block: 0 2pt !important;
     margin-bottom: 2pt !important;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -307,13 +341,13 @@
   .cv-page > header h1 + p + p {
     font-size: 9.4pt !important;
     line-height: 1.44 !important;
-    margin-top: 6pt !important;
+    margin-top: 4pt !important;
     color: var(--ink-soft) !important;
   }
 
   /* Contact links row. */
   .cv-page > header [data-print-muted] {
-    margin-top: 6pt !important;
+    margin-top: 4pt !important;
     gap: 2pt 18pt !important;
     font-size: 8.1pt !important;
     line-height: 1.38 !important;
@@ -338,7 +372,7 @@
     font-size: 8.5pt !important;
     line-height: 1.35 !important;
     font-weight: 500 !important;
-    letter-spacing: 0.12em !important;
+    letter-spacing: 0.06em !important;
     margin-top: 0 !important;
     padding-bottom: 3pt !important;
     border-bottom: 0.6pt solid var(--rule-strong) !important;
@@ -455,7 +489,7 @@
   .cv-page .cv-skills > .cv-skill-group {
     display: flex !important;
     align-items: baseline !important;
-    gap: 12pt !important;
+    gap: 8pt !important;
     margin-top: 0 !important;
     padding-top: 0 !important;
     border-top: 0 !important;
@@ -468,7 +502,7 @@
   }
 
   .cv-page .cv-skills .cv-skill-group > dt {
-    flex: 0 0 106pt !important;
+    flex: 0 0 92pt !important;
     margin-bottom: 0 !important;
     font-size: 7.7pt !important;
     line-height: 1.48 !important;
@@ -478,7 +512,7 @@
   }
 
   .cv-page .cv-skills .cv-skill-group > dd {
-    font-size: 9pt !important;
+    font-size: 8.8pt !important;
     line-height: 1.48 !important;
     color: var(--ink-soft) !important;
   }
@@ -494,5 +528,69 @@
   .cv-skills .skill-name {
     font-size: inherit !important;
     line-height: inherit !important;
+    white-space: nowrap !important;
+  }
+
+  /* Page 1 holds the header, education and all five project entries; the
+     spacing inside these two sections is tightened so the whole section
+     finishes on the first sheet and page 2 opens on the Teaching heading. */
+  .cv-page > section.cv-section-education,
+  .cv-page > section.cv-section-research {
+    margin-top: 9pt !important;
+  }
+
+  .cv-page > section.cv-section-education .col-margin,
+  .cv-page > section.cv-section-research .col-margin {
+    margin-bottom: 4pt !important;
+  }
+
+  .cv-page > section.cv-section-education .cv-entry + .cv-entry,
+  .cv-page > section.cv-section-research .cv-entry + .cv-entry {
+    margin-top: 5pt !important;
+  }
+
+  .cv-page > section.cv-section-education .cv-entry h3,
+  .cv-page > section.cv-section-research .cv-entry h3 {
+    font-size: 9.8pt !important;
+  }
+
+  .cv-page > section.cv-section-education .cv-org,
+  .cv-page > section.cv-section-research .cv-org {
+    font-size: 8.5pt !important;
+    line-height: 1.32 !important;
+    margin-top: 1.5pt !important;
+  }
+
+  .cv-page > section.cv-section-education ul.cv-points,
+  .cv-page > section.cv-section-research ul.cv-points {
+    margin-top: 2.5pt !important;
+  }
+
+  .cv-page > section.cv-section-education .cv-points > li,
+  .cv-page > section.cv-section-research .cv-points > li {
+    font-size: 8.7pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .cv-page > section.cv-section-education .cv-points > li + li,
+  .cv-page > section.cv-section-research .cv-points > li + li {
+    margin-top: 1.6pt !important;
+  }
+
+  /* Page 2: five shorter sections. Open the cadence a little so the second
+     sheet ends as full as the first. */
+  .cv-page > section.cv-section-teaching,
+  .cv-page > section.cv-section-experience,
+  .cv-page > section.cv-section-awards,
+  .cv-page > section.cv-section-writing,
+  .cv-page > section.cv-section-skills {
+    margin-top: 20pt !important;
+  }
+
+  .cv-page > section.cv-section-teaching .cv-entry + .cv-entry,
+  .cv-page > section.cv-section-experience .cv-entry + .cv-entry,
+  .cv-page > section.cv-section-awards .cv-entry + .cv-entry,
+  .cv-page > section.cv-section-writing .cv-entry + .cv-entry {
+    margin-top: 13pt !important;
   }
 }

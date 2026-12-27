@@ -1022,7 +1022,8 @@
      links after all the bullets. Paper has no use for the positioning; static
      keeps the stream in reading order. */
   .cv-page .xp-head,
-  .cv-page .link-draw {
+  .cv-page .link-draw,
+  .cv-page .cv-link {
     position: static !important;
   }
 
