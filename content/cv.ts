@@ -24,7 +24,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-28T01:00';
+export const CV_UPDATED = '2026-12-28T02:10';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -43,7 +43,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-28T01:00';
+export const RESUME_UPDATED = '2026-12-28T02:10';
 
 /** The résumé stamp's date part, which /zh/cv/ shows. */
 export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
@@ -79,8 +79,8 @@ export const EDUCATION: CvSection = {
       },
       points: {
         en: [
-          'Translation (GDUFS): EN–ZH translation, interpreting, CAT, Chinese culture in English, data mining; B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (proposal approved; Prof. Chen Lang).',
-          'Computer science (MPU): data structures & algorithms, Python, Java, databases, discrete math, networks, computer security, software engineering, web development, AI, NLP, machine translation, data science.',
+          'B.A. in Translation Studies, GDUFS: EN–ZH translation, interpreting, CAT, Chinese culture in English, data mining. B.A. thesis *Grounded Transcreation of Chinese Audiovisual Titles* (proposal approved Nov 2026; Prof. Chen Lang).',
+          'B.Sc. in Computer Science, MPU: data structures & algorithms, Python, Java, databases, discrete math, networks, computer security, software engineering, web development, AI, NLP, machine translation, data science.',
         ],
         zh: [
           '广外翻译方向：主修英汉对比翻译、基础笔译、中国文化英译、翻译与国际传播、交替传译、同声传译、计算机辅助翻译、翻译数据挖掘与应用、语言学导论。毕业论文研究如何用官方译名语料和海报、简介约束大模型的影视片名翻译，指导教师为陈朗教授。',
@@ -102,17 +102,19 @@ export const RESEARCH: CvSection = {
         zh: 'PaperCraft：面向剑桥 KET / PET 的教师在环大模型出题',
       },
       org: {
-        en: 'Final year project · sole developer and research design · completed',
-        zh: '毕业设计 · 独立开发与研究设计 · 已结题',
+        en: 'Final year project at Macao Polytechnic University (completed) · sole developer and research design',
+        zh: '澳门理工大学毕业设计（已完成）· 独立开发与研究设计',
       },
       points: {
         en: [
-          'Designed an authoring harness (fixed call sequence, deterministic checks, error-aware retry) and an offline rule-induction loop audited by a second model family across 15 item types; only teacher-accepted rules reach later drafts.',
-          'Piloted with two teachers; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). Final report submitted Nov 2026; manuscript in preparation for *IEEE Transactions on Learning Technologies* (IEEE TLT).',
+          'Designed a controlled LLM authoring pipeline with a fixed call sequence, deterministic checks and error-aware retry across 15 item types. An offline loop turns repeated teacher edits into candidate rules, which a second model family audits before they reach later drafts.',
+          'Piloted with two teachers in Oct 2026; two accepted word-class rules shifted drafts on 40 paired topics per part (Holm-corrected). The final report was submitted in Nov 2026, and a manuscript for *IEEE Transactions on Learning Technologies* is drafted but not yet submitted.',
+          'A blocking check cut longest-option cues from 31 to 17 of 84 questions at 2.65 times the model calls, so the deployed system warns and leaves the blocking check optional.',
         ],
         zh: [
-          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道校验，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
-          '2026 年 10 月两位一线英语教师共试用 3 次，发现了初始校验漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
+          '按固定顺序调用模型生成 15 种剑桥题型初稿，交付教师前先经 7 道检查，未通过自动重试，每份初稿最多调用 3 次模型。同类修改在 3 份初稿中出现后，由模型归纳为候选规则，经另一家厂商的模型复核、教师同意后用于后续出题。',
+          '2026 年 10 月两位一线英语教师共试用 3 次，发现了初始检查漏掉的 4 处问题。教师采纳的两条词类规则让初稿考查的词类明显更分散，40 组配对话题经 Holm 校正仍显著。11 月提交结题报告，期刊论文初稿已完成，拟投 *IEEE Transactions on Learning Technologies*。',
+          '阻断式检查把正确选项偏长的题目从 84 题中的 31 题降到 17 题，模型调用却增至 2.65 倍。系统默认只提示，阻断式检查留作可选。',
         ],
       },
     },
@@ -129,11 +131,13 @@ export const RESEARCH: CvSection = {
       points: {
         en: [
           'Built a streaming LLM annotation pipeline where the model returns only positions and labels and the client verifies the text (6 / 6 eval runs exact; 589 Vitest unit and 121 Playwright e2e tests) to mark breath groups, focus, weak forms, links and tone without altering a word.',
-          'Added MiMo reference audio in four voices, each clip checked against the script by ASR (calibrated on 22 transcripts) before it plays, with score-timed pauses, 0.85–1.5× speed scaling and a self-contained speaking-score export, grounded in 176 references, a 40-paper 2023–2026 audit and five explicit counter-findings.',
+          'Added reference audio in four voices; speech recognition checks each clip against the script before it plays, so a misread line is regenerated rather than heard. The score exports as one self-contained SVG that plays in a browser.',
+          'A 176-reference review and a 40-paper audit of 2023–2026 work grounded the design, and five counter-findings changed what the product claims.',
         ],
         zh: [
           '在讲稿上标出意群、重音、弱读、连读和语调，帮助非母语者开口前看清朗读节奏。模型只返回位置与标注，不返回正文，程序据此重建原文；6 轮真实模型测试中，重建文本与原文逐字一致。配套 589 个单元测试和 121 个端到端测试。',
-          '提供四种 MiMo 示范音色，按谱面停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的标注稿在浏览器打开即可逐行播放示范音。整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
+          '提供四种 MiMo 示范音色，按标注稿停顿、支持 0.85–1.5× 调速，并用语音识别逐词核对，有误则重新合成。导出的 SVG 标注稿在浏览器打开即可逐行播放示范音。',
+          '整理 176 篇文献和 40 篇 2023–2026 年新文献，依据五项反证修订了界面与产品表述。',
         ],
       },
     },
@@ -144,16 +148,16 @@ export const RESEARCH: CvSection = {
         zh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
       },
       org: {
-        en: 'B.A. thesis proposal in Translation Studies, GDUFS · sole author · supervised by Prof. Chen Lang',
-        zh: '广外翻译学本科毕业论文（已开题）· 独立作者 · 指导教师陈朗教授',
+        en: 'B.A. thesis in Translation Studies, GDUFS (proposal approved Nov 2026) · sole author · supervised by Prof. Chen Lang',
+        zh: '广外翻译学本科毕业论文（2026 年 11 月开题通过）· 独立作者 · 指导教师陈朗教授',
       },
       points: {
         en: [
-          'Screened 3,240 films and 1,464 series (~55% zero literal overlap with CC-CEDICT) plus DramaBox micro-dramas; ran two-level LLM memorisation probes (0 / 30 micro-dramas recalled).',
-          'Designed an ablatable four-step LLM harness (precedent retrieval, 3-tier corpus rules, synopsis self-check, justification) for evaluation via cross-family judge and L1 EN/ZH Best–Worst Scaling.',
+          'Screened 3,240 films and 1,464 series listed on English Wikipedia; about 55% of the English titles share no content word with a CC-CEDICT gloss of the Chinese title. Memorisation probes separated recall from translation: the models reproduced 8 of 8 well-known films but recognised none of 30 DramaBox micro-dramas.',
+          'Designed a four-stage LLM prompting pipeline with an ablation study: precedent retrieval, three-tier corpus rules, synopsis self-check and justification. Evaluation is planned with a cross-family judge and Best–Worst Scaling by first-language English and Chinese readers.',
         ],
         zh: [
-          '初筛英文维基百科收录的 3,240 部电影和 1,464 部剧集，约 55% 的英文片名与中文原名无实词重合，同时收录 DramaBox 微短剧语料。两个受测模型均说不出 30 部微短剧中任何一部的英文片名或剧情。',
+          '初筛英文维基百科收录的 3,240 部电影和 1,464 部剧集，约 55% 的英文片名与中文原名无实词重合，同时收录 DramaBox 微短剧语料。两个受测模型均说不出 30 部微短剧中任何一部的英文片名或剧情，说明模型面对新片名时是在翻译，而不是回忆现成译名。',
           '设计四步大模型翻译流程：检索官方先例、应用三级语料规则、对照简介自检、说明译名依据。4 组对比实验分别移除其中一个模块或不提供海报。拟先由另一家厂商模型预评，再请中英母语读者用最佳-最差标度法（BWS）盲评。',
         ],
       },
@@ -161,7 +165,7 @@ export const RESEARCH: CvSection = {
     {
       when: { en: 'Jul to Sep 2026', zh: '2026.07 – 2026.09' },
       title: {
-        en: 'IELTS Coach: agent skill for customised IELTS Speaking and Writing preparation',
+        en: 'IELTS Coach: Agent Skill for customised IELTS Speaking and Writing preparation',
         zh: 'IELTS Coach：个性化雅思口语与写作备考 Agent Skill',
       },
       org: {
@@ -170,10 +174,10 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Released an MIT-licensed agent skill that interviews learners via a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank), with JSON cross-season state, a validated parser, a sprint-site generator and an MCP vision proxy.',
+          'Released an MIT-licensed Agent Skill that interviews learners through a multi-step form before generating band-calibrated answers across 100 topics (2026 Sep–Dec bank). It keeps state as JSON across seasons, builds a static study site, and calls a vision model through MCP to read charts before a text model writes the essay.',
         ],
         zh: [
-          '通过表单收集学习者的真实经历，对照雅思四项评分标准生成范文，覆盖 2026 年 9–12 月考季 100 个口语话题。支持跨会话记录进度，换季时核对题库数量，可调用视觉模型识别图表题，并生成备考网站。',
+          '通过表单收集学习者的真实经历，对照雅思四项评分标准生成范文，覆盖 2026 年 9–12 月考季 100 个口语话题。支持跨会话记录进度，换季时核对题库数量；写图表作文时先调用视觉模型识别图表，再由文本模型成文，并生成备考网站。',
         ],
       },
     },
@@ -189,7 +193,7 @@ export const RESEARCH: CvSection = {
       },
       points: {
         en: [
-          'Developed a three-tier cognitive-linguistic coding manual ranking four cultural-schema operations by cognitive load across a 100-pair bidirectional film-title corpus, and argued why overlap metrics such as BLEU penalise professional transcreation.',
+          'Developed a three-tier cognitive-linguistic coding manual that ranks four cultural-schema operations by cognitive load across 100 bidirectional film-title pairs. The paper argues why overlap metrics such as BLEU penalise the deliberate rewrites of professional transcreation.',
         ],
         zh: [
           '建立三层认知语言学框架与编码手册，基于中英双向 100 对电影片名，按认知负荷为四类文化图式操作分级。论文同时论证了 BLEU 这类只看字面重合的指标为何会惩罚专业译创中的合理改写。',
@@ -230,7 +234,7 @@ export const TEACHING: CvSection = {
       place: { en: 'Foshan', zh: '佛山' },
       points: {
         en: [
-          'Supported middle-school English classes; tracked interaction frequency and topic mastery quantitatively to run differentiated tutoring and error-attribution reports for parents.',
+          'Supported middle-school English classes; tracked interaction frequency and topic mastery quantitatively to run differentiated tutoring and diagnostic error feedback for parents.',
         ],
         zh: [
           '协助主讲教师上中学英语课，逐项记录课堂互动次数和知识点掌握情况，再按学生水平分层辅导，并定期向家长反馈错题原因。',
@@ -273,12 +277,10 @@ export const EXPERIENCE: CvSection = {
       place: { en: 'Guangzhou', zh: '广州' },
       points: {
         en: [
-          'Led a three-person team and set up a standard workflow from planning to on-site execution, interviewing overseas buyers at the fair and delivering more than 20 promotional videos.',
-          'One video passed 100,000 views on the Canton Fair’s official overseas accounts. Also helped run the awards ceremony and two cultural-experience activities.',
+          'Led two teammates interviewing hundreds of overseas buyers at the fair and delivered more than 20 promotional videos; one passed 100,000 views on the Canton Fair’s official overseas accounts.',
         ],
         zh: [
-          '带领三人小组建立从策划到现场执行的标准化流程，展会期间采访境外采购商，累计交付 20 余条宣传视频。',
-          '其中一条视频在广交会海外官方账号播放量超过 10 万。另协助筹办颁奖典礼和两项传统文化体验活动。',
+          '带领 2 名组员采访数百位境外采购商，交付 20 余条宣传视频，其中一条在广交会海外官方账号播放量超过 10 万。',
         ],
       },
     },
@@ -317,10 +319,9 @@ export const AWARDS: CvSection = {
 };
 
 /**
- * Writing, media and outreach. Deliberately NOT part of CV_SECTIONS: an
- * admissions committee reading a one-page academic CV does not need view counts
- * or a student-society title. It is rendered on /about instead, where the
- * breadth is the point rather than a distraction.
+ * Writing, media and outreach in full. /about renders this list; the CV
+ * carries the trimmed CV_WRITING below, where the readership figure is the
+ * one number an admissions reader has a reason to see.
  */
 export const WRITING_MEDIA: CvSection = {
   id: 'communication',
@@ -331,7 +332,7 @@ export const WRITING_MEDIA: CvSection = {
       title: { en: 'Contracted author, sspai Matrix', zh: '少数派 Matrix 签约作者' },
       points: {
         en: [
-          'Technology and digital-practice articles on a leading Chinese technology platform; four pieces, more than 181,000 cumulative reads.',
+          'Technology and digital-practice articles on a leading Chinese technology platform; four pieces, more than 180,000 cumulative reads.',
         ],
         zh: ['在国内知名科技媒体少数派发表四篇技术与数字生活类文章，累计阅读量超 18 万。'],
       },
@@ -366,6 +367,32 @@ export const WRITING_MEDIA: CvSection = {
   ],
 };
 
+/**
+ * The writing record the CV's second page carries: one entry, the readership
+ * figure the header's sspai link leads to.
+ */
+export const CV_WRITING: CvSection = {
+  id: 'writing',
+  heading: { en: 'Writing & media', zh: '写作与传播' },
+  entries: [
+    {
+      when: { en: 'Since Aug 2017', zh: '2017.08 至今' },
+      title: {
+        en: 'Contracted author, sspai Matrix; “English, Seriously” (WeChat)',
+        zh: '少数派 Matrix 签约作者 · 公众号「一本正经说英语」主理人',
+      },
+      points: {
+        en: [
+          'Four technology and digital-practice articles on sspai, more than 180,000 cumulative reads; a WeChat column on English etymology and historical linguistics.',
+        ],
+        zh: [
+          '在少数派发表四篇技术与数字生活类文章，累计阅读量超 18 万；公众号撰写英语词源与历史语言学专栏。',
+        ],
+      },
+    },
+  ],
+};
+
 export const SKILLS = {
   heading: { en: 'Skills', zh: '技能' } as L,
   groups: [
@@ -374,7 +401,7 @@ export const SKILLS = {
       items: {
         en: [
           'Cantonese (native)',
-          'Mandarin Chinese (native)',
+          'Mandarin (native)',
           'English (fluent, IELTS 7.5)',
           'Japanese (intermediate, JLPT N4)',
         ],
@@ -429,4 +456,11 @@ export const SKILLS = {
   ],
 };
 
-export const CV_SECTIONS: CvSection[] = [EDUCATION, RESEARCH, TEACHING, EXPERIENCE, AWARDS];
+export const CV_SECTIONS: CvSection[] = [
+  EDUCATION,
+  RESEARCH,
+  TEACHING,
+  EXPERIENCE,
+  AWARDS,
+  CV_WRITING,
+];

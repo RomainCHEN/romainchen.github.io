@@ -1017,6 +1017,15 @@
     position: static !important;
   }
 
+  /* A positioned box paints after every in-flow box of its stacking context,
+     so the PDF's content stream would carry each entry's title and the contact
+     links after all the bullets. Paper has no use for the positioning; static
+     keeps the stream in reading order. */
+  .cv-page .xp-head,
+  .cv-page .link-draw {
+    position: static !important;
+  }
+
   /* Each section heading already carries a rule beneath it. The body's own top
      border then lands 7pt below it and reads as a smudged double line. */
   .col-body {
