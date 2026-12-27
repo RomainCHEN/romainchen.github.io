@@ -457,11 +457,11 @@ export const papercraft: Project = {
       body: {
         en: [
           'In October 2026, two teachers each edited four drafts, distilled rules and generated two more. Most edits fixed distractors; both accepted all four rules, two from written notes.',
-          'Teacher A asked for control beyond accept or refuse. Teachers can now reword, rank and toggle rules, and three pilot edge cases now have checks.',
+          'Teacher A asked for control beyond accept or refuse. Teachers can now reword, rank and toggle rules, and the four faults the pilot exposed now have checks.',
         ],
         zh: [
           '2026 年 10 月，两位一线教师各自改四份初稿、蒸馏一次、再生成两份。多数改动针对干扰项，四条候选规则全获采纳，两条来自书面备注。',
-          '教师 A 指出，只给采纳或拒绝还不够。现在教师可直接改写、排序和开关规则，试点暴露的三类漏检也已补齐校验。',
+          '教师 A 指出，只给采纳或拒绝还不够。现在教师可直接改写、排序和开关规则，试点暴露的四处漏检也都补上了校验。',
         ],
       },
     },
@@ -485,8 +485,8 @@ export const papercraft: Project = {
           label: { en: 'Teacher pilot', zh: '教师试点' },
           state: 'piloted',
           detail: {
-            en: '2 teachers, 3 sessions; 3 edge cases surfaced and guarded.',
-            zh: '两位教师共试用 3 次，3 类漏检边界已补齐。',
+            en: '2 teachers, 3 sessions; 4 faults surfaced, each now checked.',
+            zh: '两位教师共试用 3 次，暴露的 4 处漏检已补上校验。',
           },
         },
         {
