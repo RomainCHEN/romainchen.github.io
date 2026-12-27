@@ -59,8 +59,8 @@ export const papercraft: Project = {
     after: 'Two loops, one human gate',
     thumb: { src: '/work/papercraft/workspace-generate.webp', w: 2880, h: 1800 },
     alt: {
-      en: 'PaperCraft in three parts. Online authoring: the teacher selects exam, part, topic and grammar; prompt assembly adds accepted rules and a recent-work summary; the model drafts a candidate; deterministic checks verify schema, handbook counts, vocabulary, answer-key spread and passage alignment, plus a blind model checks cloze gaps, retrying up to three times; the teacher approves, edits or rejects with a reason. Classroom: approved exercises flow to the bank, papers, exports and class results. Offline distillation: the edit log counts the same change across three or more drafts; one model drafts a rule and a second vendor votes three times; refused rules stay logged with reasons; only teacher-accepted rules enter future prompts.',
-      zh: 'PaperCraft 系统分为三块。在线出题时，教师选定考试、题型、话题与语法点，prompt 载入已采纳规则和近期摘要。初稿生成后先过五道程序检查与完形盲读，失败最多重试三次，最后由教师修改、通过或退回。课堂端承接题库、组卷导出与成绩分析。离线蒸馏定期扫描批改日志，同类改动满三份后拟定规则，经异厂模型投票审计再交给教师决定。',
+      en: 'PaperCraft in three parts. Online authoring: the teacher selects exam, part, topic and grammar; prompt assembly adds accepted rules and a recent-work summary; the model drafts a candidate; deterministic checks verify schema, handbook counts, vocabulary, answer-key spread and passage alignment, plus a blind model checks cloze gaps, with at most three model calls per draft; the teacher approves, edits or rejects with a reason. Classroom: approved exercises flow to the bank, papers, exports and class results. Offline distillation: the edit log counts the same change across three or more drafts; one model drafts a rule and a second vendor votes three times; refused rules stay logged with reasons; only teacher-accepted rules enter future prompts.',
+      zh: 'PaperCraft 系统分为三块。在线出题时，教师选定考试、题型、话题与语法点，prompt 载入已采纳规则和近期摘要。初稿生成后先过五道程序检查与完形盲读，每份初稿最多调用 3 次模型，最后由教师修改、通过或退回。课堂端承接题库、组卷导出与成绩分析。离线蒸馏定期扫描批改日志，同类改动满三份后拟定规则，经异厂模型投票审计再交给教师决定。',
     },
   },
   film: {
@@ -107,7 +107,7 @@ export const papercraft: Project = {
     },
     {
       label: { en: 'Teacher pilot', zh: '教师试点' },
-      value: { en: '2 teachers, 3 sessions, Oct 2026', zh: '2 位教师，3 轮，2026 年 10 月' },
+      value: { en: '2 teachers, 3 sessions, Oct 2026', zh: '2 位教师，试用 3 次，2026 年 10 月' },
     },
   ],
   featured: true,
@@ -278,8 +278,8 @@ export const papercraft: Project = {
           view: 'checks',
           title: { en: 'Check', zh: '先过校验' },
           body: {
-            en: 'Checks counts, lexis and key spread; up to 3 retries.',
-            zh: '核查题量、词表与答案分布，最多重试三次。',
+            en: 'Checks counts, lexis and key spread; up to 3 model calls.',
+            zh: '核查题量、词表与答案分布，每份初稿最多调用 3 次模型。',
           },
         },
         {
@@ -453,7 +453,7 @@ export const papercraft: Project = {
     },
     {
       kind: 'prose',
-      heading: { en: '2 teachers, 3 sessions, and editable rules', zh: '2 位教师与 3 轮试用的反馈' },
+      heading: { en: '2 teachers, 3 sessions, and editable rules', zh: '两位教师共试用 3 次的反馈' },
       body: {
         en: [
           'In October 2026, two teachers each edited four drafts, distilled rules and generated two more. Most edits fixed distractors; both accepted all four rules, two from written notes.',
@@ -486,7 +486,7 @@ export const papercraft: Project = {
           state: 'piloted',
           detail: {
             en: '2 teachers, 3 sessions; 3 edge cases surfaced and guarded.',
-            zh: '2 位教师 3 轮试用，3 类漏检边界已补齐。',
+            zh: '两位教师共试用 3 次，3 类漏检边界已补齐。',
           },
         },
         {
