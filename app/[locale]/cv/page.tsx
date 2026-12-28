@@ -17,7 +17,7 @@ import { alternates, social } from '@/lib/meta';
 /* A compound word that breaks at its hyphen loses the hyphen when the text is
    extracted: "Holm-" and "corrected" read back as "Holmcorrected". Compounds
    stay whole wherever the CV wraps its own text. */
-const COMPOUND = /([A-Za-z]+(?:-[A-Za-z]+)+)/g;
+const COMPOUND = /([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+)/g;
 
 function keepCompounds(node: ReactNode): ReactNode {
   if (typeof node === 'string') {

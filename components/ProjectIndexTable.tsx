@@ -7,6 +7,7 @@ import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
 import type { Evidence, Locale } from '@/content/types';
 import { projectTitle } from '@/lib/locale';
+import { listingLine } from '@/lib/project-meta';
 import './project-index.css';
 
 /**
@@ -78,7 +79,7 @@ export function ProjectIndexTable({ locale }: { locale: Locale }) {
                     {title}
                     <span className="sr-only">: {UI.readCase[locale]}</span>
                   </span>
-                  <span className="wl-line">{inline(project.chapter.line[locale])}</span>
+                  <span className="wl-line">{inline(listingLine(project, locale))}</span>
                 </span>
                 <span className="wl-meta">
                   <span>{project.role[locale]}</span>

@@ -14,9 +14,10 @@ interface RevealProps {
  * Fades content up by 10px the first time it enters the viewport, once.
  *
  * Hand-rolled rather than pulling in an animation library: one observer, one
- * class, no runtime cost after it fires. Reduced-motion is handled in CSS, and
- * a <noscript> rule in the root layout forces everything visible when the
- * observer will never run.
+ * class, no runtime cost after it fires. The stylesheet keeps content visible
+ * by default and hides it only under `.js` with motion allowed, so the page
+ * renders in its finished state without scripting or with reduced motion, and
+ * the observer only plays the entrance for a scripted reader.
  */
 export function Reveal({ children, delay = 0, className = '', as = 'div' }: RevealProps) {
   const ref = useRef<HTMLElement>(null);

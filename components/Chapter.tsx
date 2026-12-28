@@ -5,7 +5,7 @@ import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
 import { projectTitle } from '@/lib/locale';
-import { natureAndRole } from '@/lib/project-meta';
+import { listingLine, natureAndRole } from '@/lib/project-meta';
 import { UI, path } from '@/content/site';
 import type { Locale, Project } from '@/content/types';
 
@@ -53,6 +53,7 @@ export function Chapter({
   const href = path(locale, 'work', project.slug);
   const id = `chapter-${project.slug}`;
   const title = projectTitle(project, locale);
+  const line = listingLine(project, locale);
   return (
     <section
       id={id}
@@ -73,9 +74,9 @@ export function Chapter({
             </Heading>
             <p
               className="chapter-line"
-              style={{ '--line-em': lineEm(project.chapter.line[locale], project.slug).toFixed(2) } as React.CSSProperties}
+              style={{ '--line-em': lineEm(line, project.slug).toFixed(2) } as React.CSSProperties}
             >
-              {inline(project.chapter.line[locale])}
+              {inline(line)}
             </p>
             <p className="chapter-role">{natureAndRole(project, locale)}</p>
             <p className="chapter-figure">

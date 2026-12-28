@@ -131,19 +131,16 @@
 }
 
 /* ---------------------------------------------------------------------------
-   A whole page in a world
+   The masthead in a world
 
-   A case study sits on its project's ground from the masthead down, and the
-   masthead takes the world of the page or chapter under it. Both rename the
-   shell's paper and inks to the world's, so everything inside that is drawn
-   in shell tokens (the lede, the facts, the ledger, the sections) is set in
-   the world without knowing it.
+   The masthead takes the world of the page or chapter under it and renames
+   the shell's paper and inks to the world's, so the bar and the ground below
+   it read as one sheet.
 
    Long reading wants the soft ink at 7:1 or more on the ground, and every
    world's soft ink is set to clear it. The pen marks are tuned
    for paper; on a dark ground they take lighter versions of the same hues.
    --------------------------------------------------------------------------- */
-.case-page,
 .masthead[data-world] {
   --ground: var(--w-ground);
   --ink: var(--w-ink);
@@ -155,17 +152,7 @@
   --mark-ochre: #7a520c;
 }
 
-/* The page runs up under the masthead, so the bar's clear pane shows the
-   world's ground from the first frame, not the shell's paper. */
-.case-page {
-  background-color: var(--w-ground);
-  margin-top: calc(-1 * var(--masthead-h) - 1px);
-  padding-top: calc(var(--masthead-h) + 1px);
-}
-
-.case-page:is([data-world='grounded'], [data-world='transcreation']),
 .masthead:is([data-world='grounded'], [data-world='transcreation']),
-.dark .case-page,
 .dark .masthead[data-world] {
   --mark-red: #ff9a85;
   --mark-green: #8fd3bd;
@@ -199,13 +186,11 @@
     .tc-card,
     .stack
   ),
-.case-page :is(figure > .border-rule, figure.border-rule, dl.border-rule),
 .neighbour {
   border: 1px solid var(--panel-edge);
   box-shadow: var(--panel-lift);
 }
 
-.case-page figure > .border-rule:has(> img)::after,
 .tc-sheet::after {
   content: '';
   position: absolute;

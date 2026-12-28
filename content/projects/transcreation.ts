@@ -11,10 +11,10 @@ export const transcreation: Project = {
   slug: 'transcreation',
   index: '04',
   title: 'Transcreation in the Age of Generative AI',
-  titleZh: '生成式 AI 时代的片名译创',
+  titleZh: '生成式 AI 时代的片名译创：人工译者与大语言模型对比',
   subtitle: {
     en: 'Human translators versus large language models in film-title translation',
-    zh: '电影片名翻译中的人工译者与大语言模型，及其文化图式能力边界',
+    zh: '人工译者与大语言模型在电影片名翻译中的对比',
   },
   blurb: {
     en: 'A three-person study of 100 bidirectional English–Chinese film titles. A three-tier cognitive framework sorts each rendering into four cultural-schema operations beside DeepSeek R1 and Gemini 2.5 Pro.',
@@ -22,8 +22,8 @@ export const transcreation: Project = {
   },
   period: { en: 'Oct 2025 to present', zh: '2025 年 10 月至今' },
   role: {
-    en: 'Co-author, framework and coding',
-    zh: '合著者（框架与编码）',
+    en: 'Co-author (three-person team), framework and coding',
+    zh: '合著者（三人课题组，负责框架与编码）',
   },
   did: {
     en: [
@@ -93,7 +93,7 @@ export const transcreation: Project = {
     },
     {
       label: { en: 'Status', zh: '当前进度' },
-      value: { en: 'Outputs collected; coding in progress', zh: '语料与输出已齐，编码中' },
+      value: { en: 'Manuscript in preparation; coding in progress', zh: '合著论文撰写中，编码进行中' },
     },
   ],
   featured: true,
@@ -280,10 +280,10 @@ export const transcreation: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: '100 title pairs collected, full coding next', zh: '100 对片名已收齐，全量编码待完成' },
+      heading: { en: '100 title pairs collected, coding in progress', zh: '100 对片名已收齐，编码进行中' },
       intro: {
-        en: ['Three-person manuscript in preparation: framework, literature, 100-pair corpus and both models’ outputs are ready; full coding and distribution tests follow next.'],
-        zh: ['三人合著论文推进中，框架、文献、100 对语料和两款模型输出已齐备，正开展全量编码与分布对比。'],
+        en: ['Three-person manuscript in preparation: framework, literature, 100-pair corpus and both models’ outputs are ready; full coding and distribution tests are under way.'],
+        zh: ['三人合著论文撰写中，框架、文献、100 对语料和两款模型输出已齐备，正开展全量编码与分布对比。'],
       },
       items: [
         {
@@ -330,23 +330,26 @@ export const transcreation: Project = {
           label: { en: 'Human-machine comparison and findings', zh: '人机对比与结论' },
           state: 'planned',
           detail: {
-            en: 'Full-corpus coding and statistical comparison of human vs model distributions come next.',
-            zh: '下一步完成全量编码，对比人工与模型在四类操作上的分布差异。',
+            en: 'Full-corpus coding is under way; the statistical comparison of human vs model distributions follows.',
+            zh: '全量编码推进中，下一步对比人工与模型在四类操作上的分布差异。',
           },
         },
       ],
     },
     {
       kind: 'prose',
-      heading: { en: 'From a 2025 descriptive lens to a 2026 thesis harness', zh: '从 2025 年描述框架走向 2026 年毕设约束系统' },
+      heading: {
+        en: 'From a 2025 descriptive lens to a 2026–2027 thesis harness',
+        zh: '从 2025 年描述框架走向 2026–2027 学年毕设约束系统',
+      },
       body: {
         en: [
           'PaperCraft measures irreplaceable teacher judgement in edit logs; this study measures irreplaceable cultural judgement in schema operations. Both put human judgement on the dependent-variable side instead of taking it on faith.',
-          'Building this descriptive lens in 2025 led straight into my 2026 B.A. thesis (*Grounded Transcreation*), turning schema rules into an ablatable harness on unseen works.',
+          'Building this descriptive lens in 2025 led straight into my 2026–2027 B.A. thesis (*Grounded Transcreation*, proposal approved November 2026), turning schema rules into an ablatable harness on unseen works.',
         ],
         zh: [
           'PaperCraft 用批改日志记录教师难以替代的教学判断，这项研究用图式操作记录译者的文化判断，两者都把人的判断做成可观测的因变量。',
-          '2025 年搭起的描述框架，直接长成了我 2026 年的本科毕业论文《有据可依的影视剧片名译创》。我把图式规律写成可消融的约束框架，放到零记忆新作上逐项检验。',
+          '2025 年搭起的描述框架，直接长成了我 2026–2027 学年的本科毕业论文《有据可依的影视剧片名译创》（2026 年 11 月开题通过）。我把图式规律写成可消融的约束框架，放到零记忆新作上逐项检验。',
         ],
       },
     },

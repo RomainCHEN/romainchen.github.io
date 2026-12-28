@@ -43,7 +43,10 @@ const SCREENING = {
 /** The harness as the ablations run it. */
 const ABLATIONS = {
   full: { en: 'Full harness', zh: '完整框架' },
-  runs: { en: ['Ablation 1', 'Ablation 2', 'Ablation 3'], zh: ['消融 1', '消融 2', '消融 3'] },
+  runs: {
+    en: ['Ablation 1', 'Ablation 2', 'Ablation 3', 'Ablation 4 · no poster'],
+    zh: ['消融 1', '消融 2', '消融 3', '消融 4 · 不给海报'],
+  },
   removed: { en: 'removed', zh: '已移除' },
 } satisfies { full: L; runs: Record<Locale, string[]>; removed: L };
 
@@ -179,7 +182,12 @@ export function groundedTranscreationCase(project: Project, locale: Locale): Rep
           node: createElement(GroundedHarness, {
             title: harnessTable.heading?.[locale],
             head: harnessTable.head.map((cell) => cell[locale]),
-            rows: harnessTable.rows.map((row) => row.map((cell) => cell[locale])),
+            rows: harnessTable.rows
+              .filter((row) => !/Ablation 4/i.test(row[2].en))
+              .map((row) => row.map((cell) => cell[locale])),
+            poster: harnessTable.rows
+              .find((row) => /Ablation 4/i.test(row[2].en))
+              ?.map((cell) => cell[locale]),
             full: ABLATIONS.full[locale],
             ablations: ABLATIONS.runs[locale],
             removed: ABLATIONS.removed[locale],

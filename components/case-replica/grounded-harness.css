@@ -106,6 +106,49 @@
   }
 }
 
+/* The poster input, shown apart from the four-module chain so Ablation 4 can
+   withhold it without striking out a module. */
+.ec .ec-harness-poster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--ec-line);
+  border-radius: 12px;
+  background: var(--ec-surface);
+  color: var(--ec-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ec .ec-harness-poster-label {
+  color: var(--ec-ink);
+  font-weight: 600;
+}
+
+.ec .ec-harness-poster[data-removed='true'] {
+  border-style: dashed;
+  border-color: var(--ec-t1);
+  background: none;
+}
+
+.ec .ec-harness-poster[data-removed='true'] .ec-harness-poster-label {
+  color: var(--ec-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--ec-t1);
+  text-decoration-thickness: 2px;
+}
+
+.ec .ec-harness-poster[data-removed='true']::after {
+  content: attr(data-removed-label);
+  color: var(--ec-t1);
+  font-family: var(--ec-f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
 /* The ablations, as a switch: one is taken out of the chain at a time. */
 .ec .ec-harness-modes {
   display: inline-flex;
