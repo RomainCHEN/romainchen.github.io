@@ -32,7 +32,7 @@ export interface CvSection {
  * reason, as the job résumé's does (see RESUME_UPDATED below), and the reader
  * sees only the date.
  */
-export const CV_UPDATED = '2026-12-28T03:30';
+export const CV_UPDATED = '2026-12-28T09:45';
 
 /** The stamp's date part, which is what gets shown. */
 export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
@@ -51,7 +51,7 @@ export const CV_UPDATED_ON = CV_UPDATED.split('T')[0];
  * change when the file changes, and a date cannot distinguish two rebuilds in
  * one day. The résumé prints only its date part.
  */
-export const RESUME_UPDATED = '2026-12-28T03:30';
+export const RESUME_UPDATED = '2026-12-28T09:45';
 
 /** The résumé stamp's date part, which /zh/cv/ shows. */
 export const RESUME_UPDATED_ON = RESUME_UPDATED.split('T')[0];
@@ -274,11 +274,11 @@ export const EXPERIENCE: CvSection = {
       place: { en: 'Foshan', zh: '佛山' },
       points: {
         en: [
-          'Deployed quantised open-source LLMs on premises via Ollama and benchmarked inference throughput across configurations for model selection.',
+          'Deployed and benchmarked several quantised versions of Qwen2.5 and Qwen3, plus DeepSeek-V4-Flash, on premises via Ollama, comparing inference throughput across configurations for model selection.',
           'Contributed to a RAG knowledge base over internal business documents (preprocessing and ingestion); supported ERP and WMS maintenance and testing.',
         ],
         zh: [
-          '用 Ollama 在公司内网部署并测试量化后的开源大模型，对比不同配置下的推理吞吐量，为模型选型提供实测数据。',
+          '用 Ollama 在内网部署并测试 Qwen2.5、Qwen3 的多个量化版本及 DeepSeek-V4-Flash，对比不同配置的推理吞吐量，为模型选型提供实测数据。',
           '参与搭建基于检索增强生成（RAG）的企业内部知识库，负责业务文档的预处理与入库，并协助维护和测试 ERP、WMS 系统。',
         ],
       },
