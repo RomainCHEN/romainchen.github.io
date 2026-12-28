@@ -3,7 +3,6 @@ import { Chapter } from '@/components/Chapter';
 import { ChapterStage } from '@/components/ChapterStage';
 import { EnterObserver } from '@/components/EnterObserver';
 import { ProjectIndexTable } from '@/components/ProjectIndexTable';
-import { ProjectShelf } from '@/components/ProjectShelf';
 import { PROJECTS } from '@/content/projects';
 import { SITE, UI } from '@/content/site';
 import { asLocale, localeParams } from '@/lib/locale';
@@ -34,9 +33,9 @@ export async function generateMetadata({
 }
 
 /**
- * All the work: a five-row table that compares the five projects without
- * reading any one of them, then the same chapters as the home page, each
- * project in its own world, and the shelf that stands the five side by side.
+ * All the work: a filterable five-row index that compares the five projects
+ * without reading any one of them, then each project's full chapter in its
+ * own world.
  */
 export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale);
@@ -64,7 +63,6 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
           stage={<ChapterStage project={project} locale={locale} />}
         />
       ))}
-      <ProjectShelf locale={locale} />
     </>
   );
 }

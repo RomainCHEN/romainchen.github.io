@@ -46,6 +46,9 @@
   --ec-gap-body: 40px;
   --ec-gap-block: 64px;
   --ec-gap-note: 24px;
+  /* One split for every 5fr/7fr pair, so the hero and the side figures share
+     the same right-hand column edge. */
+  --ec-cols-gap: clamp(24px, 5vw, 80px);
 
   background-color: var(--ec-bg);
   color: var(--ec-ink);
@@ -246,7 +249,7 @@
 .ec-hero-head {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(24px, 4vw, 64px);
+  gap: var(--ec-cols-gap);
   align-items: center;
   margin: 18px 0 clamp(36px, 5vw, 56px);
 }
@@ -826,7 +829,7 @@
 .ec-split {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(24px, 5vw, 80px);
+  gap: var(--ec-cols-gap);
   align-items: center;
 }
 
@@ -1825,10 +1828,18 @@ main:has(.ec) + .site-footer {
   cursor: zoom-in;
 }
 
+/* A tall exhibit board (research-counter, course-poster and the like) is held
+   to one screen on a desktop: width and height stay in proportion within the
+   column, capped at 78svh or 760px. Clicking still opens the full-size file in
+   the viewer. */
 .ec .ec-zoom-open img {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: min(78svh, 760px);
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .ec .ec-zoom-open:focus-visible {

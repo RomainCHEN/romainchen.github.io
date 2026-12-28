@@ -27,13 +27,10 @@ function useTucked(): boolean {
       frame = 0;
       const y = window.scrollY;
       const delta = y - last;
-      // A pinned scene marks the document while it plays; the bar holds
-      // still for it.
-      const scene = document.documentElement.hasAttribute('data-scene');
-      if (y < 96 || scene) setTucked(false);
+      if (y < 96) setTucked(false);
       else if (delta > 6) setTucked(true);
       else if (delta < -6) setTucked(false);
-      if (Math.abs(delta) > 6 || y < 96 || scene) last = y;
+      if (Math.abs(delta) > 6 || y < 96) last = y;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -50,60 +47,6 @@ function useTucked(): boolean {
 }
 
 /**
- * The world the masthead sits on, so the bar and the page under it read as
- * one sheet. A case study keeps the shell's own ground; its page has one of
- * its own. On the home page it is the world of the chapter whose ground is
- * under the bar: a thin
- * observer line at the bar's lower edge, and of the chapters crossing it, the
- * last in the document, since the stack lays each chapter over the one before.
- * The shelf is the last page and is plain paper, so over it the bar takes the
- * shell's own ground.
- */
-function useWorld(pathname: string): string | undefined {
-  const parts = pathname.split('/').filter(Boolean);
-  const home = parts.length <= 1;
-  const [chapterWorld, setChapterWorld] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (!home) return;
-    // In document order: the five chapters, then the shelf.
-    const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter], .shelf')];
-    if (chapters.length === 0) return;
-    const crossing = new Set<HTMLElement>();
-    let observer: IntersectionObserver | undefined;
-
-    const watch = () => {
-      observer?.disconnect();
-      crossing.clear();
-      // `||`, not `??`: a bar that is not laid out yet measures 0, and a
-      // negative margin would throw.
-      const bar = document.querySelector<HTMLElement>('.masthead')?.offsetHeight || 64;
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) crossing.add(entry.target as HTMLElement);
-            else crossing.delete(entry.target as HTMLElement);
-          }
-          const top = chapters.filter((c) => crossing.has(c)).at(-1);
-          setChapterWorld(top?.classList.contains('shelf') ? undefined : top?.dataset.world);
-        },
-        { rootMargin: `-${Math.max(0, bar - 1)}px 0px -${Math.max(0, window.innerHeight - bar)}px 0px` },
-      );
-      chapters.forEach((c) => observer!.observe(c));
-    };
-
-    watch();
-    window.addEventListener('resize', watch);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener('resize', watch);
-    };
-  }, [home]);
-
-  return home ? chapterWorld : undefined;
-}
-
-/**
  * One line across the top: the name, three destinations, the language, the
  * theme. Nothing else, and no eyebrow labels: the page titles say where you
  * are and the nav marks which one is current with a red pen rule.
@@ -112,7 +55,6 @@ export function Masthead({ locale }: { locale: Locale }) {
   const pathname = usePathname() ?? path(locale);
   const other = otherLocale(locale);
   const tucked = useTucked();
-  const world = useWorld(pathname);
   const [focused, setFocused] = useState(false);
 
   const items = [
@@ -134,7 +76,6 @@ export function Masthead({ locale }: { locale: Locale }) {
   return (
     <header
       className="masthead sticky top-0 z-40 border-b border-rule"
-      data-world={world}
       data-tucked={tucked && !focused ? 'true' : 'false'}
       // Keyboard focus inside the bar always brings it back, whatever the
       // scroll direction was.

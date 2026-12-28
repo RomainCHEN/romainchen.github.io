@@ -3,16 +3,16 @@
 import { useCallback, useMemo, useState } from 'react';
 import { GlossWord } from './GlossWord';
 import { MarkLayer, type MarkSpec } from './MarkLayer';
+import { PenUnderline } from './PenUnderline';
 import { UI } from '@/content/site';
 import type { Locale } from '@/content/types';
 import { lineEm, parseStatement, type StatementToken } from '@/lib/statement';
 
-/** When each kind of mark is drawn: on arrival, or by the opening scene's scroll. */
-const TIMING: Record<string, Pick<MarkSpec, 'delay' | 'scrub'>> = {
-  correction: { delay: 420 },
-  breath: { delay: 820 },
-  link: { scrub: [0.06, 0.24] },
-  contour: { scrub: [0.24, 0.44] },
+/** When each mark is drawn on arrival. The red-pen underline has its own pen stroke. */
+const TIMING: Record<string, Pick<MarkSpec, 'delay'>> = {
+  breath: { delay: 560 },
+  link: { delay: 320 },
+  contour: { delay: 680 },
 };
 
 /**
@@ -43,11 +43,19 @@ const TIMING: Record<string, Pick<MarkSpec, 'delay' | 'scrub'>> = {
 export function Statement({ locale }: { locale: Locale }) {
   const parsed = useMemo(() => parseStatement(locale), [locale]);
   // Stable per locale, because the mark layer re-measures whenever its list
-  // changes identity.
+  // changes identity. The correction underline is drawn inline by its own pen
+  // stroke, so only the measured marks go to the layer.
   const marks = useMemo<MarkSpec[]>(
-    () => parsed.marks.map((mark) => ({ ...mark, ...TIMING[mark.kind] }) as MarkSpec),
+    () =>
+      parsed.marks
+        .filter((mark) => mark.kind !== 'correction')
+        .map((mark) => ({ ...mark, ...TIMING[mark.kind] }) as MarkSpec),
     [parsed],
   );
+  const correction = useMemo(() => {
+    const mark = parsed.marks.find((item) => item.kind === 'correction');
+    return mark && mark.kind === 'correction' ? mark.on : undefined;
+  }, [parsed]);
   const widest = useMemo(() => Math.max(...parsed.lines.map((line) => lineEm(line, locale))), [parsed, locale]);
   const [swapped, setSwapped] = useState<string[]>([]);
 
@@ -81,9 +89,11 @@ export function Statement({ locale }: { locale: Locale }) {
       return token.em ? <em key={key}>{word}</em> : word;
     }
     const Tag = token.em ? 'em' : 'span';
+    const underlined = token.word !== undefined && token.word === correction;
     return (
-      <Tag key={key} data-word={token.word} aria-hidden="true">
+      <Tag key={key} data-word={token.word} aria-hidden="true" className={underlined ? 'pen-word' : undefined}>
         {token.text}
+        {underlined ? <PenUnderline /> : null}
       </Tag>
     );
   };

@@ -13,21 +13,14 @@ import { worldOf } from '@/lib/worlds';
 import type { Locale, Project } from '@/content/types';
 
 /**
- * The shelf: all five projects side by side after their chapters, so a
- * reader who has been through them can see the whole set and go straight to
- * one without scrolling back.
+ * The shelf: all five projects side by side on the home page, so a reader can
+ * see the whole set and go straight to one without scrolling back.
  *
  * Each card is one link, on its project's own ground: the project's stage as
  * a thumbnail, its name, its role and its figure. Pointing at a card or
  * tabbing to it plays its stage again and opens the card downward onto the
  * project's line and the way in. Below 1024px the cards are a list, with the
- * line showing and no stage.
- *
- * On the home page the shelf is the last page of the stack, and it gathers
- * the chapter before it: as the shelf comes up, that chapter's copy lets go,
- * the fifth card fades in, and the other four slide out from behind it. CSS
- * drives all of it from the shelf page's view timeline (see "Pages" in
- * worlds.css); nothing here measures anything for it.
+ * line showing and no stage. A link under the row leads to the full index.
  */
 export function ProjectShelf({ locale }: { locale: Locale }) {
   return (
@@ -38,21 +31,26 @@ export function ProjectShelf({ locale }: { locale: Locale }) {
         </h2>
         <div className="shelf-body">
           <ul className="shelf-row">
-            {PROJECTS.map((project, index) => (
-              <ShelfCard key={project.slug} project={project} locale={locale} index={index} />
+            {PROJECTS.map((project) => (
+              <ShelfCard key={project.slug} project={project} locale={locale} />
             ))}
           </ul>
+          <p className="shelf-all">
+            <Link href={path(locale, 'work')} className="link-draw shelf-all-link">
+              {UI.allProjects[locale]} <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-function ShelfCard({ project, locale, index }: { project: Project; locale: Locale; index: number }) {
+function ShelfCard({ project, locale }: { project: Project; locale: Locale }) {
   const [replay, setReplay] = useState(0);
   const title = projectTitle(project, locale);
   return (
-    <li className="shelf-item" style={{ '--i': index + 1 } as React.CSSProperties}>
+    <li className="shelf-item">
       <Link
         href={path(locale, 'work', project.slug)}
         className={`shelf-card ${WORLD_FONTS[project.slug] ?? ''}`.trim()}

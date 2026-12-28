@@ -5,7 +5,7 @@ import { UI, path } from '@/content/site';
 import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { worldOf } from '@/lib/worlds';
-import type { Evidence, Locale } from '@/content/types';
+import type { Evidence, L, Locale } from '@/content/types';
 import { projectTitle } from '@/lib/locale';
 import { listingLine } from '@/lib/project-meta';
 import './project-index.css';
@@ -35,6 +35,35 @@ const STATUS: Record<string, Evidence> = {
   'ielts-coach': 'instrumented',
 };
 
+/** The two filter groups: research and papers, or shipped open-source tools. */
+const KIND: Record<string, 'research' | 'tool'> = {
+  papercraft: 'research',
+  'grounded-transcreation': 'research',
+  spokely: 'tool',
+  transcreation: 'research',
+  'ielts-coach': 'tool',
+};
+
+/**
+ * Every row's period in one format per language, taken from the periods the
+ * projects report: `Mon YYYY – Mon YYYY` / `Mon YYYY – present` in English,
+ * `YYYY.MM – YYYY.MM` / `YYYY.MM – 至今` in Chinese.
+ */
+const PERIOD: Record<string, L> = {
+  papercraft: { en: 'May 2026 – Nov 2026', zh: '2026.05 – 2026.11' },
+  'grounded-transcreation': { en: 'Oct 2026 – Apr 2027', zh: '2026.10 – 2027.04' },
+  spokely: { en: 'Nov 2026 – Dec 2026', zh: '2026.11 – 2026.12' },
+  transcreation: { en: 'Oct 2025 – present', zh: '2025.10 – 至今' },
+  'ielts-coach': { en: 'Jul 2026 – Sep 2026', zh: '2026.07 – 2026.09' },
+};
+
+const FILTER = {
+  label: { en: 'Filter projects', zh: '筛选项目' },
+  all: { en: 'All 5', zh: '全部 5' },
+  research: { en: 'Research 3', zh: '研究与论文 3' },
+  tool: { en: 'Shipped tools 2', zh: '开源系统 2' },
+} satisfies Record<string, L>;
+
 /**
  * A figure's two numbers read as one: the spaces around the slash are narrow
  * no-break spaces (U+202F), so "360 / 373" is a single quantity rather than
@@ -47,10 +76,30 @@ function figure(text: string): string {
 export function ProjectIndexTable({ locale }: { locale: Locale }) {
   return (
     <section className="canvas project-index-section">
+      <fieldset className="work-filter">
+        <legend className="sr-only">{FILTER.label[locale]}</legend>
+        {(['all', 'research', 'tool'] as const).map((kind) => (
+          <label key={kind} className="work-filter-option">
+            <input
+              type="radio"
+              name="work-kind"
+              id={`work-kind-${kind}`}
+              value={kind}
+              defaultChecked={kind === 'all'}
+              className="work-filter-input"
+            />
+            <span>{FILTER[kind][locale]}</span>
+          </label>
+        ))}
+      </fieldset>
       <ol className="work-list">
         {PROJECTS.map((project, i) => {
           const state = STATUS[project.slug];
           if (!state) throw new Error(`No index status for project "${project.slug}"`);
+          const kind = KIND[project.slug];
+          if (!kind) throw new Error(`No index kind for project "${project.slug}"`);
+          const period = PERIOD[project.slug];
+          if (!period) throw new Error(`No index period for project "${project.slug}"`);
           const title = projectTitle(project, locale);
           const thumb = project.hero?.thumb ?? project.hero;
           return (
@@ -58,6 +107,7 @@ export function ProjectIndexTable({ locale }: { locale: Locale }) {
               key={project.slug}
               className={`work-list-item ${WORLD_FONTS[project.slug] ?? ''}`.trim()}
               data-world={worldOf(project.slug)}
+              data-kind={kind}
             >
               <Link href={path(locale, 'work', project.slug)} className="work-list-link">
                 <span className="wl-no" aria-hidden="true">
@@ -83,7 +133,7 @@ export function ProjectIndexTable({ locale }: { locale: Locale }) {
                 </span>
                 <span className="wl-meta">
                   <span>{project.role[locale]}</span>
-                  <span className="wl-when">{project.period[locale]}</span>
+                  <span className="wl-when">{period[locale]}</span>
                 </span>
                 <span className="wl-state">
                   <span className="pi-state" data-state={state}>

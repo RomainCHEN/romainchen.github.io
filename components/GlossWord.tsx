@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PROOF_ARC, screenLength } from '@/lib/ink';
+import { runSpring } from '@/lib/motion';
 
 /**
  * A word in the opening statement that carries its translation above it.
@@ -42,6 +44,7 @@ export function GlossWord({
   onSwap?: (word: string | undefined, on: boolean) => void;
 }) {
   const [swapped, setSwapped] = useState(false);
+  const [proven, setProven] = useState(false);
   const selfRef = useRef<HTMLSpanElement>(null);
   const restRef = useRef<HTMLSpanElement>(null);
   const turnRef = useRef<HTMLSpanElement>(null);
@@ -102,11 +105,21 @@ export function GlossWord({
       // button does. Focus alone never swaps: a tap focuses before it clicks,
       // and a swap on focus would be undone by the click that follows it.
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') set(true);
+        if (event.pointerType === 'mouse') {
+          set(true);
+          setProven(true);
+        }
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType === 'mouse') set(false);
+        if (event.pointerType === 'mouse') {
+          set(false);
+          setProven(false);
+        }
       }}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) setProven(true);
+      }}
+      onBlur={() => setProven(false)}
       onPointerDown={(event) => {
         pointer.current = event.pointerType;
       }}
@@ -148,6 +161,73 @@ export function GlossWord({
       <span className="gloss-over gloss-over-turn" aria-hidden="true">
         {children}
       </span>
+
+      <ProofMark on={proven} />
+    </span>
+  );
+}
+
+/**
+ * The proofreader's mark over a glossed word: a thin open caret that a light
+ * spring draws on hover or keyboard focus and folds away when the reader
+ * leaves. Its terminal frame is in the markup, so without scripting the CSS
+ * shows the same mark on hover; under reduced motion the spring is skipped.
+ */
+function ProofMark({ on }: { on: boolean }) {
+  const markRef = useRef<HTMLSpanElement>(null);
+  const ref = useRef<SVGSVGElement>(null);
+  const cancel = useRef<(() => void) | null>(null);
+  const value = useRef(0);
+
+  useEffect(() => {
+    const mark = markRef.current;
+    const svg = ref.current;
+    const path = svg?.querySelector('path');
+    if (!mark || !svg || !path) return;
+
+    cancel.current?.();
+    cancel.current = null;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      path.style.strokeDasharray = 'none';
+      path.style.strokeDashoffset = '0';
+      mark.style.opacity = on ? '1' : '0';
+      return;
+    }
+
+    const length = screenLength(path);
+    path.style.strokeDasharray = `${length} ${length + 14}`;
+    const paint = (v: number) => {
+      const c = Math.min(1, Math.max(0, v));
+      value.current = c;
+      path.style.strokeDashoffset = String(length * (1 - c));
+      mark.style.opacity = String(Math.min(1, c * 1.8));
+    };
+    cancel.current = runSpring({
+      from: value.current,
+      to: on ? 1 : 0,
+      stiffness: 260,
+      damping: 25,
+      mass: 0.75,
+      onUpdate: paint,
+      onDone: () => {
+        paint(on ? 1 : 0);
+        if (on) {
+          path.style.strokeDasharray = 'none';
+          path.style.strokeDashoffset = '0';
+        }
+      },
+    });
+    return () => {
+      cancel.current?.();
+      cancel.current = null;
+    };
+  }, [on]);
+
+  return (
+    <span ref={markRef} className="gloss-proof" aria-hidden="true">
+      <svg ref={ref} viewBox={PROOF_ARC.viewBox} preserveAspectRatio="none" focusable="false">
+        <path d={PROOF_ARC.main} vectorEffect="non-scaling-stroke" />
+      </svg>
     </span>
   );
 }

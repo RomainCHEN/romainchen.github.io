@@ -61,14 +61,14 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
 
 export const CURRENTLY: L<string[]> = {
   en: [
-    'PaperCraft concluded in November 2026 after a two-teacher pilot and final report; the manuscript is in preparation for *IEEE TLT*.',
+    'PaperCraft concluded in November 2026 after a two-teacher pilot and final report; the manuscript is drafted, targeting *IEEE TLT*.',
     'Passed the November 2026 proposal review for my GDUFS B.A. thesis (supervised by Prof. Chen Lang) and am starting stratified corpus coding ahead of an April 2027 defence.',
     'Reading on evidence-centred design, item response theory and Best–Worst Scaling in reception studies.',
     'Coding our 100-pair English–Chinese film-title corpus with two co-authors under the cultural-schema manual toward an inter-coder reliability check.',
     'Spokely is live under MIT (spokely.z-chen.dev); the 20–30-script phonetician benchmark protocol is written and awaiting evaluation.',
   ],
   zh: [
-    'PaperCraft 已于 2026 年 11 月完成两位教师试点与结题报告，论文手稿拟投 *IEEE TLT*。',
+    'PaperCraft 已于 2026 年 11 月完成两位教师试点与结题报告，论文手稿已成稿，拟投 *IEEE TLT*。',
     '广外本科毕业论文（陈朗教授指导）已于 2026 年 11 月通过开题，正启动分层语料编码，计划 2027 年 4 月答辩。',
     '正在研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众研究中的最佳-最差标度法（Best–Worst Scaling）。',
     '正与两位合作者对照文化图式手册推进 100 对中英电影片名语料编码，准备开展信度检验。',

@@ -466,6 +466,43 @@
   );
 }
 
+/* The hand-drawn pitch line above a nucleus, an open stroke drawn once by a
+   light spring when the tones layer comes on. Only Spokely carries it. */
+.sp-tone-arc {
+  position: absolute;
+  left: -0.12em;
+  right: -0.12em;
+  top: -0.42em;
+  height: 0.38em;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sp-tone-arc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sp-tone-arc path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sp-score[data-tones] .sp-tone-arc {
+  opacity: 1;
+}
+
+.sp-score[data-plain] .sp-tone-arc {
+  display: none;
+}
+
 /* Tone contour under the nucleus, stroked in when the tones layer comes on. */
 .sp-contour {
   position: absolute;

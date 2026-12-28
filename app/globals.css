@@ -500,6 +500,90 @@
   }
 
   /* ------------------------------------------------------------------------
+     Hand-drawn pen marks (WP3A)
+
+     The red-pen underline and the proofreader's caret are inline SVGs drawn
+     against the word's own box, so their finished frame is in the server
+     markup: without scripting, or with reduced motion, the stroke is already
+     there. With scripting and motion allowed a spring draws them once.
+     ------------------------------------------------------------------------ */
+  .pen-word {
+    position: relative;
+  }
+
+  .pen-under {
+    position: absolute;
+    left: -0.06em;
+    right: -0.08em;
+    bottom: -0.18em;
+    height: 0.34em;
+    pointer-events: none;
+  }
+
+  .pen-under svg,
+  .gloss-proof svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .pen-under path,
+  .gloss-proof path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pen-under path:first-child {
+    stroke-width: clamp(2px, 0.034em, 3.2px);
+  }
+
+  .pen-under-echo {
+    stroke-width: clamp(1px, 0.018em, 1.8px);
+    opacity: 0.55;
+  }
+
+  /* Until the script has measured the stroke and armed its dash, the
+     underline waits hidden; the finished frame is the default otherwise. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .pen-under {
+      opacity: 0;
+    }
+  }
+
+  /* The translator's caret at the top of a glossed word: hidden until the
+     word is pointed at or focused from the keyboard. */
+  .gloss-proof {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 0.06em - var(--tap, 0px));
+    width: 0.72em;
+    height: 0.22em;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .gloss-proof path {
+    stroke-width: 1.7px;
+  }
+
+  html:not(.js) .gloss-swap:hover .gloss-proof,
+  html:not(.js) .gloss-swap:focus-visible .gloss-proof {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gloss-swap:hover .gloss-proof,
+    .gloss-swap:focus-visible .gloss-proof {
+      opacity: 1;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      The translation swap
 
      Two slots, four pieces of type. The base slot is the word's place in the

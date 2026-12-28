@@ -497,6 +497,7 @@
      say what it counts in the interface face and the soft ink. */
   .chapter-line {
     margin-top: 1.4rem;
+    max-width: 20em;
     font-family: var(--w-display);
     font-weight: 400;
     letter-spacing: var(--w-display-track);
@@ -540,15 +541,6 @@
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--w-ink-soft);
-  }
-
-  /* The line is 27px, and from 1280px it sets smaller where its words would
-     run past two lines of the copy's 27.5rem: the size at which the sentence
-     is twice that width. */
-  @media (min-width: 1280px) {
-    .chapter-line {
-      font-size: min(1.6875rem, calc(55rem / var(--line-em, 1)));
-    }
   }
 
   .chapter-link {
@@ -605,6 +597,17 @@
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     line-height: 1.16;
+    color: var(--ink);
+  }
+
+  .shelf-all {
+    margin-top: 2.25rem;
+  }
+
+  .shelf-all-link {
+    padding-bottom: 0.3rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
     color: var(--ink);
   }
 
@@ -812,6 +815,335 @@
     }
   }
 
+}
+
+/* ---------------------------------------------------------------------------
+   The judgement thread (home page)
+
+   One scroll-driven scene on the home page. The default is the degraded
+   reading: three compact cards stacked vertically, the ink line complete and
+   every stage visible, which is what a phone, reduced motion and a browser
+   with no script get. On a wide screen with scripting and motion allowed the
+   section becomes a 340svh scroll track with a sticky viewport stage; the
+   script writes --thread-p and each stage's opacity and translate3d directly.
+   Every rule that changes the layout lives behind media + `.js`, so nothing
+   is ever hidden by default.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .thread {
+    position: relative;
+    --thread-p: 1;
+    background-color: var(--ground);
+    overflow-x: clip;
+  }
+
+  .thread-sticky {
+    position: relative;
+  }
+
+  .thread-canvas {
+    padding-block: max(4.5rem, calc(var(--masthead-h) + 1.5rem)) 4.5rem;
+  }
+
+  .thread-head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .thread-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--text-2xl);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .thread-lede {
+    max-width: 58ch;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 19;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  :lang(zh) .thread-lede {
+    font-family: var(--font-sans);
+    line-height: 1.85;
+  }
+
+  .thread-deck {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  .thread-line {
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1.1rem;
+    height: calc(100% - 0.5rem);
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* No non-scaling-stroke here: with the viewBox stretched vertically, it
+     would compute the dash in screen pixels against a user-space path length
+     and break the progressive draw. In user units the dash follows
+     pathLength="1" as intended; the 2.6 unit nib is 2px across the 24px rail. */
+  .thread-line path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: calc(1 - var(--thread-p, 1));
+  }
+
+  .thread-beat {
+    position: relative;
+    min-width: 0;
+    padding: 1rem 0 0;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background-color: var(--raise);
+    overflow: hidden;
+  }
+
+  .thread-copy {
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+
+  .thread-no {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: color-mix(in oklab, var(--accent) calc(var(--on, 1) * 100%), var(--ink-soft));
+  }
+
+  .thread-name {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: color-mix(in oklab, var(--ink) calc(var(--on, 1) * 100%), var(--ink-soft));
+    text-wrap: balance;
+  }
+
+  :lang(zh) .thread-name {
+    font-family: var(--font-display-han);
+    letter-spacing: 0;
+  }
+
+  .thread-line-text {
+    margin-top: 0.75rem;
+    max-width: 30rem;
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 19;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--ink) calc(var(--on, 1) * 100%), var(--ink-soft));
+    text-wrap: pretty;
+  }
+
+  :lang(zh) .thread-line-text {
+    font-family: var(--font-sans);
+    line-height: 1.75;
+  }
+
+  .thread-role {
+    margin-top: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .thread-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .thread-figure b {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .thread-figure span {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .thread-visual {
+    margin-top: 1rem;
+    min-width: 0;
+  }
+
+  .thread-visual-fit {
+    width: 100%;
+  }
+
+  .thread-apron {
+    display: none;
+  }
+
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .js .thread {
+      --thread-p: 0;
+      height: 340svh;
+    }
+
+    .js .thread-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .js .thread-canvas {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--masthead-h) + 1.25rem);
+      padding-bottom: 1.5rem;
+    }
+
+    .js .thread-head {
+      flex: none;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.5rem 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .js .thread-title {
+      font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    }
+
+    .js .thread-lede {
+      margin: 0;
+      max-width: 52ch;
+      font-size: var(--text-small);
+      line-height: 1.5;
+    }
+
+    html.js:lang(zh) .thread-lede {
+      line-height: 1.7;
+    }
+
+    /* The page's twelve-column field: the copy over columns 1–5 and the
+       stage over 6–12, so every column edge sits on a field line. */
+    .js .thread-deck {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+      padding-left: 0;
+    }
+
+    .js .thread-line {
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 1.5rem;
+      height: calc(100% - 1rem);
+    }
+
+    .js .thread-beat {
+      display: contents;
+    }
+
+    .js .thread-copy {
+      grid-column: 1 / 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5rem 0 0.5rem 2.25rem;
+      border: 0;
+      background: none;
+    }
+
+    .js .thread-name {
+      font-size: clamp(1.5rem, 2vw, 2rem);
+    }
+
+    .js .thread-line-text {
+      /* A little of the column gap is given to the line so the copy keeps a
+         readable measure at the narrowest desktop widths. */
+      width: calc(100% + 1.5rem);
+      font-size: var(--text-small);
+      line-height: 1.5;
+    }
+
+    html.js:lang(zh) .thread-line-text {
+      line-height: 1.7;
+    }
+
+    .js .thread-visual {
+      grid-column: 6 / -1;
+      grid-row: 1 / -1;
+      margin-top: 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .js .thread-visual[data-active='true'] {
+      opacity: 1;
+    }
+
+    .js .thread-visual-fit {
+      flex: none;
+      width: 720px;
+    }
+
+    .js .thread-apron {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      height: clamp(2.5rem, 7svh, 4.5rem);
+      background: linear-gradient(to bottom, transparent, var(--ground) 78%);
+      pointer-events: none;
+    }
+  }
 }
 
 /* ---------------------------------------------------------------------------

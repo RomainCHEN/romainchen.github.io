@@ -13,18 +13,96 @@
   }
 }
 
+/* The category filter: three native radio pills. It works with no script:
+   the default `all` radio shows every row, and `:has()` hides the rows that
+   do not belong to the chosen group. With no `:has()` support the default
+   stays in place and all five rows remain visible. */
+.work-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.work-filter-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.work-filter-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.work-filter-option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--rule-strong, #d8d2c6);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--ink-soft, #4a453c);
+  transition:
+    color 160ms var(--ease-flow, ease),
+    background-color 160ms var(--ease-flow, ease),
+    border-color 160ms var(--ease-flow, ease);
+}
+
+.work-filter-option:hover span {
+  border-color: var(--ink-soft, #4a453c);
+  color: var(--ink, #17150f);
+}
+
+.work-filter-input:checked + span {
+  border-color: var(--ink, #17150f);
+  background-color: var(--ink, #17150f);
+  color: var(--ground, #f4efe6);
+}
+
+.work-filter-input:focus-visible + span {
+  outline: 2px solid var(--mark-red, #b63a25);
+  outline-offset: 2px;
+}
+
+.project-index-section:has(#work-kind-research:checked) .work-list-item:not([data-kind='research']),
+.project-index-section:has(#work-kind-tool:checked) .work-list-item:not([data-kind='tool']) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-filter-option span {
+    transition: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .work-filter-option span {
+    min-height: 2.75rem;
+  }
+}
+
 .work-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--rule-strong, #d8d2c6);
 }
 
+/* Every row keeps its foot rule; the list's own head rule stays in place when
+   the filter hides the first row. */
 .work-list-item {
   border-bottom: 1px solid var(--rule, #e6e1d8);
-}
-
-.work-list-item:first-child {
-  border-top: 1px solid var(--rule-strong, #d8d2c6);
 }
 
 .work-list-link {

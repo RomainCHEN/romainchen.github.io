@@ -1,17 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Chapter } from '@/components/Chapter';
-import { ChapterStage } from '@/components/ChapterStage';
 import { CopyEmail } from '@/components/CopyEmail';
-import { EnterObserver } from '@/components/EnterObserver';
 import { HeroPaper } from '@/components/HeroPaper';
 import { HeroScene } from '@/components/HeroScene';
-import { PageStack } from '@/components/PageStack';
+import { JudgementThread } from '@/components/JudgementThread';
 import { ProjectShelf } from '@/components/ProjectShelf';
 import { Reveal } from '@/components/Reveal';
 import { inline } from '@/lib/inline';
-import { PROJECTS } from '@/content/projects';
 import { ABOUT_LEDE, CURRENTLY } from '@/content/about';
 import { IDENTITY_LINE, SITE, UI, path } from '@/content/site';
 import type { Locale } from '@/content/types';
@@ -75,39 +71,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       {/* ------------------------------------------------------------------
-          The opening and the work, one page each, stacked so each chapter
-          comes up from below and covers the page before it. The opening is
-          the statement and the line that says who is saying it; each
-          chapter is a project in its own world, and its title is a section
-          heading of the page. The last page is the shelf, where the five
-          projects stand side by side and the last chapter gathers into its
-          card.
+          The opening, one scroll-driven thread through three real project
+          stages, the shelf of all five projects, and the close. The full
+          chapters live on /work/; this page is the short pitch: who is
+          saying it, the one place where the human–AI line is drawn, and
+          where all five projects stand.
          ------------------------------------------------------------------ */}
-      <EnterObserver />
-      <PageStack>
-        <div className="hero-page">
-          <HeroPaper />
-          <HeroScene
-            locale={locale}
-            note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
-          />
-        </div>
-        {PROJECTS.map((project) => (
-          <Chapter
-            key={project.slug}
-            project={project}
-            locale={locale}
-            stage={<ChapterStage project={project} locale={locale} />}
-          />
-        ))}
-        <ProjectShelf locale={locale} />
-      </PageStack>
+      <div className="hero-page">
+        <HeroPaper />
+        <HeroScene
+          locale={locale}
+          note={<p className="prose-body measure text-body text-ink-soft text-pretty">{IDENTITY_LINE[locale]}</p>}
+        />
+      </div>
+      <JudgementThread locale={locale} />
+      <ProjectShelf locale={locale} />
 
       {/* ------------------------------------------------------------------
-          The close. The shelf is the index, so there is none here. Who
-          is writing, what is going on now, and
-          the invitation, as one passage: the portrait with a sentence and
-          two ways on; three current items at reading size, each its first
+          The close. Who is writing, what is going on now, and the
+          invitation, as one passage: the portrait with a sentence and two
+          ways on; three current items at reading size, each its first
           sentence only (the rest is on the about page); then the line that
           asks the reader to write, with the address beside it. The footer
           drops its own invitation on this page (see [data-coda] in
