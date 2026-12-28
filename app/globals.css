@@ -882,41 +882,56 @@
   }
 
   /* Section entrance: an 8px settle, once. Deliberately small; the marks and
-     the stages carry the motion on this site. */
+     the stages carry the motion on this site. The finished state is the
+     default, so a page with no scripting and a reader who prefers reduced
+     motion see every block at full strength. Only a scripted page that
+     allows motion holds a block back until its observer marks it shown. */
   .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 560ms var(--ease-flow),
-      transform 560ms var(--ease-flow);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .reveal[data-shown='true'] {
     opacity: 1;
     transform: none;
   }
 
   .reveal-stagger > * {
-    opacity: 0;
-    transform: translateY(6px);
-    transition:
-      opacity 520ms var(--ease-flow),
-      transform 520ms var(--ease-flow);
-  }
-
-  .reveal[data-shown='true'] .reveal-stagger > *,
-  .reveal-stagger[data-shown='true'] > * {
     opacity: 1;
     transform: none;
   }
 
-  .reveal-stagger > :nth-child(2) { transition-delay: 70ms; }
-  .reveal-stagger > :nth-child(3) { transition-delay: 140ms; }
-  .reveal-stagger > :nth-child(4) { transition-delay: 210ms; }
-  .reveal-stagger > :nth-child(5) { transition-delay: 280ms; }
-  .reveal-stagger > :nth-child(6) { transition-delay: 350ms; }
-  .reveal-stagger > :nth-child(n + 7) { transition-delay: 420ms; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 560ms var(--ease-flow),
+        transform 560ms var(--ease-flow);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js .reveal[data-shown='true'] {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 520ms var(--ease-flow),
+        transform 520ms var(--ease-flow);
+    }
+
+    .js .reveal[data-shown='true'] .reveal-stagger > *,
+    .js .reveal-stagger[data-shown='true'] > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-stagger > :nth-child(2) { transition-delay: 70ms; }
+    .reveal-stagger > :nth-child(3) { transition-delay: 140ms; }
+    .reveal-stagger > :nth-child(4) { transition-delay: 210ms; }
+    .reveal-stagger > :nth-child(5) { transition-delay: 280ms; }
+    .reveal-stagger > :nth-child(6) { transition-delay: 350ms; }
+    .reveal-stagger > :nth-child(n + 7) { transition-delay: 420ms; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal,

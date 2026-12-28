@@ -19,11 +19,11 @@ export const groundedTranscreation: Project = {
   titleZh: '有据可依的影视剧片名译创：基于官方译名语料与多模态伴随文本的大模型约束框架研究',
   subtitle: {
     en: 'Corpus Evidence, Multimodal Co-text and an LLM Harness',
-    zh: '广外翻译学本科毕业论文开题方案：三层片名语料、四步消融实验与双语受众盲评',
+    zh: '广外翻译学本科毕业论文（2026 年 11 月已开题）：三层片名语料、四步消融实验与双语受众盲评',
   },
   blurb: {
-    en: 'My GDUFS B.A. thesis proposal on Chinese-to-English title transcreation across films, series and micro-dramas. Keeping the base model fixed, it tests whether precedent retrieval, corpus rules and a synopsis self-check help on unseen works.',
-    zh: '广外翻译学本科毕业论文开题方案，面向电影、剧集与微短剧的中译英片名。保持底层模型不变，检验先例检索与简介自检等约束模块能否在零记忆新作上做出好译名。',
+    en: 'My GDUFS B.A. thesis on Chinese-to-English title transcreation across films, series and micro-dramas. Keeping the base model fixed, it tests whether precedent retrieval, corpus rules and a synopsis self-check help on unseen works.',
+    zh: '广外翻译学本科毕业论文（2026 年 11 月已开题），面向电影、剧集与微短剧的中译英片名。保持底层模型不变，检验先例检索、三级语料规则、简介自检等约束模块能否在零记忆新作上做出好译名。',
   },
   period: {
     en: 'Oct 2026 to Apr 2027 · Proposal approved',
@@ -50,11 +50,11 @@ export const groundedTranscreation: Project = {
     zh: '多模态翻译 · 认知翻译学 · 大模型约束框架',
   },
   tags: [
-    { en: 'B.A. thesis proposal', zh: '本科毕设开题' },
+    { en: 'B.A. thesis', zh: '本科毕业论文' },
     { en: 'Multimodal co-text', zh: '多模态伴随文本' },
     { en: 'LLM harness', zh: '大模型约束框架' },
     { en: 'Monitor model', zh: '监控模型' },
-    { en: 'Best–Worst Scaling', zh: '最佳与最差量表' },
+    { en: 'Best–Worst Scaling', zh: '最佳-最差标度法' },
   ],
   hero: {
     src: '/work/grounded-transcreation/cover.webp',
@@ -101,8 +101,8 @@ export const groundedTranscreation: Project = {
     {
       label: { en: 'Conditions', zh: '实验条件' },
       value: {
-        en: 'DeepL, 3 prompt levels, full harness, 4 ablations',
-        zh: 'DeepL、3 档直接提示、完整框架与 4 组消融',
+        en: 'DeepL, 3 prompt levels, full harness, 4 ablations (three module removals and no poster)',
+        zh: 'DeepL、3 档直接提示、完整框架与 4 组消融（移除三个模块与不给海报）',
       },
     },
     {
@@ -170,12 +170,12 @@ export const groundedTranscreation: Project = {
       },
       body: {
         en: [
-          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translators start from a literal default until monitoring flags a mismatch. Study 2 writes that monitor as four ablatable steps on unseen works with text-free posters and synopses.',
+          'Under gravitational pull (Halverson, 2017) and the monitor model (Tirkkonen-Condit, 2005), translators start from a literal default until monitoring flags a mismatch. Study 2 writes that monitor as four ablatable steps on unseen works with text-free posters and synopses; the fourth comparison keeps the harness but withholds the poster.',
           'Cross-family judge `mimo-v2.6-pro` pre-scores candidates in reversed order before manual checks; Study 3 runs blind Best–Worst Scaling with L1 English and Chinese readers beside a web prototype.',
         ],
         zh: [
-          '按引力假说和监控模型，译者常先起草直译，发觉不对才改写。研究二把这套监控写成四步框架，在零记忆新作上配去字海报和简介做消融对比。',
-          '结果先由异厂模型 `mimo-v2.6-pro` 换序预评并人工抽检。研究三用最佳与最差量表请中英母语读者盲评，并基于同套代码搭出网页原型。',
+          '按引力假说和监控模型，译者常先起草直译，发觉不对才改写。研究二把这套监控写成四步框架，在零记忆新作上配去字海报和简介做消融对比。第四组对比保持完整框架，只是不给海报。',
+          '结果先由异厂模型 `mimo-v2.6-pro` 换序预评并人工抽检。研究三用最佳-最差标度法请中英母语读者盲评，并基于同套代码搭出网页原型。',
         ],
       },
     },
@@ -187,7 +187,7 @@ export const groundedTranscreation: Project = {
         zh: '每组消融分别拆掉什么？',
       },
       head: [
-        { en: 'Harness module', zh: '框架模块' },
+        { en: 'Module or input', zh: '模块或输入' },
         { en: 'Translation counterpart', zh: '对应译者习惯' },
         { en: 'Role in Study 2', zh: '研究二角色' },
       ],
@@ -211,6 +211,11 @@ export const groundedTranscreation: Project = {
           { en: '4. Structured justification', zh: '4. 可核查的候选理据' },
           { en: 'Translator’s note', zh: '译者注' },
           { en: 'Retained; checked against synopsis', zh: '保留并对照简介核查' },
+        ],
+        [
+          { en: 'Text-free poster', zh: '去字海报' },
+          { en: 'Reading the poster beside the title', zh: '结合海报理解片名意图' },
+          { en: 'Withheld in Ablation 4 (no poster)', zh: '消融 4 不给海报' },
         ],
       ],
     },

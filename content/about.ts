@@ -33,12 +33,12 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
       en: [
         'Most of my projects begin by turning a loose phrase into something countable.',
         '“Teacher effort”, “item quality” and “cultural sensitivity” stay circular until someone defines the evidence and builds a tool to log it. I build those tools end to end: auth, database schemas, LLM routing with typed repair, Word and PDF export, and deployment.',
-        'Research software only captures honest behaviour if people can stand using it, so engineering is part of the method. In summer 2026 I used the same stack at a listed manufacturer, deploying quantised models on its internal network. Six years of public writing (technology essays with six-figure readerships, etymology notes, alumni profiles and a short film) keep my claims plain.',
+        'Research software only captures honest behaviour if people can stand using it, so engineering is part of the method. In summer 2026 I used the same stack at a listed manufacturer, deploying quantised models on its internal network. Writing for the public since 2017 on sspai (four technology essays with more than 180,000 reads), alongside etymology notes, alumni features and a short film, keeps my claims plain.',
       ],
       zh: [
         '我的项目大多从同一件事起步，把说不清的词变成可记录的事实。',
         '「教师投入」「题目质量」「文化敏感度」只有先定好证据口径、再做出记录工具，讨论才落得下来。这些工具我都从头搭到上线，涵盖认证、数据库、带类型修复的模型路由、Word 与 PDF 导出和部署。',
-        '软件先得真正好用，才能收到真实数据，工程实现本身就是研究方法。2026 年夏天，我也用这套架构帮一家上市制造企业在内网部署了量化大模型。写代码之外，六年面向大众的写作（阅读破十万的科技专栏、词源随笔、校友特稿和一部短片）一直逼着我把话说直、把证据摆齐。',
+        '软件先得真正好用，才能收到真实数据，工程实现本身就是研究方法。2026 年夏天，我也用这套架构帮一家上市制造企业在内网部署了量化大模型。写代码之外，自 2017 年起在少数派发表过四篇科技文章（累计阅读超过 18 万），公众号词源随笔、校友特稿和短片也一直逼着我把话说直、把证据摆齐。',
       ],
     },
   },  {
@@ -70,7 +70,7 @@ export const CURRENTLY: L<string[]> = {
   zh: [
     'PaperCraft 已于 2026 年 11 月完成两位教师试点与结题报告，论文手稿拟投 *IEEE TLT*。',
     '广外本科毕业论文（陈朗教授指导）已于 2026 年 11 月通过开题，正启动分层语料编码，计划 2027 年 4 月答辩。',
-    '正在研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众研究中的最佳与最差量表（Best–Worst Scaling）。',
+    '正在研读以证据为中心的设计（ECD）、项目反应理论（IRT）与受众研究中的最佳-最差标度法（Best–Worst Scaling）。',
     '正与两位合作者对照文化图式手册推进 100 对中英电影片名语料编码，准备开展信度检验。',
     'Spokely 已按 MIT 协议上线（spokely.z-chen.dev），20 至 30 篇讲稿的语音专家标注基准方案已定，尚未实施。',
   ],

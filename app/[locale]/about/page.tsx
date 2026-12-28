@@ -118,7 +118,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               alt={locale === 'en' ? 'Portrait of Zeming (Romain) Chen' : '陈泽铭的照片'}
               fill
               priority
-              sizes="(min-width: 900px) 24rem, 60vw"
+              sizes="(min-width: 900px) 24rem, 17rem"
               className="object-cover object-[center_18%]"
             />
           </div>

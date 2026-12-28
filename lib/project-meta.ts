@@ -21,6 +21,24 @@ export function natureAndRole(project: Project, locale: Locale): string {
 }
 
 /**
+ * The one-line introduction listings show for a project, on the home page
+ * and the work index. It is the chapter's own line unless the project's
+ * listing copy differs from the case study's opening statement; Spokely
+ * describes its output as a natural spoken script in listings while the
+ * studio and case study call the marked product a score (标注稿).
+ */
+const LISTING_LINES: Record<string, L> = {
+  spokely: {
+    en: 'A plain English script becomes a natural spoken script; the model marks prosody without changing a word.',
+    zh: '把英文讲稿排成自然口播稿；模型只标韵律，不改一字，用词与开口表达仍留给讲者。',
+  },
+};
+
+export function listingLine(project: Project, locale: Locale): string {
+  return LISTING_LINES[project.slug]?.[locale] ?? project.chapter.line[locale];
+}
+
+/**
  * The facts a case study's head keeps, by slug and by their English label:
  * two a page, the ones its body repeats least. `headFacts` fails when a
  * project is missing here or a label names no fact, so the strip never

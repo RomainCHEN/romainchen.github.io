@@ -66,16 +66,16 @@ const questionAlt = (n: number, locale: Locale): string =>
  */
 const CHOICES: { prefix: L; title: L }[] = [
   {
-    prefix: { en: 'An anti-AI tell checklist', zh: '内置反 AI 套话清单' },
-    title: { en: 'Anti-AI tell checklist', zh: '反 AI 套话清单' },
+    prefix: { en: 'An anti-AI-flavour rules list', zh: '内置反套话规则' },
+    title: { en: 'Anti-AI-flavour rules', zh: '反套话规则' },
   },
   {
     prefix: { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },
     title: { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },
   },
   {
-    prefix: { en: 'A lightweight MCP vision proxy', zh: '自带轻量 MCP 视觉代理' },
-    title: { en: 'Lightweight MCP vision proxy', zh: '轻量 MCP 视觉代理' },
+    prefix: { en: 'A lightweight MCP vision bridge', zh: '自带轻量 MCP 视觉桥接' },
+    title: { en: 'Lightweight MCP vision bridge', zh: '轻量 MCP 视觉桥接' },
   },
 ];
 

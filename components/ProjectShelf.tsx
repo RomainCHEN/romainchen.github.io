@@ -8,7 +8,7 @@ import { UI, path } from '@/content/site';
 import { inline } from '@/lib/inline';
 import { WORLD_FONTS } from '@/lib/fonts';
 import { projectTitle } from '@/lib/locale';
-import { natureAndRole } from '@/lib/project-meta';
+import { listingLine, natureAndRole } from '@/lib/project-meta';
 import { worldOf } from '@/lib/worlds';
 import type { Locale, Project } from '@/content/types';
 
@@ -75,7 +75,7 @@ function ShelfCard({ project, locale, index }: { project: Project; locale: Local
         </span>
         <span className="shelf-more">
           <span className="shelf-more-in">
-            <span className="shelf-line">{inline(project.chapter.line[locale])}</span>
+            <span className="shelf-line">{inline(listingLine(project, locale))}</span>
             <span className="shelf-go">
               {UI.readCase[locale]}
               <span aria-hidden="true"> →</span>
