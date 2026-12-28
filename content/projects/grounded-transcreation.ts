@@ -221,7 +221,7 @@ export const groundedTranscreation: Project = {
     },
     {
       kind: 'evidence',
-      heading: { en: 'Approved proposal and next milestones', zh: '开题进度与后续节点' },
+      heading: { en: 'Approved proposal and next milestones', zh: '已开题与后续节点' },
       intro: {
         en: ['Approved in November 2026 for an April 2027 defence; screening and recall probes are complete, while coding and experiments remain planned.'],
         zh: ['开题已于 2026 年 11 月通过，计划 2027 年 4 月答辩。初筛与记忆探测已完成，正式编码与实验待开展。'],

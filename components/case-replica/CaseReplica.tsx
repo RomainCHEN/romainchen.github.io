@@ -163,7 +163,7 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
                         </th>
                       ) : (
                         <td key={c} role="cell" data-label={block.head[c]}>
-                          {inline(cell)}
+                          <span>{inline(cell)}</span>
                         </td>
                       ),
                     )}

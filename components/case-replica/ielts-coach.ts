@@ -66,8 +66,8 @@ const questionAlt = (n: number, locale: Locale): string =>
  */
 const CHOICES: { prefix: L; title: L }[] = [
   {
-    prefix: { en: 'An anti-AI-flavour rules list', zh: '内置反套话规则' },
-    title: { en: 'Anti-AI-flavour rules', zh: '反套话规则' },
+    prefix: { en: 'Anti-AI-cliché rules', zh: '反 AI 套话规则' },
+    title: { en: 'Anti-AI-cliché rules', zh: '反 AI 套话规则' },
   },
   {
     prefix: { en: 'Cross-session JSON state', zh: '跨会话 JSON 状态' },

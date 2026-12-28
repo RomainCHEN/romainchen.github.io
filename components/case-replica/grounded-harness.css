@@ -38,10 +38,10 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 1px solid var(--ec-line);
+  border: 1px solid color-mix(in oklab, var(--ec-ink) 42%, var(--ec-line));
   border-radius: 999px;
   background: var(--ec-surface);
-  color: var(--ec-muted);
+  color: var(--ec-ink);
   font-family: var(--ec-f-mono);
   font-size: 11px;
   line-height: 1;
@@ -106,20 +106,22 @@
   }
 }
 
-/* The poster input, shown apart from the four-module chain so Ablation 4 can
-   withhold it without striking out a module. */
+/* The poster input, sitting between the mode switch and the chain as a
+   compact strip: Ablation 4 can withhold it without striking out a module. */
 .ec .ec-harness-poster {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 10px;
-  margin: 0 0 18px;
-  padding: 10px 14px;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  padding: 8px 14px;
   border: 1px solid var(--ec-line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--ec-surface);
   color: var(--ec-muted);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -154,7 +156,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   padding: 4px;
   border: 1px solid var(--ec-line);
   border-radius: 999px;
@@ -271,12 +273,17 @@
   font-weight: 600;
 }
 
-/* On a phone the four choices stand two by two, in a box rather than a pill. */
+/* On a phone the full-harness switch spans a row, then the four ablations
+   stand two by two in a box rather than a pill. */
 @media (max-width: 640px) {
   .ec .ec-harness-modes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
     border-radius: 16px;
+  }
+
+  .ec .ec-harness-modes button:first-child {
+    grid-column: 1 / -1;
   }
 }

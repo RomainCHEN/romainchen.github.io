@@ -9,7 +9,7 @@ import './grounded-harness.css';
  * The last module is retained, so its mark stays lit. Picking an ablation
  * takes its module out of the chain, which is what the study does to it. The
  * fourth ablation removes no module: it withholds the text-free poster, shown
- * on its own row above the chain.
+ * as the chain's compact input strip just above it.
  */
 export function GroundedHarness({
   title,
@@ -29,21 +29,13 @@ export function GroundedHarness({
   removed: string;
 }) {
   const [ablation, setAblation] = useState<number | null>(null);
-  const removed = ablation === null ? null : ablation === 4 ? poster : rows[ablation - 1];
+  // Ablations 1–3 take a module row out; ablation 4 withholds the poster.
+  const removed = ablation !== null && ablation !== 4 ? rows[ablation - 1] : null;
+  const posterWithheld = ablation === 4 && poster ? poster : null;
 
   return (
     <div className="ec-harness-block">
       {title ? <h3 className="ec-h3">{title}</h3> : null}
-      {poster ? (
-        <p
-          className="ec-harness-poster"
-          data-removed={ablation === 4 ? 'true' : undefined}
-          data-removed-label={removedWord}
-        >
-          <span className="ec-harness-poster-label">{poster[0]}</span>
-          <span>{poster[1]}</span>
-        </p>
-      ) : null}
       <div className="ec-harness-modes" role="group" aria-label={title}>
         <button type="button" aria-pressed={ablation === null} onClick={() => setAblation(null)}>
           {full}
@@ -59,6 +51,16 @@ export function GroundedHarness({
           </button>
         ))}
       </div>
+      {poster ? (
+        <p
+          className="ec-harness-poster"
+          data-removed={ablation === 4 ? 'true' : undefined}
+          data-removed-label={removedWord}
+        >
+          <span className="ec-harness-poster-label">{poster[0]}</span>
+          <span>{poster[1]}</span>
+        </p>
+      ) : null}
       <ol className="ec-harness" aria-label={head.join(' · ')} data-ablation={ablation ?? undefined}>
         {rows.map((row, i) => {
           const retained = /retained|保留/i.test(row[2] ?? '');
@@ -92,6 +94,8 @@ export function GroundedHarness({
           <>
             <b>{removed[0]}</b> {removed[1]} · {removed[2]}
           </>
+        ) : posterWithheld ? (
+          <b>{posterWithheld[2]}</b>
         ) : null}
       </p>
     </div>

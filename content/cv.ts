@@ -343,7 +343,7 @@ export const WRITING_MEDIA: CvSection = {
   heading: { en: 'Writing & communication', zh: '写作与传播' },
   entries: [
     {
-      when: { en: 'Ongoing', zh: '持续进行' },
+      when: { en: 'Aug 2017 to present', zh: '2017.08 ‒ 至今' },
       title: { en: 'Contracted author, sspai Matrix', zh: '少数派 Matrix 签约作者' },
       points: {
         en: [

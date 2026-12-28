@@ -24,6 +24,8 @@ export type Paragraphs = L<string[]>;
 export type Evidence =
   /** Built, deployed, in real use. */
   | 'shipped'
+  /** Finished work: a research milestone such as a settled framework or a built dataset. */
+  | 'completed'
   /** Built and instrumented, but no data collected yet. */
   | 'instrumented'
   /** Run at small scale (a pilot, or an offline test); results reported descriptively with their limits. */

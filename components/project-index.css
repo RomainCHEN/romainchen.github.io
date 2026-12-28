@@ -147,7 +147,8 @@
   background: var(--muted, #6b655c);
 }
 
-.pi-state[data-state='shipped']::before {
+.pi-state[data-state='shipped']::before,
+.pi-state[data-state='completed']::before {
   background: var(--mark-green, #2b705b);
 }
 

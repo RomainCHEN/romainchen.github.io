@@ -51,8 +51,8 @@ export const ieltsCoach: Project = {
     after: 'Interviewing first puts the learner’s own memories ahead of generation',
     thumb: { src: '/work/ielts-coach/cover-thumb.webp', w: 1248, h: 936 },
     alt: {
-      en: 'Architectural diagram of IELTS Coach across three inverted stages: a structured multi-step learner interview capturing personal memories and Task 1 charts in local JSON, rubric calibration to the four public IELTS criteria with explicit anti-AI-flavour rules and an MCP vision bridge, and a printable study and sprint summary site.',
-      zh: 'IELTS Coach 三步反转架构图：第一步多步网页表单采集个人经历与 Task 1 图表并存为本地 JSON；第二步对照四项雅思公开评分标准、反套话规则与 MCP 视觉桥接校准；第三步编译为可打印备考冲刺站点。',
+      en: 'Architectural diagram of IELTS Coach across three inverted stages: a structured multi-step learner interview capturing personal memories and Task 1 charts in local JSON, rubric calibration to the four public IELTS criteria with explicit anti-AI-cliché rules and an MCP vision bridge, and a printable study and sprint summary site.',
+      zh: 'IELTS Coach 三步反转架构图：第一步多步网页表单采集个人经历与 Task 1 图表并存为本地 JSON；第二步对照四项雅思公开评分标准、反 AI 套话规则与 MCP 视觉桥接校准；第三步编译为可打印备考冲刺站点。',
     },
   },
   links: [
@@ -144,12 +144,12 @@ export const ieltsCoach: Project = {
       stack: true,
       body: {
         en: [
-          'An anti-AI-flavour rules list screens drafts for em dashes, scare quotes, cliché openings and mechanical linkers, replacing vague “sound natural” prompts with checkable rules.',
+          'Anti-AI-cliché rules flag em dashes, scare quotes, stock openings and mechanical linkers, replacing vague “sound natural” prompts with checkable tests.',
           'Cross-session JSON state records progress and carries completed topics over when the seasonal speaking bank rotates.',
           'A lightweight MCP vision bridge forwards Writing Task 1 chart images to a vision endpoint when the main model cannot read them, so learners can keep using text-only models.',
         ],
         zh: [
-          '内置反套话规则，生成时逐条排查破折号、多余引号、套路开头和机械连接词，比笼统要求「写自然点」更可核查。',
+          '反 AI 套话规则逐条排查破折号、多余引号、套路开头和机械连接词，把笼统的「写自然点」换成可逐条核查的要求。',
           '跨会话 JSON 状态记录练习进度，换季更新题库时保留已练话题。',
           '自带轻量 MCP 视觉桥接，主模型读不了 Task 1 图表时，把图片转给独立的视觉接口，纯文本模型照样能练图表题。',
         ],

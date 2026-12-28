@@ -23,14 +23,14 @@ export function natureAndRole(project: Project, locale: Locale): string {
 /**
  * The one-line introduction listings show for a project, on the home page
  * and the work index. It is the chapter's own line unless the project's
- * listing copy differs from the case study's opening statement; Spokely
- * describes its output as a natural spoken script in listings while the
- * studio and case study call the marked product a score (标注稿).
+ * listing copy differs from the case study's opening statement; Spokely's
+ * listing names the product as a natural spoken score (标注稿) over plain
+ * text, while the case study's opening statement keeps its own line.
  */
 const LISTING_LINES: Record<string, L> = {
   spokely: {
-    en: 'A plain English script becomes a natural spoken script; the model marks prosody without changing a word.',
-    zh: '把英文讲稿排成自然口播稿；模型只标韵律，不改一字，用词与开口表达仍留给讲者。',
+    en: 'Turns plain text into a natural spoken score, word for word.',
+    zh: '自然口播稿即标注稿；只标韵律，不改一字。',
   },
 };
 

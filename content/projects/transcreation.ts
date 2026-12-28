@@ -288,7 +288,7 @@ export const transcreation: Project = {
       items: [
         {
           label: { en: 'Theoretical framework and research questions', zh: '理论框架与研究问题' },
-          state: 'shipped',
+          state: 'completed',
           detail: {
             en: 'Three-tier model, four schema operations and transcreation construct settled.',
             zh: '三层模型、四类图式操作和译创定义均已定稿。',
@@ -296,7 +296,7 @@ export const transcreation: Project = {
         },
         {
           label: { en: 'Literature synthesis', zh: '文献综述' },
-          state: 'shipped',
+          state: 'completed',
           detail: {
             en: 'Covers functionalist title translation, Greater China norms, LLM shifts and cultural bias.',
             zh: '涵盖功能主义片名翻译、两岸三地规范差异、大模型转向与文化偏见。',
@@ -304,7 +304,7 @@ export const transcreation: Project = {
         },
         {
           label: { en: 'Corpus construction', zh: '语料构建' },
-          state: 'shipped',
+          state: 'completed',
           detail: {
             en: '100 bidirectional pairs across all four operations, with year, genre, release title and posters.',
             zh: '双向 100 对片名覆盖四类操作，附年份、类型、官方译名与两地海报。',
@@ -312,7 +312,7 @@ export const transcreation: Project = {
         },
         {
           label: { en: 'LLM output collection', zh: '模型输出采集' },
-          state: 'shipped',
+          state: 'completed',
           detail: {
             en: 'DeepSeek R1 and Gemini 2.5 Pro run across all 100 pairs beside release titles.',
             zh: 'DeepSeek R1 与 Gemini 2.5 Pro 已跑完全部 100 对，与人工译名同表并列。',
@@ -386,8 +386,8 @@ export const transcreation: Project = {
         },
       ],
       note: {
-        en: 'From our co-authored manuscript *Transcreation in the Age of Generative AI: Human Translators versus Large Language Models in Film Title Translation* (GDUFS, 2025–2026).',
-        zh: '节选自三人课题组合著论文稿《生成式 AI 时代的译创：电影片名翻译中的人工译者与大语言模型》（广外，2025–2026）。',
+        en: 'From our co-authored manuscript *Transcreation in the Age of Generative AI: Human Translators versus Large Language Models in Film-Title Translation* (GDUFS, 2025–2026).',
+        zh: '节选自三人课题组合著论文稿《生成式 AI 时代的片名译创：人工译者与大语言模型对比》（广外，2025–2026）。',
       },
     },
   ],
