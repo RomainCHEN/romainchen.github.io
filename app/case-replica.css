@@ -705,6 +705,12 @@
   transform: scale(1.4);
 }
 
+/* IELTS Coach's three architecture cards carry no corner disc behind their
+   text. */
+.ec[data-ec='ielts-coach'] [data-chapter='architecture'] .ec-card::after {
+  display: none;
+}
+
 .ec-card[data-hue='b'] {
   --c: var(--ec-c2);
   --t: var(--ec-t2);
@@ -1742,6 +1748,10 @@
     align-items: baseline;
     padding: 4px 0;
     font-size: 16px;
+  }
+
+  .ec-table td > span {
+    min-width: 0;
   }
 
   .ec-table td::before {

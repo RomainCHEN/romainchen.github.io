@@ -33,12 +33,12 @@ export const ABOUT_BODY: { heading: L; body: Paragraphs }[] = [
       en: [
         'Most of my projects begin by turning a loose phrase into something countable.',
         '“Teacher effort”, “item quality” and “cultural sensitivity” stay circular until someone defines the evidence and builds a tool to log it. I build those tools end to end: auth, database schemas, LLM routing with typed repair, Word and PDF export, and deployment.',
-        'Research software only captures honest behaviour if people can stand using it, so engineering is part of the method. In summer 2026 I used the same stack at a listed manufacturer, deploying quantised models on its internal network. Writing for the public since 2017 on sspai (four technology essays with more than 180,000 reads), alongside etymology notes, alumni features and a short film, keeps my claims plain.',
+        'Research software only captures honest behaviour if people can stand using it, so engineering is part of the method. In summer 2026 I used the same stack at a listed manufacturer, deploying quantised models on its internal network. Since 2017 I have written for the public: four technology articles on sspai, a Chinese technology publication, have over 180,000 cumulative reads; I also keep a WeChat column on English etymology, write alumni features and have made a short film. That habit keeps my claims plain and my evidence in view.',
       ],
       zh: [
         '我的项目大多从同一件事起步，把说不清的词变成可记录的事实。',
         '「教师投入」「题目质量」「文化敏感度」只有先定好证据口径、再做出记录工具，讨论才落得下来。这些工具我都从头搭到上线，涵盖认证、数据库、带类型修复的模型路由、Word 与 PDF 导出和部署。',
-        '软件先得真正好用，才能收到真实数据，工程实现本身就是研究方法。2026 年夏天，我也用这套架构帮一家上市制造企业在内网部署了量化大模型。写代码之外，自 2017 年起在少数派发表过四篇科技文章（累计阅读超过 18 万），公众号词源随笔、校友特稿和短片也一直逼着我把话说直、把证据摆齐。',
+        '软件先得真正好用，才能收到真实数据，工程实现本身就是研究方法。2026 年夏天，我也用这套架构帮一家上市制造企业在内网部署了量化大模型。写代码之外，我自 2017 年起在少数派发表科技文章（四篇累计阅读超过 18 万），在公众号写英语词源随笔，也写过校友特稿、拍过一部短片。面向大众写作让我一直把话说直、把证据摆齐。',
       ],
     },
   },  {

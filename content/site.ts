@@ -90,6 +90,7 @@ export const UI = {
   },
   evidenceStates: {
     shipped: { en: 'In use', zh: '已上线使用' },
+    completed: { en: 'Completed', zh: '已完成' },
     piloted: { en: 'Small-scale result', zh: '有小规模实测' },
     instrumented: { en: 'Built, no data yet', zh: '已建成，待收数据' },
     collecting: { en: 'Running, no results yet', zh: '数据收集中' },

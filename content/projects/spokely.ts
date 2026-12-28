@@ -24,7 +24,7 @@ export const spokely: Project = {
   period: { en: 'Nov to Dec 2026 · Shipped', zh: '2026 年 11 月至 12 月 · 已上线' },
   role: {
     en: 'Sole developer and notation design',
-    zh: '独立开发与记谱设计',
+    zh: '独立开发与标注设计',
   },
   did: {
     en: [
